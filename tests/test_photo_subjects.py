@@ -122,12 +122,15 @@ def test_partial_reviews_exclude_portraits_across_every_linked_place(catalog_db)
         photos = galleries.get(pid, [])
         assert counts.get(pid, 0) == len(photos)
         assert photo_metadata(bookmarks[pid]['cover_photo']) == (photos[0] if photos else None)
-        assert all(photo_subjects.source_key(p['source_url']) not in photo_subjects.PEOPLE_SOURCES for p in photos)
+        assert all(photo_subjects.source_key(p['source_url']) not in
+                   photo_subjects.PEOPLE_SOURCES | photo_subjects.NON_SPACE_SOURCES for p in photos)
     for photo in reviews:
         assert photo['method'] in {'visual-space-subject-review-v1', 'source-description-subject-review-v1'}
         if photo['method'] == 'source-description-subject-review-v1':
             assert photo['source_description'] and photo['file_title']
-        assert photo['subject'] in {'person', 'performance'}
+        assert photo['subject'] in {'person', 'performance', 'other'}
+        if photo['subject'] == 'other':
+            assert photo['reason'] in {'artwork', 'historical_reference', 'animal_closeup', 'object_closeup', 'plant_closeup'}
         assert photo['checked_at'] and photo['notes'] and photo['places']
         for pid in affected:
             assert not photo_subjects.recommended_photo(pid, photo['photo_url'], photo['source_url'])
@@ -206,3 +209,57 @@ def test_replacement_cover_skips_consecutive_portraits(catalog_db):
         photos = catalog_photos.photos_for([pid], catalog_db)[pid]
         assert photos[0]['title'] == expected[name]
         assert photo_metadata(catalog_bridge.bookmark_rows([pid])[pid]['cover_photo']) == photos[0]
+
+
+@pytest.mark.parametrize('reason', ['artwork', 'historical_reference', 'animal_closeup', 'object_closeup', 'plant_closeup'])
+def test_reviewed_non_space_asset_stays_excluded_across_places_and_renditions(reason):
+    from urllib.parse import quote, unquote
+    review = next(p for p in photo_subjects.REVIEWS['photos'] if p.get('reason') == reason)
+    title = unquote(review['source_url'].split('/wiki/File:')[1]).replace('_', ' ')
+    variant = 'https://commons.wikimedia.org/wiki/File:' + quote(title) + '?uselang=ko'
+    assert not photo_subjects.recommended_photo('another-place', 'new-thumbnail-size', variant)
+    assert not photo_subjects.recommended_photo('another-place', review['photo_url'], 'changed-source')
+    assert photo_subjects.recommended_photo('another-place', 'different-photo', variant.replace('?uselang=ko', '.different.jpg'))
+
+
+def test_non_space_review_does_not_block_other_photos_on_shared_source_page(monkeypatch):
+    source = 'https://example.org/gallery'
+    monkeypatch.setattr(photo_subjects, 'NON_SPACE_URLS', {'https://example.org/artwork.jpg'})
+    assert not photo_subjects.recommended_photo('place', 'https://example.org/artwork.jpg', source)
+    assert photo_subjects.recommended_photo('place', 'https://example.org/trail.jpg', source)
+
+
+def test_subject_is_not_guessed_from_filename_and_unrelated_venue_review():
+    # Despite the concert filename this reviewed image actually shows the mountain.
+    assert photo_subjects.recommended_photo('6b576160-c4a7-5031-8b67-77c1eb31384d', 'other',
+        'https://commons.wikimedia.org/wiki/File:KOCIS_Korea_President_Park_Arirang_Concert_15_(10552862143).jpg')
+    assert photo_subjects.recommended_photo('place', 'new-image', 'new-source', 'Squirrel path.jpg')
+    coex = next(p for p in photo_subjects.REVIEWS['places'] if p['place_id'] == COEX)
+    other = next(p for p in coex['photos'] if p['subject'] == 'other')
+    assert not photo_subjects.recommended_photo(COEX, other['photo_url'], other['source_url'])
+    assert photo_subjects.recommended_photo('unrelated-place', other['photo_url'], other['source_url'])
+
+
+def test_non_space_assets_cannot_return_as_liked_cover_gallery_summary_or_analysis(catalog_db, monkeypatch):
+    from api import photo_likes
+    from datetime import date
+    pid = '6b576160-c4a7-5031-8b67-77c1eb31384d'
+    review = next(row for row in photo_subjects.REVIEWS['photos'] if row.get('reason') == 'artwork'
+                  and any(place['place_id'] == pid for place in row['places']))
+    with catalog_photos.catalog.connect(catalog_db) as conn:
+        artwork = dict(conn.execute('SELECT * FROM catalog_photos WHERE place_id=? AND source_url=?',
+                                   (pid, review['source_url'])).fetchone())
+    votes = {(pid, photo_likes.photo_id(artwork)): {'like_count': 99999, 'liked': True}}
+    monkeypatch.setattr(photo_likes, 'read', lambda *_: (votes, [], True))
+    # Reimport preserves the provenance record but may not restore public visibility.
+    catalog_photos.store_photos([artwork], catalog_db)
+    expected = catalog_media.photos_for([pid])[pid]
+    assert expected and all(p['source_url'] != review['source_url'] for p in expected)
+    result = jsonable_encoder(public_evaluation(PreviewIn(visit_date='2026-11-30', place_ids=[pid], include_gallery=True)))
+    shown = result['places'][pid]['photos']
+    assert [photo_metadata(p) for p in shown] == expected
+    assert result['places'][pid]['discovery']['photo_count'] == len(expected)
+    assert photo_metadata(result['recommendations']['items'][0]['cover_photo']) == expected[0]
+    assert photo_metadata(catalog_bridge.preview_summaries([pid], date(2026, 11, 30))[0]['cover_photo']) == expected[0]
+    catalog_visuals.store(pid, artwork, {'color_temp': 'warm'}, 'test-photo-color', catalog_db)
+    assert pid not in catalog_visuals.evidence_for([pid], catalog_db)

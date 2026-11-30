@@ -1,8 +1,10 @@
-"""Reviewed space galleries: keep people as context, exclude people as the subject.
+"""Reviewed space galleries: exclude confirmed non-space subjects and archives.
 
 Busy venue categories can contain entire artist/event albums. Venues with a full
 space-only review hide new photos until reviewed. Partial reviews elsewhere remove
-people/event subjects identified in the image or explicit source descriptions.
+people/event subjects identified in the image or explicit source descriptions,
+plus individually reviewed artwork, animals and object close-ups. Do not infer
+the subject from a venue category or a filename alone.
 Import records stay intact for provenance;
 all public photo readers apply this policy.
 """
@@ -29,6 +31,13 @@ PEOPLE_PHOTOS = {
 
 PEOPLE_SOURCES = {key for _, source in PEOPLE_PHOTOS if (key := source_key(source)) is not None}
 PEOPLE_URLS = {url for url, _ in PEOPLE_PHOTOS}
+# Partial `other` reviews are confirmed non-space assets, not merely a mismatch
+# with one venue. Whole-venue `other`/`unverified` entries remain venue-local:
+# a photo unsuitable for COEX may still show another linked place correctly.
+NON_SPACE_PHOTOS = {(p['photo_url'], p['source_url']) for p in REVIEWS.get('photos', [])
+                    if p['subject'] == 'other'}
+NON_SPACE_URLS = {url for url, _ in NON_SPACE_PHOTOS}
+NON_SPACE_SOURCES = {key for _, source in NON_SPACE_PHOTOS if (key := source_key(source)) is not None}
 
 
 def recommended_photo(place_id, photo_url, source_url, title='', description=''):
@@ -36,6 +45,8 @@ def recommended_photo(place_id, photo_url, source_url, title='', description='')
     if bird_view(photo_url, source_url, title, description):
         return False
     if photo_url in PEOPLE_URLS or source_key(source_url) in PEOPLE_SOURCES:
+        return False
+    if photo_url in NON_SPACE_URLS or source_key(source_url) in NON_SPACE_SOURCES:
         return False
     allowed = SPACE_PHOTOS.get(place_id)
     return allowed is None or key in allowed
