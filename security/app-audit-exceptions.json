@@ -3,48 +3,6 @@
   "reviewed_sdk": "expo@55.0.32 / react-native@0.83.10 / react@19.2.0",
   "exceptions": [
     {
-      "id": "GHSA-3g3m-2fjr-6pw4",
-      "package": "glob",
-      "severity": "moderate",
-      "range": ">=9.0.0 <=14.0.1",
-      "installations": [
-        {
-          "node": "node_modules/glob",
-          "version": "13.0.6"
-        }
-      ],
-      "path_sha256": "fbbc495396f7dc766fdaa55c0012bdc060523972ae49e276989996b529c5e883",
-      "representative_paths": [
-        "@expo/config-plugins@55.0.12 > glob@13.0.6"
-      ],
-      "reviewed_at": "2026-11-09",
-      "review_after": "2026-12-09",
-      "scope": "빌드 전용: @expo/config-plugins·@expo/cli·fingerprint·metro-config의 파일 탐색. 실행 번들에 없음",
-      "rationale": "AbortSignal 취소 우회 후 파일 탐색 지속. prebuild/export 중 저장소 트리만 읽으며 타임아웃 취소를 쓰지 않음. SDK 55 호환 수정 버전 없음(fix는 config-plugins 58)",
-      "mitigation": "빌드 머신 로컬 파일만 대상. 소스맵 검사로 실행 번들 미포함을 고정. config-plugins 55.x 패치 또는 SDK 업그레이드 시 제거"
-    },
-    {
-      "id": "GHSA-g3hv-75wg-m249",
-      "package": "minimatch",
-      "severity": "moderate",
-      "range": ">=7.0.0 <11.0.1",
-      "installations": [
-        {
-          "node": "node_modules/minimatch",
-          "version": "10.2.6"
-        }
-      ],
-      "path_sha256": "6e9e8545f3fc622113785c5f26759c5ba33fa02f3334e1a91a50a239a37cd19f",
-      "representative_paths": [
-        "expo@55.0.32 > @expo/fingerprint@0.16.8 > minimatch@10.2.6"
-      ],
-      "reviewed_at": "2026-11-09",
-      "review_after": "2026-12-09",
-      "scope": "빌드 전용: @expo/fingerprint·glob 13의 패턴 매칭. 실행 번들에 없음(Metro/Jest 패턴은 compat/glob-match 사용)",
-      "rationale": "globparts 증폭 DoS. 패턴은 저장소 설정·Expo 내부 상수에서만 오며 사용자 입력이 아님. SDK 55 호환 수정 버전 없음",
-      "mitigation": "빌드 시간 자원 소모에 한정. 소스맵 검사로 실행 번들 미포함을 고정. 11.0.1 이상을 받는 fingerprint/glob 출시 시 제거"
-    },
-    {
       "id": "GHSA-mrhx-c7xc-m3w5",
       "package": "zod",
       "severity": "high",
@@ -155,6 +113,10 @@
       "importers": []
     },
     "picomatch": {
+      "platforms": [],
+      "importers": []
+    },
+    "cross-spawn": {
       "platforms": [],
       "importers": []
     }
