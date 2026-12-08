@@ -97,6 +97,7 @@ Node 22.13 이상, Python 3.12~3.14를 씁니다.
 | 접근성 (a11y-dev) | 제목·초점·읽어줄 이름·글자·터치 영역 | `ui.tsx`, `hooks.ts`, `theme.ts`, `_layout.tsx` |
 | 브랜드·에셋 (brand-asset) | 글꼴·아이콘·로고·소개 사진·스토어 이미지 | `app/assets/`, `fonts.ts`, `brand-mark.tsx`, `photo-showcase.tsx` |
 | 검수 (qa-reviewer) | 실제로 띄워 기준과 시안 일치 확인, 통과·반려 | 코드는 고치지 않음 |
+| 보안 (security-dev) | npm·Python 보안 권고 조사와 처리 안, 검토 예외 초안, CI security 실패 분석 | `security/`(허락 뒤), `scripts/check-app-audit.cjs`, `app/package.json`의 `overrides` |
 
 ## Git
 
