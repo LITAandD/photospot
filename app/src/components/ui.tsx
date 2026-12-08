@@ -1,12 +1,32 @@
-import { Link, useRouter } from "expo-router";
-import React from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ViewStyle } from "react-native";
+import { Link, useFocusEffect, useRouter } from "expo-router";
+import React, { useCallback, useRef } from "react";
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextStyle, type ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { colors, fonts, radius } from "@/theme";
 
+/** 처음 열린 화면은 브라우저 기본 초점을 그대로 두고, 화면을 옮긴 뒤부터 새 화면 안으로 초점을 보낸다 */
+let screensShown = 0;
+
+/**
+ * 화면 본문. 웹에서는 <main> 영역이 되고, 다른 화면에서 넘어오면 키보드·스크린리더 초점을
+ * 이 화면의 1단계 제목(없으면 본문 컨테이너)으로 옮긴다. 앱에서는 네비게이터가 화면 전환을 알려 준다.
+ */
 export function Screen({ children, scroll = true, style }: { children: React.ReactNode; scroll?: boolean; style?: ViewStyle }) {
-  const body = <View style={[s.body, style]}>{children}</View>;
+  const root = useRef<View>(null);
+  useFocusEffect(useCallback(() => {
+    if (Platform.OS !== "web") return;
+    if (screensShown++ === 0) return;
+    const node = root.current as unknown as HTMLElement | null;
+    if (!node || typeof node.querySelector !== "function") return;
+    const frame = requestAnimationFrame(() => {
+      const target = node.querySelector<HTMLElement>("h1") ?? node;
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      target.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []));
+  const body = <View ref={root} role="main" style={[s.body, style]}>{children}</View>;
   return (
     <SafeAreaView style={s.safe} edges={["top", "bottom"]}>
       {scroll ? <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">{body}</ScrollView> : body}
@@ -14,8 +34,14 @@ export function Screen({ children, scroll = true, style }: { children: React.Rea
   );
 }
 
-export function Title({ children, size = 28 }: { children: React.ReactNode; size?: number }) {
-  return <Text style={[s.title, { fontSize: size, lineHeight: size * 1.35 }]}>{children}</Text>;
+/**
+ * 큰 제목. `headingLevel`을 주면 스크린리더에 제목으로 읽히고 웹에서는 <h1>~<h3>가 된다.
+ * 화면마다 `headingLevel={1}`은 하나만 둔다.
+ */
+export function Title({ children, size = 28, headingLevel, style }: { children: React.ReactNode; size?: number; headingLevel?: 1 | 2 | 3; style?: TextStyle }) {
+  // aria-level은 react-native 타입에 없지만 react-native-web이 h1~h3로 옮긴다. 앱에서는 무시된다.
+  const heading = headingLevel ? { accessibilityRole: "header" as const, "aria-level": headingLevel } : {};
+  return <Text {...heading} style={[s.title, { fontSize: size, lineHeight: size * 1.35 }, style]}>{children}</Text>;
 }
 export const Muted = ({ children, size = 14 }: { children: React.ReactNode; size?: number }) => (
   <Text style={{ fontFamily: fonts.body, fontSize: size, lineHeight: size * 1.6, color: colors.muted }}>{children}</Text>
@@ -81,7 +107,7 @@ export function Field({ label, value, onChange, placeholder, suffix, keyboard = 
 export function StepHeader({ step, total, backHref, skipHref, onSkip, disabled }: { step: number; total: number; backHref: string; skipHref?: string; onSkip?: () => void; disabled?: boolean }) {
   const router = useRouter();
   return (
-    <View style={s.header}>
+    <View role="navigation" accessibilityLabel={`단계 이동 · ${step} / ${total}`} style={s.header}>
       <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace(backHref as never))} accessibilityRole="button" accessibilityLabel="이전" style={s.iconButton}>
         <Text style={{ fontSize: 22, color: colors.ink }}>‹</Text>
       </Pressable>

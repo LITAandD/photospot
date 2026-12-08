@@ -1,15 +1,16 @@
 import { useRouter } from "expo-router";
 import React from "react";
-import { ActivityIndicator, Share, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Share, StyleSheet, View } from "react-native";
 
 import { api } from "@/api";
 import { Body, Button, ErrorBox, Label, Muted, Screen, Title } from "@/components/ui";
-import { errorMessage, useAsync } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle } from "@/hooks";
 import { colors, fonts } from "@/theme";
 import { ProfileSummary } from "@/components/profile-summary";
 
 export default function Result() {
   const router = useRouter();
+  useDocumentTitle("나의 포토 타입 · 포토스팟");
   const card = useAsync(() => api.getTypeCard(), []);
   const profile = useAsync(() => api.getProfile(), []);
   const share = () => card.data && Share.share({
@@ -20,7 +21,7 @@ export default function Result() {
   ) : null;
   return (
     <Screen style={{ paddingTop: 32 }}>
-      <Text style={s.eyebrow}>나의 포토 타입</Text>
+      <Title headingLevel={1} size={13} style={s.eyebrow}>나의 포토 타입</Title>
       {card.loading ? <ActivityIndicator color={colors.accent} /> : null}
       {card.error ? <ErrorBox message={errorMessage(card.error)} onRetry={card.reload} /> : null}
       {profile.data ? <ProfileSummary profile={profile.data} /> : null}
@@ -46,7 +47,7 @@ export default function Result() {
 }
 
 const s = StyleSheet.create({
-  eyebrow: { fontFamily: fonts.semibold, fontSize: 13, color: colors.accent, textAlign: "center" },
+  eyebrow: { fontFamily: fonts.semibold, fontSize: 13, letterSpacing: 0, color: colors.accent, textAlign: "center" },
   card: { borderRadius: 20, overflow: "hidden", backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line },
   cardHead: { gap: 10, padding: 24, backgroundColor: "#E9ECF2" },
   row: { gap: 4, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: colors.divider },

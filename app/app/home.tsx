@@ -8,7 +8,7 @@ import { Body, Button, Card, Chip, ErrorBox, Muted, Screen, Title } from "@/comp
 import { CalendarField } from "@/components/calendar-field";
 import { PlaceRecommendation } from "@/components/place-recommendation";
 import { ScoringGuide } from "@/components/score-explanation";
-import { errorMessage, useAsync, useRefocus } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { colors, fonts } from "@/theme";
 import { PLACE_GROUPS, placeGroupLabel } from "@/place-groups";
 import { SponsoredPlaces } from '@/components/sponsored-places';
@@ -28,6 +28,7 @@ async function loadBilling() {
 
 export default function Home() {
   const router = useRouter();
+  useDocumentTitle("오늘 어디서 찍을까요 · 포토스팟");
   const [location, setLocation] = useState(INITIAL_STARTING_PLACE);
   const startingPlace = useMemo(() => createStartingPlace(getCurrentLocation, setLocation), []);
   const pos = location.place;
@@ -63,13 +64,13 @@ export default function Home() {
   return (
     <Screen style={{ paddingTop: 24 }}>
       <StartOver />
-      <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+      <View role="navigation" accessibilityLabel="화면 이동" style={{ flexDirection: "row", justifyContent: "space-between" }}>
         <Pressable onPress={() => router.push("/saved")} accessibilityRole="button" style={{ minHeight: 44, justifyContent: "center" }}><Text style={s.filterText}>♡ 저장한 장소</Text></Pressable>
         <Pressable onPress={() => router.push("/settings")} accessibilityRole="button" style={{ minHeight: 44, justifyContent: "center" }}><Text style={s.filterText}>내 정보 · 설정</Text></Pressable>
       </View>
       <View style={{ gap: 4 }}>
         <Muted size={13}>{home.data?.missing_inputs.length ? `선택하면 추천에 반영해요: ${home.data.missing_inputs.join(", ")}` : "나의 포토 타입 기준"}</Muted>
-        <Title size={26}>오늘 어디서 찍을까요</Title>
+        <Title headingLevel={1} size={26}>오늘 어디서 찍을까요</Title>
         <Body>기본 추천 · 체형·퍼스널컬러·MBTI</Body>
       </View>
       <StartingPlacePicker state={location} onLocate={() => { void startingPlace.locate(); }} onSelect={startingPlace.select} />

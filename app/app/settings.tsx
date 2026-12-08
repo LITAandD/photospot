@@ -4,7 +4,7 @@ import { ActivityIndicator, View } from "react-native";
 import { api, DEMO } from "@/api";
 import { deleteAccountWithProvider, LoginCancelled } from "@/auth/providers";
 import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from "@/components/ui";
-import { errorMessage, useAsync, useRefocus } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { useOnboarding } from "@/state/onboarding";
 import { signOutTo, takeSignOutRoute } from "@/state/sign-out";
 import { ProfileSummary } from "@/components/profile-summary";
@@ -12,6 +12,7 @@ import { SajuSummary } from "@/components/shoot-plan";
 
 export default function Settings() {
   const router = useRouter();
+  useDocumentTitle("내 정보 · 설정 · 포토스팟");
   const { dispatch } = useOnboarding();
   const profile = useAsync(() => api.getProfile(), []);
   const session = useAsync(() => api.session(), []);
@@ -33,7 +34,7 @@ export default function Settings() {
     router.push("/onboarding/basic");
   };
   return <Screen style={{ paddingTop: 24 }}>
-    <Title>내 정보 · 설정</Title>
+    <Title headingLevel={1}>내 정보 · 설정</Title>
     <Muted>선택한 정보를 수정하거나 언제든 삭제할 수 있어요.</Muted>
     {profile.loading && !profile.data ? <ActivityIndicator /> : null}
     {profile.error ? <ErrorBox message={errorMessage(profile.error)} onRetry={profile.reload} /> : null}

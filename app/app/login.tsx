@@ -6,13 +6,14 @@ import { ActivityIndicator, Alert, Pressable, StyleSheet, Text, View } from "rea
 import { DEMO, DEV_LOGIN } from "@/api";
 import { Button, Muted, Screen, Title } from "@/components/ui";
 import { useOnboarding } from "@/state/onboarding";
-import { errorMessage, useAsync } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle } from "@/hooks";
 import { api } from '@/api';
 import { devLogin, isAppleAvailable, isExpoGo, LoginCancelled, PROVIDERS, type ProviderId } from "@/auth/providers";
 import { colors, fonts } from "@/theme";
 
 export default function Login() {
   const router = useRouter();
+  useDocumentTitle(DEMO ? "웹에서 나의 포토 타입을 만들어요 · 포토스팟" : "로그인하고 나의 포토 타입을 만들어요 · 포토스팟");
   const { dispatch } = useOnboarding();
   const [busy, setBusy] = useState<ProviderId | "dev" | null>(null);
   const [apple, setApple] = useState(false);
@@ -40,7 +41,7 @@ export default function Login() {
     <Screen style={{ paddingTop: 40, gap: 28 }}>
       <Text style={s.wordmark}>포토스팟</Text>
       <View style={{ gap: 12 }}>
-        <Title size={30}>{DEMO ? "웹에서 나의\n포토 타입을 만들어요" : "로그인하고\n나의 포토 타입을 만들어요"}</Title>
+        <Title headingLevel={1} size={30}>{DEMO ? "웹에서 나의\n포토 타입을 만들어요" : "로그인하고\n나의 포토 타입을 만들어요"}</Title>
         <Muted>{DEMO ? "회원가입 없이 체험해요. 프로필과 저장한 장소는 이 브라우저에만 보관하며, 모든 프로필 항목은 선택할 수 있어요." : "내 프로필과 저장한 장소를 계정에 보관해요. 모든 프로필 항목은 선택할 수 있어요."}</Muted>
       </View>
       <View style={{ flex: 1 }} />

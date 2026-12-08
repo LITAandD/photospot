@@ -13,7 +13,7 @@ import { PlaceElements } from "@/components/place-elements";
 import { DiscoveryDetails } from "@/components/place-discovery";
 import { PlaceHours } from "@/components/place-hours";
 import { Body, Button, Card, ErrorBox, Label, Muted, Screen, ScoreBar, Title } from "@/components/ui";
-import { errorMessage, useAsync } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle } from "@/hooks";
 import { colors } from "@/theme";
 import { RecommendationBadge } from "@/components/recommendation-badge";
 import { ScoreDetails, ScoringGuide } from "@/components/score-explanation";
@@ -24,6 +24,7 @@ export default function Place() {
   const router = useRouter();
   const place = useAsync(() => api.getPlace(id, date, saju === "1"), [id, date, saju]);
   const p = place.data;
+  useDocumentTitle(p ? `${p.name} · 포토스팟` : "장소 · 포토스팟");
   const best = [p?.best_scene, ...(p?.other_scenes ?? [])].find((s) => s?.scene_id === scene) ?? p?.best_scene ?? null;
   const cover = p?.photos[0];
   const mapUrl = naverMapUrl(p?.name, p?.links.naver_map_url);
@@ -58,7 +59,7 @@ export default function Place() {
           <>
             <View style={{ gap: 8 }}>
               <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-                <View style={{ flex: 1 }}><Title>{p.name}</Title></View>
+                <View style={{ flex: 1 }}><Title headingLevel={1}>{p.name}</Title></View>
                 <RecommendationBadge score={best?.scoring ? best.scoring.score : p.scoring ? p.scoring.score : best?.reasons.length ? best.score : p.fit_score} saju={saju === "1"} elements={best?.recommended_elements ?? p.recommended_elements} />
               </View>
               <Muted>{p.address ?? p.category}{best ? ` · 추천 장면: ${SLOT[best.time_slot] ?? best.time_slot}, ${best.spot_name}` : ""}</Muted>

@@ -3,12 +3,14 @@ import React, { useState } from "react";
 import { View } from "react-native";
 
 import { Button, ErrorBox, Field, Label, Muted, OptionRow, Screen, StepHeader, Title } from "@/components/ui";
+import { useDocumentTitle } from "@/hooks";
 import { useOnboarding } from "@/state/onboarding";
 
 const GENDERS = [["female", "여성"], ["male", "남성"], ["other", "기타"], ["undisclosed", "선택 안 함"]] as const;
 
 export default function Basic() {
   const router = useRouter();
+  useDocumentTitle("기본 정보를 알려주세요 · 포토스팟");
   const { draft, dispatch } = useOnboarding();
   const p = draft.profile;
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +31,7 @@ export default function Basic() {
       <StepHeader step={1} total={3} backHref="/" onSkip={() => next(true)} />
       <View style={{ gap: 10 }}>
         <Label>1 / 3</Label>
-        <Title>기본 정보를 알려주세요</Title>
+        <Title headingLevel={1}>기본 정보를 알려주세요</Title>
         <Muted>키는 프로필에 보관하며 장소 정합도에는 반영하지 않아요. 모든 항목은 선택이에요.</Muted>
       </View>
       <View style={{ gap: 10 }}>

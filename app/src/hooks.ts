@@ -27,6 +27,17 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[], refreshKey?: 
     loading: state.key !== key || state.loading, reload: run };
 }
 
+/**
+ * 브라우저 탭 제목 ("화면 이름 · 포토스팟"). 화면이 보일 때마다 다시 적용해 뒤로 가기에도 맞춘다.
+ * 앱(iOS·Android)에는 document가 없으므로 아무 일도 하지 않는다.
+ */
+export function useDocumentTitle(title: string) {
+  useFocusEffect(useCallback(() => {
+    if (typeof document === "undefined") return;
+    document.title = title;
+  }, [title]));
+}
+
 /** 화면에 다시 돌아왔을 때만 실행 (처음 마운트 때의 포커스는 건너뛰어 중복 요청을 막는다) */
 export function useRefocus(fn: () => void) {
   const latest = useRef(fn);

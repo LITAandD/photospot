@@ -7,7 +7,7 @@ import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from "@/components
 import { ShootPlan } from "@/components/shoot-plan";
 import { PlaceRecommendation } from "@/components/place-recommendation";
 import { StartOver } from "@/components/start-over";
-import { errorMessage, useAsync, useRefocus } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { colors, fonts } from "@/theme";
 import { PLACE_GROUPS, placeGroupLabel } from "@/place-groups";
 
@@ -18,6 +18,7 @@ function coordinate(value: string | undefined, fallback: number, low: number, hi
 
 export default function SajuRecommendations() {
   const router = useRouter();
+  useDocumentTitle("나의 오행과 촬영일에 맞는 장소 · 포토스팟");
   const params = useLocalSearchParams<{ date?: string; lat?: string; lng?: string; radius?: string; label?: string; time?: string; group?: string }>();
   const [date, setDate] = useState(params.date ?? today());
   const [applied, setApplied] = useState(false);
@@ -40,7 +41,7 @@ export default function SajuRecommendations() {
         <Text style={{ fontFamily: fonts.semibold, color: colors.accent, textAlign: "center" }}>오행·일진 추천</Text>
       </View>
     </View>
-    <Title size={26}>나의 오행과 촬영일에 맞는 장소</Title>
+    <Title headingLevel={1} size={26}>나의 오행과 촬영일에 맞는 장소</Title>
     <Muted>{params.label ?? "선택한 지역"} 주변 {search.radiusM / 1000}km · {placeGroupLabel(search.placeGroup)} · 기본 추천과 같은 검색 범위</Muted>
     {applied ? <>
       <Button title="촬영 날짜·사주 정보 변경" variant="outline" onPress={() => setApplied(false)} />

@@ -3,13 +3,18 @@ import { useRouter } from "expo-router";
 import { Linking } from "react-native";
 import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from "@/components/ui";
 import { DEMO } from "@/api";
+import { useDocumentTitle } from "@/hooks";
 
 export default function Privacy() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const open = (url: string) => Linking.openURL(url).catch(() => setError("문서를 열지 못했어요. 네트워크 연결을 확인해 주세요"));
+  // 문구는 그대로 두고 제목만 두 화면이 함께 쓴다 (동의·개인정보 안내 문구는 요청자 확인 없이 바꾸지 않는다)
+  const title = DEMO ? "웹 체험 정보 처리 안내" : "개인정보 및 서비스 안내";
+  useDocumentTitle(`${title} · 포토스팟`);
+  const heading = <Title headingLevel={1}>{title}</Title>;
   if (DEMO) return <Screen style={{ paddingTop: 24 }}>
-    <Title>웹 체험 정보 처리 안내</Title>
+    {heading}
     <Card><Body>사진 좋아요</Body><Muted>좋아요는 다른 사용자와 함께 집계해 대표사진을 고르는 데 사용해요. 브라우저에 임의 식별 쿠키를 두고, 서버에는 식별값의 해시와 선택한 장소·사진·시각을 보관해요. 프로필이나 생년월일은 함께 저장하지 않아요. 사진의 하트를 다시 누르면 취소할 수 있어요. 브라우저 쿠키를 지우면 이전 좋아요를 취소할 수 없으므로 먼저 취소해 주세요.</Muted></Card>
     <Card><Body>이 브라우저에 보관해요</Body><Muted>프로필·계산된 오행 비율·저장 목록·후기·앱 의견은 이 브라우저에만 보관해요. 다른 기기와 동기화되지 않으며, 설정의 회원 탈퇴로 지울 수 있어요. 공용 기기에서는 체험 후 삭제해 주세요.</Muted></Card>
     <Card><Body>추천·사주 계산</Body><Muted>추천을 요청하면 선택한 프로필과 조회 위치·촬영일을 계산 서버로 보내요. 사주 계산에 동의하면 입력한 생년월일시를 보내요. 공개 웹 체험의 계산 서버는 Vercel에서 실행되며, 포토스팟은 계산 입력을 데이터베이스에 저장하지 않아요. 생년월일시와 사주 기둥은 브라우저에도 저장하지 않아요. 호스팅 제공자는 IP·접속 시각 등 운영 로그를 처리할 수 있어요.</Muted></Card>
@@ -18,7 +23,7 @@ export default function Privacy() {
     <Button title="돌아가기" onPress={() => router.canGoBack() ? router.back() : router.replace("/")} />
   </Screen>;
   return <Screen style={{ paddingTop: 24 }}>
-    <Title>개인정보 및 서비스 안내</Title>
+    {heading}
     <Card><Body>선택한 프로필</Body><Muted>성별·출생연도·키·체형·퍼스널컬러·MBTI를 계정에 저장해요. 색과 빛, 공간의 형태·크기, 분위기를 맞추는 규칙 기반 추천이며 사진 결과를 보장하지 않아요. 출생연도는 현재 점수 계산에 사용하지 않아요.</Muted></Card>
     <Card><Body>사주 오행 · 선택</Body><Muted>동의하면 생년월일시로 오행을 계산해요. 서버는 원본과 사주 기둥을 저장하지 않고 오행 비율만 보관해요. MBTI·사주는 취향 탐색을 위한 참고 요소예요. 설정에서 오행을 삭제할 수 있어요.</Muted></Card>
     <Card><Body>위치 · 선택</Body><Muted>추천 화면을 처음 열면 현위치 사용 권한을 요청해요. 좌표는 주변 장소 조회에 사용하며 사용자 프로필에는 저장하지 않아요. 위치를 계속 추적하지 않으며, 권한 없이 도시와 주요 장소를 직접 골라도 이용할 수 있어요.</Muted></Card>

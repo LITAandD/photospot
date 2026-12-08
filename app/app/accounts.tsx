@@ -4,16 +4,17 @@ import { useRouter } from 'expo-router';
 import { api, DEMO } from '@/api';
 import { PROVIDERS, linkWithProvider, unlinkWithProvider, LoginCancelled, type ProviderId } from '@/auth/providers';
 import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from '@/components/ui';
-import { useAsync, useRefocus, errorMessage, settled } from '@/hooks';
+import { useAsync, useDocumentTitle, useRefocus, errorMessage, settled } from '@/hooks';
 
 const labels: Record<ProviderId,string> = { google:'Google', apple:'Apple', naver:'네이버', kakao:'카카오' };
 export default function Accounts() {
   const router = useRouter();
+  useDocumentTitle('연결된 계정 · 포토스팟');
   const data = useAsync(() => settled({ session: api.session(), identities: api.identities(), providers: api.authProviders(), instagram: api.instagram() }), []);
   useRefocus(data.reload);
   const [busy,setBusy] = useState(false), [error,setError] = useState<string|null>(null);
   const run = async (fn:()=>Promise<unknown>) => { if(busy) return; setBusy(true); setError(null); try { await fn(); data.reload(); } catch(e) { if(!(e instanceof LoginCancelled)) setError(errorMessage(e)); } finally { setBusy(false); } };
-  return <Screen style={{paddingTop:24}}><Title>연결된 계정</Title><Muted>다른 로그인 수단을 연결해도 내 프로필과 저장 목록은 같은 계정에 남아요.</Muted>
+  return <Screen style={{paddingTop:24}}><Title headingLevel={1}>연결된 계정</Title><Muted>다른 로그인 수단을 연결해도 내 프로필과 저장 목록은 같은 계정에 남아요.</Muted>
     {DEMO ? <Card><Body>브라우저 체험 모드</Body><Muted>실제 SNS 인증과 계정 연결은 설치형 앱에서 확인할 수 있어요.</Muted></Card> : null}
     {data.error || data.data?.failed ? <ErrorBox message={errorMessage(data.error ?? data.data?.failed)} onRetry={data.reload}/> : null}{error ? <ErrorBox message={error}/> : null}
     {Object.entries(labels).map(([id,label]) => {

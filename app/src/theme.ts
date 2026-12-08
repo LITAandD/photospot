@@ -8,3 +8,5 @@ export const colors = {
 const family = (name: string, fallback = 'system-ui, sans-serif') => Platform.OS === 'web' ? `${name}, ${fallback}` : name;
 export const fonts = { display: family("GowunBatang_700Bold", 'Georgia, serif'), body: family("IBMPlexSansKR_400Regular"), medium: family("IBMPlexSansKR_500Medium"), semibold: family("IBMPlexSansKR_600SemiBold") };
 export const radius = { control: 12, card: 16, button: 14 };
+/** 키보드 Tab 초점 테두리 (웹 :focus-visible). 아이보리·흰 배경 모두에서 3:1 이상 대비 */
+export const focusRing = { color: colors.accentInk, width: 3, offset: 2 };

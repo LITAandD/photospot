@@ -5,7 +5,7 @@ import { api } from "@/api";
 import { StyleSheet, Text, View } from "react-native";
 
 import { Button, ErrorBox, Muted, Screen, Title } from "@/components/ui";
-import { errorMessage } from "@/hooks";
+import { errorMessage, useDocumentTitle } from "@/hooks";
 import { colors, fonts } from "@/theme";
 import { onSessionChange } from "@/state/auth-session";
 
@@ -17,6 +17,7 @@ const TEASERS = [
 
 export default function Welcome() {
   const router = useRouter();
+  useDocumentTitle("나에게 어울리는 빛과 배경을 찾아요 · 포토스팟");
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -40,7 +41,7 @@ export default function Welcome() {
     <Screen style={{ paddingTop: 40, gap: 28 }}>
       <Text style={s.wordmark}>포토스팟</Text>
       <View style={{ gap: 14 }}>
-        <Title size={34}>나에게 어울리는{"\n"}빛과 배경을 찾아요</Title>
+        <Title headingLevel={1} size={34}>나에게 어울리는{"\n"}빛과 배경을 찾아요</Title>
         <Muted size={15}>퍼스널컬러와 체형으로 사진이 잘 나오는 장소를 추천해요. MBTI와 사주는 원하면 더할 수 있어요.</Muted>
       </View>
       <View style={{ flex: 1, justifyContent: "center", gap: 10 }}>

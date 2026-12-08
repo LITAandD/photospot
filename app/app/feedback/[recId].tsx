@@ -6,7 +6,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { api } from "@/api";
 import { Body, Button, Chip, ErrorBox, Label, Muted, Screen, Title } from "@/components/ui";
-import { errorMessage } from "@/hooks";
+import { errorMessage, useDocumentTitle } from "@/hooks";
 import { colors, fonts } from "@/theme";
 
 const CHIPS: [string, string, string][] = [
@@ -19,6 +19,7 @@ const CHIPS: [string, string, string][] = [
 export default function Feedback() {
   const { recId, name, spot } = useLocalSearchParams<{ recId: string; name?: string; spot?: string }>();
   const router = useRouter();
+  useDocumentTitle(`${name ?? "이 장소"}, 사진은 잘 나왔나요? · 포토스팟`);
   const [rating, setRating] = useState<number | null>(null);
   const [picked, setPicked] = useState<Record<string, string>>({});
   const [photo, setPhoto] = useState<{ uri: string; name: string; type: string } | null>(null);
@@ -77,7 +78,7 @@ export default function Feedback() {
   return (
     <Screen>
       <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="닫기" style={s.close}><Text style={{ fontSize: 20 }}>×</Text></Pressable>
-      <Title size={26}>{name ?? "이 장소"},{"\n"}사진은 잘 나왔나요?</Title>
+      <Title headingLevel={1} size={26}>{name ?? "이 장소"},{"\n"}사진은 잘 나왔나요?</Title>
       <View style={{ gap: 10 }}>
         <Label>추천이 얼마나 잘 맞았나요?</Label>
         <View style={{ flexDirection: "row", gap: 8 }}>
