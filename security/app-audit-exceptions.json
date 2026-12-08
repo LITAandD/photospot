@@ -3,6 +3,42 @@
   "reviewed_sdk": "expo@55.0.32 / react-native@0.83.10 / react@19.2.0",
   "exceptions": [
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "severity": "moderate",
+      "range": "<=14.0.5",
+      "installations": [
+        {
+          "node": "node_modules/@react-native/codegen/node_modules/glob",
+          "version": "7.2.3"
+        },
+        {
+          "node": "node_modules/react-native/node_modules/glob",
+          "version": "7.2.3"
+        },
+        {
+          "node": "node_modules/rimraf/node_modules/glob",
+          "version": "7.2.3"
+        },
+        {
+          "node": "node_modules/test-exclude/node_modules/glob",
+          "version": "7.2.3"
+        }
+      ],
+      "path_sha256": "c41592914f0383a6466e7dde8be5fc36e8df70cf1485bfed2223728ffb2313f3",
+      "representative_paths": [
+        "expo@55.0.32 > @expo/cli@55.0.37 > @react-native/dev-middleware@0.83.10 > chromium-edge-launcher@0.2.0 > rimraf@3.0.2 > glob@7.2.3",
+        "react-native@0.83.10 > @react-native/codegen@0.83.10 > glob@7.2.3",
+        "react-native@0.83.10 > babel-jest@29.7.0 > babel-plugin-istanbul@6.1.1 > test-exclude@6.0.0 > glob@7.2.3",
+        "react-native@0.83.10 > glob@7.2.3"
+      ],
+      "reviewed_at": "2026-12-08",
+      "review_after": "2027-01-20",
+      "scope": "빌드·개발 전용: react-native 스크립트, @react-native/codegen의 네이티브 스펙 탐색, rimraf 3(개발 서버 디버거 임시 폴더 삭제), test-exclude(Jest 커버리지). 실행 번들에 없음. Expo가 쓰는 glob 14.0.8은 영향 범위 밖",
+      "rationale": "cwd/root 경로에 중괄호가 있을 때 절대 경로 ignore 패턴이 무시됨. 네 소비자 모두 자기 코드의 고정 패턴만 쓰고 사용자 입력 패턴을 받지 않으며, 저장소 경로에 중괄호 없음. 7.x 계열에 수정 버전 없고(마지막 7.2.3), 네 소비자가 glob 7의 콜백 API(glob(pattern, cb)·glob.sync)를 요구해 14.0.6 이상으로 바꾸면 동작이 깨짐",
+      "mitigation": "빌드·개발 머신 로컬 파일만 대상. 소스맵 검사(runtime.glob)로 실행 번들 미포함을 고정. react-native/rimraf/test-exclude가 glob 14.0.6 이상을 받거나 SDK 업그레이드 시 제거"
+    },
+    {
       "id": "GHSA-mrhx-c7xc-m3w5",
       "package": "zod",
       "severity": "high",
@@ -17,10 +53,10 @@
       "representative_paths": [
         "expo@55.0.32 > @expo/cli@55.0.37 > zod@3.25.76"
       ],
-      "reviewed_at": "2026-11-09",
-      "review_after": "2026-12-09",
+      "reviewed_at": "2026-12-08",
+      "review_after": "2027-01-20",
       "scope": "빌드 전용: @expo/cli의 CLI 인자·설정 스키마 검증. 실행 번들에 없음",
-      "rationale": "과대 컬렉션 검증 시 메모리 소진. 검증 대상은 개발자 CLI 입력·app.json이며 네트워크 입력 아님. SDK 55 호환 수정 버전 없음(fix는 expo 53 하향)",
+      "rationale": "과대 컬렉션 검증 시 메모리 소진. 검증 대상은 개발자 CLI 입력·app.json이며 네트워크 입력 아님. 수정은 zod 4.6.6 이상에만 있고 @expo/cli 55.0.37은 zod ^3.25.76을 요구해 SDK 55 호환 수정 버전 없음. 2026-12-08 재검토: 경로·버전 변동 없음",
       "mitigation": "빌드·개발 머신에 한정. 소스맵 검사로 실행 번들 미포함을 고정. @expo/cli가 zod 4.6.6+를 받으면 제거"
     }
   ],
