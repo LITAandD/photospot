@@ -108,4 +108,8 @@ def path_stem(name):
 
 
 if __name__ == '__main__':
-    print(json.dumps(apply(), ensure_ascii=False))
+    import argparse
+    parser = argparse.ArgumentParser(description='운영자 제출 사진 검수 명단을 카탈로그 사본에 반입한다.')
+    parser.add_argument('--database', required=True, help='catalog/places.sqlite3의 사본 경로 (원본·기본 DB에는 적용하지 않음)')
+    args = parser.parse_args()
+    print(json.dumps(apply(args.database), ensure_ascii=False))
