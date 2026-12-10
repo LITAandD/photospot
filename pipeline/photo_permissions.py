@@ -4,6 +4,8 @@ import re
 
 TYPE1 = "https://www.kogl.or.kr/info/licenseType1.do"
 TYPE3 = "https://www.kogl.or.kr/info/licenseType3.do"
+# Grant recorded on a signed owner submission form; the label says whether edits were granted.
+OWNER = "https://photospot.litaandd.com/policies/owner-photos.html"
 CC = re.compile(
     # Accept only supported, published versions; a syntactically plausible URL
     # (for example /9.9/) is not evidence of a license grant.
@@ -34,5 +36,5 @@ def allowed(photo, *, modify=False):
         cc
         or PUBLIC_DOMAIN.fullmatch(url)
         or GFDL.fullmatch(url)
-        or url in {TYPE1, TYPE3}
+        or url in {TYPE1, TYPE3, OWNER}
     )

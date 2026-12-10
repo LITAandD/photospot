@@ -26,3 +26,10 @@ test('unknown versions and mixed-case ND never enable edits', () => {
     {license_url: 'https://creativecommons.org.evil.test/licenses/by/4.0/'},
   ]) assert.equal(photoAllowsModifications(photo), false);
 });
+
+test('owner submissions follow the recorded grant: edits only when the label does not say 변경 금지', () => {
+  const url = 'https://photospot.litaandd.com/policies/owner-photos.html';
+  assert.equal(photoAllowsModifications({license: '운영자 제공', license_url: url}), true);
+  assert.equal(photoAllowsModifications({license: '운영자 제공 · 변경 금지', license_url: url}), false);
+  assert.equal(photoAllowsModifications({license: '운영자 제공', license_url: 'https://photospot.litaandd.com.evil.test/policies/owner-photos.html'}), false);
+});
