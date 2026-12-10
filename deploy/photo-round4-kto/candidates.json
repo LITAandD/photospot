@@ -1,0 +1,670 @@
+[
+ {
+  "place": "응봉산",
+  "place_id": "0f65b557-c900-5522-b53c-a70cc1139c2c",
+  "city": "seoul",
+  "group": "scenic",
+  "contentid": "3058205",
+  "title": "응봉산 암벽등반공원",
+  "addr1": "서울특별시 성동구 독서당로60길 13-1 (응봉동)",
+  "distance_m": 153,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 5
+  },
+  "decision": "채택: 응봉암벽등반공원(카탈로그 별도 장소)에 배정. 인공 암벽과 공원 바닥, 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "응봉산",
+  "place_id": "0f65b557-c900-5522-b53c-a70cc1139c2c",
+  "city": "seoul",
+  "group": "scenic",
+  "contentid": "1874105",
+  "title": "응봉산(서울)",
+  "addr1": "서울특별시 성동구 응봉동",
+  "distance_m": 63,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "-",
+  "image_licenses": {
+   "Type1": 8
+  },
+  "decision": "채택: 정상 전망 데크와 망원경, 야경. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "백인제가옥",
+  "place_id": "7e323e90-8b02-5ffd-a8ea-e4df05ee1356",
+  "city": "seoul",
+  "group": "attraction",
+  "contentid": "2481866",
+  "title": "백인제가옥",
+  "addr1": "서울특별시 종로구 북촌로7길 16 (가회동)",
+  "distance_m": 282,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 7
+  },
+  "decision": "채택: 한옥 안채 외관과 마당. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "국립민속박물관",
+  "place_id": "5be7ac6c-a35d-52a7-beee-5db236cf289a",
+  "city": "seoul",
+  "group": "museum",
+  "contentid": "2608977",
+  "title": "국립민속박물관",
+  "addr1": "서울특별시 종로구 삼청로 37 (세종로)",
+  "distance_m": 18,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 7,
+   "Type1": 7
+  },
+  "decision": "채택: 박물관 입구 표지와 담장. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "국립민속박물관",
+  "place_id": "5be7ac6c-a35d-52a7-beee-5db236cf289a",
+  "city": "seoul",
+  "group": "museum",
+  "contentid": "130536",
+  "title": "국립민속박물관 어린이박물관",
+  "addr1": "서울특별시 종로구 삼청로 37 (세종로)",
+  "distance_m": 18,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 4
+  },
+  "decision": "미채택: 어린이박물관 자료는 어린이박물관 장소에 배정",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "국립민속박물관 어린이박물관",
+  "place_id": "6a77ce2b-4314-50ec-aa26-7f468a38582f",
+  "city": "seoul",
+  "group": "museum",
+  "contentid": "130536",
+  "title": "국립민속박물관 어린이박물관",
+  "addr1": "서울특별시 종로구 삼청로 37 (세종로)",
+  "distance_m": 28,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 4
+  },
+  "decision": "채택: 어린이박물관 외부 놀이 구조물. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "커피한약방",
+  "place_id": "dfd636d8-961d-5b79-8e35-274648b125ea",
+  "city": "seoul",
+  "group": "cafe",
+  "contentid": "3318451",
+  "title": "커피한약방",
+  "addr1": "서울특별시 중구 삼일대로12길 16-6 (을지로2가)",
+  "distance_m": 14,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 9
+  },
+  "decision": "채택: 카페 내부 좌석과 장식 벽. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "널담은공간",
+  "place_id": "318a9d29-0e41-5748-a04d-5a920049f923",
+  "city": "seoul",
+  "group": "cafe",
+  "contentid": "2988399",
+  "title": "널담은공간",
+  "addr1": "서울특별시 종로구 삼청로 24",
+  "distance_m": 26,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 9
+  },
+  "decision": "채택: 카페 내부 좌석과 창. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "카페윤",
+  "place_id": "242ed151-10d9-5cfc-a80f-02132e805951",
+  "city": "busan",
+  "group": "attraction",
+  "contentid": "3350880",
+  "title": "카페윤",
+  "addr1": "부산광역시 기장군 기장읍 기장해안로 34-16",
+  "distance_m": 19,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 4
+  },
+  "decision": "채택: 실내 좌석과 통창 너머 바다. 지상 시점, 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "기념관",
+  "place_id": "356651ef-ca8b-5dc6-b5c4-afa631ee35c4",
+  "city": "busan",
+  "group": "museum",
+  "contentid": "2558329",
+  "title": "유엔평화기념관",
+  "addr1": "부산광역시 남구 홍곡로320번길 106 (대연동)",
+  "distance_m": 407,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 8
+  },
+  "decision": "보류: 카탈로그 명칭이 \"기념관\"뿐이라 유엔평화기념관과 같은 지점인지 확인 못 함(407m)",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "강문해변",
+  "place_id": "3b4a5ff1-f225-50f9-86a9-fe6951138590",
+  "city": "gangneung",
+  "group": "waterfront",
+  "contentid": "585522",
+  "title": "강문해변",
+  "addr1": "강원특별자치도 강릉시 창해로 352",
+  "distance_m": 125,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 6
+  },
+  "decision": "채택: 해변 모래사장과 하트 조형물, 바다. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "강문해변",
+  "place_id": "3b4a5ff1-f225-50f9-86a9-fe6951138590",
+  "city": "gangneung",
+  "group": "waterfront",
+  "contentid": "3547899",
+  "title": "강문해변화장실",
+  "addr1": "강원특별자치도 강릉시 창해로 344-1 (강문동)",
+  "distance_m": 201,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "-",
+  "image_licenses": {},
+  "decision": "미채택: 화장실 시설",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "강문해변",
+  "place_id": "3b4a5ff1-f225-50f9-86a9-fe6951138590",
+  "city": "gangneung",
+  "group": "waterfront",
+  "contentid": "3536360",
+  "title": "스타벅스 강릉강문해변점",
+  "addr1": "강원특별자치도 강릉시 창해로350번길 3 (강문동)",
+  "distance_m": 120,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "-",
+  "image_licenses": {},
+  "decision": "미채택: 스타벅스 매장",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "가시연습지",
+  "place_id": "5120c532-932d-56d3-81c5-7dd9c0c31786",
+  "city": "gangneung",
+  "group": "waterfront",
+  "contentid": "2717933",
+  "title": "경포가시연습지",
+  "addr1": "강원특별자치도 강릉시 운정동",
+  "distance_m": 297,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 5
+  },
+  "decision": "채택: 버드나무와 연꽃 습지, 데크 산책로. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "사근진해수욕장",
+  "place_id": "5c19d625-29da-5b8c-aea4-7d6b9edd700f",
+  "city": "gangneung",
+  "group": "waterfront",
+  "contentid": "128727",
+  "title": "사근진해변(사근진해수욕장)",
+  "addr1": "강원특별자치도 강릉시 해안로604번길 16",
+  "distance_m": 16,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 15,
+   "Type3": 8
+  },
+  "decision": "채택: 해변 앞 그네 조형물. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "사근진해변",
+  "place_id": "f4f576ad-8d3b-5a7b-b7ff-587fe30b891d",
+  "city": "gangneung",
+  "group": "waterfront",
+  "contentid": "128727",
+  "title": "사근진해변(사근진해수욕장)",
+  "addr1": "강원특별자치도 강릉시 해안로604번길 16",
+  "distance_m": 14,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 15,
+   "Type3": 8
+  },
+  "decision": "채택: 테트라포드 방파제와 해변. 원거리 인물 소수.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "오죽헌",
+  "place_id": "3bcff7cc-2202-5c63-b690-4e0704ec3df8",
+  "city": "gangneung",
+  "group": "attraction",
+  "contentid": "129784",
+  "title": "강릉 오죽헌·시립박물관",
+  "addr1": "강원특별자치도 강릉시 율곡로3139번길 24 (죽헌동)",
+  "distance_m": 150,
+  "name_matches": false,
+  "address_matches": true,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 8
+  },
+  "decision": "채택: 오죽헌 정문과 정원. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "오죽헌",
+  "place_id": "3bcff7cc-2202-5c63-b690-4e0704ec3df8",
+  "city": "gangneung",
+  "group": "attraction",
+  "contentid": "4062752",
+  "title": "오죽헌 전통뱃놀이 체험시설",
+  "addr1": "강원특별자치도 강릉시 죽헌동 754",
+  "distance_m": 502,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 6
+  },
+  "decision": "미채택: 뱃놀이 체험시설(다른 지점)",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "346커피스토리",
+  "place_id": "a528fbd9-24c7-571e-8c9a-3da60a6120a0",
+  "city": "gangneung",
+  "group": "cafe",
+  "contentid": "2775583",
+  "title": "346커피스토리",
+  "addr1": "강원특별자치도 강릉시 창해로 348 (강문동)",
+  "distance_m": 32,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 3
+  },
+  "decision": "채택: 매장 내부 진열대와 카운터. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "체크이스트",
+  "place_id": "97440c97-176d-5677-bdf5-b9fe5c5d3c55",
+  "city": "gangneung",
+  "group": "cafe",
+  "contentid": "3416220",
+  "title": "체크이스트",
+  "addr1": "강원특별자치도 강릉시 강변북길 153 (포남동)",
+  "distance_m": 8,
+  "name_matches": true,
+  "address_matches": true,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 5
+  },
+  "decision": "채택: 건물 외관과 야외 좌석. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "커피내리는 버스정류장",
+  "place_id": "a9a2e45a-3ee0-5d73-a78c-67de83de74bb",
+  "city": "gangneung",
+  "group": "cafe",
+  "contentid": "3576963",
+  "title": "커피내리는 버스정류장",
+  "addr1": "강원특별자치도 강릉시 율곡로 2934 (교동)",
+  "distance_m": 1,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 6
+  },
+  "decision": "채택: 매장 내부 벽면과 좌석. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "신산공원",
+  "place_id": "82fc49c9-c5bf-5b49-b6c3-16705e6c049c",
+  "city": "jeju",
+  "group": "park",
+  "contentid": "2414812",
+  "title": "신산공원",
+  "addr1": "제주특별자치도 제주시 신산로 92-12",
+  "distance_m": 133,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 6
+  },
+  "decision": "채택: 공원 산책로와 가로등. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "탑동광장",
+  "place_id": "3acb4e87-004a-5a8d-850f-46c8dfdec69e",
+  "city": "jeju",
+  "group": "park",
+  "contentid": "2788436",
+  "title": "탑동광장",
+  "addr1": "제주특별자치도 제주시 중앙로 1",
+  "distance_m": 3,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 6
+  },
+  "decision": "채택: 방파제 산책로와 바다. 원거리 인물 소수.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "사라봉",
+  "place_id": "0cd3aba9-5c7c-5227-abae-9d05f6dc93a9",
+  "city": "jeju",
+  "group": "scenic",
+  "contentid": "1069144",
+  "title": "사라봉",
+  "addr1": "제주특별자치도 제주시 사라봉동길 61",
+  "distance_m": 137,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 5,
+   "Type3": 13
+  },
+  "decision": "채택: 정상 정자(망양정)와 계단. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "사라봉",
+  "place_id": "0cd3aba9-5c7c-5227-abae-9d05f6dc93a9",
+  "city": "jeju",
+  "group": "scenic",
+  "contentid": "127055",
+  "title": "사라봉(모충사) 의병항쟁기념탑",
+  "addr1": "제주특별자치도 제주시 사라봉길 75",
+  "distance_m": 299,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 11
+  },
+  "decision": "미채택: 모충사 의병항쟁기념탑(다른 지점)",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "사라봉",
+  "place_id": "0cd3aba9-5c7c-5227-abae-9d05f6dc93a9",
+  "city": "jeju",
+  "group": "scenic",
+  "contentid": "126454",
+  "title": "사라봉공원",
+  "addr1": "제주특별자치도 제주시 사라봉길 75 (건입동)",
+  "distance_m": 267,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 3,
+   "Type3": 16
+  },
+  "decision": "미채택: 사라봉공원에 배정한 같은 자료",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "사라봉공원",
+  "place_id": "ae79e6a2-0ca0-53b4-ab38-dab5fd603c69",
+  "city": "jeju",
+  "group": "park",
+  "contentid": "126454",
+  "title": "사라봉공원",
+  "addr1": "제주특별자치도 제주시 사라봉길 75 (건입동)",
+  "distance_m": 162,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 3,
+   "Type3": 16
+  },
+  "decision": "채택: 공원에서 본 제주항 일몰. 지상 시점, 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "용두암",
+  "place_id": "a10cbcd1-6fd0-53db-a30e-89abab9faad8",
+  "city": "jeju",
+  "group": "scenic",
+  "contentid": "228853",
+  "title": "용두암",
+  "addr1": "제주특별자치도 제주시 용두암길 15 (용담이동)",
+  "distance_m": 150,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 10
+  },
+  "decision": "채택: 용두암 바위와 바다. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "용두암",
+  "place_id": "a10cbcd1-6fd0-53db-a30e-89abab9faad8",
+  "city": "jeju",
+  "group": "scenic",
+  "contentid": "250412",
+  "title": "용두암해수랜드",
+  "addr1": "제주특별자치도 제주시 서해안로 630",
+  "distance_m": 689,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 11
+  },
+  "decision": "미채택: 용두암해수랜드(다른 시설)",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "용두암",
+  "place_id": "a10cbcd1-6fd0-53db-a30e-89abab9faad8",
+  "city": "jeju",
+  "group": "scenic",
+  "contentid": "3061701",
+  "title": "용두암해안도로",
+  "addr1": "제주특별자치도 제주시 서해안로 687-8 (용담이동)",
+  "distance_m": 55,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 11
+  },
+  "decision": "미채택: 해안도로(다른 지점)",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "용두암",
+  "place_id": "a10cbcd1-6fd0-53db-a30e-89abab9faad8",
+  "city": "jeju",
+  "group": "scenic",
+  "contentid": "1984286",
+  "title": "용두암해촌",
+  "addr1": "제주특별자치도 제주시 서해안로 614",
+  "distance_m": 862,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 4
+  },
+  "decision": "미채택: 용두암해촌(음식점)",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "별도봉",
+  "place_id": "04ef1ba5-69cd-5e8f-9500-21749c008899",
+  "city": "jeju",
+  "group": "scenic",
+  "contentid": "1069292",
+  "title": "별도봉",
+  "addr1": "제주특별자치도 제주시 선반로 화북일동",
+  "distance_m": 27,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 4
+  },
+  "decision": "채택: 능선 산책로와 난간. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "삼무공원",
+  "place_id": "dd64becc-db99-515f-a84b-9df046f67462",
+  "city": "jeju",
+  "group": "park",
+  "contentid": "2853484",
+  "title": "삼무공원",
+  "addr1": "제주특별자치도 제주시 신대로10길 48-9 (연동)",
+  "distance_m": 92,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 5
+  },
+  "decision": "채택: 공원 산책로와 운동기구. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "제주레포츠",
+  "place_id": "146a3c18-3d80-534e-9447-787988caa83b",
+  "city": "jeju",
+  "group": "attraction",
+  "contentid": "2522221",
+  "title": "제주레포츠랜드",
+  "addr1": "제주특별자치도 제주시 조천읍 와흘상서2길 47",
+  "distance_m": 30,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "-",
+  "image_licenses": {
+   "Type3": 1
+  },
+  "decision": "미채택: 사진 1장이 인물 클로즈업",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "제주교육박물관",
+  "place_id": "727ebd7e-fa50-5536-b295-beebdd7b58e8",
+  "city": "jeju",
+  "group": "museum",
+  "contentid": "130088",
+  "title": "제주교육박물관",
+  "addr1": "제주특별자치도 제주시 오복4길 25",
+  "distance_m": 5,
+  "name_matches": true,
+  "address_matches": null,
+  "first_license": "Type1",
+  "image_licenses": {
+   "Type1": 14
+  },
+  "decision": "채택: 박물관 건물 외관. 인물 없음.",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "아라리오뮤지엄",
+  "place_id": "c4fe30d1-e6f4-5b0b-ab5e-3a0c3a6a7771",
+  "city": "jeju",
+  "group": "museum",
+  "contentid": "2834656",
+  "title": "아라리오뮤지엄 동문모텔2",
+  "addr1": "제주특별자치도 제주시 산지로 23",
+  "distance_m": 178,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 6
+  },
+  "decision": "미채택: 사진이 전시 작품 중심(독립 저작물), 지점(동문모텔2) 확인 못 함",
+  "checked": "2026-12-10"
+ },
+ {
+  "place": "아라리오뮤지엄",
+  "place_id": "c4fe30d1-e6f4-5b0b-ab5e-3a0c3a6a7771",
+  "city": "jeju",
+  "group": "museum",
+  "contentid": "2931932",
+  "title": "아라리오뮤지엄 탑동시네마",
+  "addr1": "제주특별자치도 제주시 탑동로 14 (삼도이동)",
+  "distance_m": 636,
+  "name_matches": false,
+  "address_matches": null,
+  "first_license": "Type3",
+  "image_licenses": {
+   "Type3": 5
+  },
+  "decision": "미채택: 탑동시네마(636m, 다른 지점)",
+  "checked": "2026-12-10"
+ }
+]
