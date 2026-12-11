@@ -1,5 +1,6 @@
 import copy
 import hashlib
+import html
 from io import BytesIO
 import json
 
@@ -120,3 +121,20 @@ def test_tampered_file_oversize_file_and_missing_terms_page_block_import(setup, 
     empty = manifest.with_name('empty.json')
     empty.write_text('{"places": []}', encoding='utf-8')
     assert owner.apply(path, empty, photo_dir) == {'places': 0, 'photos': 0}
+
+
+def test_published_terms_page_carries_the_confirmed_notice():
+    # The import command refuses to run without this page, so the repository copy must exist
+    # and state the four items the operator confirmed on 2026-12-11.
+    page = owner.POLICY_PAGE
+    assert page.is_file(), 'app/public/policies/owner-photos.html must be published before any owner photo is imported'
+    raw = page.read_text(encoding='utf-8')
+    text = html.unescape(raw)
+    assert '<html lang="ko">' in raw and raw.count('<h1>') == 1
+    assert '<h1>지점 사진 제출 안내</h1>' in raw
+    assert owner.LICENSE_URL.endswith('/policies/' + page.name)
+    for phrase in ('운영자 LIT A&D', 'info@litaandd.com', '시행일 2026-12-11',
+                   '접수 후 최대 30일', '공개하는 동안 보존', '공개가 끝난 뒤 30일 이내', '처리 후 30일 이내',
+                   '공개를 즉시 중단', '10일 이내에 원본·썸네일·분석 기록을 삭제',
+                   '신분증·주민번호는 보내지 마세요', 'AI 학습에는 쓰지 않아요'):
+        assert phrase in text, phrase
