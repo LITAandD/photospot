@@ -2,9 +2,10 @@ import type { PlaceDetail } from "@photospot/client";
 import { photoAllowsModifications } from "@photospot/client";
 import React, { useEffect, useRef, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-import { Button } from '@/components/ui';
+import { Button, SectionRow } from '@/components/ui';
+import { SECTION_BODY, SectionCard } from '@/components/section-card';
 import Svg, { G, Path } from "react-native-svg";
-import { colors, fonts } from "@/theme";
+import { colors, fonts, radius } from "@/theme";
 import { containedImage, localPressPoint, measuredPerson, photoPoint, poseLayout, validPersonReference,
   MIN_POSE_SCALE, MAX_POSE_SCALE, type PersonReference } from "@/pose-layout";
 import { POSES, POSE_GROUPS, type Pose } from '@/poses';
@@ -25,11 +26,15 @@ function ChalkPerson({ pose, mirrored = false }: { pose: Pose; mirrored?: boolea
   </Svg>;
 }
 
-export function PlacePoseGuide({ photo, name, onBack }: { photo?: Photo; name?: string; onBack: () => void }) {
+/**
+ * 대표 사진(4:3, 원래 비율 contain)과 '스케치로 보는 촬영 팁' 접힘 행 (2026-12-11 A안).
+ * 사진 위에는 아무것도 겹치지 않고, 스케치는 행을 펼쳤을 때만 사진에 올린다. between 은 사진과 행 사이(출처·장소 이름)에 끼운다.
+ */
+export function PlacePoseGuide({ photo, name, between }: { photo?: Photo; name?: string; between?: React.ReactNode }) {
   const [poseIndex, setPoseIndex] = useState(0);
   const [mirrored, setMirrored] = useState(false);
   const [position, setPosition] = useState(1);
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const [frame, setFrame] = useState({ width: 0, height: 0 });
@@ -81,7 +86,6 @@ export function PlacePoseGuide({ photo, name, onBack }: { photo?: Photo; name?: 
   };
 
   return <View testID="place-pose-guide" style={s.root}>
-    {!allowGuide ? <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="목록으로" style={{ padding: 16 }}><Text style={s.toggleText}>‹ 목록으로</Text></Pressable> : null}
     <View testID="pose-photo-frame" style={s.photoFrame} onLayout={(e) => setFrame(e.nativeEvent.layout)}>
       {photo && !failed ? <Image testID="pose-place-photo" source={{ uri: photo.url }} accessibilityLabel={`${name ?? "장소"} 대표 사진`}
         style={StyleSheet.absoluteFill} resizeMode="contain" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
@@ -91,8 +95,6 @@ export function PlacePoseGuide({ photo, name, onBack }: { photo?: Photo; name?: 
         style={{ position: "absolute", width: guide.width, height: guide.height, left: guide.left, top: guide.top }}>
         <ChalkPerson pose={pose} mirrored={mirrored} />
       </View> : null}
-      {allowGuide ? <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel="목록으로" style={s.back}><Text style={s.backText}>‹</Text></Pressable> : null}
-      {ready && allowGuide ? <View pointerEvents="none" style={s.badge}><Text style={s.badgeText}>{visible ? "촬영 팁 · 포즈 예시" : "대표 사진"}</Text></View> : null}
       {ready && allowGuide && visible && measuring ? <Pressable testID="pose-measure-surface" style={StyleSheet.absoluteFill}
         accessible={false} focusable={false}
         accessibilityLabel={head ? "같은 사람의 발끝을 눌러 주세요" : "기준으로 삼을 사람의 머리 끝을 눌러 주세요"}
@@ -105,14 +107,11 @@ export function PlacePoseGuide({ photo, name, onBack }: { photo?: Photo; name?: 
           top: image.top + image.height * head.y - 6 }]} /> : null}
       </Pressable> : null}
     </View>
-    {ready && !allowGuide ? <Text testID="photo-original-notice" style={s.empty}>작가의 이용 조건에 따라 자르거나 스케치를 겹치지 않은 사진입니다.</Text> : ready ? <View style={s.controls}>
-      <View style={s.controlHeader}>
-        <Text style={s.title}>스케치로 보는 촬영 팁</Text>
-        <Pressable accessibilityRole="button" aria-expanded={visible} accessibilityState={{ expanded: visible }} onPress={() => { setVisible(!visible); setMeasuring(false); setHead(null); }} hitSlop={8} style={s.toggle}>
-          <Text style={s.toggleText}>{visible ? "스케치 숨기기" : "스케치 보기"}</Text>
-        </Pressable>
-      </View>
-      {visible ? <>
+    {between}
+    {ready && !allowGuide ? <Text testID="photo-original-notice" style={s.empty}>작가의 이용 조건에 따라 자르거나 스케치를 겹치지 않은 사진입니다.</Text> : ready ? <View style={s.sectionWrap}><SectionCard>
+      <SectionRow title="스케치로 보는 촬영 팁" detail={`포즈 ${POSES.length}가지`} expanded={visible} headingLevel={2} testID="pose-tips"
+        onPress={() => { setVisible(!visible); setMeasuring(false); setHead(null); }} />
+      {visible ? <View style={s.controls}>
         <View style={s.poseGroups}>
           {POSE_GROUPS.map(group => <Pressable key={group.id} accessibilityRole="button" accessibilityLabel={`${group.label} 포즈 모음`}
             aria-pressed={pose.group === group.id} accessibilityState={{ selected: pose.group === group.id }}
@@ -173,41 +172,37 @@ export function PlacePoseGuide({ photo, name, onBack }: { photo?: Photo; name?: 
             onSubmitEditing={applyMeasured} blurOnSubmit={false} style={s.measureInput} />
           <Button title="입력한 인물 크기 적용" onPress={applyMeasured} />
         </View> : null}
-      </> : null}
-    </View> : <Text style={s.empty}>{failed ? "사진을 불러오면 포즈 가이드를 볼 수 있어요." : photo ? "사진을 불러오는 중…" : "사진이 등록되면 스케치 촬영 팁을 볼 수 있어요."}</Text>}
+      </View> : null}
+    </SectionCard></View> : <Text style={s.empty}>{failed ? "사진을 불러오면 포즈 가이드를 볼 수 있어요." : photo ? "사진을 불러오는 중…" : "사진이 등록되면 스케치 촬영 팁을 볼 수 있어요."}</Text>}
   </View>;
 }
 
 const s = StyleSheet.create({
-  root: { backgroundColor: colors.card },
+  root: { gap: 12 },
   photoFrame: { width: "100%", aspectRatio: 4 / 3, maxHeight: 440, backgroundColor: colors.divider, overflow: "hidden" },
   placeholder: { margin: "auto", color: colors.muted, fontFamily: fonts.body, fontSize: 13 },
-  back: { position: "absolute", top: 12, left: 12, width: 44, height: 44, borderRadius: 22, backgroundColor: "rgba(255,255,255,0.92)", alignItems: "center", justifyContent: "center" },
-  backText: { fontSize: 26, color: colors.ink },
-  badge: { position: "absolute", right: 12, top: 16, borderRadius: 12, paddingVertical: 6, paddingHorizontal: 10, backgroundColor: "rgba(23,29,29,0.68)" },
-  badgeText: { color: "#FFFFFF", fontFamily: fonts.body, fontSize: 11 },
-  controls: { paddingHorizontal: 24, paddingVertical: 16, gap: 10, borderBottomWidth: 1, borderColor: colors.line },
+  sectionWrap: { paddingHorizontal: 22 },
+  controls: { ...SECTION_BODY, gap: 10 },
   controlHeader: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
-  title: { color: colors.ink, fontFamily: fonts.semibold, fontSize: 14 },
   toggle: { minHeight: 44, minWidth: 44, justifyContent: "center" },
-  toggleText: { fontFamily: fonts.body, fontSize: 11, color: colors.accentInk, textDecorationLine: "underline" },
+  toggleText: { fontFamily: fonts.body, fontSize: 13, color: colors.accentInk, textDecorationLine: "underline" },
   row: { flexDirection: "row", alignItems: "center", gap: 6, flexWrap: "wrap" },
-  rowLabel: { fontFamily: fonts.body, fontSize: 11, color: colors.muted, width: 28 },
+  rowLabel: { fontFamily: fonts.body, fontSize: 12, color: colors.muted, width: 30 },
   poseGroups: { flexDirection: 'row', gap: 6 },
   groupChip: { flex: 1 },
   poseOptions: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  poseCard: { flex: 1, minWidth: 64, minHeight: 108, padding: 4, gap: 4, borderRadius: 16,
+  poseCard: { flex: 1, minWidth: 64, minHeight: 108, padding: 4, gap: 4, borderRadius: radius.card,
     borderWidth: 2, borderColor: colors.lineStrong, backgroundColor: colors.ink, alignItems: 'center', justifyContent: 'center' },
   poseCardSelected: { borderColor: colors.accent, backgroundColor: colors.accentInk },
   posePreview: { width: 40, height: 70 },
-  poseLabel: { color: '#FFFFFF', fontFamily: fonts.body, fontSize: 10, textAlign: 'center' },
+  poseLabel: { color: '#FFFFFF', fontFamily: fonts.body, fontSize: 12, textAlign: 'center' },
   poseLabelSelected: { fontFamily: fonts.semibold, textDecorationLine: 'underline' },
-  chip: { minHeight: 44, paddingHorizontal: 12, borderRadius: 20, borderWidth: 1, borderColor: colors.lineStrong, alignItems: "center", justifyContent: "center" },
+  chip: { minHeight: 44, minWidth: 44, paddingHorizontal: 12, borderRadius: 999, borderWidth: 1, borderColor: colors.lineStrong, alignItems: "center", justifyContent: "center" },
   selected: { backgroundColor: colors.accentSoft, borderColor: colors.accentBorder },
-  chipText: { fontFamily: fonts.body, fontSize: 12, color: colors.muted },
+  chipText: { fontFamily: fonts.body, fontSize: 13, color: colors.muted },
   selectedText: { color: colors.accentInk, fontFamily: fonts.semibold },
-  scaleHint: { color: colors.muted, fontFamily: fonts.body, fontSize: 11 },
+  scaleHint: { color: colors.muted, fontFamily: fonts.body, fontSize: 12 },
   measurePoint: { position: "absolute", width: 12, height: 12, borderRadius: 6, borderWidth: 2, borderColor: "#FFFFFF", backgroundColor: colors.accent },
-  measureInput: { minHeight: 44, padding: 10, borderWidth: 1, borderColor: colors.lineStrong, borderRadius: 8, color: colors.ink, fontFamily: fonts.body },
-  empty: { padding: 20, fontFamily: fonts.body, fontSize: 12, color: colors.muted },
+  measureInput: { minHeight: 44, padding: 10, borderWidth: 1, borderColor: colors.lineStrong, borderRadius: radius.control, color: colors.ink, fontFamily: fonts.body },
+  empty: { paddingHorizontal: 22, paddingVertical: 4, fontFamily: fonts.body, fontSize: 13, color: colors.muted },
 });

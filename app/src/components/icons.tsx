@@ -33,3 +33,10 @@ export function ChevronIcon({ size = 16, color = colors.muted, up = false }: Ico
     <Path d={up ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'} />
   </Svg>;
 }
+
+/** 공유(위로 내보내기). 장소 상세 상단바 */
+export function ShareIcon({ size = 22, color = colors.ink }: IconProps) {
+  return <Svg width={size} height={size} viewBox="0 0 24 24" aria-hidden fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <Path d="M12 3v12M7 8l5-5 5 5M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" />
+  </Svg>;
+}

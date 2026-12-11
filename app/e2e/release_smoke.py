@@ -140,6 +140,29 @@ with sync_playwright() as playwright:
         cafe = page.get_by_test_id('place-card').locator('visible=true').first
         expect(cafe.get_by_test_id('recommendation-badge')).to_have_text('정합도 0점')
         cafe.click()
+        # 2026-12-11 A안 상세: 장소 이름이 첫 화면 안(≤500px), 네이버 지도·저장은 화면 아래 고정 바, 사진 위 겹침 없음
+        expect(visible(page.get_by_role('heading', level=1))).to_be_visible()
+        assert visible(page.get_by_role('heading', level=1)).bounding_box()['y'] <= 500
+        actions = visible(page.get_by_test_id('place-actions'))
+        box = actions.bounding_box()
+        assert box['y'] + box['height'] <= page.viewport_size['height'] + 1, box
+        for label in ['네이버 지도', '저장 ♡']:
+            control = actions.get_by_role('button', name=label, exact=True)
+            expect(control).to_be_visible()
+            assert control.bounding_box()['height'] >= 44
+        expect(page.get_by_test_id('chalk-pose')).to_have_count(0)        # 스케치는 '촬영 팁' 행을 펼쳐야 올라간다
+        tips = page.get_by_test_id('pose-tips').locator('visible=true')
+        if tips.count():                                                   # 사진이 있는 장소에만 촬영 팁 행이 있다
+            expect(tips.first).to_have_attribute('aria-expanded', 'false')
+            tips.first.focus(); page.keyboard.press('Enter')
+            expect(tips.first).to_have_attribute('aria-expanded', 'true')
+            expect(visible(page.get_by_test_id('chalk-pose'))).to_be_visible()
+            tips.first.focus(); page.keyboard.press('Enter')
+            expect(page.get_by_test_id('chalk-pose')).to_have_count(0)
+        for label in ['hours-toggle', 'elements-toggle']:
+            row = page.get_by_test_id(label).locator('visible=true')
+            if row.count(): expect(row.first).to_have_attribute('aria-expanded', 'false')
+        expect(visible(page.get_by_test_id('score-toggle'))).to_have_attribute('aria-expanded', 'true')
         expect(visible(page.get_by_test_id('score-total'))).to_have_text('0')
         expect(visible(page.get_by_test_id('score-pie'))).to_have_attribute('aria-label', re.compile('전체 정합도 0점'))
         metric = visible(page.get_by_test_id('score-metric-mbti_tf.space_nature'))
@@ -150,13 +173,13 @@ with sync_playwright() as playwright:
         expect(visible(page.get_by_test_id('score-metric-pc_season.color_temp'))).to_contain_text('미평가')
         visible(page.get_by_test_id('score-details')).scroll_into_view_if_needed()
         shot('04e_score_details')
-        visible(page.get_by_label('목록으로', exact=True)).click()
+        visible(page.get_by_role('button', name='추천 목록으로', exact=True)).click()
         choose_group('축제·행사 공간', 'festival')
         shot('04c_event_spaces')
         page.get_by_test_id('place-card').locator('visible=true').first.click()
         visible(page.get_by_text('촬영일의 실제 행사 개최 여부', exact=False)).wait_for()
         text('원본 지도에서 장소 확인').wait_for()
-        visible(page.get_by_label('목록으로', exact=True)).click()
+        visible(page.get_by_role('button', name='추천 목록으로', exact=True)).click()
         choose_group('여행 명소', 'travel')
         shot('04d_travel_places')
         expect(page.get_by_label('생년월일', exact=True).locator('visible=true')).to_have_count(0)
@@ -201,7 +224,7 @@ with sync_playwright() as playwright:
         expect(visible(page.get_by_test_id('recommendation-badge'))).to_have_text('토 추천')
         expect(visible(page.get_by_test_id('score-total'))).to_have_text(extra_label.removeprefix('정합도 ').removesuffix('점'))
         expect(visible(page.get_by_text('오행 종합', exact=False))).to_be_visible()
-        visible(page.get_by_label('목록으로', exact=True)).click()
+        visible(page.get_by_role('button', name='추천 목록으로', exact=True)).click()
         text('보완할 오행 · 화·토 (각 0%)').wait_for()
         saved = page.evaluate('localStorage.getItem("photospot.personal-preview.v1")')
         assert '1993-08-21' not in saved and 'birth_hour_branch' not in saved and 'pillars' not in saved
@@ -236,7 +259,7 @@ with sync_playwright() as playwright:
         click('저장 ♡')
         text('저장됨 ♥').wait_for()
         shot('05_place_saved')
-        visible(page.get_by_label('목록으로', exact=True)).click()
+        visible(page.get_by_role('button', name='추천 목록으로', exact=True)).click()
         text('오늘 어디서 찍을까요').wait_for()
         visible(page.get_by_role('button', name='저장한 장소', exact=True)).click()
         text(name).wait_for()

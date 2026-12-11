@@ -82,7 +82,8 @@ with sync_playwright() as playwright:
         click('추천 장소 보기')
         page.goto('http://localhost:8081/place/' + candidate['id'] + '?date=2026-10-10')
         gallery = visible(page.get_by_test_id('place-gallery'))
-        expect(gallery).to_contain_text(f"장소 사진 · {candidate['n']}장")
+        expect(gallery).to_contain_text('장소 사진')
+        expect(gallery).to_contain_text(f"{candidate['n']}장")
         first = gallery.get_by_test_id('place-photo-image').first
         expect(first).to_be_visible()
         # RN Web can render an image as a wrapper containing img; inspect rendered pixels.
@@ -98,6 +99,8 @@ with sync_playwright() as playwright:
         expect(page.get_by_test_id('place-photo-source-links')).to_have_count(0)
         guide = visible(page.get_by_test_id('place-pose-guide'))
         guide.scroll_into_view_if_needed()
+        expect(guide.get_by_test_id('chalk-pose')).to_have_count(0)         # 접힌 상태: 사진 위에 아무것도 없다
+        guide.get_by_test_id('pose-tips').click()                            # '스케치로 보는 촬영 팁' 행을 펼친다
         pose = guide.get_by_test_id('chalk-pose')
         expect(pose).to_be_visible()
         expect(guide.get_by_test_id('pose-scale-status')).to_contain_text('사진 속 인물 기준')
@@ -156,6 +159,9 @@ with sync_playwright() as playwright:
         assert '-1' in pose.locator('svg > g').get_attribute('transform'), 'Mirror must change the drawing'
         guide.get_by_test_id('pose-photo-frame').scroll_into_view_if_needed()
         page.screenshot(path=str(shots / '11_pose_variety.png'))
+        gallery.get_by_test_id('gallery-toggle').click()                     # 큰 사진·좋아요·이전/다음은 머리를 펼쳐야 나온다
+        first = gallery.get_by_test_id('place-photo-image').first
+        loaded(first)
         first_url = image_url(first)
         gallery.scroll_into_view_if_needed()
         expect(gallery.get_by_test_id('photo-credit')).to_contain_text('사진 이용 조건')
