@@ -98,9 +98,10 @@ export function PlacePhoto({ photo, style, label = "장소 사진", credit = fal
   </View>;
 }
 
-/** 사진 없는 자리의 카메라 선 아이콘(28px). 장식이라 읽어주지 않는다. */
+/** 사진 없는 자리의 카메라 선 아이콘(28px). 장식이라 aria-hidden 으로 읽어주지 않는다.
+ * accessible={false}는 웹에서 <svg>의 DOM 속성으로 흘러가 React 경고(개발 모드 토스트)를 내므로 쓰지 않는다. */
 function CameraOutline() {
-  return <Svg width={28} height={28} viewBox="0 0 24 24" aria-hidden accessible={false} fill="none" stroke={colors.lineStrong} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+  return <Svg width={28} height={28} viewBox="0 0 24 24" aria-hidden fill="none" stroke={colors.lineStrong} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
     <Rect x={3} y={7} width={18} height={13} rx={2} />
     <Circle cx={12} cy={13.5} r={3.5} />
     <Path d="M8 7l1.5-2.5h5L16 7" />

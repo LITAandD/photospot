@@ -100,7 +100,7 @@ assert.ok(texts(empty).some(t => flat(t) === '사진 준비 중'), '빈 자리�
 const camera = find(empty, 'Svg');
 assert.ok(camera, '빈 자리에 카메라 선 아이콘(Svg)');
 assert.equal(camera.props['aria-hidden'], true, '아이콘은 읽어주지 않는다');
-assert.equal(camera.props.accessible, false);
+assert.equal(camera.props.accessible, undefined, '웹에서 accessible={false}는 DOM 속성 경고를 낸다 (CI run 48727486704)');
 assert.equal(camera.props.fill, 'none');
 assert.ok(find(camera, 'Rect') && find(camera, 'Circle') && find(camera, 'Path'), '카메라 몸체·렌즈·윗부분');
 assert.ok(texts(empty).every(t => !/📷/.test(flat(t))), '이모지 카메라는 쓰지 않는다');
