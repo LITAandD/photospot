@@ -17,13 +17,15 @@ function load(file, modules, jsx = ts.JsxEmit.React) {
   return mod.exports;
 }
 const license = load(path.join(root, '../client/src/photo-license.ts'), {});
-const react = { createElement: (type, props, ...children) => ({ type, props: { ...(props ?? {}), children } }),
+// 함수 부품(CameraOutline 등)은 바로 펼쳐서 트리에 넣는다.
+const react = { createElement: (type, props, ...children) => typeof type === 'function' ? type({ ...(props ?? {}), children }) : ({ type, props: { ...(props ?? {}), children } }),
   useState: init => [typeof init === 'function' ? init() : init, () => {}] };
 const platform = { OS: 'web' };
 const photoModule = load(path.join(root, 'src/components/place-photo.tsx'), {
   react: { __esModule: true, default: react, ...react },
   'react-native': { Image: 'Image', Linking: { openURL: async () => {} }, Platform: platform, Pressable: 'Pressable',
     StyleSheet: { create: s => s, absoluteFill: { position: 'absolute' } }, Text: 'Text', View: 'View' },
+  'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Path: 'Path', Rect: 'Rect', Circle: 'Circle' },
   '@/theme': { colors: {}, fonts: {} },
   '@photospot/client': license,
 });
@@ -79,6 +81,46 @@ const ndImage = find(PlacePhoto({ photo: nd, fit: 'cover', style: { width: 72, h
 assert.equal(ndImage.props.style.objectFit, 'contain');                                 // 변경 금지 사진은 자르지 않는다
 assert.equal(ndImage.props.src, thumbnailUrl(big, THUMB_WIDTH));                        // 크기 조정은 위키미디어 썸네일: 자르기 아님
 assert.equal(find(PlacePhoto({ photo: null, style: { width: 72 } }), 'img'), null);
+
+// 2026-12-11 A안 1단계: 글자 12px 이상, 빈 자리는 카메라 선 아이콘 + "사진 준비 중", 출처는 사진 위에 겹치지 않는다.
+const source = fs.readFileSync(path.join(root, 'src/components/place-photo.tsx'), 'utf8');
+const fontSizes = [...source.matchAll(/fontSize:\s*(\d+)/g)].map(m => Number(m[1]));
+assert.ok(fontSizes.length >= 3, 'place-photo에 글자 크기 선언이 있다');
+assert.deepEqual(fontSizes.filter(n => n < 12), [], '12px 미만 글자가 없다: ' + fontSizes.join(','));
+const texts = (node, out = []) => {
+  if (!node || typeof node !== 'object') return out;
+  if (node.type === 'Text') out.push(node);
+  for (const child of [].concat(node.props?.children ?? [])) texts(child, out);
+  return out;
+};
+const flat = node => [].concat(node.props?.children ?? []).flat().map(c => typeof c === 'string' ? c : c && typeof c === 'object' && c.props ? flat(c) : '').join('');
+const empty = PlacePhoto({ photo: null, style: { width: 72, height: 72 } });
+assert.equal(find(empty, 'img'), null, '사진이 없으면 <img>를 그리지 않는다');
+assert.ok(texts(empty).some(t => flat(t) === '사진 준비 중'), '빈 자리에 "사진 준비 중"');
+const camera = find(empty, 'Svg');
+assert.ok(camera, '빈 자리에 카메라 선 아이콘(Svg)');
+assert.equal(camera.props['aria-hidden'], true, '아이콘은 읽어주지 않는다');
+assert.equal(camera.props.accessible, false);
+assert.equal(camera.props.fill, 'none');
+assert.ok(find(camera, 'Rect') && find(camera, 'Circle') && find(camera, 'Path'), '카메라 몸체·렌즈·윗부분');
+assert.ok(texts(empty).every(t => !/📷/.test(flat(t))), '이모지 카메라는 쓰지 않는다');
+const withPhoto = PlacePhoto({ photo, fit: 'cover', style: { width: 72, height: 72 } });
+assert.equal(find(withPhoto, 'Svg'), null, '사진이 있으면 아이콘을 그리지 않는다');
+const credited = PlacePhoto({ photo, credit: true, style: { width: '100%', height: 240 } });
+assert.ok(find(credited, 'img'), 'credit이어도 사진은 그린다');
+const creditNode = texts(credited).find(t => flat(t).includes('CC BY-SA 4.0'));
+assert.ok(creditNode, 'credit=true면 출처 글자가 있다');
+assert.notEqual(creditNode.props.style.position, 'absolute', '출처는 사진 위에 겹치지 않는다');
+assert.ok(creditNode.props.style.fontSize >= 12);
+const frameOf = node => [].concat(node.props?.children ?? []).find(c => c && typeof c === 'object' && find(c, 'img'));
+const creditedFrame = frameOf(credited);
+assert.ok(creditedFrame && creditedFrame !== credited, '사진 프레임은 바깥 View의 자식이고 출처는 그 형제다');
+assert.equal(find(creditedFrame, 'Text'), null, '프레임 안에는 글자가 없다');
+assert.ok([].concat(credited.props.children).includes(creditNode), '출처 글자는 프레임의 형제(사진 아래)');
+const creditedNd = PlacePhoto({ photo: nd, credit: true, style: { width: 72, height: 72 } });
+assert.equal(find(creditedNd, 'img').props.style.objectFit, 'contain', 'BY-ND는 credit이어도 자르지 않는다');
+assert.equal(texts(creditedNd).length, 0, 'ND 사진의 짧은 출처는 PhotoCredit이 맡는다(기존 동작 유지)');
+
 platform.OS = 'ios';
 const native = find(PlacePhoto({ photo, fit: 'cover', style: { width: 72, height: 72 } }), 'Image');
 assert.equal(native.props.source.uri, thumbnailUrl(big, THUMB_WIDTH));
