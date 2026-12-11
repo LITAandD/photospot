@@ -13,21 +13,36 @@ const rnw = fs.readFileSync(path.resolve(__dirname, '../node_modules/react-nativ
 assert.equal(rnw.includes('accessibilityState'), false, 'RNW 가 accessibilityState 를 매핑하기 시작했다면 이 테스트와 aria-* 중복을 재검토');
 assert.ok(rnw.includes('"aria-checked"') && rnw.includes('"aria-pressed"') && rnw.includes('"aria-busy"'));
 
+const compilerOptions = { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, esModuleInterop: true };
+const load = (file, requireMock) => {
+  const mod = { exports: {} };
+  vm.runInNewContext(ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions }).outputText,
+    { module: mod, exports: mod.exports, Object, Array, Math, Number, require: requireMock }, { filename: file });
+  return mod;
+};
+// 실제 theme.ts 를 그대로 띄워 모서리·글자 단계 값이 검사에 들어오게 한다
+const theme = load(path.resolve(__dirname, '../src/theme.ts'), (name) => {
+  if (name === 'react-native') return { Platform: { OS: 'web' } };
+  throw new Error(name);
+}).exports;
+assert.equal(JSON.stringify(theme.radius), JSON.stringify({ control: 12, card: 16, button: 12 }));
+assert.equal(JSON.stringify(theme.typeScale), JSON.stringify({ title: 24, body: 15, caption: 13, credit: 12 }));
+
 const file = path.resolve(__dirname, '../src/components/ui.tsx');
-const mod = { exports: {} };
-vm.runInNewContext(ts.transpileModule(fs.readFileSync(file, 'utf8'), {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
-}).outputText, { module: mod, exports: mod.exports, Object, Array, Math, Number, require(name) {
+const source = fs.readFileSync(file, 'utf8');
+const mod = load(file, (name) => {
   if (name === 'react' || name === 'react/jsx-runtime') return require(name);
   if (name === 'react-native') return { ...Object.fromEntries(['ActivityIndicator', 'Pressable', 'ScrollView', 'Text', 'TextInput', 'View'].map(n => [n, n])), StyleSheet: { create: (s) => s } };
   if (name === 'expo-router') return { useRouter: () => ({}), Link: 'Link', Stack: 'Stack' };
   if (name === 'react-native-safe-area-context') return { useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) };
-  if (name === '@/theme') return { colors: {}, fonts: {}, radius: {} };
+  if (name === '@/theme') return theme;
   throw new Error(name);
-} }, { filename: file });
-const { Button, Chip, OptionRow, Toast, Card } = mod.exports;
+});
+const { Button, Chip, OptionRow, Toast, Card, ListRow, SectionRow, IconButton, Muted, Title } = mod.exports;
 const render = (el) => { let t; act(() => { t = create(el); }); return t; };
 const pressable = (t) => t.root.findByType('Pressable');
+// Pressable 의 style 은 함수이거나 배열일 수 있다 — 평탄화해 하나의 객체로 만든다
+const flatStyle = (style) => [].concat(typeof style === 'function' ? style({ pressed: false }) : style).flat(Infinity).filter(Boolean).reduce((acc, part) => ({ ...acc, ...part }), {});
 
 // Button: 로딩이면 aria-busy, 비활성은 Pressable 의 disabled (RNW 가 aria-disabled 로 출력)
 let t = render(React.createElement(Button, { title: '저장', onPress() {}, loading: true }));
@@ -66,3 +81,87 @@ for (const component of [mod.exports.Title, mod.exports.Body]) {
     assert.equal(text.props['aria-level'], headingLevel);
   }
 }
+
+// 2026-12-11 간결 디자인 1단계: 공용 부품 크기 기준 (칩 44 · 버튼 48 · 목록 행 52 · 아이콘 44, 12px 미만 글자 0)
+let st = flatStyle(pressable(render(React.createElement(Button, { title: '저장', onPress() {} }))).props.style);
+assert.ok(st.minHeight >= 44, '버튼 44px 이상');
+assert.equal(st.minHeight, 48);
+assert.equal(st.borderRadius, 12);
+st = flatStyle(pressable(render(React.createElement(Chip, { label: '5km', selected: false, onPress() {} }))).props.style);
+assert.equal(st.minHeight, 44);
+assert.equal(st.borderRadius, 999);
+assert.equal(render(React.createElement(Chip, { label: '5km', selected: false, onPress() {} })).root.findByType('Text').props.style[0].fontSize, 14);
+// Card 패딩 16, 모서리 16
+assert.equal(render(React.createElement(Card, null, 'c')).root.findByType('View').props.style[0].padding, 16);
+assert.equal(render(React.createElement(Card, null, 'c')).root.findByType('View').props.style[0].borderRadius, 16);
+// Title 기본 24, Muted 는 12px 미만을 12 로 올림
+assert.equal(render(React.createElement(Title, null, '제목')).root.findByType('Text').props.style[1].fontSize, 24);
+assert.equal(render(React.createElement(Muted, null, '보조')).root.findByType('Text').props.style.fontSize, 14);
+assert.equal(render(React.createElement(Muted, { size: 11 }, '보조')).root.findByType('Text').props.style.fontSize, 12);
+assert.equal(render(React.createElement(Muted, { size: 10 }, '보조')).root.findByType('Text').props.style.lineHeight, 12 * 1.6);
+assert.equal(render(React.createElement(Muted, { size: 13 }, '보조')).root.findByType('Text').props.style.fontSize, 13);
+
+// ListRow: 역할 button, 읽어줄 이름은 제목(+보조 글자), 높이 52
+t = render(React.createElement(ListRow, { title: '포토 타입 다시 고르기', onPress() {} }));
+assert.equal(pressable(t).props.accessibilityRole, 'button');
+assert.equal(pressable(t).props.accessibilityLabel, '포토 타입 다시 고르기');
+st = flatStyle(pressable(t).props.style);
+assert.ok(st.minHeight >= 44);
+assert.equal(st.minHeight, 52);
+assert.equal(st.paddingHorizontal, 16);
+t = render(React.createElement(ListRow, { title: '이용 통계 공유', detail: '허용 안 함', onPress() {} }));
+assert.equal(pressable(t).props.accessibilityLabel, '이용 통계 공유, 허용 안 함');
+assert.equal(pressable(t).props.accessibilityRole, 'button');
+// 명시한 accessibilityLabel 이 우선, href 가 있으면 Link + role=link, › 는 보조기기에서 숨김
+t = render(React.createElement(ListRow, { title: '계정', href: '/accounts', accessibilityLabel: '계정 관리로 이동' }));
+assert.equal(t.root.findByType('Link').props.asChild, true);
+assert.equal(pressable(t).props.accessibilityRole, 'link');
+assert.equal(pressable(t).props.accessibilityLabel, '계정 관리로 이동');
+const chevrons = t.root.findAllByType('Text').filter((n) => n.props.children === '›');
+assert.equal(chevrons.length, 1);
+assert.equal(chevrons[0].props['aria-hidden'], true);
+// danger 는 테라코타 글자색
+t = render(React.createElement(ListRow, { title: '이 브라우저의 데이터 삭제', danger: true, onPress() {} }));
+assert.equal(flatStyle(t.root.findAllByType('Text')[0].props.style).color, theme.colors.terracotta);
+
+// SectionRow: aria-expanded 와 accessibilityState.expanded 를 함께 낸다 (true/false)
+for (const expanded of [true, false]) {
+  t = render(React.createElement(SectionRow, { title: '운영시간', detail: '10:00–18:00', expanded, onPress() {} }));
+  assert.equal(pressable(t).props.accessibilityRole, 'button');
+  assert.equal(pressable(t).props['aria-expanded'], expanded);
+  assert.equal(JSON.stringify(pressable(t).props.accessibilityState), JSON.stringify({ expanded }));
+  assert.equal(pressable(t).props.accessibilityLabel, '운영시간, 10:00–18:00');
+  st = flatStyle(pressable(t).props.style);
+  assert.ok(st.minHeight >= 44);
+  assert.equal(st.minHeight, 52);
+  const chevron = t.root.findAllByType('Text').find((n) => n.props.children === '›');
+  assert.equal(chevron.props['aria-hidden'], true);
+  assert.equal(flatStyle(chevron.props.style).transform[0].rotate, expanded ? '90deg' : '0deg');
+}
+// headingLevel 을 주면 제목 요소(h2 등)가 버튼을 감싼다 (펼침 패턴)
+t = render(React.createElement(SectionRow, { title: '정합도', expanded: false, onPress() {}, headingLevel: 2 }));
+const heading = t.root.findAllByType('View').find((n) => n.props.accessibilityRole === 'header');
+assert.ok(heading, 'SectionRow headingLevel → header');
+assert.equal(heading.props['aria-level'], 2);
+assert.equal(heading.findByType('Pressable').props['aria-expanded'], false);
+assert.equal(render(React.createElement(SectionRow, { title: '정합도', expanded: false, onPress() {} })).root.findAllByType('View').filter((n) => n.props.accessibilityRole === 'header').length, 0);
+
+// IconButton: 읽어줄 이름 = label, 44×44, href 면 link
+t = render(React.createElement(IconButton, { label: '저장한 장소', onPress() {} }, React.createElement('Text', null, '♡')));
+assert.equal(pressable(t).props.accessibilityLabel, '저장한 장소');
+assert.equal(pressable(t).props.accessibilityRole, 'button');
+st = flatStyle(pressable(t).props.style);
+assert.equal(st.width, 44);
+assert.equal(st.height, 44);
+assert.equal(st.borderRadius, theme.radius.control);
+t = render(React.createElement(IconButton, { label: '설정', href: '/settings', testID: 'settings-btn' }, '⚙'));
+assert.equal(pressable(t).props.accessibilityRole, 'link');
+assert.equal(pressable(t).props.testID, 'settings-btn');
+assert.equal(t.root.findByType('Link').props.href, '/settings');
+assert.equal(flatStyle(pressable(render(React.createElement(IconButton, { label: 'x', style: { marginLeft: -10 } }, 'x'))).props.style).marginLeft, -10);
+
+// ui.tsx 안에 12px 미만 글자가 하나도 없어야 한다
+const tooSmall = [...source.matchAll(/fontSize:\s*(\d+)/g)].map((m) => Number(m[1])).filter((n) => n < 12);
+assert.equal(tooSmall.length, 0, `ui.tsx 에 12px 미만 fontSize: ${tooSmall.join(', ')}`);
+assert.ok(source.match(/fontSize:\s*\d+/g).length >= 3, 'fontSize 숫자 리터럴 검사가 실제로 동작하는지');
+console.log('UI sizes: Button 48, Chip 44/999, Card 16, Title 24, Muted >=12, ListRow 52, SectionRow aria-expanded, IconButton 44x44, <12px fontSize 0.');
