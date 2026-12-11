@@ -89,6 +89,7 @@ assert.equal(st.minHeight, 48);
 assert.equal(st.borderRadius, 12);
 st = flatStyle(pressable(render(React.createElement(Chip, { label: '5km', selected: false, onPress() {} }))).props.style);
 assert.equal(st.minHeight, 44);
+assert.ok(st.minWidth >= 44, '한 글자 칩(낮·밤)도 폭 44 이상');
 assert.equal(st.borderRadius, 999);
 assert.equal(render(React.createElement(Chip, { label: '5km', selected: false, onPress() {} })).root.findByType('Text').props.style[0].fontSize, 14);
 // Card 패딩 16, 모서리 16
@@ -117,6 +118,10 @@ t = render(React.createElement(ListRow, { title: '계정', href: '/accounts', ac
 assert.equal(t.root.findByType('Link').props.asChild, true);
 assert.equal(pressable(t).props.accessibilityRole, 'link');
 assert.equal(pressable(t).props.accessibilityLabel, '계정 관리로 이동');
+// Link asChild(Slot) 는 함수형 style 을 {...style} 로 펼쳐 버리므로 href 면 정적 style 이어야 52px 가 웹에 남는다
+assert.notEqual(typeof pressable(t).props.style, 'function', 'ListRow href: style 은 함수가 아니어야');
+st = flatStyle(pressable(t).props.style);
+assert.equal(st.minHeight, 52);
 const chevrons = t.root.findAllByType('Text').filter((n) => n.props.children === '›');
 assert.equal(chevrons.length, 1);
 assert.equal(chevrons[0].props['aria-hidden'], true);
@@ -158,10 +163,17 @@ t = render(React.createElement(IconButton, { label: '설정', href: '/settings',
 assert.equal(pressable(t).props.accessibilityRole, 'link');
 assert.equal(pressable(t).props.testID, 'settings-btn');
 assert.equal(t.root.findByType('Link').props.href, '/settings');
+assert.notEqual(typeof pressable(t).props.style, 'function', 'IconButton href: style 은 함수가 아니어야');
+st = flatStyle(pressable(t).props.style);
+assert.equal(st.width, 44);
+assert.equal(st.height, 44);
 assert.equal(flatStyle(pressable(render(React.createElement(IconButton, { label: 'x', style: { marginLeft: -10 } }, 'x'))).props.style).marginLeft, -10);
+// href 없으면 눌림 투명도를 위한 함수형 style 그대로
+assert.equal(typeof pressable(render(React.createElement(IconButton, { label: 'x', onPress() {} }, 'x'))).props.style, 'function');
+assert.equal(typeof pressable(render(React.createElement(ListRow, { title: 'x', onPress() {} }))).props.style, 'function');
 
 // ui.tsx 안에 12px 미만 글자가 하나도 없어야 한다
 const tooSmall = [...source.matchAll(/fontSize:\s*(\d+)/g)].map((m) => Number(m[1])).filter((n) => n < 12);
 assert.equal(tooSmall.length, 0, `ui.tsx 에 12px 미만 fontSize: ${tooSmall.join(', ')}`);
 assert.ok(source.match(/fontSize:\s*\d+/g).length >= 3, 'fontSize 숫자 리터럴 검사가 실제로 동작하는지');
-console.log('UI sizes: Button 48, Chip 44/999, Card 16, Title 24, Muted >=12, ListRow 52, SectionRow aria-expanded, IconButton 44x44, <12px fontSize 0.');
+console.log('UI sizes: Button 48, Chip 44/999 minWidth 44, Card 16, Title 24, Muted >=12, ListRow 52, SectionRow aria-expanded, IconButton 44x44, href 정적 style(ListRow 52·IconButton 44), <12px fontSize 0.');
