@@ -9,7 +9,7 @@ const { act, create } = require('react-test-renderer');
 global.IS_REACT_ACT_ENVIRONMENT = true;
 
 const RN = ['ActivityIndicator', 'Pressable', 'Text', 'View', 'ScrollView', 'TextInput'];
-const UI = ['Body', 'Button', 'Card', 'Chip', 'ErrorBox', 'Muted', 'Screen', 'Title', 'Label', 'Field', 'OptionRow', 'StepHeader'];
+const UI = ['Body', 'Button', 'Card', 'Chip', 'ErrorBox', 'Muted', 'Screen', 'Title', 'Label', 'Field', 'OptionRow', 'StepHeader', 'IconButton', 'ListRow', 'SectionRow'];
 const tags = (names) => Object.fromEntries(names.map((n) => [n, n]));
 const transpile = (file) => ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
@@ -65,7 +65,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
   const analytics = { track: async (event, props = {}) => { events.push([event, props]); return true; } };
   const picker = load('src/components/starting-place-picker.tsx', {
     'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s }, Linking: { openURL: async (url) => { opened.push(url); } } },
-    './ui': tags(UI), '@/theme': { colors: {}, fonts: {} }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
+    './ui': tags(UI), '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
     '@/components/card-exposure': { CardExposure: 'CardExposure' },
     'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Path: 'Path', Rect: 'Rect', Circle: 'Circle' },  // place-photo.tsx 의 빈 자리 카메라 아이콘
   }, { env: { EXPO_PUBLIC_LOCATION_TERMS_URL: '/policies/location-terms.html' } });
@@ -114,7 +114,10 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
     '@/components/ui': tags(UI), '@/components/calendar-field': { CalendarField: 'CalendarField' }, '@/components/place-recommendation': { PlaceRecommendation: 'PlaceRecommendation' },
     '@/components/score-explanation': { ScoringGuide: 'ScoringGuide' }, '@/components/sponsored-places': { SponsoredPlaces: 'SponsoredPlaces' },
     '@/components/starting-place-picker': { StartingPlacePicker: 'StartingPlacePicker' }, '@/components/start-over': { StartOver: 'StartOver' },
-    '@/hooks': { errorMessage: (e) => e.message, useAsync, useRefocus() {} }, '@/theme': { colors: {}, fonts: {} },
+    '@/components/brand-mark': { BrandMark: 'BrandMark' }, '@/components/icons': { HeartIcon: 'HeartIcon', PersonIcon: 'PersonIcon' },
+    // 조건 줄 스텁: 접힌 칸의 내용(시작 장소 선택 등)까지 모두 그려서 아래 검사가 StartingPlacePicker 를 찾을 수 있게 한다
+    '@/components/condition-sheet': { ConditionSheet: ({ items }) => React.createElement('View', { testID: 'condition-sheet' }, items.map((item) => React.createElement('View', { key: item.key, testID: `condition-${item.key}`, 'data-value': item.value }, item.content))) },
+    '@/hooks': { errorMessage: (e) => e.message, useAsync, useRefocus() {}, useDocumentTitle() {} }, '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 } },
     '@/place-groups': { PLACE_GROUPS: [{ value: 'all', label: '전체' }], placeGroupLabel: () => '전체' },
     '@/current-location': { getCurrentLocation: async () => { gps.push(position); return position; } }, '@/local-flags': stubFlags,
     '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
@@ -129,14 +132,18 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
   const pickerProps = () => homeTree.root.findByType('StartingPlacePicker').props;
   assert.equal(pickerProps().consented, false);
   assert.equal(pickerProps().state.place.id, 'seoul-jongno');
-  const banner = () => homeTree.root.findAll((n) => n.type === 'Text' && String(n.props.children.join ? n.props.children.join('') : n.props.children).includes('베타예요'));
-  assert.equal(banner().length, 1, '베타 안내 한 줄');
-  assert.equal(banner()[0].props.children.join(''), `지금은 ${SUPPORTED_REGIONS} 지역 베타예요`);
-  await act(() => homeTree.root.find((n) => n.type === 'Pressable' && n.props.accessibilityLabel === '베타 안내 닫기').props.onPress());
-  assert.equal(banner().length, 0);
-  assert.deepEqual(written, [['beta-banner-dismissed', true]]);
+  // 2026-12-11 A안: 베타 안내 배너·닫기 버튼 없이 목록 끝 안내문 한 줄에 베타 문구를 넣는다 (닫기 플래그도 기록하지 않음)
+  const betaLines = homeTree.root.findAll((n) => n.type === 'Muted' && String(n.props.children.join ? n.props.children.join('') : n.props.children).includes('베타예요'));
+  assert.equal(betaLines.length, 1, '베타 안내 한 줄');
+  assert.ok(betaLines[0].props.children.join('').includes(`지금은 ${SUPPORTED_REGIONS} 지역 베타예요`));
+  assert.equal(homeTree.root.findAll((n) => n.props.accessibilityLabel === '베타 안내 닫기').length, 0);
+  assert.deepEqual(written, []);
+  // 조건 줄의 '시작 장소' 칸이 지금 장소 이름을 보인다
+  assert.equal(homeTree.root.find((n) => n.props.testID === 'condition-place').props['data-value'], '서울 종로·북촌');
+  assert.equal(homeTree.root.findAll((n) => n.type === 'IconButton').map((n) => n.props.label).join(','), '저장한 장소,내 정보 · 설정');
+  assert.ok(homeTree.root.findAll((n) => n.type === 'IconButton').every((n) => typeof n.props.onPress === 'function' && !n.props.href), '상단 아이콘은 onPress (Link asChild 가 함수형 style 을 잃는 문제 회피)');
   await act(() => pickerProps().onConsent());
-  assert.deepEqual(written.slice(1), [['location-consent', true], ['server', 'location']], '기기 플래그와 계정 동의 기록을 함께 남긴다');
+  assert.deepEqual(written, [['location-consent', true], ['server', 'location']], '기기 플래그와 계정 동의 기록을 함께 남긴다');
   assert.equal(pickerProps().consented, true);
   assert.equal(gps.length, 0, '동의만으로는 아직 조회하지 않는다');
   await act(async () => { pickerProps().onLocate(); });
@@ -163,7 +170,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
     '@/hooks': { errorMessage: (e) => e.message, useAsync: () => ({ data: { providers: ['google'] }, error: null, reload() {} }) },
     '@/auth/providers': { devLogin: async (id) => { logins.push(id); return { profile_exists: true }; }, isAppleAvailable: async () => false, isExpoGo: false,
       LoginCancelled: class extends Error {}, PROVIDERS: [{ id: 'google', label: 'Google', bg: '#fff', fg: '#000', run: async () => { logins.push('google'); return { profile_exists: true }; } }] },
-    '@/theme': { colors: {}, fonts: {} }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
+    '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
     '@/components/card-exposure': { CardExposure: 'CardExposure' }, '@/state/auth-session': { takeIntendedRoute: () => null },
   }, { env: { EXPO_PUBLIC_TERMS_URL: 'https://photospot.app/policies/terms.html' } });
   let loginTree;

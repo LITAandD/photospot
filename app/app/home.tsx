@@ -2,14 +2,17 @@ import { browseArea, browseContext, browseHref } from "@/browse-context";
 import { type TimeSlot, type PlaceGroup } from "@photospot/client";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 
 import { api, today } from "@/api";
-import { Body, Button, Card, Chip, ErrorBox, Muted, Screen, Title } from "@/components/ui";
+import { Body, Button, Chip, ErrorBox, IconButton, Muted, Screen, Title } from "@/components/ui";
+import { BrandMark } from "@/components/brand-mark";
 import { CalendarField } from "@/components/calendar-field";
+import { ConditionSheet } from "@/components/condition-sheet";
+import { HeartIcon, PersonIcon } from "@/components/icons";
 import { RecommendationRow } from "@/components/recommendation-row";
 import { ScoringGuide } from "@/components/score-explanation";
-import { errorMessage, useAsync, useRefocus } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { colors, fonts } from "@/theme";
 import { PLACE_GROUPS, placeGroupLabel } from "@/place-groups";
 import { SponsoredPlaces } from '@/components/sponsored-places';
@@ -21,8 +24,11 @@ import { measuredRecommendations } from '@/analytics';
 import { DEFAULT_PHOTO_READY_AREA, nearestSupportedPreset, SUPPORTED_REGIONS } from '@/recommendation-regions';
 import { createStartingPlace, INITIAL_STARTING_PLACE, type StartingPlaceState } from '@/starting-place';
 
-/** 기기에 남기는 플래그 이름: 위치정보 이용 동의, 베타 안내 닫기 */
-const LOCATION_CONSENT = "location-consent", BETA_BANNER = "beta-banner-dismissed";
+/** 기기에 남기는 플래그 이름: 위치정보 이용 동의 */
+const LOCATION_CONSENT = "location-consent";
+const TIME_SLOTS = [[undefined, "전체 시간"], ["morning", "아침"], ["midday", "낮"], ["golden_hour", "골든아워"], ["night", "밤"]] as const;
+/** 폭 600px 이상에서는 사진 카드를 2열 격자로 (시안 README 3절 '320px · 1280px에서') */
+const GRID_MIN_WIDTH = 600;
 
 /** 스토어 구매 상태 동기화(느린 외부 호출)는 앱 실행당 한 번만. 이후 돌아올 때는 저장된 상태만 읽는다 */
 let billingSynced = false;
@@ -48,7 +54,6 @@ export default function Home() {
     return position;
   }, setLocation, 12000, initialPlace), []);
   const [locationConsent, setLocationConsent] = useState(false);
-  const [betaDismissed, setBetaDismissed] = useState<boolean | null>(null);
   const pos = location.place;
   const [linkError, setLinkError] = useState<string | null>(null);
   const [date, setDate] = useState(context?.date ?? today());
@@ -60,17 +65,20 @@ export default function Home() {
       setDate(context.date);
     }
   }, [context?.city, context?.date, startingPlace]);
-  const [invitationDismissed, setInvitationDismissed] = useState(false);
   const [radiusM, setRadius] = useState(5000);
   const [timeSlot, setTimeSlot] = useState<TimeSlot | undefined>();
   const [placeGroup, setPlaceGroup] = useState<PlaceGroup>("all");
   const [revision, setRevision] = useState(0);
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  // 조건 줄에서 펼친 칸('place' 시작 장소 / 'when' 촬영일·반경·시간) 과 '추천 기준 보기' 펼침
+  const [condition, setCondition] = useState<string | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [photoOnly,setPhotoOnly] = useState(false);
   const [minFit,setMinFit] = useState(0);
+  const twoColumns = useWindowDimensions().width >= GRID_MIN_WIDTH;
+  useDocumentTitle('오늘의 추천 · 포토스팟');
   useEffect(() => {
     let active = true;
-    void Promise.all([readFlag(LOCATION_CONSENT), readFlag(BETA_BANNER)]).then(([consent, beta]) => { if (active) { setLocationConsent(consent); setBetaDismissed(beta); } });
+    void readFlag(LOCATION_CONSENT).then((consent) => { if (active) setLocationConsent(consent); });
     return () => { active = false; startingPlace.dispose(); };
   }, [startingPlace]);
   // 상세에서 돌아올 때만 새로고침 (첫 마운트는 아래 useAsync가 이미 불러온다). 이전 결과는 유지돼 화면·스크롤이 그대로다
@@ -88,97 +96,110 @@ export default function Home() {
   const ads = useAsync(() => pos && billingKnown && !premium ? api.sponsorships({ ...pos, radiusM, placeGroup }) : Promise.resolve(null), [pos?.lat, pos?.lng, radiusM, placeGroup, billingKnown, premium], revision);
   const addSaju = () => { if (pos) router.push({ pathname: "/saju", params: { date, lat: String(pos.lat), lng: String(pos.lng), radius: String(radiusM), label: pos.label, group: placeGroup, ...(timeSlot ? { time: timeSlot } : {}) } }); };
 
+  const items = home.data?.items ?? [];
+  const columns = twoColumns ? 2 : 1;
+  const slotLabel = TIME_SLOTS.find(([slot]) => slot === timeSlot)?.[1];
+  const whenValue = `${date.slice(5).replace("-", ".")} · ${radiusM / 1000}km${timeSlot && slotLabel ? ` · ${slotLabel}` : ""}`;
+  const placeValue = location.locating ? "현위치를 확인하고 있어요" : pos?.label ?? "어디서 출발할까요?";
+  const cards = (list: typeof items, offset: number) => list.length ? <View style={[s.list, twoColumns && s.grid]}>
+    {list.map((item, index) => <View key={item.place_id} style={twoColumns ? s.cell : undefined}><RecommendationRow item={item} date={date} requestId={requestId} rank={offset + index + 1} columns={columns} /></View>)}
+  </View> : null;
+
   return (
-    <Screen style={{ paddingTop: 12, gap: 18 }}>
-      <View style={s.navigation}>
-        <StartOver />
-        <View style={s.navLinks}>
-          <Pressable onPress={() => router.push("/saved")} accessibilityRole="button" style={s.navButton}><Text style={s.filterText}>♡ 저장한 장소</Text></Pressable>
-          <Pressable onPress={() => router.push("/settings")} accessibilityRole="button" style={s.navButton}><Text style={s.filterText}>내 정보 · 설정</Text></Pressable>
+    <Screen style={{ paddingTop: 4, gap: 14 }}>
+      <View style={s.topBar}>
+        <BrandMark compact />
+        <View style={s.topIcons}>
+          {/* href 대신 onPress: expo-router Link asChild 가 Pressable 의 함수형 style 을 잃어 44px 크기가 사라진다 (ui.tsx 수정은 팀장 확인 뒤) */}
+          <IconButton label="저장한 장소" onPress={() => router.push("/saved")}><HeartIcon /></IconButton>
+          <IconButton label="내 정보 · 설정" onPress={() => router.push("/settings")}><PersonIcon /></IconButton>
         </View>
       </View>
-      {betaDismissed === false ? <View style={s.beta}>
-        <Text style={s.betaText}>지금은 {SUPPORTED_REGIONS} 지역 베타예요</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="베타 안내 닫기" onPress={() => { setBetaDismissed(true); void writeFlag(BETA_BANNER, true); }} style={s.betaClose}><Text style={s.filterText}>닫기</Text></Pressable>
-      </View> : null}
-      <View style={{ gap: 6 }}>
-        <Text style={s.eyebrow}>나를 위한 오늘의 배경</Text>
-        <Title headingLevel={1} size={30}>오늘 어디서 찍을까요</Title>
-        <Muted size={12}>{home.data?.missing_inputs.length ? `선택하면 추천에 반영해요: ${home.data.missing_inputs.join(", ")}` : "기본 추천 · 체형·퍼스널컬러·MBTI"}</Muted>
+      <View style={{ gap: 4 }}>
+        <Title headingLevel={1}>오늘 어디서 찍을까요</Title>
+        {home.data?.missing_inputs.length ? <Muted size={13}>선택하면 추천에 반영해요: {home.data.missing_inputs.join(", ")}</Muted> : null}
       </View>
       {context ? <View style={{ gap: 6 }}>
-        <Muted size={12}>둘러보던 도시·촬영일을 이어받았어요. 아래에서 조건을 바꿀 수 있어요.</Muted>
+        <Muted size={13}>둘러보던 도시·촬영일을 이어받았어요. 아래에서 조건을 바꿀 수 있어요.</Muted>
         <Button title={context.place ? "보던 장소 다시 보기" : "공개 둘러보기로 돌아가기"} variant="outline" onPress={() => router.push(browseHref(context))} />
       </View> : null}
-      <StartingPlacePicker state={location} consented={locationConsent}
-        onConsent={() => { setLocationConsent(true); void writeFlag(LOCATION_CONSENT, true); void api.grantConsent("location").catch(() => { /* 동의 기록 실패는 조회를 막지 않는다 (체험은 브라우저에만 남음) */ }); }}
-        onLocate={() => { void startingPlace.locate(); }} onSelect={startingPlace.select} />
-      <View style={{ gap: 10 }}>
+      <ConditionSheet open={condition} onToggle={setCondition} items={[
+        { key: "place", label: "시작 장소", value: placeValue, content:
+          <StartingPlacePicker state={location} consented={locationConsent}
+            onConsent={() => { setLocationConsent(true); void writeFlag(LOCATION_CONSENT, true); void api.grantConsent("location").catch(() => { /* 동의 기록 실패는 조회를 막지 않는다 (체험은 브라우저에만 남음) */ }); }}
+            onLocate={() => { void startingPlace.locate(); }} onSelect={(area) => { startingPlace.select(area); setCondition(null); }} /> },
+        { key: "when", label: "촬영일 · 반경", value: whenValue, content: <>
+          <CalendarField value={date} onChange={setDate} />
+          <View style={{ gap: 8 }}>
+            <Body>검색 반경</Body>
+            <View style={s.wrap}>
+              {[1000, 3000, 5000, 10000, 30000, 50000].map((r) => <Chip key={r} label={`${r / 1000}km`} selected={radiusM === r} onPress={() => setRadius(r)} />)}
+            </View>
+          </View>
+          <View style={{ gap: 8 }}>
+            <Body>시간대</Body>
+            <View style={s.wrap}>
+              {TIME_SLOTS.map(([slot, label]) => <Chip key={label} label={label} selected={timeSlot === slot} onPress={() => setTimeSlot(slot)} />)}
+            </View>
+            {home.data?.catalog ? <Muted size={13}>시간대는 촬영 일정 참고용이에요. 확인된 정규 영업시간을 표시하며, 임시휴무와 공휴일 운영은 달라질 수 있어요.</Muted> : null}
+          </View>
+          {premium || items.length >= 3 ? <View style={{ gap: 10, borderTopWidth: 1, borderTopColor: colors.divider, paddingTop: 14 }}>
+            <Body>Plus · 더 세밀하게 찾기</Body>
+            {premium ? <><Chip label="사진 있는 장소만" selected={photoOnly} onPress={()=>setPhotoOnly(!photoOnly)}/><View style={s.wrap}>{[0,50,70,90].map(n=><Chip key={n} label={n?`정합도 ${n}점 이상`:'점수 제한 없음'} selected={minFit===n} onPress={()=>setMinFit(n)}/>)}</View><Muted size={13}>정합도가 아직 계산되지 않은 장소는 점수 필터에서 제외돼요.</Muted></>
+              : <><Muted size={13}>사진·정합도 추가 필터와 광고 없는 추천을 이용해 보세요.</Muted><Button title="Plus 살펴보기" variant="outline" onPress={()=>router.push('/support')}/></>}
+          </View> : null}
+        </> },
+      ]} />
+      <View style={{ gap: 8 }}>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 2 }}>
           {PLACE_GROUPS.map((group) => <Chip key={group.value} label={group.label} selected={placeGroup === group.value} onPress={() => setPlaceGroup(group.value)} />)}
         </ScrollView>
-        {placeGroup === "cafe" ? <Muted size={12}>카페·베이커리·식당을 함께 찾아요. 사진 명소로 선정한 곳은 상세에서 선정 이유와 사진 출처를 볼 수 있어요.</Muted> : null}
-        {placeGroup === "travel" ? <Muted size={12}>자연 명소·전망대·해변·테마파크·박물관·역사 명소를 찾아요.</Muted> : null}
-        {placeGroup === "festival" ? <Muted size={12}>축제장·공연장·전시 공간을 찾아요. 선택한 촬영일에 행사가 열린다는 뜻은 아니며, 일정·입장 조건은 별도 확인이 필요해요.</Muted> : null}
+        {placeGroup === "cafe" ? <Muted size={13}>카페·베이커리·식당을 함께 찾아요. 사진 명소로 선정한 곳은 상세에서 선정 이유와 사진 출처를 볼 수 있어요.</Muted> : null}
+        {placeGroup === "travel" ? <Muted size={13}>자연 명소·전망대·해변·테마파크·박물관·역사 명소를 찾아요.</Muted> : null}
+        {placeGroup === "festival" ? <Muted size={13}>축제장·공연장·전시 공간을 찾아요. 선택한 촬영일에 행사가 열린다는 뜻은 아니며, 일정·입장 조건은 별도 확인이 필요해요.</Muted> : null}
       </View>
-      <View style={s.filterRow}>
-        <View style={{ flex: 1 }}><Muted size={11}>현재 적용: 기본 프로필 · 사주·일진 미반영</Muted></View>
-        <Pressable accessibilityRole="button" accessibilityState={{expanded:filtersOpen}} onPress={()=>setFiltersOpen(!filtersOpen)} style={s.filterButton}><Text style={s.filterLabel}>{filtersOpen ? '검색 조건 닫기' : '촬영일·거리·시간'}</Text></Pressable>
-      </View>
-      {filtersOpen ? <View style={{ gap: 16 }}>
-      <CalendarField value={date} onChange={setDate} />
-      <Body>검색 반경</Body>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        {[1000, 3000, 5000, 10000, 30000, 50000].map((r) => <Chip key={r} label={`${r / 1000}km`} selected={radiusM === r} onPress={() => setRadius(r)} />)}
-      </View>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-        {([[undefined, "전체 시간"], ["morning", "아침"], ["midday", "낮"], ["golden_hour", "골든아워"], ["night", "밤"]] as const).map(([slot, label]) => <Chip key={label} label={label} selected={timeSlot === slot} onPress={() => setTimeSlot(slot)} />)}
-      </View>
-      {home.data?.catalog ? <Muted size={12}>시간대는 촬영 일정 참고용이에요. 확인된 정규 영업시간을 표시하며, 임시휴무와 공휴일 운영은 달라질 수 있어요.</Muted> : null}
-      </View> : null}
       {pos ? <>
-      <View style={s.resultsHeader}><Text style={s.resultsTitle}>{placeGroupLabel(placeGroup)} 추천</Text><Muted size={11}>{radiusM / 1000}km · {date}</Muted></View>
+      <View style={s.sectionHead}>
+        <Text accessibilityRole="header" aria-level={2} style={s.sectionTitle}>{placeGroupLabel(placeGroup)} 추천{home.data ? <Text style={s.sectionCount}> · {items.length}곳</Text> : null}</Text>
+        <Pressable accessibilityRole="button" aria-expanded={guideOpen} accessibilityState={{ expanded: guideOpen }} onPress={() => setGuideOpen(!guideOpen)} style={s.textLink}>
+          <Text style={s.textLinkLabel}>{guideOpen ? "추천 기준 닫기" : "추천 기준 보기"}</Text>
+        </Pressable>
+      </View>
+      {guideOpen ? <View style={{ gap: 10 }}>
+        <Muted size={13}>현재 적용: 기본 프로필 · 사주·일진 미반영 · {radiusM / 1000}km · {date}</Muted>
+        <View testID="discovery-order"><Muted size={13}>전체 정합도가 높은 순으로 추천해요. 동점이면 평가 항목이 많은 장소를 먼저 보여드려요. 산정 전인 장소는 마지막에 표시해요.</Muted></View>
+        <ScoringGuide weights={home.data?.score_weights} compact />
+      </View> : null}
       {home.loading && !home.data ? <ActivityIndicator color={colors.accentInk} /> : null}
       {home.error ? <ErrorBox message={errorMessage(home.error)} onRetry={home.reload} /> : null}
-      <ScoringGuide weights={home.data?.score_weights} compact />
       {!premium ? <SponsoredPlaces items={ads.data} placement="priority"/> : null}
-      {home.data?.items.some((item) => item.discovery) ? <View testID="discovery-order"><Muted size={12}>전체 정합도가 높은 순으로 추천해요. 동점이면 평가 항목이 많은 장소를 먼저 보여드려요. 산정 전인 장소는 마지막에 표시해요.</Muted></View> : null}
       {home.data?.items.length === 0 ? <View style={{ gap: 12 }}><Body>이 조건에 맞는 장소를 찾지 못했어요. 지금은 {SUPPORTED_REGIONS} 지역을 추천해요. 지역을 바꾸거나 반경을 넓혀보세요.</Body>{radiusM < 50000 ? <Button title="50km까지 넓혀 찾기" variant="outline" onPress={() => setRadius(50000)} /> : null}<Button title="프로필 수정하기" variant="outline" onPress={() => router.push("/settings")} /></View> : null}
-      {home.data?.items.slice(0, 3).map((item, index) => <RecommendationRow key={item.place_id} item={item} date={date} requestId={requestId} rank={index + 1} />)}
-      {premium || (home.data?.items.length ?? 0) >= 3 ? <>
-      <Card style={{gap:10}}><Body>Plus · 더 세밀하게 찾기</Body>
-        {premium ? <><Chip label="사진 있는 장소만" selected={photoOnly} onPress={()=>setPhotoOnly(!photoOnly)}/><View style={{flexDirection:'row',gap:8,flexWrap:'wrap'}}>{[0,50,70,90].map(n=><Chip key={n} label={n?`정합도 ${n}점 이상`:'점수 제한 없음'} selected={minFit===n} onPress={()=>setMinFit(n)}/>)}</View><Muted size={12}>정합도가 아직 계산되지 않은 장소는 점수 필터에서 제외돼요.</Muted></> : <><Muted>사진·정합도 추가 필터와 광고 없는 추천을 이용해 보세요.</Muted><Button title="Plus 살펴보기" variant="outline" onPress={()=>router.push('/support')}/></>}
-      </Card>
-      </> : null}
-      {home.data && !invitationDismissed ? <Card style={{ gap: 12 }}>
-        <Body>사주·일진 추천도 추가로 볼까요?</Body>
-        <Muted>부족한 오행을 보완하는 장소와 촬영일의 일진을 다음 탭에서 확인해 보세요.</Muted>
-        <Button title="사주·일진 추천 추가" onPress={addSaju} />
-        <Button title="기본 추천만 볼게요" variant="outline" onPress={() => setInvitationDismissed(true)} />
-      </Card> : null}
-      {home.data && invitationDismissed ? <Button title="사주·일진 추천 추가" variant="outline" onPress={addSaju} /> : null}
-      {home.data?.items.slice(3).map((item, index) => <RecommendationRow key={item.place_id} item={item} date={date} requestId={requestId} rank={index + 4} />)}
+      {cards(items.slice(0, 3), 0)}
+      {home.data ? <Button title="사주·일진까지 반영해 다시 추천받기" variant="outline" onPress={addSaju} /> : null}
+      {cards(items.slice(3), 3)}
       {!premium ? <SponsoredPlaces items={ads.data} placement="banner"/> : null}
-      <Muted size={11}>{pos.label} 주변 추천이에요. 방문 전 영업 여부와 행사 일정을 확인해 주세요.</Muted>
-      {home.data?.catalog ? <Pressable style={{ minHeight: 44, justifyContent: "center" }} accessibilityRole="link" onPress={() => Linking.openURL(home.data!.catalog!.license_url).catch(() => setLinkError("출처 링크를 열지 못했어요"))}><Muted size={11}>{home.data.catalog.label} · 이용 조건</Muted></Pressable> : null}
-      {linkError ? <Muted size={12}>{linkError}</Muted> : null}
+      <View style={{ gap: 4 }}>
+        <Muted size={12}>{pos.label} 주변 추천이에요. 지금은 {SUPPORTED_REGIONS} 지역 베타예요. 방문 전 영업 여부와 행사 일정을 확인해 주세요.</Muted>
+        {home.data?.catalog ? <Pressable style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }} accessibilityRole="link" onPress={() => Linking.openURL(home.data!.catalog!.license_url).catch(() => setLinkError("출처 링크를 열지 못했어요"))}><Muted size={12}>{home.data.catalog.label} · 이용 조건</Muted></Pressable> : null}
+        {linkError ? <Muted size={12}>{linkError}</Muted> : null}
+      </View>
+      <StartOver />
       </> : null}
     </Screen>
   );
 }
 
 const s = StyleSheet.create({
-  beta: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 8, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 10, backgroundColor: colors.accentSoft },
-  betaText: { fontFamily: fonts.body, fontSize: 12, color: colors.accentInk, flexShrink: 1 },
-  betaClose: { minHeight: 36, justifyContent: "center" },
-  navigation: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 8 },
-  navLinks: { flexDirection: 'row', gap: 14 },
-  navButton: { minHeight: 44, justifyContent: 'center' },
-  filterText: { fontFamily: fonts.medium, fontSize: 12, color: colors.muted },
-  eyebrow: { fontFamily: fonts.semibold, fontSize: 11, letterSpacing: 0.4, color: colors.secondaryInk },
-  filterRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  filterButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 12, backgroundColor: colors.accentSoft },
-  filterLabel: { fontFamily: fonts.medium, fontSize: 12, color: colors.accentInk },
-  resultsHeader: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
-  resultsTitle: { fontFamily: fonts.semibold, fontSize: 18, color: colors.ink },
+  topBar: { minHeight: 56, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  topIcons: { flexDirection: 'row', gap: 4, marginRight: -10 },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  sectionHead: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 6, marginTop: 8 },
+  sectionTitle: { fontFamily: fonts.semibold, fontSize: 17, lineHeight: 23, letterSpacing: -0.3, color: colors.ink },
+  sectionCount: { fontFamily: fonts.body, fontSize: 13, color: colors.muted },
+  textLink: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 4 },
+  textLinkLabel: { fontFamily: fonts.medium, fontSize: 13, color: colors.accentInk },
+  list: { gap: 14 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, rowGap: 14 },
+  // 웹의 CardExposure 가 카드를 View 로 감싸므로 격자 칸 폭은 그 바깥에서 정한다
+  cell: { flexBasis: '48.5%', flexGrow: 0 },
 });

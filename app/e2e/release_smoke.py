@@ -90,12 +90,22 @@ with sync_playwright() as playwright:
         shot('03_result')
         click('추천 장소 보기')
         page.get_by_test_id('place-card').first.wait_for()
-        for label in ['처음으로', '♡ 저장한 장소', '내 정보 · 설정']:
-            button = visible(page.get_by_role('button', name=label, exact=True))
-            assert button.bounding_box()['height'] >= 44
+        # 2026-12-11 A안: 상단은 로고 + 하트(저장한 장소)·사람(내 정보 · 설정) 아이콘 버튼, '처음으로'는 목록 끝 버튼
+        for label in ['처음으로', '저장한 장소', '내 정보 · 설정']:
+            control = visible(page.get_by_role('button', name=label, exact=True))
+            box = control.bounding_box()
+            assert box['height'] >= 44 and box['width'] >= 44, (label, box)
+        condition = visible(page.get_by_test_id('condition-when'))          # 조건 줄 '촬영일 · 반경' 칸
+        expect(condition).to_have_attribute('aria-expanded', 'false')
+        # 첫 추천 카드가 첫 화면 안(시안 README 5절 ≤400px). 광고 자리가 먼저 오면 광고 카드가 그 자리를 차지한다
+        first_slot = page.get_by_test_id('place-card').or_(page.get_by_text('광고 · 제휴 장소 추천', exact=True)).locator('visible=true').first
+        first_top = first_slot.bounding_box()['y']
+        assert first_top <= 400, first_top
         expect(page.get_by_text('실제 장소 DB', exact=False)).to_have_count(0)
         expect(page.get_by_text('전체 수집:', exact=False)).to_have_count(0)
         expect(page.get_by_text('수집일', exact=False)).to_have_count(0)
+        click('추천 기준 보기')                                            # 판단 기준·정렬 안내는 링크 뒤에 접혀 있다
+        text('현재 적용: 기본 프로필 · 사주·일진 미반영 · 5km · ' + datetime.date.today().isoformat()).wait_for()
         guide = visible(page.get_by_role('button', name='정합도 판단 기준 상세', exact=True))
         expect(guide).to_have_attribute('aria-expanded', 'false')
         guide.click()
@@ -103,6 +113,7 @@ with sync_playwright() as playwright:
         expect(text('색온도 28 · 명도 6 · 채도 6')).to_be_visible()
         guide.click()
         expect(guide).to_have_attribute('aria-expanded', 'false')
+        click('추천 기준 닫기')
         base_badge = page.get_by_test_id('place-card').first.get_by_test_id('recommendation-badge')
         # The fixture earns 34 of all 100 points; missing metrics must not inflate it to 100.
         expect(base_badge).to_have_text('정합도 42.5점')  # 희소 지표(E/I·S/N) 제외 80점 기준: 34/80
@@ -151,13 +162,14 @@ with sync_playwright() as playwright:
         expect(page.get_by_label('생년월일', exact=True).locator('visible=true')).to_have_count(0)
         assert evaluations and all(not request['use_saju'] for request in evaluations)
         first_base = page.get_by_test_id('place-card').locator('visible=true').first.get_by_test_id('place-name').inner_text()
-        click('기본 추천만 볼게요')
-        expect(page.get_by_text('사주·일진 추천도 추가로 볼까요?', exact=True).locator('visible=true')).to_have_count(0)
-        click('촬영일·거리·시간')
+        condition.click()                        # '촬영일 · 반경' 칸을 펼치면 달력·반경·시간대가 나온다
+        expect(condition).to_have_attribute('aria-expanded', 'true')
         shoot = fire_day()                       # 사주 구간 촬영일 (일진 화)
         shoot_date(shoot)
-        click('검색 조건 닫기')
-        click('사주·일진 추천 추가')
+        expect(condition).to_contain_text(shoot[5:].replace('-', '.') + ' · 5km')
+        condition.click()
+        expect(condition).to_have_attribute('aria-expanded', 'false')
+        click('사주·일진까지 반영해 다시 추천받기')
         expect(page).to_have_url(re.compile(r'/saju\?'))
         text('나의 오행과 촬영일에 맞는 장소').wait_for()
         assert all(not request['use_saju'] for request in evaluations)
@@ -200,13 +212,13 @@ with sync_playwright() as playwright:
         click('오행·일진 장소 추천 보기')
         visible(page.get_by_text(shoot2 + ' ·', exact=False)).wait_for()
         click('기본 추천으로 돌아가기')
-        text('현재 적용: 기본 프로필 · 사주·일진 미반영').wait_for()
+        text('오늘 어디서 찍을까요').wait_for()
         page.get_by_test_id('place-card').locator('visible=true').first.wait_for()
         assert evaluations[-1]['use_saju'] is False
         assert evaluations[-1]['visit_date'] == shoot
         assert evaluations[-1]['place_group'] == 'travel'
         assert page.get_by_test_id('place-card').locator('visible=true').first.get_by_test_id('place-name').inner_text() == first_base
-        click('촬영일·거리·시간')
+        visible(page.get_by_test_id('condition-when')).click()
         click('아침')
         visible(page.get_by_text('시간대는 촬영 일정 참고용이에요.', exact=False)).wait_for()
         click('전체 시간')
@@ -226,11 +238,11 @@ with sync_playwright() as playwright:
         shot('05_place_saved')
         visible(page.get_by_label('목록으로', exact=True)).click()
         text('오늘 어디서 찍을까요').wait_for()
-        click('♡ 저장한 장소')
+        visible(page.get_by_role('button', name='저장한 장소', exact=True)).click()
         text(name).wait_for()
         shot('06_saved')
         click('추천 장소로 돌아가기')
-        click('내 정보 · 설정')
+        visible(page.get_by_role('button', name='내 정보 · 설정', exact=True)).click()
         text('프로필 수정하기').wait_for()
         shot('07_settings')
         page.reload(wait_until='domcontentloaded')
@@ -249,7 +261,7 @@ with sync_playwright() as playwright:
         text('겨울 쿨 스트레이트').wait_for()
         expect(text('겨울 쿨 딥 · 스트레이트 · 181cm · ENTJ')).to_be_visible()
         click('추천 장소 보기')
-        click('내 정보 · 설정')
+        visible(page.get_by_role('button', name='내 정보 · 설정', exact=True)).click()
         text('사주 정보 삭제 및 동의 철회').wait_for()
         click('사주 정보 삭제 및 동의 철회')
         expect(page.get_by_text('사주 정보 삭제 및 동의 철회', exact=True).locator('visible=true')).to_have_count(0)
@@ -275,7 +287,7 @@ with sync_playwright() as playwright:
         for letter in ['I', 'N', 'F', 'P']: click(letter)
         click('추천 받기')
         click('추천 장소 보기')
-        click('사주·일진 추천 추가')
+        click('사주·일진까지 반영해 다시 추천받기')
         fill('생년월일', '19930821')
         visible(page.get_by_role('combobox', name='태어난 시', exact=True)).select_option('zi')
         visible(page.get_by_label('오행 계산 동의', exact=True)).click()
