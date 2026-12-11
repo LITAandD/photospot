@@ -32,7 +32,7 @@ const file = path.resolve(__dirname, '../src/components/ui.tsx');
 const source = fs.readFileSync(file, 'utf8');
 const mod = load(file, (name) => {
   if (name === 'react' || name === 'react/jsx-runtime') return require(name);
-  if (name === 'react-native') return { ...Object.fromEntries(['ActivityIndicator', 'Pressable', 'ScrollView', 'Text', 'TextInput', 'View'].map(n => [n, n])), StyleSheet: { create: (s) => s } };
+  if (name === 'react-native') return { ...Object.fromEntries(['ActivityIndicator', 'Pressable', 'ScrollView', 'Text', 'TextInput', 'View'].map(n => [n, n])), StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) } };
   if (name === 'expo-router') return { useRouter: () => ({}), Link: 'Link', Stack: 'Stack' };
   if (name === 'react-native-safe-area-context') return { useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) };
   if (name === '@/theme') return theme;
@@ -112,6 +112,10 @@ assert.equal(st.minHeight, 52);
 assert.equal(st.paddingHorizontal, 16);
 t = render(React.createElement(ListRow, { title: '이용 통계 공유', detail: '허용 안 함', onPress() {} }));
 assert.equal(pressable(t).props.accessibilityLabel, '이용 통계 공유, 허용 안 함');
+assert.equal(pressable(t).props['aria-expanded'], undefined, 'ListRow: expanded 를 안 주면 aria-expanded 없음');
+t = render(React.createElement(ListRow, { title: '이용 통계 공유', detail: '허용 안 함', expanded: false, onPress() {} }));
+assert.equal(pressable(t).props['aria-expanded'], false);
+assert.deepStrictEqual({ ...pressable(t).props.accessibilityState }, { expanded: false });
 assert.equal(pressable(t).props.accessibilityRole, 'button');
 // 명시한 accessibilityLabel 이 우선, href 가 있으면 Link + role=link, › 는 보조기기에서 숨김
 t = render(React.createElement(ListRow, { title: '계정', href: '/accounts', accessibilityLabel: '계정 관리로 이동' }));
@@ -120,6 +124,7 @@ assert.equal(pressable(t).props.accessibilityRole, 'link');
 assert.equal(pressable(t).props.accessibilityLabel, '계정 관리로 이동');
 // Link asChild(Slot) 는 함수형 style 을 {...style} 로 펼쳐 버리므로 href 면 정적 style 이어야 52px 가 웹에 남는다
 assert.notEqual(typeof pressable(t).props.style, 'function', 'ListRow href: style 은 함수가 아니어야');
+assert.ok(!Array.isArray(pressable(t).props.style), 'ListRow href: style 은 배열이 아니어야 (expo-router Slot 이 배열을 거부)');
 st = flatStyle(pressable(t).props.style);
 assert.equal(st.minHeight, 52);
 const chevrons = t.root.findAllByType('Text').filter((n) => n.props.children === '›');
@@ -164,6 +169,7 @@ assert.equal(pressable(t).props.accessibilityRole, 'link');
 assert.equal(pressable(t).props.testID, 'settings-btn');
 assert.equal(t.root.findByType('Link').props.href, '/settings');
 assert.notEqual(typeof pressable(t).props.style, 'function', 'IconButton href: style 은 함수가 아니어야');
+assert.ok(!Array.isArray(pressable(t).props.style), 'IconButton href: style 은 배열이 아니어야');
 st = flatStyle(pressable(t).props.style);
 assert.equal(st.width, 44);
 assert.equal(st.height, 44);

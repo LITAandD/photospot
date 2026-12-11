@@ -118,7 +118,7 @@ with sync_playwright() as p:
     page.get_by_role('button', name='추천 받기', exact=True).click()
     expect(page).to_have_url(re.compile('/result'))
     page.goto(BASE + '/settings')
-    expect(page.get_by_text('출생연도', exact=False).first).to_be_visible()            # 프로필 요약이 로드된 뒤 읽는다
+    expect(page.get_by_test_id('settings-profile').first).to_be_visible()             # 프로필 요약이 로드된 뒤 읽는다
     settings = page.locator('body').inner_text()
     for word in ['1993', '162', '여름 쿨', 'ENFP', '여성']:
         assert word in settings, (word, settings[:400])
@@ -158,7 +158,7 @@ with sync_playwright() as p:
 
     # --- C6. 저장 목록 비우기 (S-11) ------------------------------------------------------------
     page.goto(BASE + '/saved')
-    page.get_by_role('button', name='저장 목록 비우기', exact=True).click()
+    page.get_by_role('button', name='저장 목록 비우기', exact=True).click()          # 제목 오른쪽 '목록 비우기' 링크 (읽어줄 이름은 그대로)
     page.get_by_role('button', name='모두 지우기', exact=True).click()
     expect(page.get_by_text('아직 저장한 장소가 없어요', exact=False)).to_be_visible()
 

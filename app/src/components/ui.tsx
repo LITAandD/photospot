@@ -132,18 +132,24 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 }
 
 /** 목록 행 (설정 등). 왼쪽 제목, 오른쪽 보조 글자와 › 표시. 행 사이 구분선은 상위에서 그린다 */
-export function ListRow({ title, detail, onPress, href, accessibilityLabel, danger, testID }:
-  { title: string; detail?: string; onPress?: () => void; href?: string; accessibilityLabel?: string; danger?: boolean; testID?: string }) {
+export function ListRow({ title, detail, onPress, href, accessibilityLabel, danger, testID, expanded }:
+  { title: string; detail?: string; onPress?: () => void; href?: string; accessibilityLabel?: string; danger?: boolean; testID?: string;
+    /** 아래로 펼쳐지는 행(설정 '이용 통계 공유'): aria-expanded 와 화살표 방향으로 상태를 알린다 */
+    expanded?: boolean }) {
   const label = accessibilityLabel ?? (detail ? `${title}, ${detail}` : title);
-  // Link asChild 는 자식 style 을 {...style} 로 펼쳐 합치므로 함수형 style 이 사라진다 — href 면 정적 배열을 넘긴다
+  // Link asChild 는 자식 style 을 {...style} 로 펼쳐 합치므로 함수형 style 이 사라진다 — href 면 정적 style 을 넘긴다.
+  // 배열이면 expo-router 가 'array of styles to a child of <Slot>' 오류를 던지므로(설정 화면에서 실측) 평탄한 객체로 넘긴다
   const rowStyle = [s.listRow];
+  const flatRow = StyleSheet.flatten(rowStyle);
   const row = (
     <Pressable onPress={onPress} testID={testID} accessibilityRole={href ? "link" : "button"} accessibilityLabel={label}
-      style={href ? rowStyle : ({ pressed }) => [...rowStyle, pressed && { opacity: 0.8 }]}>
+      aria-expanded={expanded} accessibilityState={expanded === undefined ? undefined : { expanded }}
+      style={href ? flatRow : ({ pressed }) => [...rowStyle, pressed && { opacity: 0.8 }]}>
       <Text style={[s.listRowTitle, danger && { color: colors.terracotta }]}>{title}</Text>
       <View style={s.listRowSide}>
-        {detail ? <Text style={s.listRowDetail}>{detail}</Text> : null}
-        <Text aria-hidden importantForAccessibility="no-hide-descendants" style={s.chevron}>›</Text>
+        {/* 앞의 공백은 화면에 안 보이지만(줄 앞 공백은 접힘) 제목과 보조 글자가 "공유허용"처럼 붙어 읽히지 않게 한다 */}
+        {detail ? <Text style={s.listRowDetail} numberOfLines={1}>{` ${detail}`}</Text> : null}
+        <Text aria-hidden importantForAccessibility="no-hide-descendants" style={[s.chevron, expanded ? { transform: [{ rotate: "90deg" }] } : null]}>›</Text>
       </View>
     </Pressable>
   );
@@ -171,11 +177,12 @@ export function SectionRow({ title, detail, expanded, onPress, testID, headingLe
 /** 44×44 아이콘 버튼. 읽어줄 이름(label)은 필수이고 children 에 SVG 나 글자 아이콘을 넣는다 */
 export function IconButton({ label, onPress, children, href, testID, style }:
   { label: string; onPress?: () => void; children: React.ReactNode; href?: string; testID?: string; style?: ViewStyle }) {
-  // Link asChild 는 자식 style 을 {...style} 로 펼쳐 합치므로 함수형 style 이 사라진다 — href 면 정적 배열을 넘긴다
+  // Link asChild 는 자식 style 을 {...style} 로 펼쳐 합치므로 함수형 style 이 사라진다 — href 면 평탄한 정적 style 을 넘긴다(배열은 expo-router 오류)
   const box = [s.iconButtonBox, style];
+  const flatBox = StyleSheet.flatten(box);
   const button = (
     <Pressable onPress={onPress} testID={testID} accessibilityRole={href ? "link" : "button"} accessibilityLabel={label}
-      style={href ? box : ({ pressed }) => [...box, pressed && { opacity: 0.7 }]}>
+      style={href ? flatBox : ({ pressed }) => [...box, pressed && { opacity: 0.7 }]}>
       {children}
     </Pressable>
   );
