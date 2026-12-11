@@ -67,6 +67,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
     'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s }, Linking: { openURL: async (url) => { opened.push(url); } } },
     './ui': tags(UI), '@/theme': { colors: {}, fonts: {} }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
     '@/components/card-exposure': { CardExposure: 'CardExposure' },
+    'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Path: 'Path', Rect: 'Rect', Circle: 'Circle' },  // place-photo.tsx 의 빈 자리 카메라 아이콘
   }, { env: { EXPO_PUBLIC_LOCATION_TERMS_URL: '/policies/location-terms.html' } });
   const idle = { place: DEFAULT_PHOTO_READY_AREA, locating: false, note: null };
   const button = (tree, title) => tree.root.findAll((n) => n.type === 'Button' && n.props.title === title);
@@ -118,6 +119,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
     '@/current-location': { getCurrentLocation: async () => { gps.push(position); return position; } }, '@/local-flags': stubFlags,
     '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
     '@/components/card-exposure': { CardExposure: 'CardExposure' },
+    'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Path: 'Path', Rect: 'Rect', Circle: 'Circle' },  // place-photo.tsx 의 빈 자리 카메라 아이콘
   });
   let homeTree;
   await act(() => { homeTree = create(React.createElement(home.default)); });

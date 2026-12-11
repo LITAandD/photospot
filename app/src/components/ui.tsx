@@ -3,7 +3,7 @@ import React from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { colors, fonts, radius } from "@/theme";
+import { colors, fonts, radius, typeScale } from "@/theme";
 
 export function Screen({ children, scroll = true, style, wide = false, footer }: { children: React.ReactNode; scroll?: boolean; style?: ViewStyle; wide?: boolean; footer?: React.ReactNode }) {
   const body = <View style={[s.body, wide && { maxWidth: 1080 }, style]}>{children}</View>;
@@ -16,14 +16,16 @@ export function Screen({ children, scroll = true, style, wide = false, footer }:
 }
 
 type TextProps = { children: React.ReactNode; size?: number; headingLevel?: 1 | 2 | 3 };
-export function Title({ children, size = 28, headingLevel }: TextProps) {
+export function Title({ children, size = typeScale.title, headingLevel }: TextProps) {
   return <Text accessibilityRole={headingLevel ? "header" : undefined} aria-level={headingLevel} style={[s.title, { fontSize: size, lineHeight: size * 1.35 }]}>{children}</Text>;
 }
-export const Muted = ({ children, size = 14 }: { children: React.ReactNode; size?: number }) => (
-  <Text style={{ fontFamily: fonts.body, fontSize: size, lineHeight: size * 1.6, color: colors.muted }}>{children}</Text>
-);
+/** 보조 글자. 12px 미만으로 요청해도 12px로 올린다 */
+export const Muted = ({ children, size = 14 }: { children: React.ReactNode; size?: number }) => {
+  const fontSize = Math.max(typeScale.credit, size);
+  return <Text style={{ fontFamily: fonts.body, fontSize, lineHeight: fontSize * 1.6, color: colors.muted }}>{children}</Text>;
+};
 export const Label = ({ children }: { children: React.ReactNode }) => <Text style={s.label}>{children}</Text>;
-export const Body = ({ children, size = 15, headingLevel }: TextProps) => (
+export const Body = ({ children, size = typeScale.body, headingLevel }: TextProps) => (
   <Text accessibilityRole={headingLevel ? "header" : undefined} aria-level={headingLevel} style={{ fontFamily: fonts.body, fontSize: size, lineHeight: size * 1.55, color: colors.ink }}>{children}</Text>
 );
 
@@ -129,18 +131,65 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
   );
 }
 
+/** 목록 행 (설정 등). 왼쪽 제목, 오른쪽 보조 글자와 › 표시. 행 사이 구분선은 상위에서 그린다 */
+export function ListRow({ title, detail, onPress, href, accessibilityLabel, danger, testID }:
+  { title: string; detail?: string; onPress?: () => void; href?: string; accessibilityLabel?: string; danger?: boolean; testID?: string }) {
+  const label = accessibilityLabel ?? (detail ? `${title}, ${detail}` : title);
+  const row = (
+    <Pressable onPress={onPress} testID={testID} accessibilityRole={href ? "link" : "button"} accessibilityLabel={label}
+      style={({ pressed }) => [s.listRow, pressed && { opacity: 0.8 }]}>
+      <Text style={[s.listRowTitle, danger && { color: colors.terracotta }]}>{title}</Text>
+      <View style={s.listRowSide}>
+        {detail ? <Text style={s.listRowDetail}>{detail}</Text> : null}
+        <Text aria-hidden importantForAccessibility="no-hide-descendants" style={s.chevron}>›</Text>
+      </View>
+    </Pressable>
+  );
+  return href ? <Link href={href as never} asChild>{row}</Link> : row;
+}
+
+/** 접힘 행 헤더 (운영시간·정합도 등). 눌러서 펼치고 접으며, 상태는 aria-expanded 와 accessibilityState 둘 다로 알린다 */
+export function SectionRow({ title, detail, expanded, onPress, testID, headingLevel }:
+  { title: string; detail?: string; expanded: boolean; onPress: () => void; testID?: string; headingLevel?: 1 | 2 | 3 }) {
+  const label = detail ? `${title}, ${detail}` : title;
+  const control = (
+    <Pressable onPress={onPress} testID={testID} accessibilityRole="button" accessibilityLabel={label}
+      aria-expanded={expanded} accessibilityState={{ expanded }}
+      style={({ pressed }) => [s.listRow, pressed && { opacity: 0.8 }]}>
+      <Text style={s.sectionRowTitle}>{title}</Text>
+      <View style={s.listRowSide}>
+        {detail ? <Text style={s.listRowDetail}>{detail}</Text> : null}
+        <Text aria-hidden importantForAccessibility="no-hide-descendants" style={[s.chevron, { transform: [{ rotate: expanded ? "90deg" : "0deg" }] }]}>›</Text>
+      </View>
+    </Pressable>
+  );
+  return headingLevel ? <View accessibilityRole="header" aria-level={headingLevel}>{control}</View> : control;
+}
+
+/** 44×44 아이콘 버튼. 읽어줄 이름(label)은 필수이고 children 에 SVG 나 글자 아이콘을 넣는다 */
+export function IconButton({ label, onPress, children, href, testID, style }:
+  { label: string; onPress?: () => void; children: React.ReactNode; href?: string; testID?: string; style?: ViewStyle }) {
+  const button = (
+    <Pressable onPress={onPress} testID={testID} accessibilityRole={href ? "link" : "button"} accessibilityLabel={label}
+      style={({ pressed }) => [s.iconButtonBox, style, pressed && { opacity: 0.7 }]}>
+      {children}
+    </Pressable>
+  );
+  return href ? <Link href={href as never} asChild>{button}</Link> : button;
+}
+
 const s = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
   scroll: { flexGrow: 1 },
   body: { flex: 1, width: "100%", maxWidth: 680, alignSelf: "center", paddingHorizontal: 22, paddingTop: 12, paddingBottom: 32, gap: 20 },
   title: { fontFamily: fonts.display, color: colors.ink, letterSpacing: -0.9 },
   label: { fontFamily: fonts.semibold, fontSize: 14, color: colors.ink },
-  button: { minHeight: 54, paddingVertical: 14, paddingHorizontal: 18, borderRadius: radius.button, alignItems: "center", justifyContent: "center" },
+  button: { minHeight: 48, paddingVertical: 12, paddingHorizontal: 18, borderRadius: radius.button, alignItems: "center", justifyContent: "center" },
   buttonPrimary: { backgroundColor: colors.accent, borderWidth: 1, borderColor: colors.accentBorder },
   buttonOutline: { borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.card },
   buttonText: { fontFamily: fonts.semibold, fontSize: 15, textAlign: 'center' },
-  chip: { minHeight: 44, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 24, borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.card, justifyContent: "center" },
-  chipText: { fontFamily: fonts.medium, fontSize: 13, color: colors.muted },
+  chip: { minHeight: 44, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 999, borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.card, justifyContent: "center" },
+  chipText: { fontFamily: fonts.medium, fontSize: 14, color: colors.muted },
   selectedChip: { borderColor: colors.accentBorder, backgroundColor: colors.accent },
   selected: { borderColor: colors.accentBorder, backgroundColor: colors.accentSoft },
   option: { minHeight: 58, paddingHorizontal: 16, paddingVertical: 14, borderRadius: radius.control, borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.card, flexDirection: "row", alignItems: "center", gap: 10 },
@@ -158,7 +207,14 @@ const s = StyleSheet.create({
   scoreRow: { flexDirection: "row", alignItems: "center", gap: 10 },
   track: { flex: 1, height: 8, borderRadius: 4, backgroundColor: colors.divider },
   fill: { height: 8, borderRadius: 4 },
-  card: { backgroundColor: colors.card, borderRadius: radius.card, borderWidth: 1, borderColor: colors.line, padding: 18 },
+  card: { backgroundColor: colors.card, borderRadius: radius.card, borderWidth: 1, borderColor: colors.line, padding: 16 },
+  listRow: { minHeight: 52, paddingHorizontal: 16, paddingVertical: 8, flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12, backgroundColor: "transparent" },
+  listRowTitle: { fontFamily: fonts.body, fontSize: typeScale.body, lineHeight: typeScale.body * 1.4, color: colors.ink, flexShrink: 1 },
+  listRowSide: { flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 },
+  listRowDetail: { fontFamily: fonts.body, fontSize: typeScale.caption, lineHeight: typeScale.caption * 1.4, color: colors.muted, textAlign: "right", flexShrink: 1 },
+  chevron: { fontSize: 20, lineHeight: 22, color: colors.lineStrong },
+  sectionRowTitle: { fontFamily: fonts.semibold, fontSize: typeScale.body, lineHeight: typeScale.body * 1.4, color: colors.ink, flexShrink: 1 },
+  iconButtonBox: { width: 44, height: 44, borderRadius: radius.control, alignItems: "center", justifyContent: "center" },
   toast: { backgroundColor: colors.ink, borderRadius: radius.control, paddingHorizontal: 16, paddingVertical: 12 },
   toastText: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: colors.bg, textAlign: "center" },
 });

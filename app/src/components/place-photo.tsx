@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Image, Linking, Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from "react-native";
+import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { colors, fonts } from "@/theme";
 import { photoAllowsModifications } from "@photospot/client";
 
@@ -75,7 +76,7 @@ export function PlacePhoto({ photo, style, label = "장소 사진", credit = fal
     if (!photo) return;
     if (!originalOnly && uri !== photo.url) setFullSizeFor(photo.url); else setFailedUrl(photo.url);
   };
-  return <View style={[styles.frame, style, !photoAllowsModifications(photo) && { borderRadius: 0 }]}>
+  const frame = <View style={[styles.frame, style, !photoAllowsModifications(photo) && { borderRadius: 0 }]}>
     {photo && uri && failedUrl !== photo.url
       ? Platform.OS === "web"
         // 웹은 <img> 하나만: RN Web Image는 같은 URL을 미리 읽기·숨은 <img>·배경으로 겹쳐 요청한다. 화면 밖 카드는 lazy.
@@ -84,19 +85,36 @@ export function PlacePhoto({ photo, style, label = "장소 사진", credit = fal
             style={naturalRatio ? { display: 'block', width: '100%', height: 'auto', objectFit: 'contain' } : { position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: resizeMode }} />
         : <Image testID="place-photo-image" source={{ uri }} accessibilityLabel={label} style={StyleSheet.absoluteFill} resizeMode={resizeMode} onError={onError} />
       : <View style={styles.empty}>
-          {!photo ? <Text accessible={false} aria-hidden style={styles.icon}>📷</Text> : null}
+          {!photo ? <CameraOutline /> : null}
           <Text style={styles.placeholder}>{photo ? "사진을 불러올 수 없어요" : placeholder}</Text>
         </View>}
-    {photo && credit && failedUrl !== photo.url && photoAllowsModifications(photo) ? <Text style={styles.credit}>{photo.attribution} {photo.license ? `· ${photo.license}` : ""}</Text> : null}
+  </View>;
+  // 출처는 사진 위에 겹치지 않고(어떤 라이선스든 안전) 사진 아래 일반 흐름에 12px로 둔다.
+  const showCredit = photo && credit && failedUrl !== photo.url && photoAllowsModifications(photo);
+  if (!showCredit) return frame;
+  return <View style={styles.withCredit}>
+    {frame}
+    <Text style={styles.credit}>{photo.attribution} {photo.license ? `· ${photo.license}` : ""}</Text>
   </View>;
 }
 
+/** 사진 없는 자리의 카메라 선 아이콘(28px). 장식이라 aria-hidden 으로 읽어주지 않는다.
+ * accessible={false}는 웹에서 <svg>의 DOM 속성으로 흘러가 React 경고(개발 모드 토스트)를 내므로 쓰지 않는다. */
+function CameraOutline() {
+  return <Svg width={28} height={28} viewBox="0 0 24 24" aria-hidden fill="none" stroke={colors.lineStrong} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+    <Rect x={3} y={7} width={18} height={13} rx={2} />
+    <Circle cx={12} cy={13.5} r={3.5} />
+    <Path d="M8 7l1.5-2.5h5L16 7" />
+  </Svg>;
+}
+
+// 글자 크기 12(출처)·13(보조)은 a11y-dev가 theme.ts에 넣는 typeScale.credit·caption과 같은 값. PR1을 합칠 때 그 상수로 교체 예정.
 const styles = StyleSheet.create({
-  frame: { backgroundColor: colors.accentSoft, overflow: "hidden", justifyContent: "center", alignItems: "center" },
-  empty: { flex: 1, alignItems: "center", justifyContent: "center", gap: 4 },
-  icon: { fontSize: 20 },
-  placeholder: { textAlign: "center", color: colors.muted, fontFamily: fonts.body, fontSize: 11 },
-  credit: { position: "absolute", bottom: 0, left: 0, right: 0, backgroundColor: "rgba(255,255,255,0.9)", padding: 6, fontFamily: fonts.body, fontSize: 10, color: colors.ink },
-  creditText: { fontFamily: fonts.body, fontSize: 10, lineHeight: 15, color: colors.muted },
-  link: { fontFamily: fonts.body, fontSize: 11, color: colors.accentInk, textDecorationLine: "underline" },
+  frame: { backgroundColor: colors.divider, overflow: "hidden", justifyContent: "center", alignItems: "center" },
+  empty: { flex: 1, alignItems: "center", justifyContent: "center", gap: 6 },
+  placeholder: { textAlign: "center", color: colors.muted, fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
+  withCredit: { gap: 6 },
+  credit: { fontFamily: fonts.body, fontSize: 12, lineHeight: 18, color: colors.muted },
+  creditText: { fontFamily: fonts.body, fontSize: 12, lineHeight: 18, color: colors.muted },
+  link: { fontFamily: fonts.body, fontSize: 12, lineHeight: 18, color: colors.accentInk, textDecorationLine: "underline" },
 });
