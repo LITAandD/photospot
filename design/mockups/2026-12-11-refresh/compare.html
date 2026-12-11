@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>포토스팟 디자인 정리 시안 · 전·후 비교 (2026-12-11)</title>
+<style>
+body{font-family:"IBM Plex Sans KR",system-ui,sans-serif;margin:0;padding:24px;background:#FCF5EF;color:#24211F;line-height:1.6}
+h1{font-size:22px;margin:0 0 6px}
+h2{font-size:17px;margin:36px 0 8px}
+p{margin:0 0 10px;color:#665D56;font-size:14px;max-width:900px}
+img{width:100%;max-width:1400px;display:block;border:1px solid #E4DAD2;border-radius:8px;background:#fff}
+a{color:#006580}
+.small{font-size:13px}
+</style>
+</head>
+<body>
+<h1>포토스팟 디자인 정리 시안 · 2026-12-11</h1>
+<p><b>A안</b> = 사진을 화면 폭 가득 세로로 쌓고 조건을 한 줄로 접은 안. <b>B안</b> = 지금의 가로 카드(썸네일 + 글) 구조를 유지하고 글자·색·여백만 정리한 안. 저장·설정은 두 안이 같습니다. 각 그림은 왼쪽이 지금 화면(390px 폭 캡처), 오른쪽이 시안입니다. 자세한 진단·원칙·구현 범위는 README.md, 시안 원본은 <a href="mock.html">mock.html</a>.</p>
+
+<h2>홈 (추천 목록) · 첫 화면</h2>
+<p>지금은 첫 추천 카드가 789px 아래라 첫 화면에 거의 보이지 않습니다. A안 339px, B안 359px.</p>
+<img src="compare-home.png" alt="홈 전·후 비교">
+<h2>홈 · 전체 길이 (축소)</h2>
+<p class="small">지금은 추천 30곳을 한 번에 그려 6,377px. 시안은 카드 6장만 그린 예시라 길이를 직접 비교하진 말고, 카드 한 장의 높이(지금 ≈150px → B ≈130px, A ≈300px)와 카드 사이에 끼어 있던 안내문·Plus·사주 카드가 사라진 것을 보세요.</p>
+<img src="compare-home-full.png" alt="홈 전체 길이 비교">
+
+<h2>둘러보기 (서울) · 첫 화면</h2>
+<img src="compare-browse.png" alt="둘러보기 전·후 비교">
+
+<h2>장소 상세 (청계천공원) · 첫 화면</h2>
+<p>지금은 장소 이름이 802px, 저장·지도 버튼이 4,064px 아래. 시안은 이름 ~450px, A안은 지도·저장을 화면 아래 고정 바로, B안은 이름 바로 아래 버튼 3개로 둡니다.</p>
+<img src="compare-place.png" alt="장소 상세 전·후 비교">
+<h2>장소 상세 · 전체 길이 (축소)</h2>
+<img src="compare-place-full.png" alt="장소 상세 전체 길이 비교">
+
+<h2>저장 · 첫 화면 (A·B 공통)</h2>
+<img src="compare-saved.png" alt="저장 전·후 비교">
+
+<h2>설정 · 첫 화면 (A·B 공통)</h2>
+<img src="compare-settings.png" alt="설정 전·후 비교">
+<h2>설정 · 전체 길이 (축소)</h2>
+<img src="compare-settings-full.png" alt="설정 전체 길이 비교">
+</body>
+</html>
