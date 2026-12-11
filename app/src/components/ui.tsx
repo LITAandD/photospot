@@ -135,9 +135,11 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 export function ListRow({ title, detail, onPress, href, accessibilityLabel, danger, testID }:
   { title: string; detail?: string; onPress?: () => void; href?: string; accessibilityLabel?: string; danger?: boolean; testID?: string }) {
   const label = accessibilityLabel ?? (detail ? `${title}, ${detail}` : title);
+  // Link asChild 는 자식 style 을 {...style} 로 펼쳐 합치므로 함수형 style 이 사라진다 — href 면 정적 배열을 넘긴다
+  const rowStyle = [s.listRow];
   const row = (
     <Pressable onPress={onPress} testID={testID} accessibilityRole={href ? "link" : "button"} accessibilityLabel={label}
-      style={({ pressed }) => [s.listRow, pressed && { opacity: 0.8 }]}>
+      style={href ? rowStyle : ({ pressed }) => [...rowStyle, pressed && { opacity: 0.8 }]}>
       <Text style={[s.listRowTitle, danger && { color: colors.terracotta }]}>{title}</Text>
       <View style={s.listRowSide}>
         {detail ? <Text style={s.listRowDetail}>{detail}</Text> : null}
@@ -169,9 +171,11 @@ export function SectionRow({ title, detail, expanded, onPress, testID, headingLe
 /** 44×44 아이콘 버튼. 읽어줄 이름(label)은 필수이고 children 에 SVG 나 글자 아이콘을 넣는다 */
 export function IconButton({ label, onPress, children, href, testID, style }:
   { label: string; onPress?: () => void; children: React.ReactNode; href?: string; testID?: string; style?: ViewStyle }) {
+  // Link asChild 는 자식 style 을 {...style} 로 펼쳐 합치므로 함수형 style 이 사라진다 — href 면 정적 배열을 넘긴다
+  const box = [s.iconButtonBox, style];
   const button = (
     <Pressable onPress={onPress} testID={testID} accessibilityRole={href ? "link" : "button"} accessibilityLabel={label}
-      style={({ pressed }) => [s.iconButtonBox, style, pressed && { opacity: 0.7 }]}>
+      style={href ? box : ({ pressed }) => [...box, pressed && { opacity: 0.7 }]}>
       {children}
     </Pressable>
   );
@@ -188,7 +192,7 @@ const s = StyleSheet.create({
   buttonPrimary: { backgroundColor: colors.accent, borderWidth: 1, borderColor: colors.accentBorder },
   buttonOutline: { borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.card },
   buttonText: { fontFamily: fonts.semibold, fontSize: 15, textAlign: 'center' },
-  chip: { minHeight: 44, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 999, borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.card, justifyContent: "center" },
+  chip: { minHeight: 44, minWidth: 44, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 999, borderWidth: 1, borderColor: colors.lineStrong, backgroundColor: colors.card, justifyContent: "center" },
   chipText: { fontFamily: fonts.medium, fontSize: 14, color: colors.muted },
   selectedChip: { borderColor: colors.accentBorder, backgroundColor: colors.accent },
   selected: { borderColor: colors.accentBorder, backgroundColor: colors.accentSoft },
