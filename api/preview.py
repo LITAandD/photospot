@@ -6,13 +6,15 @@ store. This application is separate from the authenticated production API.
 """
 from pipeline.catalog_visitors import today as kst_today
 from datetime import date
+from pathlib import Path
+import re
 from typing import Literal
 from uuid import UUID
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from . import schemas as S, labels as L, observability
 from .catalog_models import PreviewQuery as PreviewIn, PlaceSummaryQuery
@@ -78,6 +80,18 @@ async def likes_database_error(request, exc):
     if not request.url.path.startswith('/preview/photo-likes'):
         raise exc
     return JSONResponse(status_code=503, content={'title': '좋아요 저장소에 연결하지 못했어요. 잠시 후 다시 시도해 주세요', 'status': 503})
+
+
+OWNER_PHOTOS = Path(__file__).resolve().parents[1] / 'catalog' / 'photos' / 'owner'
+OWNER_PHOTO_NAME = re.compile(r'[a-f0-9]{32}\.(?:jpg|png|webp)')
+
+
+@app.get('/preview/photos/owner/{name}')
+def owner_photo(name: str):
+    """운영자 제출 사진 파일. 이름은 pipeline.owner_photos가 검사한 해시 이름만 받는다."""
+    if not OWNER_PHOTO_NAME.fullmatch(name) or not (OWNER_PHOTOS / name).is_file():
+        raise HTTPException(404, '사진을 찾지 못했어요.')
+    return FileResponse(OWNER_PHOTOS / name)
 
 
 @app.get("/health")

@@ -13,11 +13,16 @@ import re
 import sqlite3
 from urllib.parse import urlsplit
 
-from .photo_permissions import TYPE1
+from .photo_permissions import TYPE1, TYPE3
 from .catalog_visitors import today
 
 METHOD = "reviewed:kto"
 log = logging.getLogger(__name__)
+# Type 3 (출처표시 + 변경금지) photos are shown as the untouched original only: no
+# resize/crop/pose overlay and no colour or form analysis. The review must record
+# that none of those operations was granted.
+LICENSES = {TYPE1: ("공공누리 제1유형", "Type1"), TYPE3: ("공공누리 제3유형", "Type3")}
+DERIVATIVE = ("resize", "crop", "color_analysis", "form_analysis")
 SOURCES = {
     "kor": "https://www.data.go.kr/data/15101578/openapi.do",
     "gallery": "https://www.data.go.kr/data/15101914/openapi.do",
@@ -31,7 +36,7 @@ PLACE_FIELDS = ("id", "name", "source_url", "address", "lat", "lng")
 def media_url(url):
     return bool(
         re.fullmatch(
-            r"https://tong\.visitkorea\.or\.kr/cms/resource/[0-9]+/[\w.-]+\.(?:jpg|jpeg|png)",
+            r"https://tong\.visitkorea\.or\.kr/cms/resource(?:_photo)?/[0-9]+/[\w.-]+\.(?:jpg|jpeg|png)",
             url or "",
             re.I,
         )
@@ -47,9 +52,13 @@ def public_row(record, place):
     if (
         provider not in SOURCES
         or review["status"] != "approved"
-        or image["license_url"] != TYPE1
+        or image["license_url"] not in LICENSES
     ):
-        raise ValueError("Only approved Type 1 photos can enter this catalog")
+        raise ValueError("Only approved Type 1 or Type 3 photos can enter this catalog")
+    label, code = LICENSES[image["license_url"]]
+    granted = review["permissions"]
+    if image["license_url"] == TYPE3 and any(granted.get(k) is not False for k in DERIVATIVE):
+        raise ValueError("Type 3 photos must record resize/crop/analysis as not permitted")
     if not media_url(image["url"]) or not re.fullmatch(
         r"[a-f0-9]{64}", image["sha256"]
     ):
@@ -78,16 +87,10 @@ def public_row(record, place):
         or image["height"] < 100
         or not image["title"].strip()
         or not image["credit"].strip()
-        or not all(
-            review["permissions"].get(k) is True
-            for k in (
-                "display",
-                "store",
-                "resize",
-                "crop",
-                "color_analysis",
-                "form_analysis",
-            )
+        or not all(granted.get(k) is True for k in ("display", "store"))
+        or (
+            image["license_url"] == TYPE1
+            and not all(granted.get(k) is True for k in DERIVATIVE)
         )
     ):
         raise ValueError("Unverified rights, subject or media")
@@ -103,7 +106,7 @@ def public_row(record, place):
             raise ValueError("Unverified provider branch or original")
     if provider == "kor" and (
         image["operation"] not in ("detailCommon2", "detailImage2")
-        or image["license_code"] != "Type1"
+        or image["license_code"] != code
     ):
         raise ValueError("Missing image-specific KorService2 license")
     if provider == "gallery" and (
@@ -116,8 +119,8 @@ def public_row(record, place):
         url=image["url"],
         original_url=image["url"],
         source_url=SOURCES[provider],
-        license="공공누리 제1유형",
-        license_url=TYPE1,
+        license=label,
+        license_url=image["license_url"],
         attribution=image["credit"],
         description=image["title"],
         width=image["width"],

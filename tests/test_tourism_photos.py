@@ -239,3 +239,50 @@ def test_commons_rollout_preserves_occupied_places_and_checks_branch(tmp_path):
         conn.execute("UPDATE places SET tags='{}' WHERE id=?", (second["place_id"],))
     with pytest.raises(ValueError, match="Wikidata identity"):
         apply(db)
+
+
+def test_type3_records_are_published_as_untouched_originals(kto_catalog):
+    from pipeline.catalog_photos import photos_for
+
+    source, _, records, _, raw = kto_catalog
+    record = copy.deepcopy(records[1])
+    record["photo"].update(
+        url=record["photo"]["url"].replace(".jpg", "-type3.jpg"),
+        provider_original=record["photo"]["provider_original"].replace(".jpg", "-type3.jpg"),
+        provider_id=record["photo"]["provider_id"] + "3",
+        license_url=TYPE3,
+        license_code="Type3",
+    )
+    record["review"]["permissions"].update(
+        resize=False, crop=False, color_analysis=False, form_analysis=False
+    )
+    pid = record["place"]["id"]
+    with sqlite3.connect(source) as conn:
+        conn.row_factory = sqlite3.Row
+        conn.execute("DELETE FROM catalog_photos WHERE place_id=?", (pid,))
+        place = conn.execute("SELECT * FROM places WHERE id=?", (pid,)).fetchone()
+        row = tourism_photos.public_row(record, place)
+    assert (row["license"], row["license_url"]) == ("공공누리 제3유형", TYPE3)
+    assert allowed(row) and not allowed(row, modify=True)
+    assert cover_thumbnail({**row, "original_url": row["url"]}) == row["url"]
+    for granted in ("resize", "crop", "color_analysis", "form_analysis"):
+        loose = copy.deepcopy(record)
+        loose["review"]["permissions"][granted] = True
+        with pytest.raises(ValueError, match="Type 3"):
+            tourism_photos.public_row(loose, place)
+    mismatch = copy.deepcopy(record)
+    mismatch["photo"]["license_code"] = "Type1"
+    with pytest.raises(ValueError):
+        tourism_photos.public_row(mismatch, place)
+    tourism_photos.MANIFEST.write_text(json.dumps(records + [record]), encoding="utf-8")
+    tourism_photos.reviewed_records.cache_clear()
+    assert tourism_photos.apply(source, [record], lambda _: raw)["added"] == 1
+    published = photos_for([pid], source)[pid]
+    assert [(p["url"], p["license"]) for p in published] == [(row["url"], "공공누리 제3유형")]
+
+
+def test_media_url_accepts_both_kto_cms_folders():
+    assert tourism_photos.media_url("https://tong.visitkorea.or.kr/cms/resource/33/4119533_image2_1.jpg")
+    assert tourism_photos.media_url("https://tong.visitkorea.or.kr/cms/resource_photo/22/4127222_image2_1.jpg")
+    assert not tourism_photos.media_url("https://tong.visitkorea.or.kr/cms/other/22/x.jpg")
+    assert not tourism_photos.media_url("http://tong.visitkorea.or.kr/cms/resource_photo/22/x.jpg")

@@ -1,0 +1,33 @@
+{
+ "places": [
+  {
+   "place_id": "<카탈로그 places.id (UUID)>",
+   "name": "<카탈로그 장소명과 동일>",
+   "place_source": "<카탈로그 source_url과 동일, 예: https://www.openstreetmap.org/node/…>",
+   "lat": 0.0,
+   "lng": 0.0,
+   "address": "<제출서에 적힌 주소. 카탈로그 주소·좌표와 대조>",
+   "reviewed_at": "YYYY-MM-DD",
+   "author": "<표시할 제공자 명칭, 예: ○○카페 제공>",
+   "submission": {
+    "reference": "OWN-2026-0001",
+    "role": "photographer | rights_holder | delegated_operator",
+    "received": "YYYY-MM-DD",
+    "authority_review": "<권한 확인 근거: 사업자 상호 대조, 위임장, 촬영자 본인 확인 등>"
+   },
+   "photos": [
+    {
+     "file": "<내용 SHA-256 앞 32자리>.jpg",
+     "width": 0,
+     "height": 0,
+     "description": "<화면에 표시할 사진 설명>",
+     "spatial_review": "<검수 메모: 지상 시점, 인물 없음, 전체 프레임 등>",
+     "permissions": {
+      "app_display": true, "web_display": true, "storage": true,
+      "resize": true, "crop": true, "color_analysis": true, "form_analysis": true
+     }
+    }
+   ]
+  }
+ ]
+}
