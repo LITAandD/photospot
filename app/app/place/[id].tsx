@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { naverMapUrl } from "@photospot/client";
 import { ApiError } from '@photospot/client';
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Linking, View } from "react-native";
+import { ActivityIndicator, Linking, StyleSheet, View } from "react-native";
 
 import { api, DEMO } from "@/api";
 import { track } from "@/analytics";
@@ -14,14 +14,19 @@ import { InstagramPosts } from "@/components/instagram-posts";
 import { PlaceElements } from "@/components/place-elements";
 import { DiscoveryDetails } from "@/components/place-discovery";
 import { PlaceHours } from "@/components/place-hours";
-import { Body, Button, Card, ErrorBox, Label, Muted, Screen, ScoreBar, Title, Toast } from "@/components/ui";
-import { errorMessage, useAsync, useNoIndex, useToast } from "@/hooks";
+import { BackIcon, ShareIcon } from "@/components/icons";
+import { SECTION_BODY, SectionCard } from "@/components/section-card";
+import { Body, Button, Card, ErrorBox, IconButton, Label, Muted, Screen, ScoreBar, SectionRow, Title, Toast } from "@/components/ui";
+import { errorMessage, useAsync, useDocumentTitle, useNoIndex, useToast } from "@/hooks";
 import { SHARE_NOTICE, shareText, shareUrl } from "@/share";
 import { colors } from "@/theme";
 import { RecommendationBadge } from "@/components/recommendation-badge";
 import { ScoreDetails, ScoringGuide } from "@/components/score-explanation";
-import { ScoreDisclosure } from "@/components/score-disclosure";
 
+/**
+ * 장소 상세 (2026-12-11 A안): 상단바(‹ · 추천 목록 · 공유) → 대표 사진(겹침 없음) → 출처 → 이름·정합도 알약 →
+ * 접힘 행(촬영 팁·사진·운영시간·정합도·오행·참고 자료) → 방문 전 확인 → 다녀왔어요. 네이버 지도·저장은 화면 아래 고정 바.
+ */
 export default function Place() {
   const { id, rec, date, spot, scene, saju, request } = useLocalSearchParams<{ id: string; rec?: string; date?: string; spot?: string; scene?: string; saju?: string; request?: string }>();
   const router = useRouter();
@@ -33,9 +38,11 @@ export default function Place() {
   // 없는 장소: 포즈 가이드 자리표시 없이 안내 카드만 보여주고, 웹에서는 색인되지 않게 표시한다 (S-7·F077)
   const notFound = place.error instanceof ApiError && [400, 404, 422].includes(place.error.status);
   useNoIndex(notFound, "장소를 찾을 수 없어요 · 포토스팟");
+  useDocumentTitle(notFound ? null : p ? `${p.name} · 포토스팟` : "장소 정보 · 포토스팟");
   useEffect(() => { if (p) void track("place_view", { place_id: id, has_photo: !!p.photos.length, from_recommendation: !!rec, request_id: request ?? null }); }, [!!p, id, rec, request]);
   useEffect(() => { if (place.error) void track("client_error", { operation: "place_detail", name: notFound ? "not_found" : "request_failed" }); }, [place.error, notFound]);
   const [notice, showNotice] = useToast();
+  const back = () => router.canGoBack() ? router.back() : router.replace("/home");
   const share = async () => {
     if (!p) return;
     const outcome = await shareText({
@@ -52,6 +59,7 @@ export default function Place() {
   const isSaved = savedLocal ?? !!saved.data?.some((b) => b.place_id === id);
   const [saving, setSaving] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [reasonsOpen, setReasonsOpen] = useState(false);
   const toggleSaved = async () => {
     if (saving) return;
     setSaving(true); setActionError(null);
@@ -60,13 +68,41 @@ export default function Place() {
     finally { setSaving(false); }
   };
 
+  // 사진 바로 아래: 출처·라이선스(12px + 링크) → 장소 이름 + 회색 정합도 알약 → 주소·추천 장면 한 줄
+  const identity = p ? <View style={s.identity}>
+    {cover ? <PhotoCredit photo={cover} /> : null}
+    <View style={s.nameRow}>
+      <View style={{ flex: 1 }}><Title headingLevel={1}>{p.name}</Title></View>
+      <RecommendationBadge score={best?.scoring ? best.scoring.score : p.scoring ? p.scoring.score : best?.reasons.length ? best.score : p.fit_score} saju={saju === "1"} elements={best?.recommended_elements ?? p.recommended_elements} />
+    </View>
+    <Muted size={13}>{p.address ?? p.category}{best ? ` · 추천 장면: ${SLOT[best.time_slot] ?? best.time_slot}, ${best.spot_name}` : ""}</Muted>
+    {best ? <Muted size={12}>{best.evidence === "human" ? "검수 확정 태그" : `사진 ${best.photo_count ?? 0}장 분석 · 신뢰도 ${Math.round((best.confidence ?? 0) * 100)}%`}</Muted> : null}
+  </View> : null;
+
+  // 화면 아래 고정 바: 네이버 지도 · 저장. 저장 결과 안내와 오류도 여기에 보인다
+  const bar = p ? <View testID="place-actions" style={s.bar}><View style={s.barInner}>
+    {actionError ? <ErrorBox message={actionError} /> : null}
+    {saved.error ? <ErrorBox message={errorMessage(saved.error)} onRetry={saved.reload} /> : null}
+    <Toast message={notice} />
+    <View style={s.barButtons}>
+      <View style={{ flex: 1 }}>
+        <Button title="네이버 지도" variant="outline" disabled={!mapUrl}
+          onPress={() => { if (mapUrl) Linking.openURL(mapUrl).then(() => { void track("map_open", { place_id: id, provider: "naver" }); }).catch(() => setActionError("지도를 열지 못했어요. 다시 시도해 주세요")); }} />
+      </View>
+      <View style={{ flex: 1 }}><Button title={isSaved ? "저장됨 ♥" : "저장 ♡"} variant="outline" onPress={toggleSaved} loading={saving} disabled={savedLocal === null && (saved.loading || !!saved.error)} /></View>
+    </View>
+  </View></View> : null;
+
   return (
-    <Screen style={{ paddingHorizontal: 0, paddingTop: 0 }}>
-      {notFound ? <View style={{ paddingTop: 12 }} /> : !cover && p?.instagram_posts?.length ? <View style={{ paddingHorizontal: 24, paddingTop: 12 }}>
-        <Button title="‹ 추천 목록" variant="outline" onPress={() => router.canGoBack() ? router.back() : router.replace("/home")} />
-      </View> : <PlacePoseGuide key={cover?.url ?? id} photo={cover} name={p?.name}
-        onBack={() => router.canGoBack() ? router.back() : router.replace("/home")} />}
-      <View style={{ paddingHorizontal: 24, gap: 24 }}>
+    <Screen style={s.screen} footer={bar}>
+      <View style={s.topBar}>
+        <IconButton label="추천 목록으로" onPress={back} style={{ marginLeft: -10 }}><BackIcon /></IconButton>
+        <Muted size={13}>추천 목록</Muted>
+        {p ? <IconButton label="이 장소 공유하기" onPress={() => { void share(); }} style={{ marginRight: -10 }}><ShareIcon /></IconButton> : <View style={{ width: 34 }} />}
+      </View>
+      {notFound ? null : !cover && p?.instagram_posts?.length ? identity
+        : <PlacePoseGuide key={cover?.url ?? id} photo={cover} name={p?.name} between={identity} />}
+      <View style={s.sections}>
         {place.loading && !p ? <ActivityIndicator color={colors.accentInk} /> : null}
         {notFound ? <Card testID="place-not-found" style={{ gap: 12 }}>
           <Title headingLevel={1} size={20}>장소를 찾을 수 없어요</Title>
@@ -75,35 +111,27 @@ export default function Place() {
         </Card> : place.error ? <ErrorBox message={errorMessage(place.error)} onRetry={place.reload} /> : null}
         {p ? (
           <>
-            <View style={{ gap: 8 }}>
-              <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-                <View style={{ flex: 1 }}><Title headingLevel={1}>{p.name}</Title></View>
-                <RecommendationBadge score={best?.scoring ? best.scoring.score : p.scoring ? p.scoring.score : best?.reasons.length ? best.score : p.fit_score} saju={saju === "1"} elements={best?.recommended_elements ?? p.recommended_elements} />
-              </View>
-              <Muted>{p.address ?? p.category}{best ? ` · 추천 장면: ${SLOT[best.time_slot] ?? best.time_slot}, ${best.spot_name}` : ""}</Muted>
-              {best ? <Muted size={12}>{best.evidence === "human" ? "검수 확정 태그" : `사진 ${best.photo_count ?? 0}장 분석 · 신뢰도 ${Math.round((best.confidence ?? 0) * 100)}%`}</Muted> : null}
-              {cover ? <PhotoCredit photo={cover} /> : null}
-            </View>
             <PlaceGallery key={`gallery:${id}`} placeId={id} photos={p.photos} onLiked={place.reload} />
             {!p.photos.length ? <InstagramPosts key={`sources:${id}`} posts={p.instagram_posts ?? []} /> : null}
             <PlaceHours place={p} />
             {DEMO ? <VisitorExamples placeId={id} placeName={p.name} /> : null}
-            <DiscoveryDetails evidence={p.discovery} />
-            <PlaceElements profile={p.element_profile} />
+            <ScoreDetails key={`score:${id}`} scoring={best?.scoring ?? p.scoring} />
             {saju === "1" && p.saju_match ? <Card style={{ gap: 8 }}>
               <Body>오행 종합 {p.saju_match.score}점 · {p.saju_match.label} 기준</Body>
               <Muted>내 오행 비율 {p.saju_match.personal_percent}% · 개인 보완 {p.saju_match.personal_points}/70 + 일진 관계 {p.saju_match.day_points}/30</Muted>
               <Muted>{p.saju_match.day_relation_label}</Muted>
               <Muted size={12}>이 점수는 선택한 촬영일의 오행 탐색 기준이에요. 사진 정합도와는 별도로 계산해요.</Muted>
             </Card> : null}
-            <ScoreDetails key={`score:${id}`} scoring={best?.scoring ?? p.scoring} />
+            <PlaceElements profile={p.element_profile} />
+            <DiscoveryDetails evidence={p.discovery} />
             <ScoringGuide weights={p.score_weights} />
-            {p.discovery_reasons?.length ? <Card style={{ gap: 8 }}>
-              <ScoreDisclosure key={id} title="추천 이유">
-              {p.discovery_reasons.map((reason) => <Body key={reason.label} size={14}>{reason.label}</Body>)}
-              <Muted size={12}>사진 특징·공간 설명·건축과 자연·2025년 방문객 통계를 프로필과 비교해요. 전체 기본 배점을 기준으로 계산하며 미평가 항목은 확인 전까지 점수를 더하지 않아요. 오행·일진은 별도로 평가해요.</Muted>
-              </ScoreDisclosure>
-            </Card> : null}
+            {p.discovery_reasons?.length ? <SectionCard testID="discovery-reasons">
+              <SectionRow title="추천 이유" detail={`${p.discovery_reasons.length}가지`} expanded={reasonsOpen} headingLevel={2} testID="reasons-toggle" onPress={() => setReasonsOpen(!reasonsOpen)} />
+              {reasonsOpen ? <View style={SECTION_BODY}>
+                {p.discovery_reasons.map((reason) => <Body key={reason.label} size={14}>{reason.label}</Body>)}
+                <Muted size={12}>사진 특징·공간 설명·건축과 자연·2025년 방문객 통계를 프로필과 비교해요. 전체 기본 배점을 기준으로 계산하며 미평가 항목은 확인 전까지 점수를 더하지 않아요. 오행·일진은 별도로 평가해요.</Muted>
+              </View> : null}
+            </SectionCard> : null}
             {!best?.scoring && !p.scoring && best && best.reasons.length ? (
               <View style={{ gap: 12 }}>
                 <Label>나와 맞는 이유</Label>
@@ -115,31 +143,18 @@ export default function Place() {
                 </Card>
               </View>
             ) : null}
-            <View style={{ gap: 12 }}>
+            <SectionCard style={s.visitCard}>
               <Label>방문 전 확인</Label>
               {!p.hours && p.opening_hours ? <Body size={14}>원본 지도에 등록된 시간: {p.opening_hours}</Body> : null}
               {p.visit_notes.map((n) => <Body key={n} size={14}>{n}</Body>)}
-            </View>
-            <View style={{ gap: 10 }}>
-              {p.source ? <Muted size={11}>{p.source.label}</Muted> : null}
-              {actionError ? <ErrorBox message={actionError} /> : null}
-              {saved.error ? <ErrorBox message={errorMessage(saved.error)} onRetry={saved.reload} /> : null}
+              {p.source ? <Muted size={12}>{p.source.label}</Muted> : null}
               {p.source?.url ? <Button title="원본 지도에서 장소 확인" variant="outline" onPress={() => Linking.openURL(p.source!.url!).catch(() => setActionError("원본 지도를 열지 못했어요"))} /> : null}
-              <View style={{ flexDirection: "row", gap: 10 }}>
-                <View style={{ flex: 1 }}>
-                  <Button title="네이버 지도" variant="outline" disabled={!mapUrl}
-                    onPress={() => { if (mapUrl) Linking.openURL(mapUrl).then(() => { void track("map_open", { place_id: id, provider: "naver" }); }).catch(() => setActionError("지도를 열지 못했어요. 다시 시도해 주세요")); }} />
-                </View>
-                <View style={{ flex: 1 }}><Button title={isSaved ? "저장됨 ♥" : "저장 ♡"} variant="outline" onPress={toggleSaved} loading={saving} disabled={savedLocal === null && (saved.loading || !!saved.error)} /></View>
-              </View>
-              {DEMO ? <Muted size={12}>저장한 장소는 이 브라우저에만 보관돼요. 기기 간 자동 동기화되지 않으며 브라우저 데이터를 지우면 사라져요.</Muted> : null}
-              <Button title="이 장소 공유하기" variant="outline" onPress={() => { void share(); }} />
-              <Toast message={notice} />
               {!mapUrl ? <Muted size={12}>장소명이 아직 없어 네이버지도 검색을 준비 중이에요. 원본 지도에서 위치를 확인할 수 있어요.</Muted> : null}
-              {rec && best ? (
-                <Button title="다녀왔어요" onPress={() => router.push({ pathname: "/feedback/[recId]", params: { recId: rec, name: p.name, spot: spot ?? best.spot_id } })} />
-              ) : null}
-            </View>
+              {DEMO ? <Muted size={12}>저장한 장소는 이 브라우저에만 보관돼요. 기기 간 자동 동기화되지 않으며 브라우저 데이터를 지우면 사라져요.</Muted> : null}
+            </SectionCard>
+            {rec && best ? (
+              <Button title="다녀왔어요" onPress={() => router.push({ pathname: "/feedback/[recId]", params: { recId: rec, name: p.name, spot: spot ?? best.spot_id } })} />
+            ) : null}
           </>
         ) : null}
       </View>
@@ -148,3 +163,15 @@ export default function Place() {
 }
 
 const SLOT: Record<string, string> = { morning: "아침", midday: "낮", golden_hour: "골든아워", night: "밤" };
+
+const s = StyleSheet.create({
+  screen: { paddingHorizontal: 0, paddingTop: 0, gap: 12 },
+  topBar: { minHeight: 48, marginBottom: -4, paddingHorizontal: 22, flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  identity: { paddingHorizontal: 22, gap: 4, marginTop: -4 },
+  nameRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", gap: 12 },
+  sections: { paddingHorizontal: 22, gap: 12 },
+  visitCard: { padding: 16, gap: 10 },
+  bar: { backgroundColor: colors.bg, borderTopWidth: 1, borderTopColor: colors.line, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 14 },
+  barInner: { width: "100%", maxWidth: 680, alignSelf: "center", gap: 8 },
+  barButtons: { flexDirection: "row", gap: 10 },
+});
