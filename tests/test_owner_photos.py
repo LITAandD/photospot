@@ -131,7 +131,7 @@ def test_published_terms_page_carries_the_confirmed_notice():
     raw = page.read_text(encoding='utf-8')
     text = html.unescape(raw)
     assert '<html lang="ko">' in raw and raw.count('<h1>') == 1
-    assert '<h1>지점 사진 제출 안내</h1>' in raw
+    assert '<h1>우리 공간을 소개합니다</h1>' in raw
     assert owner.LICENSE_URL.endswith('/policies/' + page.name)
     for phrase in ('운영자 LIT A&D', 'info@litaandd.com', '시행일 2026-12-11',
                    '접수 후 최대 30일', '공개하는 동안 보존', '공개가 끝난 뒤 30일 이내', '처리 후 30일 이내',
