@@ -28,20 +28,37 @@ assert.equal(summary.recommendationSummary(item).reason, '사진 색조 · 입�
 assert.equal(summary.recommendationSummary(item).evidence, '평가 2/3항목 · 사진 분석 반영');
 assert.match(summary.recommendationSummary({ ...item, scoring: null }).reason, /둘러볼/);
 const { PlaceRecommendation } = load('components/place-recommendation.tsx', {
-  'react-native': { Pressable: 'Pressable', Text: 'Text', View: 'View', useWindowDimensions: () => ({ width: 390 }) },
-  '@/theme': { colors: {}, fonts: {} }, '@/recommendation-summary': summary,
+  'react-native': { Pressable: 'Pressable', Text: 'Text', View: 'View', StyleSheet: { create: (s) => s } },
+  '@photospot/client': { photoAllowsModifications: (photo) => !/공공누리.*3|by-nd/i.test(`${photo?.license ?? ''} ${photo?.license_url ?? ''}`) },
+  '@/theme': { colors: {}, fonts: {}, radius: { card: 16, control: 12 } }, '@/recommendation-summary': summary,
   '@/components/place-photo': { PlacePhoto: 'PlacePhoto' }, '@/components/recommendation-badge': { RecommendationBadge: 'Badge' },
 });
 let tree;
 act(() => { tree = create(React.createElement(PlaceRecommendation, { item, onPress() {} })); });
 assert.ok(JSON.stringify(tree.toJSON()).includes('선택일 휴무'));
 assert.ok(!JSON.stringify(tree.toJSON()).includes('오늘 휴무'));
-assert.equal(tree.root.findByType('PlacePhoto').props.style.aspectRatio, 1);
+// 2026-12-11 A안: 세로 사진 카드. 사진 없는 장소는 96px 자리, 사진 위에 겹치는 글자·배지 없음(사진 칸 형제들은 모두 body 아래)
+const photoFrame = () => tree.root.findByType('PlacePhoto');
+assert.equal(photoFrame().props.style.width, '100%');
+assert.equal(photoFrame().props.style.height, 96, '사진 없는 장소는 96px 자리');
+assert.equal(photoFrame().props.photo, null);
+const sizes = tree.root.findAllByType('Text').map(n => [].concat(n.props.style).filter(Boolean).reduce((a, b) => ({ ...a, ...b }), {}).fontSize).filter(Boolean);
+assert.ok(sizes.every(size => size >= 12), `카드 글자는 12px 이상: ${sizes}`);
+act(() => tree.update(React.createElement(PlaceRecommendation, { item: { ...item, cover_photo: { url: 'https://upload.wikimedia.org/x.jpg', license: 'CC BY-SA 4.0', license_url: 'https://creativecommons.org/licenses/by-sa/4.0/' } }, onPress() {} })));
+assert.equal(photoFrame().props.style.height, 220, '1열은 사진 220px');
+assert.equal(photoFrame().props.thumbWidth, 800, '카드 폭에 맞는 썸네일을 요청한다');
+act(() => tree.update(React.createElement(PlaceRecommendation, { item: { ...item, cover_photo: { url: 'https://upload.wikimedia.org/x.jpg' } }, columns: 2, onPress() {} })));
+assert.equal(photoFrame().props.style.height, 200, '2열 격자는 사진 200px');
+assert.ok(![].concat(tree.root.findByType('Pressable').props.style({ pressed: false })).filter(Boolean).some(st => st.flexBasis), '카드 폭은 화면의 격자 칸이 정한다 (웹 CardExposure 가 View 로 감싸므로)');
+// 공공누리 3유형처럼 가공이 금지된 사진은 원래 비율(contain)을 PlacePhoto 가 지키고, 카드 모서리에 잘리지 않게 좌우로 들인다
+act(() => tree.update(React.createElement(PlaceRecommendation, { item: { ...item, cover_photo: { url: 'https://tong.visitkorea.or.kr/a.jpg', license: '공공누리 제3유형' } }, onPress() {} })));
+assert.equal(photoFrame().props.thumbWidth, undefined, '가공 금지 사진은 썸네일을 요청하지 않는다');
+assert.equal(photoFrame().parent.props.style.paddingHorizontal, 16);
 act(() => tree.unmount());
 
 act(() => { tree = create(React.createElement(PlaceRecommendation, { item, publicView: true, distanceOrigin: '서울 종로·북촌', onPress() {} })); });
 const publicCard = JSON.stringify(tree.toJSON());
-assert.equal(tree.root.findAllByType('PlacePhoto').length, 0);
+assert.equal(tree.root.findByType('PlacePhoto').props.photo, null);
 assert.equal(tree.root.findAll(n => n.props.testID === 'compact-photo-placeholder').length, 1);
 const spoken = tree.root.findByType('Pressable').props.accessibilityLabel;
 assert.equal(spoken.split('테스트 장소').length - 1, 1);
@@ -50,6 +67,9 @@ assert.ok(spoken.includes('선택일 휴무') && spoken.includes('목 정기휴�
 assert.ok(!publicCard.includes('추천해') && !publicCard.includes('평가 2/3'));
 assert.equal(tree.root.findAllByType('Badge').length, 0);
 assert.ok(publicCard.includes('서울 종로·북촌 기준') && publicCard.includes('(직선)'));
+// 공개 카드의 긴 거리 문구는 운영시간 옆이 아니라 아래 한 줄(운영시간이 잘리지 않게, 검수 반려 2)
+const publicDistance = tree.root.find(n => n.props.testID === 'place-distance');
+assert.ok(!publicDistance.parent.props.style || !publicDistance.parent.props.style.flexDirection, '공개 카드 거리는 가로 줄 안에 두지 않는다');
 assert.equal(tree.root.findAll(n => n.props.testID === 'public-feature').length, 0);
 assert.ok(publicCard.includes('사진 준비 중'));
 act(() => tree.update(React.createElement(PlaceRecommendation, { item: { ...item, public_facts: [{ kind: 'setting', label: '공간', value: '실내 전시실' }] }, publicView: true, onPress() {} })));

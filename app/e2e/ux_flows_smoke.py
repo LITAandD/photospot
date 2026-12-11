@@ -172,7 +172,7 @@ with sync_playwright() as p:
     assert page.evaluate("document.querySelector('meta[name=robots]')") is None
 
     # --- C8. 홈: 달력 과거 금지 + aria 상태, 칩 aria-pressed (S-4·S-3) ------------------------------
-    filters = page.get_by_role('button', name='촬영일·거리·시간', exact=True)       # 달력은 접힌 필터 안에 있다
+    filters = page.get_by_test_id('condition-when')                                   # 달력은 조건 줄 '촬영일 · 반경' 칸 안에 접혀 있다
     if filters.count():
         filters.click()
     toggle = page.get_by_role('button', name='촬영일 달력 열기', exact=True)
