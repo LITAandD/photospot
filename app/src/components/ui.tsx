@@ -160,7 +160,7 @@ export function SectionRow({ title, detail, expanded, onPress, testID, headingLe
       style={({ pressed }) => [s.listRow, pressed && { opacity: 0.8 }]}>
       <Text style={s.sectionRowTitle}>{title}</Text>
       <View style={s.listRowSide}>
-        {detail ? <Text style={s.listRowDetail}>{detail}</Text> : null}
+        {detail ? <Text style={s.listRowDetail} numberOfLines={1}>{detail}</Text> : null}
         <Text aria-hidden importantForAccessibility="no-hide-descendants" style={[s.chevron, { transform: [{ rotate: expanded ? "90deg" : "0deg" }] }]}>›</Text>
       </View>
     </Pressable>
@@ -217,7 +217,7 @@ const s = StyleSheet.create({
   listRowSide: { flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 },
   listRowDetail: { fontFamily: fonts.body, fontSize: typeScale.caption, lineHeight: typeScale.caption * 1.4, color: colors.muted, textAlign: "right", flexShrink: 1 },
   chevron: { fontSize: 20, lineHeight: 22, color: colors.lineStrong },
-  sectionRowTitle: { fontFamily: fonts.semibold, fontSize: typeScale.body, lineHeight: typeScale.body * 1.4, color: colors.ink, flexShrink: 1 },
+  sectionRowTitle: { fontFamily: fonts.semibold, fontSize: typeScale.body, lineHeight: typeScale.body * 1.4, color: colors.ink, flexShrink: 0 },
   iconButtonBox: { width: 44, height: 44, borderRadius: radius.control, alignItems: "center", justifyContent: "center" },
   toast: { backgroundColor: colors.ink, borderRadius: radius.control, paddingHorizontal: 16, paddingVertical: 12 },
   toastText: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: colors.bg, textAlign: "center" },

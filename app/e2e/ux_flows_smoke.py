@@ -86,7 +86,7 @@ with sync_playwright() as p:
     login(page)
     onboard(page, fill=True)
     expect(page).to_have_url(re.compile(f'/place/{PID}'))
-    expect(page.get_by_text('이 장소 공유하기', exact=True)).to_be_visible()
+    expect(page.get_by_role('button', name='이 장소 공유하기', exact=True)).to_be_visible()
     assert page.evaluate("sessionStorage.getItem('photospot.intended-route')") is None
     # 기본 경로: 로그인 뒤 홈 — 기억한 주소가 없을 때는 그대로 홈에 머문다 (DeepLinkKeeper 가 엉뚱하게 되돌리지 않음)
     page.goto(BASE + '/home')
@@ -142,6 +142,8 @@ with sync_playwright() as p:
     assert f'{PUBLIC}/place/{PID}?utm_medium=place&utm_source=share' in copied, copied
     page.get_by_role('button', name='저장 ♡', exact=True).click()
     expect(page.get_by_role('button', name='저장됨 ♥', exact=True)).to_be_visible()
+    tips = page.get_by_test_id('pose-tips')
+    if tips.count(): tips.click()                                              # 촬영 팁 행을 펼쳐야 스케치 조작부가 나온다
     fit = page.get_by_role('button', name='사진 속 사람 크기에 맞추기', exact=True)
     pose_checked = False
     if fit.count():

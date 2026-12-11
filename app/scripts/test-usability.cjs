@@ -83,7 +83,8 @@ act(() => tree.unmount());
 const { PlaceHours } = load('components/place-hours.tsx', {
   '@photospot/client': { googleMapUrl: () => null, naverMapUrl: () => null }, '@/analytics': { track() {} },
   'react-native': { Linking: {}, Pressable: 'Pressable', View: 'View' },
-  '@/components/ui': { Body: 'Body', Button: 'Button', Card: 'Card', Muted: 'Muted' },
+  '@/components/ui': { Body: 'Body', Button: 'Button', Card: 'Card', Muted: 'Muted', SectionRow: 'SectionRow' },
+  '@/components/section-card': { SectionCard: 'SectionCard', SECTION_BODY: {} },
 });
 act(() => { tree = create(React.createElement(PlaceHours, { compact: true, place: { name: 'Cafe', hours: {
   summary: '영업시간 확인 필요', stale: true, weekly_hours: ['월–금 10:00–20:00'], notes: ['임시휴무 확인'],
