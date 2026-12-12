@@ -1,0 +1,1270 @@
+{
+ "welcome": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 6,
+   "11": 1,
+   "12": 4,
+   "13": 2,
+   "15": 3,
+   "23": 2,
+   "36": 1
+  },
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 담는 장소",
+    "size": 11,
+    "top": 57,
+    "visible": true
+   },
+   {
+    "text": "FIND YOUR PHOTOSPOT",
+    "size": 10,
+    "top": 113,
+    "visible": true
+   },
+   {
+    "text": "부산 · 피아크",
+    "size": 10,
+    "top": 783,
+    "visible": true
+   },
+   {
+    "text": "다음 사진의 배경",
+    "size": 10,
+    "top": 583,
+    "visible": true
+   },
+   {
+    "text": "부산 · 모모스 영도",
+    "size": 10,
+    "top": 759,
+    "visible": true
+   },
+   {
+    "text": "사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (20",
+    "size": 10,
+    "top": 830,
+    "visible": true
+   },
+   {
+    "text": "피아크 출처 ↗",
+    "size": 10,
+    "top": 877,
+    "visible": false
+   },
+   {
+    "text": "모모스 출처 ↗",
+    "size": 10,
+    "top": 877,
+    "visible": false
+   },
+   {
+    "text": "이용 조건 ↗",
+    "size": 10,
+    "top": 877,
+    "visible": false
+   }
+  ],
+  "radii": {
+   "16px": 2
+  },
+  "buttons": 6,
+  "smallButtons": [],
+  "creditPresent": false,
+  "creditFontSizes": []
+ },
+ "browse": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "12": 6,
+   "13": 5,
+   "14": 2,
+   "15": 2,
+   "16": 3,
+   "28": 1
+  },
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "16px": 1,
+   "24px": 4,
+   "12px": 1,
+   "22px": 3
+  },
+  "buttons": 20,
+  "smallButtons": [],
+  "creditPresent": false,
+  "creditFontSizes": []
+ },
+ "login": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 6,
+   "12": 2,
+   "13": 2,
+   "14": 4,
+   "15": 1,
+   "18": 3,
+   "23": 2,
+   "30": 1
+  },
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 담는 장소",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "FIND YOUR PHOTOSPOT",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 피아크",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "다음 사진의 배경",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 모모스 영도",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (20",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "피아크 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "모모스 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "이용 조건 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "YOUR NEXT PHOTO STARTS HERE",
+    "size": 10,
+    "top": 117,
+    "visible": true
+   },
+   {
+    "text": "부산 · 피아크",
+    "size": 10,
+    "top": 443,
+    "visible": true
+   },
+   {
+    "text": "사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (20",
+    "size": 10,
+    "top": 490,
+    "visible": true
+   },
+   {
+    "text": "피아크 출처 ↗",
+    "size": 10,
+    "top": 537,
+    "visible": true
+   },
+   {
+    "text": "이용 조건 ↗",
+    "size": 10,
+    "top": 537,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "16px": 1
+  },
+  "buttons": 8,
+  "smallButtons": [],
+  "creditPresent": false,
+  "creditFontSizes": []
+ },
+ "onboarding-basic": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "13": 1,
+   "14": 6,
+   "15": 5,
+   "22": 1,
+   "28": 1
+  },
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 담는 장소",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "FIND YOUR PHOTOSPOT",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 피아크",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "다음 사진의 배경",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 모모스 영도",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (20",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "피아크 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "모모스 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "이용 조건 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   }
+  ],
+  "radii": {
+   "14px": 6,
+   "16px": 1
+  },
+  "buttons": 7,
+  "smallButtons": [],
+  "creditPresent": false,
+  "creditFontSizes": []
+ },
+ "result": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "12": 1,
+   "13": 1,
+   "14": 6,
+   "15": 6,
+   "30": 1
+  },
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 담는 장소",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "FIND YOUR PHOTOSPOT",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 피아크",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "다음 사진의 배경",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 모모스 영도",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (20",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "피아크 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "모모스 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "이용 조건 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   }
+  ],
+  "radii": {
+   "22px": 1,
+   "20px": 1,
+   "16px": 2
+  },
+  "buttons": 2,
+  "smallButtons": [],
+  "creditPresent": false,
+  "creditFontSizes": []
+ },
+ "home": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "11": 4,
+   "12": 9,
+   "13": 5,
+   "14": 1,
+   "15": 1,
+   "16": 2,
+   "17": 1,
+   "18": 1,
+   "22": 1,
+   "30": 1
+  },
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 담는 장소",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "FIND YOUR PHOTOSPOT",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 피아크",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "다음 사진의 배경",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 모모스 영도",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (20",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "피아크 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "모모스 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "이용 조건 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "나를 위한 오늘의 배경",
+    "size": 11,
+    "top": 161,
+    "visible": true
+   },
+   {
+    "text": "추천 시작 장소",
+    "size": 11,
+    "top": 287,
+    "visible": true
+   },
+   {
+    "text": "현재 적용: 기본 프로필 · 사주·일진 미반영",
+    "size": 11,
+    "top": 569,
+    "visible": true
+   },
+   {
+    "text": "5km ·2026-12-11",
+    "size": 11,
+    "top": 622,
+    "visible": true
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 861,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1017,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1173,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1795,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1951,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2133,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2315,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2471,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2627,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2783,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2939,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3095,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3251,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3407,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3563,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3737,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3911,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4085,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4259,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4433,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4589,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4763,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4937,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5137,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5311,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5485,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5659,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5833,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 6007,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 6163,
+    "visible": false
+   },
+   {
+    "text": "서울 종로·북촌주변 추천이에요. 방문 전 영업 여부와 ",
+    "size": 11,
+    "top": 6273,
+    "visible": false
+   },
+   {
+    "text": "© OpenStreetMap contributors· ",
+    "size": 11,
+    "top": 6339,
+    "visible": false
+   }
+  ],
+  "radii": {
+   "22px": 2,
+   "16px": 1,
+   "24px": 4
+  },
+  "buttons": 46,
+  "smallButtons": [
+   {
+    "label": "베타 안내 닫기",
+    "w": 21,
+    "h": 36,
+    "top": 103
+   }
+  ],
+  "creditPresent": false,
+  "creditFontSizes": [],
+  "firstCardTop": 789,
+  "cards": 30
+ },
+ "place": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 5,
+   "11": 8,
+   "12": 10,
+   "14": 1,
+   "26": 1,
+   "28": 1
+  },
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 담는 장소",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "FIND YOUR PHOTOSPOT",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 피아크",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "다음 사진의 배경",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 모모스 영도",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (20",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "피아크 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "모모스 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "이용 조건 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "나를 위한 오늘의 배경",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "추천 시작 장소",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "현재 적용: 기본 프로필 · 사주·일진 미반영",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "5km ·2026-12-11",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "서울 종로·북촌주변 추천이에요. 방문 전 영업 여부와 ",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "© OpenStreetMap contributors· ",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "촬영 팁 · 포즈 예시",
+    "size": 11,
+    "top": 47,
+    "visible": true
+   },
+   {
+    "text": "스케치 숨기기",
+    "size": 11,
+    "top": 347,
+    "visible": true
+   },
+   {
+    "text": "자연스럽게",
+    "size": 10,
+    "top": 525,
+    "visible": true
+   },
+   {
+    "text": "옆모습",
+    "size": 10,
+    "top": 525,
+    "visible": true
+   },
+   {
+    "text": "뒤돌아보기",
+    "size": 10,
+    "top": 525,
+    "visible": true
+   },
+   {
+    "text": "다리 교차",
+    "size": 10,
+    "top": 525,
+    "visible": true
+   },
+   {
+    "text": "자연스럽게·12가지 포즈",
+    "size": 11,
+    "top": 573,
+    "visible": true
+   },
+   {
+    "text": "좌우 반전",
+    "size": 11,
+    "top": 573,
+    "visible": true
+   },
+   {
+    "text": "위치",
+    "size": 11,
+    "top": 627,
+    "visible": true
+   },
+   {
+    "text": "크기",
+    "size": 11,
+    "top": 681,
+    "visible": true
+   },
+   {
+    "text": "기본 크기 · 사진 높이의 24%",
+    "size": 11,
+    "top": 735,
+    "visible": true
+   },
+   {
+    "text": "인물에 맞추기",
+    "size": 11,
+    "top": 735,
+    "visible": true
+   },
+   {
+    "text": "kallerna This photo was taken ",
+    "size": 10,
+    "top": 879,
+    "visible": false
+   },
+   {
+    "text": "크롭·스케치가 적용된 사진 표시에도 같은 CC BY-S",
+    "size": 10,
+    "top": 897,
+    "visible": false
+   },
+   {
+    "text": "사진 출처",
+    "size": 11,
+    "top": 928,
+    "visible": false
+   },
+   {
+    "text": "사진 이용 조건",
+    "size": 11,
+    "top": 928,
+    "visible": false
+   },
+   {
+    "text": "원본 사진",
+    "size": 11,
+    "top": 928,
+    "visible": false
+   },
+   {
+    "text": "kallerna This photo was taken ",
+    "size": 10,
+    "top": 1268,
+    "visible": false
+   },
+   {
+    "text": "크롭·스케치가 적용된 사진 표시에도 같은 CC BY-S",
+    "size": 10,
+    "top": 1286,
+    "visible": false
+   },
+   {
+    "text": "사진 출처",
+    "size": 11,
+    "top": 1317,
+    "visible": false
+   },
+   {
+    "text": "사진 이용 조건",
+    "size": 11,
+    "top": 1317,
+    "visible": false
+   },
+   {
+    "text": "원본 사진",
+    "size": 11,
+    "top": 1317,
+    "visible": false
+   },
+   {
+    "text": "좋아요 저장소 연결을 준비하고 있어요.",
+    "size": 11,
+    "top": 1417,
+    "visible": false
+   },
+   {
+    "text": "촬영 시기에 따라 현재 모습과 다를 수 있어요.",
+    "size": 11,
+    "top": 1659,
+    "visible": false
+   },
+   {
+    "text": "전통 상징과 지형을 참고한 추천 기준이에요. 해석 방식",
+    "size": 11,
+    "top": 2547,
+    "visible": false
+   },
+   {
+    "text": "© OpenStreetMap contributors",
+    "size": 11,
+    "top": 3973,
+    "visible": false
+   }
+  ],
+  "radii": {
+   "20px": 9,
+   "16px": 4
+  },
+  "buttons": 58,
+  "smallButtons": [
+   {
+    "label": "사진 출처",
+    "w": 42,
+    "h": 44,
+    "top": 915
+   },
+   {
+    "label": "원본 사진",
+    "w": 42,
+    "h": 44,
+    "top": 915
+   },
+   {
+    "label": "사진 출처",
+    "w": 42,
+    "h": 44,
+    "top": 1304
+   },
+   {
+    "label": "원본 사진",
+    "w": 42,
+    "h": 44,
+    "top": 1304
+   }
+  ],
+  "creditPresent": true,
+  "creditFontSizes": [
+   10,
+   16,
+   11
+  ],
+  "placeName": "청계천공원",
+  "nameTop": 802,
+  "creditTop": 879
+ },
+ "saved": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 2,
+   "13": 1,
+   "14": 1,
+   "15": 3,
+   "28": 1
+  },
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "kallerna This photo was taken ",
+    "size": 10,
+    "top": 216,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "22px": 1,
+   "16px": 2
+  },
+  "buttons": 3,
+  "smallButtons": [],
+  "creditPresent": false,
+  "creditFontSizes": []
+ },
+ "settings": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "12": 1,
+   "14": 3,
+   "15": 8,
+   "28": 1
+  },
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "22px": 2,
+   "16px": 6
+  },
+  "buttons": 13,
+  "smallButtons": [],
+  "creditPresent": false,
+  "creditFontSizes": []
+ }
+}
