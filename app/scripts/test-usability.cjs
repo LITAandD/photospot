@@ -28,7 +28,7 @@ assert.equal(summary.recommendationSummary(item).reason, '사진 색조 · 입�
 assert.equal(summary.recommendationSummary(item).evidence, '평가 2/3항목 · 사진 분석 반영');
 assert.match(summary.recommendationSummary({ ...item, scoring: null }).reason, /둘러볼/);
 const { PlaceRecommendation } = load('components/place-recommendation.tsx', {
-  'react-native': { Pressable: 'Pressable', Text: 'Text', View: 'View', StyleSheet: { create: (s) => s } },
+  'react-native': { Pressable: 'Pressable', Text: 'Text', View: 'View', StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) } },
   '@photospot/client': { photoAllowsModifications: (photo) => !/공공누리.*3|by-nd/i.test(`${photo?.license ?? ''} ${photo?.license_url ?? ''}`) },
   '@/theme': { colors: {}, fonts: {}, radius: { card: 16, control: 12 } }, '@/recommendation-summary': summary,
   '@/components/place-photo': { PlacePhoto: 'PlacePhoto' }, '@/components/recommendation-badge': { RecommendationBadge: 'Badge' },

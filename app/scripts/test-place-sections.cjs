@@ -21,7 +21,7 @@ function loadTs(file, modules) {
 }
 const tag = (...names) => Object.fromEntries(names.map(n => [n, n]));
 const rn = { Platform: { OS: 'web' }, Linking: { openURL: () => Promise.resolve() }, Pressable: 'Pressable', ScrollView: 'ScrollView', Text: 'Text', TextInput: 'TextInput', View: 'View', Image: 'Image',
-  StyleSheet: { create: s => s, absoluteFill: {} } };
+  StyleSheet: { create: s => s, absoluteFill: {}, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) } };
 const theme = loadTs('theme.ts', { 'react-native': rn });
 const ui = { ...tag('Body', 'Button', 'Card', 'Label', 'Muted', 'ErrorBox'), SectionRow: 'SectionRow' };
 const section = { SectionCard: 'SectionCard', SECTION_BODY: { paddingHorizontal: 16 } };

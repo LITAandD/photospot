@@ -64,7 +64,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
   const opened = [], events = [];                                   // 계측 스텁: 이벤트 이름·작은 속성만 기록(좌표 없음)
   const analytics = { track: async (event, props = {}) => { events.push([event, props]); return true; } };
   const picker = load('src/components/starting-place-picker.tsx', {
-    'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s }, Linking: { openURL: async (url) => { opened.push(url); } } },
+    'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) }, Linking: { openURL: async (url) => { opened.push(url); } } },
     './ui': tags(UI), '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
     '@/components/card-exposure': { CardExposure: 'CardExposure' },
     'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Path: 'Path', Rect: 'Rect', Circle: 'Circle' },  // place-photo.tsx 의 빈 자리 카메라 아이콘
@@ -107,7 +107,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
   const useAsync = (fn) => { const r = fn(); if (r && r.catch) r.catch(() => {}); return { data: null, loading: false, error: null, reload() {} }; };
   const home = load('app/home.tsx', {
     '@photospot/client': {}, 'expo-router': { useLocalSearchParams: () => ({}), useRouter: () => ({ push() {}, replace() {} }) },
-    'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s }, Linking: { openURL: async () => {} } },
+    'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) }, Linking: { openURL: async () => {} } },
     '@/api': { today: () => '2026-11-10', api: { billing: async () => ({ configured: false }), syncBilling: async () => ({}), sponsorships: async () => null,
       grantConsent: async (type) => { written.push(['server', type]); },
       getRecommendations: async (q) => { recs.push(q); return { items: [], missing_inputs: [], catalog: null, score_weights: [] }; } } },
@@ -164,7 +164,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
   const logins = [];
   const login = load('app/login.tsx', {
     '@photospot/client': {}, 'expo-router': { useLocalSearchParams: () => ({}), useRouter: () => ({ push() {}, replace() {} }) },
-    'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s }, Linking: { openURL: async (url) => { opened.push(url); } } },
+    'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) }, Linking: { openURL: async (url) => { opened.push(url); } } },
     '@/api': { DEMO: false, DEV_LOGIN: true, api: { authProviders: async () => ({ providers: ['google'] }) } },
     '@/components/brand-mark': { BrandMark: 'BrandMark' }, '@/components/photo-showcase': { PhotoShowcase: 'PhotoShowcase' }, '@/components/ui': tags(UI), '@/state/onboarding': { useOnboarding: () => ({ dispatch() {} }) },
     '@/hooks': { errorMessage: (e) => e.message, useAsync: () => ({ data: { providers: ['google'] }, error: null, reload() {} }) },
