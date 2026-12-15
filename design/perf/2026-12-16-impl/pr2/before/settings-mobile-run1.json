@@ -1,0 +1,352 @@
+{
+ "fcp": 5300,
+ "lcp": {
+  "t": 5300,
+  "size": 4576,
+  "url": null,
+  "node": {
+   "tag": "H1",
+   "testid": null,
+   "within": null,
+   "label": null,
+   "role": "heading",
+   "text": "내 정보 · 설정"
+  }
+ },
+ "cls": 0.13679684135527875,
+ "shifts": [
+  {
+   "t": 5034,
+   "v": 0.009478672985781991,
+   "sources": [
+    {
+     "node": {
+      "tag": "BODY",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "You need to enable JavaScript to run thi"
+     },
+     "from": {
+      "x": 8,
+      "y": 8,
+      "w": 374,
+      "h": 836
+     },
+     "to": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+     }
+    }
+   ]
+  },
+  {
+   "t": 5395,
+   "v": 0.0004106461400886012,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": "stats-toggle",
+      "label": null,
+      "role": null,
+      "text": "허용 안 함›"
+     },
+     "from": {
+      "x": 345,
+      "y": 477,
+      "w": 6,
+      "h": 22
+     },
+     "to": {
+      "x": 276,
+      "y": 477,
+      "w": 75,
+      "h": 22
+     }
+    }
+   ]
+  },
+  {
+   "t": 5449,
+   "v": 0.12639487290983828,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": "settings-group-account",
+      "within": "settings-group-account",
+      "label": null,
+      "role": null,
+      "text": "브라우저 데이터 · 포토스팟과 함께하기SNS 계정 연결›개발자 후원 · "
+     },
+     "from": {
+      "x": 22,
+      "y": 221,
+      "w": 346,
+      "h": 194
+     },
+     "to": {
+      "x": 22,
+      "y": 321,
+      "w": 346,
+      "h": 247
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": "settings-group-privacy",
+      "within": "settings-group-privacy",
+      "label": null,
+      "role": null,
+      "text": "개인정보이용 통계 공유 허용 안 함›개인정보 및 서비스 안내›내 사진 삭"
+     },
+     "from": {
+      "x": 22,
+      "y": 427,
+      "w": 346,
+      "h": 194
+     },
+     "to": {
+      "x": 22,
+      "y": 580,
+      "w": 346,
+      "h": 194
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": "settings-group-exit",
+      "within": "settings-group-exit",
+      "label": null,
+      "role": null,
+      "text": "맞춤 추천 종료›이 브라우저의 데이터 삭제›"
+     },
+     "from": {
+      "x": 22,
+      "y": 633,
+      "w": 346,
+      "h": 107
+     },
+     "to": {
+      "x": 22,
+      "y": 786,
+      "w": 346,
+      "h": 58
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": "settings-group-type",
+      "within": "settings-group-type",
+      "label": null,
+      "role": null,
+      "text": "나의 포토 타입 보기›"
+     },
+     "from": {
+      "x": 22,
+      "y": 155,
+      "w": 346,
+      "h": 54
+     },
+     "to": {
+      "x": 22,
+      "y": 255,
+      "w": 346,
+      "h": 54
+     }
+    }
+   ]
+  },
+  {
+   "t": 7138,
+   "v": 0.00011664088295411154,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": "settings-profile",
+      "label": null,
+      "role": null,
+      "text": "여름 쿨 라이트 · 웨이브 · INFP"
+     },
+     "from": {
+      "x": 39,
+      "y": 186,
+      "w": 312,
+      "h": 21
+     },
+     "to": {
+      "x": 39,
+      "y": 184,
+      "w": 312,
+      "h": 21
+     }
+    }
+   ]
+  },
+  {
+   "t": 7197,
+   "v": 0.0002844761856836215,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": "settings-profile",
+      "label": null,
+      "role": null,
+      "text": "여름 쿨 라이트 · 웨이브 · INFP"
+     },
+     "from": {
+      "x": 39,
+      "y": 184,
+      "w": 312,
+      "h": 21
+     },
+     "to": {
+      "x": 39,
+      "y": 184,
+      "w": 312,
+      "h": 21
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": "stats-toggle",
+      "label": null,
+      "role": null,
+      "text": "허용 안 함›"
+     },
+     "from": {
+      "x": 278,
+      "y": 630,
+      "w": 73,
+      "h": 22
+     },
+     "to": {
+      "x": 281,
+      "y": 630,
+      "w": 70,
+      "h": 22
+     }
+    }
+   ]
+  },
+  {
+   "t": 7210,
+   "v": 4.041061732103951e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "H2",
+      "testid": null,
+      "within": "settings-profile",
+      "label": null,
+      "role": "heading",
+      "text": "여성 · 1998년 · 162cm"
+     },
+     "from": {
+      "x": 39,
+      "y": 148,
+      "w": 151,
+      "h": 22
+     },
+     "to": {
+      "x": 39,
+      "y": 147,
+      "w": 149,
+      "h": 22
+     }
+    }
+   ]
+  },
+  {
+   "t": 7429,
+   "v": 7.112163361110488e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": "settings-profile",
+      "label": null,
+      "role": null,
+      "text": "여름 쿨 라이트 · 웨이브 · INFP"
+     },
+     "from": {
+      "x": 39,
+      "y": 186,
+      "w": 312,
+      "h": 21
+     },
+     "to": {
+      "x": 39,
+      "y": 186,
+      "w": 312,
+      "h": 21
+     }
+    }
+   ]
+  }
+ ],
+ "marks": {
+  "place-card": {
+   "first": null,
+   "gone": null
+  },
+  "settings-profile": {
+   "first": 5431,
+   "gone": null
+  },
+  "place-card-placeholder": {
+   "first": null,
+   "gone": null
+  },
+  "settings-profile-placeholder": {
+   "first": null,
+   "gone": null
+  },
+  "start-over": {
+   "first": null,
+   "gone": null
+  },
+  "browse-customize": {
+   "first": null,
+   "gone": null
+  },
+  "progressbar": {
+   "first": 5291,
+   "gone": 5431
+  }
+ },
+ "longTasks": 4,
+ "api": [],
+ "nav": {
+  "ttfb": 8.800000011920929,
+  "domContentLoaded": 5032.199999988079,
+  "load": 5034.5
+ },
+ "domNodes": 100,
+ "scrollY": 0,
+ "perfError": null,
+ "label": "settings",
+ "form": "mobile",
+ "path": "/settings",
+ "run": 1,
+ "ready_wall_ms": 5718,
+ "network_quiet_reached": true,
+ "requests": 25,
+ "errors": [],
+ "cls_windowed": 0.13628419203570888
+}

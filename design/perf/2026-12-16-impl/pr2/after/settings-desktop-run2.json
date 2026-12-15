@@ -1,0 +1,280 @@
+{
+ "fcp": 1268,
+ "lcp": {
+  "t": 1268,
+  "size": 4576,
+  "url": null,
+  "node": {
+   "tag": "H1",
+   "testid": null,
+   "within": null,
+   "label": null,
+   "role": "heading",
+   "text": "내 정보 · 설정"
+  }
+ },
+ "cls": 0.013521105623245239,
+ "shifts": [
+  {
+   "t": 1118,
+   "v": 0.00625,
+   "sources": [
+    {
+     "node": {
+      "tag": "BODY",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "You need to enable JavaScript to run thi"
+     },
+     "from": {
+      "x": 8,
+      "y": 8,
+      "w": 1264,
+      "h": 792
+     },
+     "to": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800
+     }
+    }
+   ]
+  },
+  {
+   "t": 1308,
+   "v": 8.703768253326416e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": "stats-toggle",
+      "label": null,
+      "role": null,
+      "text": "허용 안 함›"
+     },
+     "from": {
+      "x": 935,
+      "y": 577,
+      "w": 6,
+      "h": 22
+     },
+     "to": {
+      "x": 866,
+      "y": 577,
+      "w": 75,
+      "h": 22
+     }
+    }
+   ]
+  },
+  {
+   "t": 1329,
+   "v": 0.00702285532951355,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": "settings-group-privacy",
+      "within": "settings-group-privacy",
+      "label": null,
+      "role": null,
+      "text": "개인정보이용 통계 공유 허용 안 함›개인정보 및 서비스 안내›내 사진 삭"
+     },
+     "from": {
+      "x": 322,
+      "y": 527,
+      "w": 636,
+      "h": 194
+     },
+     "to": {
+      "x": 322,
+      "y": 580,
+      "w": 636,
+      "h": 194
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": "settings-group-exit",
+      "within": "settings-group-exit",
+      "label": null,
+      "role": null,
+      "text": "맞춤 추천 종료›이 브라우저의 데이터 삭제›"
+     },
+     "from": {
+      "x": 322,
+      "y": 733,
+      "w": 636,
+      "h": 67
+     },
+     "to": {
+      "x": 322,
+      "y": 786,
+      "w": 636,
+      "h": 14
+     }
+    }
+   ]
+  },
+  {
+   "t": 1628,
+   "v": 4.770152568817138e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": "settings-profile",
+      "label": null,
+      "role": null,
+      "text": "여름 쿨 라이트 · 웨이브 · INFP"
+     },
+     "from": {
+      "x": 339,
+      "y": 188,
+      "w": 602,
+      "h": 21
+     },
+     "to": {
+      "x": 339,
+      "y": 186,
+      "w": 602,
+      "h": 21
+     }
+    }
+   ]
+  },
+  {
+   "t": 1807,
+   "v": 0.00010515074729919435,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": "settings-profile",
+      "label": null,
+      "role": null,
+      "text": "여름 쿨 라이트 · 웨이브 · INFP"
+     },
+     "from": {
+      "x": 339,
+      "y": 186,
+      "w": 602,
+      "h": 21
+     },
+     "to": {
+      "x": 339,
+      "y": 186,
+      "w": 602,
+      "h": 21
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": "stats-toggle",
+      "label": null,
+      "role": null,
+      "text": "허용 안 함›"
+     },
+     "from": {
+      "x": 870,
+      "y": 632,
+      "w": 71,
+      "h": 22
+     },
+     "to": {
+      "x": 873,
+      "y": 632,
+      "w": 68,
+      "h": 22
+     }
+    }
+   ]
+  },
+  {
+   "t": 1840,
+   "v": 8.36033821105957e-06,
+   "sources": [
+    {
+     "node": {
+      "tag": "H2",
+      "testid": null,
+      "within": "settings-profile",
+      "label": null,
+      "role": "heading",
+      "text": "여성 · 1998년 · 162cm"
+     },
+     "from": {
+      "x": 339,
+      "y": 149,
+      "w": 154,
+      "h": 22
+     },
+     "to": {
+      "x": 339,
+      "y": 149,
+      "w": 150,
+      "h": 22
+     }
+    }
+   ]
+  }
+ ],
+ "marks": {
+  "place-card": {
+   "first": null,
+   "gone": null
+  },
+  "settings-profile": {
+   "first": 1324,
+   "gone": null
+  },
+  "place-card-placeholder": {
+   "first": null,
+   "gone": null
+  },
+  "settings-profile-placeholder": {
+   "first": 1257,
+   "gone": 1324
+  },
+  "start-over": {
+   "first": null,
+   "gone": null
+  },
+  "browse-customize": {
+   "first": null,
+   "gone": null
+  },
+  "progressbar": {
+   "first": 1257,
+   "gone": 1324
+  }
+ },
+ "longTasks": 2,
+ "api": [],
+ "nav": {
+  "ttfb": 8.299999952316284,
+  "domContentLoaded": 1116.8999999761581,
+  "load": 1118.7999999523163
+ },
+ "domNodes": 100,
+ "scrollY": 0,
+ "perfError": null,
+ "label": "settings",
+ "form": "desktop",
+ "path": "/settings",
+ "run": 2,
+ "ready_wall_ms": 1413,
+ "network_quiet_reached": true,
+ "requests": 25,
+ "errors": [],
+ "cls_windowed": 0.013521105623245239
+}
