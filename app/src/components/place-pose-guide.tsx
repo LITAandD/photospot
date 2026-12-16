@@ -1,7 +1,7 @@
 import type { PlaceDetail } from "@photospot/client";
 import { photoAllowsModifications } from "@photospot/client";
 import React, { useEffect, useRef, useState } from "react";
-import { Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Button, SectionRow } from '@/components/ui';
 import { SECTION_BODY, SectionCard } from '@/components/section-card';
 import Svg, { G, Path } from "react-native-svg";
@@ -29,8 +29,11 @@ function ChalkPerson({ pose, mirrored = false }: { pose: Pose; mirrored?: boolea
 /**
  * 대표 사진(4:3, 원래 비율 contain)과 '스케치로 보는 촬영 팁' 접힘 행 (2026-12-11 A안).
  * 사진 위에는 아무것도 겹치지 않고, 스케치는 행을 펼쳤을 때만 사진에 올린다. between 은 사진과 행 사이(출처·장소 이름)에 끼운다.
+ * 웹에서는 대표 사진을 <img fetchpriority="high">로 직접 그린다(2026-12-16 B안): RN Web Image는 DOM 속성을 넘기지 못해
+ * 갤러리 썸네일과 같은 우선순위로 내려받아 LCP가 늦어졌다. onPhotoSettled 는 사진이 로드·실패했거나 사진이 없을 때 한 번 불러,
+ * 부모가 썸네일 줄을 그때부터 내려받게 한다.
  */
-export function PlacePoseGuide({ photo, name, between }: { photo?: Photo; name?: string; between?: React.ReactNode }) {
+export function PlacePoseGuide({ photo, name, between, onPhotoSettled }: { photo?: Photo; name?: string; between?: React.ReactNode; onPhotoSettled?: () => void }) {
   const [poseIndex, setPoseIndex] = useState(0);
   const [mirrored, setMirrored] = useState(false);
   const [position, setPosition] = useState(1);
@@ -47,6 +50,12 @@ export function PlacePoseGuide({ photo, name, between }: { photo?: Photo; name?:
   const [headPercent, setHeadPercent] = useState('66');
   const [footPercent, setFootPercent] = useState('90');
   const fitToggle = useRef<React.ComponentRef<typeof Pressable>>(null);
+  const settled = useRef(onPhotoSettled);
+  settled.current = onPhotoSettled;
+  const onLoad = () => { setLoaded(true); settled.current?.(); };
+  const onError = () => { setFailed(true); settled.current?.(); };
+  // 사진이 없으면 기다릴 것이 없으니 바로 알린다 (URL이 바뀌어 다시 로드하면 onLoad/onError가 다시 부른다)
+  useEffect(() => { if (!photo) settled.current?.(); }, [photo?.url]);
   useEffect(() => {
     let active = true;
     setLoaded(false); setFailed(false);
@@ -87,8 +96,12 @@ export function PlacePoseGuide({ photo, name, between }: { photo?: Photo; name?:
 
   return <View testID="place-pose-guide" style={s.root}>
     <View testID="pose-photo-frame" style={s.photoFrame} onLayout={(e) => setFrame(e.nativeEvent.layout)}>
-      {photo && !failed ? <Image testID="pose-place-photo" source={{ uri: photo.url }} accessibilityLabel={`${name ?? "장소"} 대표 사진`}
-        style={StyleSheet.absoluteFill} resizeMode="contain" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
+      {photo && !failed
+        ? Platform.OS === "web"
+          ? <img data-testid="pose-place-photo" src={photo.url} alt={`${name ?? "장소"} 대표 사진`} fetchPriority="high" loading="eager" decoding="async"
+              onLoad={onLoad} onError={onError} style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "contain" }} />
+          : <Image testID="pose-place-photo" source={{ uri: photo.url }} accessibilityLabel={`${name ?? "장소"} 대표 사진`}
+              style={StyleSheet.absoluteFill} resizeMode="contain" onLoad={onLoad} onError={onError} />
         : <View style={{ alignItems: "center", gap: 4 }}>{!photo ? <Text accessible={false} aria-hidden>📷</Text> : null}<Text style={s.placeholder}>{photo ? "사진을 불러올 수 없어요" : "사진 준비 중"}</Text></View>}
       {ready && allowGuide && visible && !measuring ? <View testID="chalk-pose" pointerEvents="none" accessible accessibilityRole="image"
         accessibilityLabel={`촬영 포즈 예시: 사진 ${POSITIONS[position].label}, ${pose.description}${mirrored ? ', 좌우 반전' : ''}`}

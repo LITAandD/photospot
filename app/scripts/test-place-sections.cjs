@@ -102,7 +102,8 @@ const { PlacePoseGuide } = loadTs('components/place-pose-guide.tsx', { ...common
 const photo = { url: 'https://upload.wikimedia.org/a.jpg', attribution: 'a', keep_aspect_ratio: false, width: 1200, height: 900, license_url: 'https://creativecommons.org/licenses/by-sa/4.0/' };
 act(() => { tree = create(React.createElement(PlacePoseGuide, { photo, name: '청계천', between: React.createElement('Text', { testID: 'between' }, '이름') })); });
 act(() => { tree.root.findByProps({ testID: 'pose-photo-frame' }).props.onLayout({ nativeEvent: { layout: { width: 390, height: 292 } } }); });
-act(() => { tree.root.findByProps({ testID: 'pose-place-photo' }).props.onLoad(); });
+// 2026-12-16 B안: 웹 대표 사진은 <img data-testid> 직접(fetchpriority 전달). 로드 알림은 전과 같이 onLoad
+act(() => { tree.root.findByProps({ 'data-testid': 'pose-place-photo' }).props.onLoad(); });
 const frame = tree.root.findByProps({ testID: 'pose-photo-frame' });
 assert.equal(frame.findAllByType('Pressable').length, 0, '사진 위에 버튼이 없다');
 assert.equal(frame.findAllByType('Text').length, 0, '사진 위에 글자·배지가 없다');

@@ -55,7 +55,7 @@ export default function PublicPlacePage() {
     {place && context ? <>
       <View style={{ gap: 3 }}><Title headingLevel={1} size={31}>{place.name}</Title>
         {place.address ? <Muted size={14}>{place.address}</Muted> : null}</View>
-      {place.cover_photo ? <View style={{ gap: 3 }}><PlacePhoto photo={place.cover_photo} naturalRatio={Platform.OS === 'web'} fit="contain" style={{ width: '100%', minHeight: 60, borderRadius: 14, ...(Platform.OS !== 'web' ? { aspectRatio: 1 } : {}) }} label={place.name} />
+      {place.cover_photo ? <View style={{ gap: 3 }}><PlacePhoto photo={place.cover_photo} naturalRatio={Platform.OS === 'web'} fit="contain" fetchPriority="high" style={{ width: '100%', minHeight: 60, borderRadius: 14, ...(Platform.OS !== 'web' ? { aspectRatio: 1 } : {}) }} label={place.name} />
         <PhotoCredit photo={place.cover_photo} compact /></View> : <Muted>사진 준비 중</Muted>}
       <PublicVisitInfo key={`${place.place_id}:${context.date}`} place={place} date={context.date} openSource={openSource} />
       {background.length ? <Card style={{ gap: 10, borderRadius: 18 }}>

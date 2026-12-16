@@ -207,4 +207,19 @@ const nativeCard = find(PlacePhoto({ photo: cardOriginal, fit: 'cover', thumbWid
 assert.equal(nativeCard.props.source.uri, thumbOf(500), '네이티브 카드는 반올림된 폭의 uri 하나');
 assert.equal(nativeCard.props.srcSet, undefined);
 assert.equal(find(PlacePhoto({ photo: cardOriginal, fit: 'cover', thumbWidth: 800, style: { width: '100%', height: 220 } }), 'Image').props.source.uri, thumbOf(960), '800 요청도 허용 폭 960으로');
+
+// 2026-12-16 B안: fetchPriority prop은 웹 <img>에 camelCase 그대로 전달(React 19가 DOM fetchpriority로 옮긴다). 생략하면 속성 없음, 네이티브는 무시.
+platform.OS = 'web';
+assert.equal(find(PlacePhoto({ photo, fit: 'cover', style: { width: 72, height: 60 }, thumbWidth: THUMB_WIDTH, fetchPriority: 'low' }), 'img').props.fetchPriority, 'low', '갤러리 썸네일: low');
+assert.equal(find(PlacePhoto({ photo: cardOriginal, naturalRatio: true, fetchPriority: 'high', style: { width: '100%', minHeight: 60 } }), 'img').props.fetchPriority, 'high', '공개 상세 대표 사진: high');
+assert.equal(find(PlacePhoto({ photo, fit: 'cover', style: { width: 72, height: 60 } }), 'img').props.fetchPriority, undefined, '생략하면 fetchPriority 속성이 없다');
+assert.equal(Object.keys(find(PlacePhoto({ photo, style: { width: 72, height: 60 } }), 'img').props).includes('fetchpriority'), false, '소문자 fetchpriority는 React 19 경고를 내므로 쓰지 않는다');
+const prioritized = find(PlacePhoto({ photo, fit: 'cover', style: { width: 72, height: 60 }, thumbWidth: THUMB_WIDTH, fetchPriority: 'low' }), 'img');
+assert.equal(prioritized.props.loading, 'lazy', 'fetchPriority를 줘도 lazy·src·srcset 규칙은 그대로');
+assert.equal(prioritized.props.src, thumbnailUrl(big, THUMB_WIDTH));
+assert.equal(prioritized.props.srcSet, undefined, '72px 칸 × 330 썸네일은 전과 같이 srcset 없음');
+platform.OS = 'ios';
+const nativePrioritized = find(PlacePhoto({ photo, fit: 'cover', style: { width: 72, height: 60 }, fetchPriority: 'low' }), 'Image');
+assert.ok(nativePrioritized, '네이티브는 Image 그대로');
+assert.equal(nativePrioritized.props.fetchPriority, undefined, '네이티브 Image에는 fetchPriority를 넘기지 않는다');
 console.log('place-photo thumbnails ok');
