@@ -11,7 +11,8 @@ import type { PublicBrowseCard } from "@/public-browse";
 /** 사진 칸 높이: 1열 220 / 2열(폭 600px 이상) 200 / 사진 없는 장소 96 (2026-12-11 A안) */
 export const PHOTO_HEIGHT = { single: 220, grid: 200, empty: 96 } as const;
 /** 카드 사진의 위키미디어 썸네일 폭(허용 폭 500, 2026-12-12 A안). 800은 허용 폭이 아니라 HTTP 400 뒤 원본급을 다시 받았다.
- * 1열 카드(390px 화면 → 346px)는 DPR 1에 맞고, DPR 2~3은 PlacePhoto가 붙이는 srcset(960w·1280w)이 맡는다. */
+ * 1열 카드(390px 화면 → 346px)는 DPR 1에 맞는다. DPR 2~3에서도 더 큰 썸네일(960w·1280w)을 받지 않고 500px 고정
+ * (maxThumbWidth, 2026-12-16 요청자 결정 (나)): srcset이 붙지 않아 모바일 전송량이 500px 한 장으로 끝난다. */
 const CARD_THUMB_WIDTH = 500;
 /** 카드의 CSS 폭(<img sizes>). Screen 본문은 maxWidth 680·좌우 여백 22(ui.tsx) → 내용 폭 min(100vw, 680) − 44.
  * 1열(600px 미만): 내용 폭 그대로. 2열(home·browse 격자, 칸 flexBasis 48.5%): 680px 이상 636 × 0.485 ≈ 309px, 그 아래는 비율 계산. */
@@ -40,7 +41,7 @@ export function PlaceRecommendation({ item, onPress, publicView, distanceOrigin,
   return <Pressable testID="place-card" onPress={onPress} accessibilityRole="button" accessibilityLabel={publicView ? cardLabel : undefined}
     style={({ pressed }) => [s.card, pressed && { backgroundColor: colors.accentSoft }]}>
     <View testID={photo ? undefined : 'compact-photo-placeholder'} style={protectedPhoto ? s.protectedFrame : undefined}>
-      <PlacePhoto photo={photo} fit="cover" label="" thumbWidth={photo && !protectedPhoto ? CARD_THUMB_WIDTH : undefined} sizes={CARD_SIZES[columns]} style={{ width: '100%', height: photoHeight }} />
+      <PlacePhoto photo={photo} fit="cover" label="" thumbWidth={photo && !protectedPhoto ? CARD_THUMB_WIDTH : undefined} maxThumbWidth={CARD_THUMB_WIDTH} sizes={CARD_SIZES[columns]} style={{ width: '100%', height: photoHeight }} />
     </View>
     <View style={s.body}>
       <View style={s.row}>

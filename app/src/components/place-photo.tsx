@@ -44,14 +44,16 @@ export function thumbnailUrl(url: string, width: number, originalWidth?: number 
 }
 
 /** 웹 <img>의 srcset. 반올림된 폭부터 허용 목록을 올라가며 SRCSET_CANDIDATES개(500 요청 → 500w·960w·1280w).
- * 원본 폭 이상인 후보는 넣지 않고, 더 줄일 수 없어 URL이 같아지는 후보는 하나로 합친다. 위키미디어가 아니거나 후보가 하나뿐이면 빈 문자열. */
-export function thumbnailSrcSet(url: string, width: number, originalWidth?: number | null): string {
+ * 원본 폭 이상인 후보와 maxWidth보다 큰 후보는 넣지 않고, 더 줄일 수 없어 URL이 같아지는 후보는 하나로 합친다.
+ * 위키미디어가 아니거나 후보가 하나뿐이면 빈 문자열(= src의 썸네일 하나만 요청). */
+export function thumbnailSrcSet(url: string, width: number, originalWidth?: number | null, maxWidth?: number | null): string {
   if (!WIKIMEDIA.test(url)) return "";
   const start = WIKIMEDIA_THUMB_WIDTHS.indexOf(snapThumbWidth(width) as typeof WIKIMEDIA_THUMB_WIDTHS[number]);
   const candidates: string[] = [];
   let previous: string | null = null;
   for (const candidateWidth of WIKIMEDIA_THUMB_WIDTHS.slice(start, start + SRCSET_CANDIDATES)) {
     if (originalWidth && candidateWidth >= originalWidth) break;
+    if (maxWidth && candidateWidth > maxWidth) break;
     const candidate = thumbnailUrl(url, candidateWidth, originalWidth);
     if (candidate === previous) break;
     candidates.push(`${candidate} ${candidateWidth}w`);
@@ -84,10 +86,13 @@ export function PhotoCredit({ photo, compact = false }: { photo: Photo; compact?
   </View>;
 }
 
-export function PlacePhoto({ photo, style, label = "장소 사진", credit = false, fit, placeholder = "사진 준비 중", thumbWidth, sizes, naturalRatio = false }: {
+export function PlacePhoto({ photo, style, label = "장소 사진", credit = false, fit, placeholder = "사진 준비 중", thumbWidth, maxThumbWidth, sizes, naturalRatio = false }: {
   photo?: Photo | null; style?: ViewStyle; label?: string; credit?: boolean; fit?: "contain" | "cover"; placeholder?: string;
   /** 요청할 썸네일 폭. 생략하면 칸 폭으로 정한다(SMALL_FRAME_PX 이하 → THUMB_WIDTH). 허용 폭이 아니면 thumbnailUrl이 올림한다. */
   thumbWidth?: number;
+  /** srcset 후보의 최대 폭. 카드·타일처럼 DPR 2~3에서도 더 큰 썸네일을 받지 않을 칸에 쓴다(thumbWidth와 같게 주면 srcset 없이 src 하나만).
+   * 2026-12-16 요청자 결정 (나): 휴대폰 카드 사진은 500px 고정. */
+  maxThumbWidth?: number;
   /** 웹 <img>의 sizes(칸의 CSS 폭). 생략하면 칸 폭이 숫자일 때 그 px, 아니면 100vw. srcset이 붙을 때만 쓴다. */
   sizes?: string;
   /** Public web detail: intrinsic image height, with no square frame or crop. Other callers keep their frame. */
@@ -101,10 +106,10 @@ export function PlacePhoto({ photo, style, label = "장소 사진", credit = fal
   const originalOnly = photo && !photoAllowsModifications(photo) && !photo.license_url?.startsWith("https://creativecommons.org/licenses/by-nd/");
   const uri = originalOnly ? (photo.original_url || photo.url) : photo ? (width && fullSizeFor !== photo.url ? thumbnailUrl(photo.url, width, photo.width) : photo.url) : null;
   // 웹 썸네일에만 srcset(DPR 2~3). 가공 금지 사진, 원본으로 떨어진 뒤(fullSizeFor), 그리고 칸 폭이 숫자이고 썸네일이 이미 그 3배 이상인
-  // 작은 칸(갤러리 72px × 330)은 더 큰 후보가 필요 없어 붙이지 않는다.
+  // 작은 칸(갤러리 72px × 330)은 더 큰 후보가 필요 없어 붙이지 않는다. maxThumbWidth(카드·타일 500)를 넘는 후보는 넣지 않는다.
   const frameWidth = typeof style?.width === "number" ? style.width : undefined;
   const srcSet = Platform.OS === "web" && photo && !originalOnly && width && fullSizeFor !== photo.url && !(frameWidth && width >= frameWidth * 3)
-    ? thumbnailSrcSet(photo.url, width, photo.width) : "";
+    ? thumbnailSrcSet(photo.url, width, photo.width, maxThumbWidth) : "";
   const keepSourceCredit = photo?.url.startsWith("https://tong.visitkorea.or.kr/");
   const resizeMode = photo && (keepSourceCredit || !photoAllowsModifications(photo)) ? "contain" : fit ?? (photo?.keep_aspect_ratio ? "contain" : "cover");
   const onError = () => {

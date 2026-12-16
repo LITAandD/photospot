@@ -47,6 +47,7 @@ assert.ok(sizes.every(size => size >= 12), `카드 글자는 12px 이상: ${size
 act(() => tree.update(React.createElement(PlaceRecommendation, { item: { ...item, cover_photo: { url: 'https://upload.wikimedia.org/x.jpg', license: 'CC BY-SA 4.0', license_url: 'https://creativecommons.org/licenses/by-sa/4.0/' } }, onPress() {} })));
 assert.equal(photoFrame().props.style.height, 220, '1열은 사진 220px');
 assert.equal(photoFrame().props.thumbWidth, 500, '카드 폭에 맞는 위키미디어 허용 폭 썸네일을 요청한다 (2026-12-16 A안, 이전 800은 HTTP 400)');
+assert.equal(photoFrame().props.maxThumbWidth, 500, '카드 srcset에 960w 없음 (2026-12-16 (나)): DPR 2~3에서도 500px 고정');
 assert.equal(photoFrame().props.sizes, 'calc(100vw - 44px)', '1열 카드 폭 = 화면 폭 − 좌우 여백 22×2');
 act(() => tree.update(React.createElement(PlaceRecommendation, { item: { ...item, cover_photo: { url: 'https://upload.wikimedia.org/x.jpg' } }, columns: 2, onPress() {} })));
 assert.equal(photoFrame().props.style.height, 200, '2열 격자는 사진 200px');

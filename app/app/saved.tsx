@@ -9,7 +9,8 @@ import { PlacePhoto } from "@/components/place-photo";
 import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { colors, fonts, radius } from "@/theme";
 
-/** 타일 사진의 위키미디어 썸네일 폭(허용 폭 500, 2026-12-12 A안). 이전 360은 허용 폭이 아니었다. */
+/** 타일 사진의 위키미디어 썸네일 폭(허용 폭 500, 2026-12-12 A안). 이전 360은 허용 폭이 아니었다.
+ * DPR 2~3에서도 더 큰 썸네일(960w·1280w)을 받지 않고 500px 고정(maxThumbWidth, 2026-12-16 요청자 결정 (나)). */
 const TILE_THUMB_WIDTH = 500;
 /** 타일의 CSS 폭(<img sizes>). Screen 본문 내용 폭 min(100vw, 680) − 44(ui.tsx), 2열 사이 12 → 타일 (내용 폭 − 12) / 2, 단 maxWidth 49%.
  * 680px 이상에서는 636 × 0.49 ≈ 312px. */
@@ -36,7 +37,7 @@ export default function Saved() {
   // 읽어줄 이름을 따로 주지 않는다: 타일 안 글(이름·주소·사진 출처·라이선스)을 그대로 읽어야 출처 표시가 보조기기에서도 유지된다
   const item = ({ item: p }: { item: Bookmark }) => <Pressable testID="saved-tile" accessibilityRole="button"
     style={s.tile} onPress={() => router.push({ pathname: "/place/[id]", params: { id: p.place_id, date: today() } })}>
-    <PlacePhoto photo={p.cover_photo} fit="cover" style={s.photo} label={p.name} thumbWidth={TILE_THUMB_WIDTH} sizes={TILE_SIZES} />
+    <PlacePhoto photo={p.cover_photo} fit="cover" style={s.photo} label={p.name} thumbWidth={TILE_THUMB_WIDTH} maxThumbWidth={TILE_THUMB_WIDTH} sizes={TILE_SIZES} />
     <View style={s.tileText}>
       <Text style={s.name} numberOfLines={2}>{p.name}</Text>
       <Muted size={13}>{p.address ?? "주소 정보 준비 중"}</Muted>
