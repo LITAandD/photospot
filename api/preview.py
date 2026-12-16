@@ -11,13 +11,14 @@ import re
 from typing import Literal
 from uuid import UUID
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Path as PathParam, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
 from . import schemas as S, labels as L, observability
 from .catalog_models import PreviewQuery as PreviewIn, PlaceSummaryQuery
+from .media_constants import GALLERY_PAGE
 from .rate_limit import per_minute, retry_after
 from .validation import validation_detail
 from .photo_like_routes import preview_router, browser_identity
@@ -167,6 +168,21 @@ def browse_detail(place_id: UUID, city: Literal['seoul', 'busan', 'gangneung', '
 def place_summaries(body: PlaceSummaryQuery, request: Request):
     from .catalog_bridge import preview_summaries
     return preview_summaries(body.place_ids, body.visit_date, browser_identity(request))
+
+
+@app.get('/preview/places/{place_id}/photos', response_model=S.PhotoPage)
+def place_photos(request: Request, place_id: str = PathParam(max_length=64),
+                 offset: int = Query(0, ge=0, le=10_000), limit: int = Query(GALLERY_PAGE, ge=1, le=GALLERY_PAGE * 4)):
+    """상세 갤러리의 다음 쪽(F-2). 상세 응답의 photos(앞 GALLERY_PAGE 장)와 같은 순서로 offset 번째부터 limit 장.
+    보는 사람의 좋아요 표시(liked)가 들어가므로 개인 응답이며 캐시하지 않는다(no-store)."""
+    from .catalog_bridge import find
+    from .catalog_media import photos_for
+    from .catalog_recommendations import ranked_photos
+    from .scoring_cache import catalog_scope
+    find(place_id)
+    with catalog_scope():
+        ranked = ranked_photos(place_id, photos_for([place_id]).get(place_id, []), browser_identity(request))
+    return {'items': ranked[offset:offset + limit], 'total': len(ranked), 'offset': offset}
 
 
 def evaluate(body: PreviewIn):
