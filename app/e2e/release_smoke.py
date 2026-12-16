@@ -15,8 +15,12 @@ import datetime
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from saju.pillars import day_pillar  # noqa: E402
 
+def kst_today():
+    """앱의 today()(app/src/api.ts)와 같은 KST 날짜. CI 러너(UTC)가 KST 자정을 넘긴 뒤 돌면 date.today()와 하루 어긋난다."""
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+
 def fire_day():
-    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+    today = kst_today()
     for offset in range(1, 15):
         day = today + datetime.timedelta(days=offset)
         if day_pillar(day).stem in (2, 3):
@@ -105,7 +109,8 @@ with sync_playwright() as playwright:
         expect(page.get_by_text('전체 수집:', exact=False)).to_have_count(0)
         expect(page.get_by_text('수집일', exact=False)).to_have_count(0)
         click('추천 기준 보기')                                            # 판단 기준·정렬 안내는 링크 뒤에 접혀 있다
-        text('현재 적용: 기본 프로필 · 사주·일진 미반영 · 5km · ' + datetime.date.today().isoformat()).wait_for()
+        # 앱이 표시하는 날짜는 KST(today()). UTC 러너에서 KST 다음날 새벽에 돌면 date.today()는 전날이라 실패했다 (run 49659887322, PR1 변경과 무관한 기존 문제)
+        text('현재 적용: 기본 프로필 · 사주·일진 미반영 · 5km · ' + kst_today().isoformat()).wait_for()
         guide = visible(page.get_by_role('button', name='정합도 판단 기준 상세', exact=True))
         expect(guide).to_have_attribute('aria-expanded', 'false')
         guide.click()

@@ -46,9 +46,12 @@ const sizes = tree.root.findAllByType('Text').map(n => [].concat(n.props.style).
 assert.ok(sizes.every(size => size >= 12), `카드 글자는 12px 이상: ${sizes}`);
 act(() => tree.update(React.createElement(PlaceRecommendation, { item: { ...item, cover_photo: { url: 'https://upload.wikimedia.org/x.jpg', license: 'CC BY-SA 4.0', license_url: 'https://creativecommons.org/licenses/by-sa/4.0/' } }, onPress() {} })));
 assert.equal(photoFrame().props.style.height, 220, '1열은 사진 220px');
-assert.equal(photoFrame().props.thumbWidth, 800, '카드 폭에 맞는 썸네일을 요청한다');
+assert.equal(photoFrame().props.thumbWidth, 500, '카드 폭에 맞는 위키미디어 허용 폭 썸네일을 요청한다 (2026-12-16 A안, 이전 800은 HTTP 400)');
+assert.equal(photoFrame().props.maxThumbWidth, 500, '카드 srcset에 960w 없음 (2026-12-16 (나)): DPR 2~3에서도 500px 고정');
+assert.equal(photoFrame().props.sizes, 'calc(100vw - 44px)', '1열 카드 폭 = 화면 폭 − 좌우 여백 22×2');
 act(() => tree.update(React.createElement(PlaceRecommendation, { item: { ...item, cover_photo: { url: 'https://upload.wikimedia.org/x.jpg' } }, columns: 2, onPress() {} })));
 assert.equal(photoFrame().props.style.height, 200, '2열 격자는 사진 200px');
+assert.equal(photoFrame().props.sizes, '(min-width: 680px) 309px, calc((100vw - 44px) * 0.485)', '2열 칸 폭 = (min(100vw, 680) − 44) × 48.5%');
 assert.ok(![].concat(tree.root.findByType('Pressable').props.style({ pressed: false })).filter(Boolean).some(st => st.flexBasis), '카드 폭은 화면의 격자 칸이 정한다 (웹 CardExposure 가 View 로 감싸므로)');
 // 공공누리 3유형처럼 가공이 금지된 사진은 원래 비율(contain)을 PlacePhoto 가 지키고, 카드 모서리에 잘리지 않게 좌우로 들인다
 act(() => tree.update(React.createElement(PlaceRecommendation, { item: { ...item, cover_photo: { url: 'https://tong.visitkorea.or.kr/a.jpg', license: '공공누리 제3유형' } }, onPress() {} })));

@@ -29,17 +29,47 @@ const photoModule = load(path.join(root, 'src/components/place-photo.tsx'), {
   '@/theme': { colors: {}, fonts: {} },
   '@photospot/client': license,
 });
-const { thumbnailUrl, thumbWidthFor, PlacePhoto, THUMB_WIDTH, SMALL_FRAME_PX } = photoModule;
+const { thumbnailUrl, thumbnailSrcSet, snapThumbWidth, thumbWidthFor, PlacePhoto, THUMB_WIDTH, SMALL_FRAME_PX, WIKIMEDIA_THUMB_WIDTHS } = photoModule;
 
 assert.equal(THUMB_WIDTH, 330);  // 두 검수 파일의 실제 제공 썸네일 규격
 const utm = '?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail';
 const big = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Pl%20ace.jpg/960px-Pl%20ace.jpg' + utm;
-assert.equal(thumbnailUrl(big, 320), 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Pl%20ace.jpg/320px-Pl%20ace.jpg' + utm);
+// 320 요청은 위키미디어 허용 폭으로 올림해 330px 썸네일이 된다 (2026-12-16, 이전 기대값 320px)
+assert.equal(thumbnailUrl(big, 320), 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Pl%20ace.jpg/330px-Pl%20ace.jpg' + utm);
 assert.equal(thumbnailUrl(big, 960), big);                                             // 이미 그 크기면 그대로
 assert.equal(thumbnailUrl(big, 1280), big);
 assert.equal(thumbnailUrl(big, 320, 300), big);                                        // 원본보다 크게 요청하지 않는다
 const original = 'https://upload.wikimedia.org/wikipedia/commons/5/5d/Noeul_Park.jpg?utm_content=thumbnail_unscaled';
-assert.equal(thumbnailUrl(original, 320, 732), 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Noeul_Park.jpg/320px-Noeul_Park.jpg?utm_content=thumbnail_unscaled');
+// 위키미디어 허용 폭으로 올림: 320 → 330px (이전 기대값 320px)
+assert.equal(thumbnailUrl(original, 320, 732), 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Noeul_Park.jpg/330px-Noeul_Park.jpg?utm_content=thumbnail_unscaled');
+
+// 2026-12-16 A안: 위키미디어는 w.wiki/GHai 목록의 폭만 만들어 준다(800 → HTTP 400 → 원본급 재요청). 요청 폭은 그 목록으로 올림한다.
+assert.deepEqual([...WIKIMEDIA_THUMB_WIDTHS], [20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840]);
+assert.ok(WIKIMEDIA_THUMB_WIDTHS.includes(THUMB_WIDTH), '기본 썸네일 폭 330은 허용 폭');
+for (const [requested, snapped] of [[800, 960], [400, 500], [360, 500], [330, 330], [320, 330], [2000, 3840], [5000, 3840], [20, 20], [1, 20]]) {
+  assert.equal(snapThumbWidth(requested), snapped, `${requested} → ${snapped}`);
+}
+const thumbOf = w => `https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Noeul_Park.jpg/${w}px-Noeul_Park.jpg?utm_content=thumbnail_unscaled`;
+assert.equal(thumbnailUrl(original, 800, 3000), thumbOf(960), '800 요청은 960px 썸네일');
+assert.equal(thumbnailUrl(original, 360, 3000), thumbOf(500));
+assert.equal(thumbnailUrl(original, 5000), thumbOf(3840));
+assert.equal(thumbnailUrl(original, 800, 900), original, '올림한 960이 원본 폭 900 이상이면 원본 그대로');
+assert.equal(thumbnailUrl(big, 800), big, '올림한 960은 기존 960px 썸네일 이하 → 그대로');
+assert.equal(thumbnailUrl(big, 500), 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Pl%20ace.jpg/500px-Pl%20ace.jpg' + utm);
+// srcset: 반올림된 폭부터 허용 목록을 올라가며 최대 3개, 원본 폭 이상은 제외, URL이 같아지는 후보는 하나로
+assert.equal(thumbnailSrcSet(original, 500, 3000), `${thumbOf(500)} 500w, ${thumbOf(960)} 960w, ${thumbOf(1280)} 1280w`);
+assert.equal(thumbnailSrcSet(original, 400, 3000), `${thumbOf(500)} 500w, ${thumbOf(960)} 960w, ${thumbOf(1280)} 1280w`, '400 요청도 500부터');
+assert.equal(thumbnailSrcSet(original, 500, 1000), `${thumbOf(500)} 500w, ${thumbOf(960)} 960w`, '원본 폭 1000 이상인 1280은 제외');
+assert.equal(thumbnailSrcSet(original, 500, 732), '', '후보가 500 하나뿐이면 생략');
+assert.equal(thumbnailSrcSet(big, 500, 3000), `${thumbnailUrl(big, 500)} 500w, ${big} 960w`, '960은 카탈로그 URL 자체, 1280은 같은 URL이라 합침');
+assert.equal(thumbnailSrcSet(original, 500), `${thumbOf(500)} 500w, ${thumbOf(960)} 960w, ${thumbOf(1280)} 1280w`, '원본 폭을 모르면 3개');
+assert.equal(thumbnailSrcSet('https://postfiles.pstatic.net/a/b.jpg?type=w966', 500, 3000), '', '위키미디어가 아니면 빈 값');
+assert.equal(thumbnailSrcSet('https://upload.wikimedia.org/wikipedia/commons/5/5d/Map.svg', 500), '', 'SVG는 썸네일 경로가 없어 빈 값');
+// 2026-12-16 (나): maxWidth보다 큰 후보는 넣지 않는다. 카드·타일(500 고정)은 후보가 하나뿐이라 srcset 없음 → src의 500px 하나만 요청
+assert.equal(thumbnailSrcSet(original, 500, 3000, 500), '', '카드 srcset에 960w 없음 (2026-12-16 (나)): maxWidth 500이면 후보 500 하나 → 빈 값');
+assert.equal(thumbnailSrcSet(original, 500, 3000, 960), `${thumbOf(500)} 500w, ${thumbOf(960)} 960w`, 'maxWidth 960이면 500w·960w만, 1280 제외');
+assert.equal(thumbnailSrcSet(original, 500, 3000, undefined), thumbnailSrcSet(original, 500, 3000), 'maxWidth 생략은 이전과 같은 세 후보');
+assert.equal(thumbnailSrcSet(big, 500, 3000, 500), '', '카탈로그 960px URL 사진도 maxWidth 500이면 srcset 없음');
 assert.equal(thumbnailUrl('https://upload.wikimedia.org/wikipedia/commons/5/5d/Map.svg', 320), 'https://upload.wikimedia.org/wikipedia/commons/5/5d/Map.svg');
 for (const untouched of ['https://postfiles.pstatic.net/a/b.jpg?type=w966', 'https://image.istarbucks.co.kr/upload/store/x.jpg',
   'http://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/P.jpg/960px-P.jpg', 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/P.jpg/960px-P.jpg#x']) {
@@ -81,6 +111,54 @@ const ndImage = find(PlacePhoto({ photo: nd, fit: 'cover', style: { width: 72, h
 assert.equal(ndImage.props.style.objectFit, 'contain');                                 // 변경 금지 사진은 자르지 않는다
 assert.equal(ndImage.props.src, thumbnailUrl(big, THUMB_WIDTH));                        // 크기 조정은 위키미디어 썸네일: 자르기 아님
 assert.equal(find(PlacePhoto({ photo: null, style: { width: 72 } }), 'img'), null);
+
+// 2026-12-16 A안: 카드(폭 '100%', 썸네일 500)는 srcset·sizes로 DPR 2~3을 맡기고, 갤러리 썸네일(72px 칸, 330)에는 붙이지 않는다.
+const cardImg = find(PlacePhoto({ photo, fit: 'cover', thumbWidth: 500, style: { width: '100%', height: 220 }, sizes: 'calc(100vw - 44px)' }), 'img');
+assert.equal(cardImg.props.src, thumbnailUrl(big, 500));
+assert.equal(cardImg.props.srcSet, thumbnailSrcSet(big, 500, 3000));
+assert.equal(cardImg.props.srcSet, `${thumbnailUrl(big, 500)} 500w, ${big} 960w`, '후보 500w·960w(1280은 960 썸네일과 같은 URL이라 합침)');
+assert.equal(cardImg.props.sizes, 'calc(100vw - 44px)');
+const cardOriginal = { ...photo, url: original, width: 3000 };
+const cardImg2 = find(PlacePhoto({ photo: cardOriginal, fit: 'cover', thumbWidth: 500, style: { width: '100%', height: 220 } }), 'img');
+assert.equal(cardImg2.props.srcSet, `${thumbOf(500)} 500w, ${thumbOf(960)} 960w, ${thumbOf(1280)} 1280w`, '원본 URL이면 1280까지 세 후보');
+assert.equal(cardImg2.props.sizes, '100vw', 'sizes 생략 + 칸 폭이 숫자가 아니면 100vw');
+const tileImg = find(PlacePhoto({ photo: cardOriginal, fit: 'cover', thumbWidth: 500, style: { width: 200, height: 200 } }), 'img');
+assert.equal(tileImg.props.sizes, '200px', 'sizes 생략 + 칸 폭 숫자면 그 px (200px 칸 × DPR 3 = 600 > 500 → srcset 필요)');
+assert.equal(find(PlacePhoto({ photo: cardOriginal, fit: 'cover', thumbWidth: 500, style: { width: 120, height: 120 } }), 'img').props.srcSet, undefined, '120px 칸은 500 썸네일이 DPR 3을 이미 덮어 srcset 없음');
+assert.equal(card.props.srcSet, undefined, '목록 카드 72px 칸(330)은 srcset 없음');
+assert.equal(card.props.sizes, undefined);
+const galleryImg = find(PlacePhoto({ photo, style: { width: 72, height: 60 }, thumbWidth: THUMB_WIDTH }), 'img');
+assert.equal(galleryImg.props.src, thumbnailUrl(big, THUMB_WIDTH));
+assert.equal(galleryImg.props.srcSet, undefined, '갤러리 썸네일(72px 칸 × 330 = DPR 4.5)은 srcset 없음');
+assert.equal(galleryImg.props.sizes, undefined);
+assert.equal(hero.props.srcSet, undefined, '상세 대표 사진(원래 크기)은 srcset 없음');
+assert.equal(natural.props.srcSet, undefined);
+assert.equal(ndImage.props.srcSet, undefined, 'BY-ND 썸네일(72px 칸)은 이전과 같이 srcset 없음');
+const ndCard = find(PlacePhoto({ photo: nd, fit: 'cover', thumbWidth: 500, style: { width: '100%', height: 220 } }), 'img');
+assert.equal(ndCard.props.style.objectFit, 'contain', 'BY-ND 카드는 자르지 않는다');
+assert.equal(ndCard.props.src, thumbnailUrl(big, 500), 'BY-ND는 기존 제공 썸네일 규칙 그대로(크기 조정만)');
+assert.equal(ndCard.props.srcSet, thumbnailSrcSet(big, 500, 3000), 'BY-ND 카드의 썸네일도 위키미디어 썸네일이라 srcset 가능');
+const kogl = { url: 'https://tong.visitkorea.or.kr/cms/resource/a.jpg', original_url: 'https://tong.visitkorea.or.kr/cms/resource/a_original.jpg', attribution: '한국관광공사', license: '공공누리 제3유형', keep_aspect_ratio: true, width: 3000 };
+const koglImg = find(PlacePhoto({ photo: kogl, fit: 'cover', thumbWidth: 500, style: { width: '100%', height: 220 } }), 'img');
+assert.equal(koglImg.props.src, kogl.original_url, '공공누리 3유형은 원본만(이전과 같음)');
+assert.equal(koglImg.props.srcSet, undefined, '가공 금지 사진에는 srcset 없음');
+assert.equal(koglImg.props.sizes, undefined);
+assert.equal(koglImg.props.style.objectFit, 'contain');
+// 2026-12-16 (나): 카드·타일은 maxThumbWidth=500 으로 DPR 2~3에서도 500px 하나만 받는다(srcset·sizes 없음). DPR 2 휴대폰(344px 칸 → 688 필요)이 960w를 고르던 문제.
+const fixedCard = find(PlacePhoto({ photo: cardOriginal, fit: 'cover', thumbWidth: 500, maxThumbWidth: 500, style: { width: '100%', height: 220 }, sizes: 'calc(100vw - 44px)' }), 'img');
+assert.equal(fixedCard.props.src, thumbOf(500), '카드 src는 500px 썸네일 (2026-12-16 (나))');
+assert.equal(fixedCard.props.srcSet, undefined, '카드 srcset에 960w 없음 (2026-12-16 (나)): maxThumbWidth 500이면 srcset 자체를 붙이지 않는다');
+assert.equal(fixedCard.props.sizes, undefined, 'srcset이 없으면 sizes도 렌더하지 않는다 (2026-12-16 (나))');
+const fixedCardBig = find(PlacePhoto({ photo, fit: 'cover', thumbWidth: 500, maxThumbWidth: 500, style: { width: '100%', height: 220 }, sizes: 'calc(100vw - 44px)' }), 'img');
+assert.equal(fixedCardBig.props.src, thumbnailUrl(big, 500), '카탈로그 960px URL 카드도 src는 500px');
+assert.equal(fixedCardBig.props.srcSet, undefined, '카탈로그 960px URL 카드도 srcset 없음 (2026-12-16 (나))');
+const fixedTile = find(PlacePhoto({ photo: cardOriginal, fit: 'cover', thumbWidth: 500, maxThumbWidth: 500, style: { width: 200, height: 200 }, sizes: '(min-width: 680px) 312px, calc((100vw - 56px) / 2)' }), 'img');
+assert.equal(fixedTile.props.src, thumbOf(500), '저장 타일 src는 500px 썸네일');
+assert.equal(fixedTile.props.srcSet, undefined, '저장 타일 srcset에 960w 없음 (2026-12-16 (나))');
+assert.equal(fixedTile.props.sizes, undefined);
+const cappedCard = find(PlacePhoto({ photo: cardOriginal, fit: 'cover', thumbWidth: 500, maxThumbWidth: 960, style: { width: '100%', height: 220 } }), 'img');
+assert.equal(cappedCard.props.srcSet, `${thumbOf(500)} 500w, ${thumbOf(960)} 960w`, 'maxThumbWidth 960이면 1280만 빠진다');
+assert.equal(cappedCard.props.sizes, '100vw');
 
 // 2026-12-11 A안 1단계: 글자 12px 이상, 빈 자리는 카메라 선 아이콘 + "사진 준비 중", 출처는 사진 위에 겹치지 않는다.
 const source = fs.readFileSync(path.join(root, 'src/components/place-photo.tsx'), 'utf8');
@@ -125,4 +203,8 @@ platform.OS = 'ios';
 const native = find(PlacePhoto({ photo, fit: 'cover', style: { width: 72, height: 72 } }), 'Image');
 assert.equal(native.props.source.uri, thumbnailUrl(big, THUMB_WIDTH));
 assert.equal(find(PlacePhoto({ photo, style: { width: 72 } }), 'img'), null);
+const nativeCard = find(PlacePhoto({ photo: cardOriginal, fit: 'cover', thumbWidth: 500, style: { width: '100%', height: 220 } }), 'Image');
+assert.equal(nativeCard.props.source.uri, thumbOf(500), '네이티브 카드는 반올림된 폭의 uri 하나');
+assert.equal(nativeCard.props.srcSet, undefined);
+assert.equal(find(PlacePhoto({ photo: cardOriginal, fit: 'cover', thumbWidth: 800, style: { width: '100%', height: 220 } }), 'Image').props.source.uri, thumbOf(960), '800 요청도 허용 폭 960으로');
 console.log('place-photo thumbnails ok');
