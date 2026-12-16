@@ -8,13 +8,27 @@ import { errorMessage } from '@/hooks';
 import { PlacePhoto, PhotoCredit, THUMB_WIDTH } from "@/components/place-photo";
 import { colors, radius } from "@/theme";
 
+/** deferThumbnails 가 이보다 오래 이어지면(대표 사진이 끝내 응답하지 않을 때) 썸네일을 그냥 내려받는다. */
+export const THUMBNAIL_DEFER_MS = 4000;
+
 /**
  * 장소 사진 섹션(2026-12-11 A안): 머리 '장소 사진 · N장'과 썸네일 한 줄만 보이고,
  * 큰 사진·좋아요·이전/다음은 머리를 누르거나 썸네일을 고르면 펼쳐진다.
+ * deferThumbnails(2026-12-16 B안): 대표 사진이 먼저 내려오도록, true 인 동안 썸네일 자리에 같은 크기의 빈 칸을 두고 요청을 미룬다.
+ * 배치·버튼·라벨은 그대로이고 안쪽 그림만 비어 있다. false 가 되거나 THUMBNAIL_DEFER_MS 가 지나면 내려받고, 한 번 내려받은 뒤에는 다시 비우지 않는다.
  */
-export function PlaceGallery({ photos, placeId, onLiked }: {
+export function PlaceGallery({ photos, placeId, onLiked, deferThumbnails = false }: {
   photos: PlaceDetail["photos"]; placeId: string; onLiked: () => void;
+  /** true 인 동안 썸네일 줄의 사진 요청을 미룬다(대표 사진 우선). */
+  deferThumbnails?: boolean;
 }) {
+  const [thumbnailsReleased, setThumbnailsReleased] = useState(!deferThumbnails);
+  useEffect(() => {
+    if (thumbnailsReleased) return;
+    if (!deferThumbnails) { setThumbnailsReleased(true); return; }
+    const timer = setTimeout(() => setThumbnailsReleased(true), THUMBNAIL_DEFER_MS);
+    return () => clearTimeout(timer);
+  }, [deferThumbnails, thumbnailsReleased]);
   const [selectedUrl, setSelectedUrl] = useState(photos[0]?.url);
   const index = Math.max(0, photos.findIndex(p => p.url === selectedUrl));
   const [shown, setShown] = useState(12);
@@ -70,7 +84,9 @@ export function PlaceGallery({ photos, placeId, onLiked }: {
       {photos.slice(0, shown).map((photo, i) => <Pressable key={photo.url} accessibilityRole="button"
         accessibilityLabel={`사진 ${i + 1} 선택, 좋아요 ${photo.like_count ?? 0}개`} accessibilityState={{ selected: index === i, disabled: saving }} disabled={saving} onPress={() => select(i)}
         style={{ borderWidth: 2, borderColor: index === i ? colors.accentBorder : colors.line, borderRadius: radius.control, overflow: "hidden", minHeight: 44 }}>
-        <PlacePhoto photo={photo} label={`사진 ${i + 1}`} style={{ width: 72, height: 60 }} thumbWidth={THUMB_WIDTH} />
+        {thumbnailsReleased
+          ? <PlacePhoto photo={photo} label={`사진 ${i + 1}`} style={{ width: 72, height: 60 }} thumbWidth={THUMB_WIDTH} fetchPriority="low" />
+          : <View testID="gallery-thumbnail-pending" style={{ width: 72, height: 60, backgroundColor: colors.divider }} />}
         {photo.likes_enabled ? <Muted size={12}>♥ {photo.like_count ?? 0}</Muted> : null}
       </Pressable>)}
       {shown < photos.length ? <Pressable accessibilityRole="button" accessibilityLabel={`사진 ${photos.length - shown}장 더 보기`} onPress={() => { setShown(Math.min(photos.length, shown + 12)); setExpanded(true); }}

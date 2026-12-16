@@ -1,0 +1,517 @@
+{
+ "kind": "detail",
+ "title": "경복궁 · 포토스팟",
+ "viewport": {
+  "w": 1280,
+  "h": 800
+ },
+ "h1": [
+  "경복궁"
+ ],
+ "frame": {
+  "rect": {
+   "x": 300,
+   "y": 81,
+   "w": 680,
+   "h": 440
+  },
+  "bg": "rgb(241, 233, 226)",
+  "children": 1,
+  "overlayTexts": []
+ },
+ "hero": {
+  "tag": "DIV",
+  "aria-label": "경복궁 대표 사진",
+  "data-testid": "pose-place-photo",
+  "rect": {
+   "x": 300,
+   "y": 81,
+   "w": 680,
+   "h": 440
+  },
+  "backgroundImage": "none",
+  "innerBg": [
+   "url(\"https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbn"
+  ],
+  "innerImgCount": 1,
+  "img": {
+   "alt": "경복궁 대표 사진",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "rect": {
+    "x": 300,
+    "y": 81,
+    "w": 680,
+    "h": 440
+   },
+   "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "naturalW": 960,
+   "naturalH": 640,
+   "complete": true,
+   "objectFit": "fill"
+  }
+ },
+ "guide": {
+  "rect": {
+   "x": 300,
+   "y": 81,
+   "w": 680,
+   "h": 661
+  },
+  "texts": [
+   "Mario Sánchez Prada · CC BY-SA 2.0",
+   "크롭·스케치가 적용된 사진 표시에도 같은 CC BY-SA 이용 조건이 적용됩니다.",
+   "사진 출처",
+   "사진 이용 조건",
+   "원본 사진",
+   "경복궁",
+   "정합도 26.7점",
+   "서울 종로구 사직로 161 경복궁",
+   "스케치로 보는 촬영 팁",
+   "포즈 12가지",
+   "›"
+  ],
+  "tipsRow": true,
+  "tipsRect": {
+   "x": 323,
+   "y": 689,
+   "w": 634,
+   "h": 52
+  },
+  "chalk": 0
+ },
+ "credit": {
+  "rect": {
+   "x": 322,
+   "y": 529,
+   "w": 636,
+   "h": 86
+  },
+  "text": "Mario Sánchez Prada · CC BY-SA 2.0\n크롭·스케치가 적용된 사진 표시에도 같은 CC BY-SA 이용 조건이 적용됩니다.\n사진 출처\n사진 이용 조건\n원본 사진",
+  "links": [
+   {
+    "text": "사진 출처",
+    "rect": {
+     "x": 322,
+     "y": 571,
+     "w": 46,
+     "h": 44
+    }
+   },
+   {
+    "text": "사진 이용 조건",
+    "rect": {
+     "x": 382,
+     "y": 571,
+     "w": 70,
+     "h": 44
+    }
+   },
+   {
+    "text": "원본 사진",
+    "rect": {
+     "x": 466,
+     "y": 571,
+     "w": 46,
+     "h": 44
+    }
+   }
+  ]
+ },
+ "gallery": {
+  "rect": {
+   "x": 322,
+   "y": 754,
+   "w": 636,
+   "h": 134
+  },
+  "header": "장소 사진171장›",
+  "pending": [],
+  "thumbs": [
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 1",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/330px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "tag": "IMG",
+    "rect": {
+     "x": 341,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/330px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "naturalW": 330,
+    "naturalH": 220,
+    "complete": true,
+    "objectFit": "contain"
+   },
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 2",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg/330px-2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "tag": "IMG",
+    "rect": {
+     "x": 425,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg/330px-2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "naturalW": 330,
+    "naturalH": 220,
+    "complete": true,
+    "objectFit": "contain"
+   },
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 3",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2012-05-11_details_in_Gyeongbokgung_01.jpg/330px-2012-05-11_details_in_Gyeongbokgung_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "tag": "IMG",
+    "rect": {
+     "x": 509,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2012-05-11_details_in_Gyeongbokgung_01.jpg/330px-2012-05-11_details_in_Gyeongbokgung_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "naturalW": 330,
+    "naturalH": 220,
+    "complete": true,
+    "objectFit": "contain"
+   },
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 4",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg/330px-20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "tag": "IMG",
+    "rect": {
+     "x": 593,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg/330px-20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "naturalW": 330,
+    "naturalH": 247,
+    "complete": true,
+    "objectFit": "contain"
+   },
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 5",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_corner_in_Gyeongbokgung_by_Tptwwo.jpg/330px-A_corner_in_Gyeongbokgung_by_Tptwwo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "tag": "IMG",
+    "rect": {
+     "x": 677,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_corner_in_Gyeongbokgung_by_Tptwwo.jpg/330px-A_corner_in_Gyeongbokgung_by_Tptwwo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "naturalW": 330,
+    "naturalH": 468,
+    "complete": true,
+    "objectFit": "contain"
+   },
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 6",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Another_Gyeongbokgung_Building_%281509812218%29.jpg/330px-Another_Gyeongbokgung_Building_%281509812218%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "tag": "IMG",
+    "rect": {
+     "x": 761,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Another_Gyeongbokgung_Building_%281509812218%29.jpg/330px-Another_Gyeongbokgung_Building_%281509812218%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "naturalW": 330,
+    "naturalH": 247,
+    "complete": true,
+    "objectFit": "contain"
+   },
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 7",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Architecture_S%C3%A9oul.jpg/330px-Architecture_S%C3%A9oul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "tag": "IMG",
+    "rect": {
+     "x": 845,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Architecture_S%C3%A9oul.jpg/330px-Architecture_S%C3%A9oul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "naturalW": 330,
+    "naturalH": 220,
+    "complete": true,
+    "objectFit": "contain"
+   },
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 8",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Columns_%286867204979%29.jpg/330px-Columns_%286867204979%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "tag": "IMG",
+    "rect": {
+     "x": 929,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Columns_%286867204979%29.jpg/330px-Columns_%286867204979%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "naturalW": 330,
+    "naturalH": 440,
+    "complete": true,
+    "objectFit": "contain"
+   },
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 9",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG/330px-Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "tag": "IMG",
+    "rect": {
+     "x": 1013,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG/330px-Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "naturalW": 330,
+    "naturalH": 440,
+    "complete": true,
+    "objectFit": "contain"
+   },
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 10",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg/330px-Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thum…",
+    "tag": "IMG",
+    "rect": {
+     "x": 1097,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg/330px-Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "naturalW": 330,
+    "naturalH": 219,
+    "complete": true,
+    "objectFit": "contain"
+   },
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 11",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg/330px-Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "tag": "IMG",
+    "rect": {
+     "x": 1181,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg/330px-Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "naturalW": 330,
+    "naturalH": 495,
+    "complete": true,
+    "objectFit": "contain"
+   },
+   {
+    "data-testid": "place-photo-image",
+    "alt": "사진 12",
+    "loading": "lazy",
+    "decoding": "async",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Drum_at_Gyeongbokgung_Palace.jpg/330px-Drum_at_Gyeongbokgung_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "tag": "IMG",
+    "rect": {
+     "x": 1265,
+     "y": 809,
+     "w": 72,
+     "h": 60
+    },
+    "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Drum_at_Gyeongbokgung_Palace.jpg/330px-Drum_at_Gyeongbokgung_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "naturalW": 330,
+    "naturalH": 495,
+    "complete": true,
+    "objectFit": "contain"
+   }
+  ],
+  "buttons": [
+   {
+    "label": "장소 사진, 171장",
+    "rect": {
+     "x": 323,
+     "y": 755,
+     "w": 634,
+     "h": 52
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 1 선택, 좋아요 0개",
+    "rect": {
+     "x": 339,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 2 선택, 좋아요 0개",
+    "rect": {
+     "x": 423,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 3 선택, 좋아요 0개",
+    "rect": {
+     "x": 507,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 4 선택, 좋아요 0개",
+    "rect": {
+     "x": 591,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 5 선택, 좋아요 0개",
+    "rect": {
+     "x": 675,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 6 선택, 좋아요 0개",
+    "rect": {
+     "x": 759,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 7 선택, 좋아요 0개",
+    "rect": {
+     "x": 843,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 8 선택, 좋아요 0개",
+    "rect": {
+     "x": 927,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 9 선택, 좋아요 0개",
+    "rect": {
+     "x": 1011,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 10 선택, 좋아요 0개",
+    "rect": {
+     "x": 1095,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 11 선택, 좋아요 0개",
+    "rect": {
+     "x": 1179,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 12 선택, 좋아요 0개",
+    "rect": {
+     "x": 1263,
+     "y": 807,
+     "w": 76,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   },
+   {
+    "label": "사진 159장 더 보기",
+    "rect": {
+     "x": 1347,
+     "y": 807,
+     "w": 72,
+     "h": 64
+    },
+    "pressed": null,
+    "selected": null
+   }
+  ]
+ }
+}

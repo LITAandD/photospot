@@ -86,7 +86,7 @@ export function PhotoCredit({ photo, compact = false }: { photo: Photo; compact?
   </View>;
 }
 
-export function PlacePhoto({ photo, style, label = "장소 사진", credit = false, fit, placeholder = "사진 준비 중", thumbWidth, maxThumbWidth, sizes, naturalRatio = false }: {
+export function PlacePhoto({ photo, style, label = "장소 사진", credit = false, fit, placeholder = "사진 준비 중", thumbWidth, maxThumbWidth, sizes, naturalRatio = false, fetchPriority }: {
   photo?: Photo | null; style?: ViewStyle; label?: string; credit?: boolean; fit?: "contain" | "cover"; placeholder?: string;
   /** 요청할 썸네일 폭. 생략하면 칸 폭으로 정한다(SMALL_FRAME_PX 이하 → THUMB_WIDTH). 허용 폭이 아니면 thumbnailUrl이 올림한다. */
   thumbWidth?: number;
@@ -97,6 +97,8 @@ export function PlacePhoto({ photo, style, label = "장소 사진", credit = fal
   sizes?: string;
   /** Public web detail: intrinsic image height, with no square frame or crop. Other callers keep their frame. */
   naturalRatio?: boolean;
+  /** 웹 <img>의 fetchpriority(대표 사진 "high", 갤러리 썸네일 "low"). 생략하면 속성을 붙이지 않고, 네이티브는 무시한다. React 19는 camelCase prop만 DOM 속성으로 옮긴다. */
+  fetchPriority?: "high" | "low" | "auto";
 }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const [fullSizeFor, setFullSizeFor] = useState<string | null>(null);    // 썸네일을 못 받은 사진은 원래 URL로 한 번 더
@@ -121,7 +123,7 @@ export function PlacePhoto({ photo, style, label = "장소 사진", credit = fal
       ? Platform.OS === "web"
         // 웹은 <img> 하나만: RN Web Image는 같은 URL을 미리 읽기·숨은 <img>·배경으로 겹쳐 요청한다. 화면 밖 카드는 lazy.
         ? <img data-testid="place-photo-image" src={uri} alt={label} loading={naturalRatio ? 'eager' : 'lazy'} decoding="async" onError={onError}
-            srcSet={srcSet || undefined} sizes={srcSet ? sizes ?? (frameWidth ? `${frameWidth}px` : "100vw") : undefined}
+            fetchPriority={fetchPriority} srcSet={srcSet || undefined} sizes={srcSet ? sizes ?? (frameWidth ? `${frameWidth}px` : "100vw") : undefined}
             width={naturalRatio ? photo.width ?? undefined : undefined} height={naturalRatio ? photo.height ?? undefined : undefined}
             style={naturalRatio ? { display: 'block', width: '100%', height: 'auto', objectFit: 'contain' } : { position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: resizeMode }} />
         : <Image testID="place-photo-image" source={{ uri }} accessibilityLabel={label} style={StyleSheet.absoluteFill} resizeMode={resizeMode} onError={onError} />

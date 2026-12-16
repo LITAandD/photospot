@@ -34,6 +34,9 @@ export default function Place() {
   const p = place.data;
   const best = [p?.best_scene, ...(p?.other_scenes ?? [])].find((s) => s?.scene_id === scene) ?? p?.best_scene ?? null;
   const cover = p?.photos[0];
+  // 대표 사진이 로드·실패했는지(2026-12-16 B안). URL로 기억해 두어 대표 사진이 바뀌면 자동으로 false 가 되고, 그동안 갤러리 썸네일 요청을 미룬다
+  const [settledCoverUrl, setSettledCoverUrl] = useState<string | null>(null);
+  const heroSettled = !!cover && settledCoverUrl === cover.url;
   const mapUrl = naverMapUrl(p?.name, p?.links.naver_map_url);
   // 없는 장소: 포즈 가이드 자리표시 없이 안내 카드만 보여주고, 웹에서는 색인되지 않게 표시한다 (S-7·F077)
   const notFound = place.error instanceof ApiError && [400, 404, 422].includes(place.error.status);
@@ -101,7 +104,7 @@ export default function Place() {
         {p ? <IconButton label="이 장소 공유하기" onPress={() => { void share(); }} style={{ marginRight: -10 }}><ShareIcon /></IconButton> : <View style={{ width: 34 }} />}
       </View>
       {notFound ? null : !cover && p?.instagram_posts?.length ? identity
-        : <PlacePoseGuide key={cover?.url ?? id} photo={cover} name={p?.name} between={identity} />}
+        : <PlacePoseGuide key={cover?.url ?? id} photo={cover} name={p?.name} between={identity} onPhotoSettled={() => setSettledCoverUrl(cover?.url ?? null)} />}
       <View style={s.sections}>
         {place.loading && !p ? <ActivityIndicator color={colors.accentInk} /> : null}
         {notFound ? <Card testID="place-not-found" style={{ gap: 12 }}>
@@ -111,7 +114,7 @@ export default function Place() {
         </Card> : place.error ? <ErrorBox message={errorMessage(place.error)} onRetry={place.reload} /> : null}
         {p ? (
           <>
-            <PlaceGallery key={`gallery:${id}`} placeId={id} photos={p.photos} onLiked={place.reload} />
+            <PlaceGallery key={`gallery:${id}`} placeId={id} photos={p.photos} onLiked={place.reload} deferThumbnails={!!cover && !heroSettled} />
             {!p.photos.length ? <InstagramPosts key={`sources:${id}`} posts={p.instagram_posts ?? []} /> : null}
             <PlaceHours place={p} />
             {DEMO ? <VisitorExamples placeId={id} placeName={p.name} /> : null}

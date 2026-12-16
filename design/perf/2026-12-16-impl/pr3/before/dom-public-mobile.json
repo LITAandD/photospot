@@ -1,0 +1,70 @@
+{
+ "kind": "public",
+ "title": "경복궁 · 서울 종로·북촌 · 포토스팟",
+ "viewport": {
+  "w": 390,
+  "h": 844
+ },
+ "h1": [
+  "경복궁"
+ ],
+ "hero": {
+  "data-testid": "place-photo-image",
+  "alt": "경복궁",
+  "loading": "eager",
+  "decoding": "async",
+  "width": "3888",
+  "height": "2592",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "tag": "IMG",
+  "rect": {
+   "x": 21,
+   "y": 172,
+   "w": 348,
+   "h": 232
+  },
+  "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "naturalW": 960,
+  "naturalH": 640,
+  "complete": true,
+  "objectFit": "contain"
+ },
+ "heroParentRect": {
+  "x": 21,
+  "y": 172,
+  "w": 348,
+  "h": 232
+ },
+ "credit": {
+  "rect": {
+   "x": 21,
+   "y": 407,
+   "w": 348,
+   "h": 65
+  },
+  "text": "Mario Sánchez Prada · CC BY-SA 2.0\n사진 출처\n사진 이용 조건\n사진 안내 ＋"
+ },
+ "allImgs": [
+  {
+   "data-testid": "place-photo-image",
+   "alt": "경복궁",
+   "loading": "eager",
+   "decoding": "async",
+   "width": "3888",
+   "height": "2592",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "rect": {
+    "x": 21,
+    "y": 172,
+    "w": 348,
+    "h": 232
+   },
+   "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "naturalW": 960,
+   "naturalH": 640,
+   "complete": true,
+   "objectFit": "contain"
+  }
+ ]
+}
