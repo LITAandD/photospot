@@ -11,6 +11,7 @@ import { CalendarField } from "@/components/calendar-field";
 import { ConditionSheet } from "@/components/condition-sheet";
 import { HeartIcon, PersonIcon } from "@/components/icons";
 import { RecommendationRow } from "@/components/recommendation-row";
+import { PlaceCardPlaceholder } from "@/components/place-card-placeholder";
 import { ScoringGuide } from "@/components/score-explanation";
 import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { colors, fonts } from "@/theme";
@@ -98,6 +99,9 @@ export default function Home() {
 
   const items = home.data?.items ?? [];
   const columns = twoColumns ? 2 : 1;
+  // 첫 추천을 받는 동안(이전 결과 없음)에는 카드 자리표시를 두고, 목록 끝 안내문·'처음으로'는 그리지 않는다.
+  // 그 둘이 위로 올라왔다가 카드가 도착하며 밀리던 것이 CLS 0.147 의 원인이었다. 조건을 바꿀 때는 이전 결과가 남아 있어 자리표시 없이 그대로 둔다
+  const firstLoad = home.loading && !home.data;
   const slotLabel = TIME_SLOTS.find(([slot]) => slot === timeSlot)?.[1];
   const whenValue = `${date.slice(5).replace("-", ".")} · ${radiusM / 1000}km${timeSlot && slotLabel ? ` · ${slotLabel}` : ""}`;
   const placeValue = location.locating ? "현위치를 확인하고 있어요" : pos?.label ?? "어디서 출발할까요?";
@@ -170,20 +174,23 @@ export default function Home() {
         <View testID="discovery-order"><Muted size={13}>전체 정합도가 높은 순으로 추천해요. 동점이면 평가 항목이 많은 장소를 먼저 보여드려요. 산정 전인 장소는 마지막에 표시해요.</Muted></View>
         <ScoringGuide weights={home.data?.score_weights} compact />
       </View> : null}
-      {home.loading && !home.data ? <ActivityIndicator color={colors.accentInk} /> : null}
+      {firstLoad ? <ActivityIndicator color={colors.accentInk} /> : null}
       {home.error ? <ErrorBox message={errorMessage(home.error)} onRetry={home.reload} /> : null}
       {!premium ? <SponsoredPlaces items={ads.data} placement="priority"/> : null}
       {home.data?.items.length === 0 ? <View style={{ gap: 12 }}><Body>이 조건에 맞는 장소를 찾지 못했어요. 지금은 {SUPPORTED_REGIONS} 지역을 추천해요. 지역을 바꾸거나 반경을 넓혀보세요.</Body>{radiusM < 50000 ? <Button title="50km까지 넓혀 찾기" variant="outline" onPress={() => setRadius(50000)} /> : null}<Button title="프로필 수정하기" variant="outline" onPress={() => router.push("/settings")} /></View> : null}
+      {firstLoad ? <PlaceCardPlaceholder columns={columns} /> : null}
       {cards(items.slice(0, 3), 0)}
       {home.data ? <Button title="사주·일진까지 반영해 다시 추천받기" variant="outline" onPress={addSaju} /> : null}
       {cards(items.slice(3), 3)}
       {!premium ? <SponsoredPlaces items={ads.data} placement="banner"/> : null}
+      {!firstLoad ? <>
       <View style={{ gap: 4 }}>
         <Muted size={12}>{pos.label} 주변 추천이에요. 지금은 {SUPPORTED_REGIONS} 지역 베타예요. 방문 전 영업 여부와 행사 일정을 확인해 주세요.</Muted>
         {home.data?.catalog ? <Pressable style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }} accessibilityRole="link" onPress={() => Linking.openURL(home.data!.catalog!.license_url).catch(() => setLinkError("출처 링크를 열지 못했어요"))}><Muted size={12}>{home.data.catalog.label} · 이용 조건</Muted></Pressable> : null}
         {linkError ? <Muted size={12}>{linkError}</Muted> : null}
       </View>
       <StartOver />
+      </> : null}
       </> : null}
     </Screen>
   );

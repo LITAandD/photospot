@@ -7,6 +7,7 @@ import { Body, Button, Card, Chip, ErrorBox, IconButton, Muted, Screen, Title } 
 import { BrandMark } from '@/components/brand-mark';
 import { BackIcon } from '@/components/icons';
 import { PlaceRecommendation } from '@/components/place-recommendation';
+import { PlaceCardPlaceholder } from '@/components/place-card-placeholder';
 import { CardExposure } from '@/components/card-exposure';
 import { CalendarField } from '@/components/calendar-field';
 import { BrowseCustomize } from '@/components/browse-customization';
@@ -50,6 +51,8 @@ export default function Browse() {
       {!city ? <Card><Body>먼저 둘러볼 도시를 선택해 주세요.</Body><Muted>서울·부산·강릉·제주의 준비된 장소를 볼 수 있어요. 현위치는 요청하지 않아요.</Muted></Card> : null}
       {city && result.loading ? <View accessibilityLiveRegion="polite" accessibilityRole="progressbar" accessibilityLabel="선택한 도시와 날짜의 장소를 불러오는 중" style={{ gap: 8 }}>
         <ActivityIndicator /><Muted>{IMPORT_REGIONS.find(r => r.key === city)?.name} · {date} 장소를 불러오고 있어요.</Muted></View> : null}
+      {/* 첫 목록을 받는 동안 카드 자리를 미리 잡아 아래 '내 취향으로…' 카드·개인정보 버튼이 위로 올라왔다 밀리지 않게 한다 (CLS 0.255 → 자리 확보) */}
+      {city && result.loading && !result.data ? <PlaceCardPlaceholder columns={twoColumns ? 2 : 1} /> : null}
       {result.error ? <ErrorBox message={errorMessage(result.error)} onRetry={result.reload} /> : null}
       {result.data?.browse_origin ? <>
         <View style={s.sectionHead}>

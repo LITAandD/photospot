@@ -52,7 +52,12 @@ export default function Settings() {
       <View style={{ width: 34 }} />
     </View>
     <Title headingLevel={1}>내 정보 · 설정</Title>
-    {profile.loading && !profile.data ? <ActivityIndicator /> : null}
+    {/* 프로필이 오기 전에도 ProfileSummary 카드와 같은 높이(119.6px)를 잡아 아래 묶음이 밀리지 않게 한다 (CLS 0.137 → 자리 확보).
+        profile-summary.tsx 기준: Card 테두리 1×2 + paddingVertical 12×2 + 헤더 줄 44('수정' 터치 영역, 글줄 22보다 큼) + gap 4 + Muted 14 → 22.4 + gap 4 + Muted 12 → 19.2
+        = 2 + 24 + 93.6 = 119.6. 안쪽 View 93.6 = 44 + 4 + 22.4 + 4 + 19.2 */}
+    {profile.loading && !profile.data ? <Card testID="settings-profile-placeholder" style={s.profilePlaceholder}>
+      <View style={s.profilePlaceholderBody}><ActivityIndicator /></View>
+    </Card> : null}
     {profile.error ? <ErrorBox message={errorMessage(profile.error)} onRetry={profile.reload} /> : null}
     {error ? <ErrorBox message={error} /> : null}
     {notice ? <View accessibilityLiveRegion="polite"><Card><Body>{notice}</Body></Card></View> : null}
@@ -106,4 +111,7 @@ const s = StyleSheet.create({
   groupBody: { paddingHorizontal: 16, paddingBottom: 16 },
   divider: { height: 1, backgroundColor: colors.divider, marginHorizontal: 16 },
   groupTitle: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 18, color: colors.muted, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 2 },
+  // ProfileSummary 의 s.card(paddingVertical 12)와 같은 바깥 치수. 높이 근거는 위 주석
+  profilePlaceholder: { paddingVertical: 12 },
+  profilePlaceholderBody: { height: 93.6, justifyContent: "center" },
 });
