@@ -1,0 +1,36 @@
+{
+ "screen": "home",
+ "run": 3,
+ "lcp_ms": 9464,
+ "lcp": {
+  "t": 9464,
+  "size": 75540,
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/500px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "tag": "IMG",
+  "testid": "place-photo-image"
+ },
+ "fcp_ms": 5608,
+ "wall_ms": 68015,
+ "api": [
+  {
+   "url": "preview/evaluate",
+   "method": "OPTIONS",
+   "status": 200,
+   "cache_control": "no-store",
+   "ttfb_ms": 2,
+   "transfer": 0,
+   "ms": 1,
+   "raw": null
+  },
+  {
+   "url": "preview/evaluate",
+   "method": "POST",
+   "status": 200,
+   "cache_control": "no-store",
+   "ttfb_ms": 187,
+   "transfer": 11073,
+   "ms": 240,
+   "raw": 115560
+  }
+ ]
+}

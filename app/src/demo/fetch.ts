@@ -30,6 +30,15 @@ async function compute(path: string, body: unknown, signal?: AbortSignal | null)
     return problem(503, "계산 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
   }
 }
+/** 계산 서버의 GET 조회(좋아요 쿠키 포함). 지금은 장소 사진의 다음 쪽(places/{id}/photos)에 쓴다. */
+async function read(path: string, signal?: AbortSignal | null) {
+  try {
+    return await fetch(`${server}/preview/${path}`, { method: "GET", credentials: 'include', signal });
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    return problem(503, "계산 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  }
+}
 type Evaluation = { card: TypeCard; recommendations: RecommendationList; places: Record<string, PlaceDetail> };
 
 export const demoFetch: typeof fetch = async (input, init) => {
@@ -136,6 +145,9 @@ export const demoFetch: typeof fetch = async (input, init) => {
     }
     return json(state.bookmarks.filter((id) => places[id]).map((id) => places[id]));
   }
+  // 장소 사진의 다음 쪽(2026-12-16 F-2): 상세 응답에는 앞 12장만 오고, 나머지는 같은 순서로 쪽마다 받는다
+  const photoPage = path.match(/^\/v1\/places\/([^/]+)\/photos$/);
+  if (photoPage && method === "GET") return read(`places/${photoPage[1]}/photos?${url.searchParams}`, init?.signal);
   if (path === "/v1/recommendations" || path.startsWith("/v1/places/")) {
     const response = await evaluate();
     if (!response.ok) return response;
