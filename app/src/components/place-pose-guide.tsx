@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Image, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { Button, SectionRow } from '@/components/ui';
 import { SECTION_BODY, SectionCard } from '@/components/section-card';
+import { thumbnailSrcSet, thumbnailUrl } from '@/components/place-photo';
 import Svg, { G, Path } from "react-native-svg";
 import { colors, fonts, radius } from "@/theme";
 import { containedImage, localPressPoint, measuredPerson, photoPoint, poseLayout, validPersonReference,
@@ -32,6 +33,8 @@ function ChalkPerson({ pose, mirrored = false }: { pose: Pose; mirrored?: boolea
  * 웹에서는 대표 사진을 <img fetchpriority="high">로 직접 그린다(2026-12-16 B안): RN Web Image는 DOM 속성을 넘기지 못해
  * 갤러리 썸네일과 같은 우선순위로 내려받아 LCP가 늦어졌다. onPhotoSettled 는 사진이 로드·실패했거나 사진이 없을 때 한 번 불러,
  * 부모가 썸네일 줄을 그때부터 내려받게 한다.
+ * 2026-12-17 E안: 웹 <img>는 칸(모바일 390px·데스크톱 최대 587px)에 맞춰 500px 위키미디어 썸네일 + srcset(500w·960w)을 받는다.
+ * 가공 금지 사진(공공누리 3유형 등)은 photo.url 하나(srcset 없음). 썸네일이 실패하면 PlacePhoto처럼 한 번 photo.url로 다시 시도한다.
  */
 export function PlacePoseGuide({ photo, name, between, onPhotoSettled }: { photo?: Photo; name?: string; between?: React.ReactNode; onPhotoSettled?: () => void }) {
   const [poseIndex, setPoseIndex] = useState(0);
@@ -40,6 +43,7 @@ export function PlacePoseGuide({ photo, name, between, onPhotoSettled }: { photo
   const [visible, setVisible] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [fullSizeFor, setFullSizeFor] = useState<string | null>(null);    // 썸네일을 못 받은 사진은 원래 URL로 한 번 더 (웹)
   const [frame, setFrame] = useState({ width: 0, height: 0 });
   const [size, setSize] = useState({ width: photo?.width ?? 0, height: photo?.height ?? 0 });
   const [multiplier, setMultiplier] = useState(1);
@@ -52,13 +56,22 @@ export function PlacePoseGuide({ photo, name, between, onPhotoSettled }: { photo
   const fitToggle = useRef<React.ComponentRef<typeof Pressable>>(null);
   const settled = useRef(onPhotoSettled);
   settled.current = onPhotoSettled;
+  const allowGuide = photoAllowsModifications(photo);
+  // 웹 <img>의 src·srcset (2026-12-17 E안). 가공 금지 사진과 원본으로 떨어진 뒤(fullSizeFor)는 photo.url 하나. 네이티브 Image는 photo.url 그대로.
+  const useThumb = !!photo && allowGuide && fullSizeFor !== photo.url;
+  const webSrc = photo ? (useThumb ? thumbnailUrl(photo.url, 500, photo.width) : photo.url) : undefined;
+  const webSrcSet = photo && useThumb ? thumbnailSrcSet(photo.url, 500, photo.width) || undefined : undefined;
   const onLoad = () => { setLoaded(true); settled.current?.(); };
-  const onError = () => { setFailed(true); settled.current?.(); };
+  const onError = () => {
+    // 썸네일(또는 srcset 후보)을 못 받았으면 원래 URL로 한 번 더 시도하고(아직 settled 아님), 그래도 실패하면 실패 처리
+    if (Platform.OS === "web" && photo && webSrc !== photo.url) { setFullSizeFor(photo.url); return; }
+    setFailed(true); settled.current?.();
+  };
   // 사진이 없으면 기다릴 것이 없으니 바로 알린다 (URL이 바뀌어 다시 로드하면 onLoad/onError가 다시 부른다)
   useEffect(() => { if (!photo) settled.current?.(); }, [photo?.url]);
   useEffect(() => {
     let active = true;
-    setLoaded(false); setFailed(false);
+    setLoaded(false); setFailed(false); setFullSizeFor(null);
     setSize({ width: photo?.width ?? 0, height: photo?.height ?? 0 });
     setMultiplier(1); setManualReference(null); setMeasuring(false); setHead(null);
     setMeasurementError(false);
@@ -70,7 +83,6 @@ export function PlacePoseGuide({ photo, name, between, onPhotoSettled }: { photo
   // Keep the sketch inside the actual image, excluding contain-mode letterboxing.
   const image = containedImage(frame, size);
   const ready = loaded && !failed && image.width > 0;
-  const allowGuide = photoAllowsModifications(photo);
   const pose = POSES[poseIndex];
   const reference = manualReference ?? (validPersonReference(photo?.pose_reference) ? photo.pose_reference : null);
   const guide = poseLayout(image, reference, multiplier, POSITIONS[position].x, pose.foot, pose.headY);
@@ -98,7 +110,8 @@ export function PlacePoseGuide({ photo, name, between, onPhotoSettled }: { photo
     <View testID="pose-photo-frame" style={s.photoFrame} onLayout={(e) => setFrame(e.nativeEvent.layout)}>
       {photo && !failed
         ? Platform.OS === "web"
-          ? <img data-testid="pose-place-photo" src={photo.url} alt={`${name ?? "장소"} 대표 사진`} fetchPriority="high" loading="eager" decoding="async"
+          ? <img data-testid="pose-place-photo" src={webSrc} srcSet={webSrcSet} sizes={webSrcSet ? "(max-width: 680px) 100vw, 587px" : undefined}
+              alt={`${name ?? "장소"} 대표 사진`} fetchPriority="high" loading="eager" decoding="async"
               onLoad={onLoad} onError={onError} style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", objectFit: "contain" }} />
           : <Image testID="pose-place-photo" source={{ uri: photo.url }} accessibilityLabel={`${name ?? "장소"} 대표 사진`}
               style={StyleSheet.absoluteFill} resizeMode="contain" onLoad={onLoad} onError={onError} />

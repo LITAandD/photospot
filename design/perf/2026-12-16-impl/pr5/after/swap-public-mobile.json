@@ -1,0 +1,546 @@
+{
+ "screen": "public",
+ "form": "mobile",
+ "css_delay_ms": 0,
+ "pre": {
+  "t": 2967,
+  "text": true,
+  "alias": true,
+  "loaded": 0,
+  "hangul": false,
+  "fcp": null,
+  "shot_done": {
+   "t": 3007,
+   "loaded": 0
+  }
+ },
+ "post": {
+  "t": 5567,
+  "fonts": {
+   "aliasStyleAt": 2779.899999976158,
+   "linkRelAt": 2779.899999976158,
+   "linkRelInitial": "preload",
+   "firstFaceLoadedAt": 5306.299999952316,
+   "hangulLoadedAt": 5306.299999952316,
+   "loadingdone": [
+    {
+     "t": 5306.299999952316,
+     "loaded": 28
+    }
+   ],
+   "postFcpShift": 0
+  }
+ },
+ "states": [
+  {
+   "t": 207,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 282,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 359,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 437,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 512,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 575,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 650,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 727,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 802,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 879,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 954,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1030,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1105,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1182,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1259,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1335,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1411,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1487,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1563,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1639,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1715,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1791,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1867,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1944,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2019,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2096,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2172,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2248,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2324,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2680,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2813,
+   "text": false,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2967,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3075,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3148,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3311,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3381,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3470,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3544,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3610,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3685,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3762,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3839,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3914,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3991,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4065,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4143,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4219,
+   "text": true,
+   "alias": true,
+   "loaded": 1,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4314,
+   "text": true,
+   "alias": true,
+   "loaded": 2,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4389,
+   "text": true,
+   "alias": true,
+   "loaded": 2,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4462,
+   "text": true,
+   "alias": true,
+   "loaded": 3,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4538,
+   "text": true,
+   "alias": true,
+   "loaded": 5,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4611,
+   "text": true,
+   "alias": true,
+   "loaded": 6,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4676,
+   "text": true,
+   "alias": true,
+   "loaded": 7,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4759,
+   "text": true,
+   "alias": true,
+   "loaded": 9,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4827,
+   "text": true,
+   "alias": true,
+   "loaded": 9,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4904,
+   "text": true,
+   "alias": true,
+   "loaded": 12,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4980,
+   "text": true,
+   "alias": true,
+   "loaded": 14,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5055,
+   "text": true,
+   "alias": true,
+   "loaded": 18,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5149,
+   "text": true,
+   "alias": true,
+   "loaded": 23,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5214,
+   "text": true,
+   "alias": true,
+   "loaded": 27,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5284,
+   "text": true,
+   "alias": true,
+   "loaded": 27,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5360,
+   "text": true,
+   "alias": true,
+   "loaded": 28,
+   "hangul": true,
+   "fcp": null
+  }
+ ],
+ "final_fonts": {
+  "aliasStyleAt": 2779.899999976158,
+  "linkRelAt": 2779.899999976158,
+  "linkRelInitial": "preload",
+  "firstFaceLoadedAt": 5306.299999952316,
+  "hangulLoadedAt": 5306.299999952316,
+  "loadingdone": [
+   {
+    "t": 5306.299999952316,
+    "loaded": 28
+   }
+  ],
+  "postFcpShift": 0
+ }
+}

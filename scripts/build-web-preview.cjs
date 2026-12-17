@@ -68,8 +68,12 @@ const META = [
   '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
   '<link rel="manifest" href="/manifest.json">',
   // 번들 실행 전에 글꼴 CSS 요청을 시작한다. app/src/fonts.web.ts 가 id=app-fonts 링크를 재사용하며 cssRules 를 읽으려면 crossorigin 이 필요하다.
+  // 2026-12-17 E안: rel="preload" as="style" 로 넣어 첫 글자 표시(FCP)가 CSS(약 52KB) 도착을 기다리지 않게 한다(rel="stylesheet" 는 렌더를 막는다).
+  // 브랜드 글꼴은 어차피 번들(fonts.web.ts)이 @font-face 를 RN 가족명으로 복제한 뒤에만 적용되므로, rel → stylesheet 전환도 fonts.web.ts 가 한다.
+  // 인라인 onload="..." 는 운영 CSP(vercel.json: script-src 'self') 가 실행하지 않아 쓰지 않는다. <noscript> 폴백도 두지 않는다: 이 앱은 JS 없이는 아무것도 그리지 않는다.
+  '<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>',
   '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-  '<link id="app-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" crossorigin="anonymous">',
+  '<link id="app-fonts" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" crossorigin="anonymous">',
 ].join('\n    ');
 function withMeta(html) {
   if (html.includes('property="og:title"')) return html;           // 다시 실행해도 한 번만

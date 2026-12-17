@@ -25,18 +25,28 @@ const platform = { OS: 'web' };
 const getSizeCalls = [];
 function Image(props) { return React.createElement('Image', props); }   // 호스트 'Image'로 그리고 getSize 도 가진 RN Image 흉내
 Image.getSize = (url, onSize) => { getSizeCalls.push(url); onSize(1600, 1200); };
-const rn = { Platform: platform, Image, Pressable: 'Pressable', Text: 'Text', TextInput: 'TextInput', View: 'View',
+const rn = { Platform: platform, Image, Linking: { openURL: async () => {} }, Pressable: 'Pressable', Text: 'Text', TextInput: 'TextInput', View: 'View',
   StyleSheet: { create: s => s, absoluteFill: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } } };
 const theme = loadTs('theme.ts', { 'react-native': rn });
+// 실제 라이선스 판정(공공누리 3유형 → 가공 금지)과 실제 썸네일 규칙(place-photo.tsx)을 쓴다 (2026-12-17 E안)
+const license = loadTs('../../client/src/photo-license.ts', {});
+const photoModule = loadTs('components/place-photo.tsx', { 'react-native': rn, '@/theme': theme, '@photospot/client': license,
+  'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Circle: 'Circle', Path: 'Path', Rect: 'Rect' } });
+const { thumbnailUrl, thumbnailSrcSet } = photoModule;
 const { PlacePoseGuide } = loadTs('components/place-pose-guide.tsx', {
   'react-native': rn, '@/components/ui': { Button: 'Button', SectionRow: 'SectionRow' },
   '@/components/section-card': { SectionCard: 'SectionCard', SECTION_BODY: { paddingHorizontal: 16 } }, '@/theme': theme,
   'react-native-svg': { __esModule: true, default: 'Svg', G: 'G', Path: 'Path' },
   '@/pose-layout': loadTs('pose-layout.ts', {}), '@/poses': loadTs('poses.ts', {}),
-  '@photospot/client': { photoAllowsModifications: () => true },
+  '@photospot/client': license, '@/components/place-photo': photoModule,
 });
 
-const photo = { url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Gyeongbok.jpg', attribution: 'a', keep_aspect_ratio: false, width: 1200, height: 900, license_url: 'https://creativecommons.org/licenses/by-sa/4.0/' };
+// 경복궁 커버(카탈로그 960px 썸네일 URL, 원본 3888×2592, CC BY-SA 2.0) — 2026-12-17 E안의 측정 대상
+const utm = '?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail';
+const photo = { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg' + utm,
+  attribution: 'a', keep_aspect_ratio: false, width: 3888, height: 2592, license: 'CC BY-SA 2.0', license_url: 'https://creativecommons.org/licenses/by-sa/2.0' };
+const thumb500 = 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/500px-2012-05-11_Gyeongbokgung.jpg' + utm;
+const SIZES = '(max-width: 680px) 100vw, 587px';
 const LABEL = '경복궁 대표 사진';
 let tree, settled = 0;
 const render = props => { act(() => { tree = create(React.createElement(PlacePoseGuide, { onPhotoSettled: () => settled++, ...props })); }); };
@@ -52,7 +62,12 @@ assert.equal(img.type, 'img', '웹 대표 사진은 <img>를 직접 그린다 (R
 assert.equal(img.props.fetchPriority, 'high', '대표 사진은 fetchpriority=high');
 assert.equal(img.props.loading, 'eager', '대표 사진은 lazy가 아니다');
 assert.equal(img.props.decoding, 'async');
-assert.equal(img.props.src, photo.url, '대표 사진은 원래 URL(960px) 그대로');
+// 2026-12-17 E안: 칸(모바일 390px·데스크톱 최대 587px)에 맞춰 500px 썸네일을 src로, DPR 2·데스크톱은 srcset 960w 로 받는다(이전: 카탈로그 960px URL 그대로, 약 250KB)
+assert.equal(img.props.src, thumb500, '대표 사진 src는 500px 위키미디어 썸네일');
+assert.equal(img.props.src, thumbnailUrl(photo.url, 500, photo.width), 'PlacePhoto와 같은 thumbnailUrl 규칙');
+assert.equal(img.props.srcSet, `${thumb500} 500w, ${photo.url} 960w`, 'srcset 500w·960w (1280은 960 카탈로그 URL과 같아 합침)');
+assert.equal(img.props.srcSet, thumbnailSrcSet(photo.url, 500, photo.width));
+assert.equal(img.props.sizes, SIZES, 'sizes: 휴대폰은 화면 폭(paddingHorizontal 0), 데스크톱은 4:3 × maxHeight 440 = 587px');
 assert.equal(img.props.alt, LABEL, 'alt는 RN Image의 accessibilityLabel과 같은 문구');
 assert.equal(Object.keys(img.props).includes('fetchpriority'), false, '소문자 fetchpriority는 React 19 경고');
 assert.deepEqual({ ...img.props.style }, { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', objectFit: 'contain' }, '칸을 채우되 자르지 않는다(contain)');
@@ -81,16 +96,82 @@ assert.equal(tree.root.findAllByProps({ testID: 'pose-measure-surface' }).length
 assert.equal(settled, 1, '그 뒤 상호작용으로는 다시 부르지 않는다');
 act(() => tree.unmount());
 
-// onError → 실패 안내, 알림 1회, <img> 제거
+// 썸네일 onError 1회 → photo.url(srcset 없음)로 한 번 더(아직 settled 0) → 2회 → 실패 안내, 알림 1회, <img> 제거 (2026-12-17 E안, PlacePhoto와 같은 재시도)
 settled = 0;
 render({ photo, name: '경복궁' });
 layout();
 act(() => { hero().props.onError(); });
-assert.equal(settled, 1, 'onError에서도 onPhotoSettled 1회');
+assert.equal(settled, 0, '썸네일 실패는 아직 settled 가 아니다(원본으로 재시도 중)');
+assert.equal(hero().props.src, photo.url, '첫 onError 뒤 src는 원래 URL');
+assert.equal(hero().props.srcSet, undefined, '재시도에는 srcset 없음');
+assert.equal(hero().props.sizes, undefined, 'srcset이 없으면 sizes도 없다');
+assert.equal(hero().props.fetchPriority, 'high', '재시도도 우선순위 high·eager 그대로');
+assert.equal(hero().props.loading, 'eager');
+assert.equal(tipsRows(), 0);
+act(() => { hero().props.onError(); });
+assert.equal(settled, 1, '두 번째 onError에서 onPhotoSettled 1회');
 assert.equal(tree.root.findAll(n => n.type === 'img').length, 0, '실패하면 <img>를 치운다');
 assert.ok(texts().includes('사진을 불러올 수 없어요'), '실패 문구(전과 같음)');
 assert.ok(texts().includes('사진을 불러오면 포즈 가이드를 볼 수 있어요.'));
 assert.equal(tipsRows(), 0, '실패하면 촬영 팁 행이 없다');
+act(() => tree.unmount());
+
+// 재시도한 원본이 로드되면 전과 같이 ready·알림 1회
+settled = 0;
+render({ photo, name: '경복궁' });
+layout();
+act(() => { hero().props.onError(); });
+act(() => { hero().props.onLoad(); });
+assert.equal(settled, 1, '원본 로드에서 onPhotoSettled 1회');
+assert.equal(tipsRows(), 1, '원본으로 받아도 촬영 팁 행이 켜진다');
+act(() => tree.unmount());
+
+// 사진이 바뀌면 재시도 상태를 버리고 새 사진의 썸네일부터 다시 받는다
+settled = 0;
+render({ photo, name: '경복궁' });
+act(() => { hero().props.onError(); });
+assert.equal(hero().props.src, photo.url);
+const other = { ...photo, url: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Other.jpg', width: 3000, height: 2000 };
+act(() => tree.update(React.createElement(PlacePoseGuide, { photo: other, name: '경복궁', onPhotoSettled: () => settled++ })));
+assert.equal(hero().props.src, thumbnailUrl(other.url, 500, other.width), '새 사진은 다시 500px 썸네일부터');
+assert.equal(hero().props.src, 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Other.jpg/500px-Other.jpg');
+assert.equal(hero().props.srcSet, `${hero().props.src} 500w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Other.jpg/960px-Other.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Other.jpg/1280px-Other.jpg 1280w`, '원본 URL 사진은 1280까지 세 후보');
+assert.equal(settled, 0);
+act(() => tree.unmount());
+
+// 공공누리 3유형(photoAllowsModifications false): 가공 금지 → photo.url 하나(srcset·sizes 없음), 첫 onError 에서 바로 실패
+settled = 0;
+const kogl = { url: 'https://tong.visitkorea.or.kr/cms/resource/a.jpg', attribution: '한국관광공사', license: '공공누리 제3유형', keep_aspect_ratio: true, width: 3000, height: 2000 };
+assert.equal(license.photoAllowsModifications(kogl), false, '공공누리 3유형은 가공 금지(실제 판정)');
+render({ photo: kogl, name: '경복궁' });
+assert.equal(hero().props.src, kogl.url, '가공 금지 사진은 원본 URL 그대로');
+assert.equal(hero().props.srcSet, undefined, '가공 금지 사진에는 srcset 없음');
+assert.equal(hero().props.sizes, undefined);
+assert.equal(hero().props.fetchPriority, 'high');
+layout();
+act(() => { hero().props.onError(); });
+assert.equal(settled, 1, '재시도할 썸네일이 없으므로 첫 onError 에서 바로 실패·알림 1회');
+assert.equal(tree.root.findAll(n => n.type === 'img').length, 0);
+assert.ok(texts().includes('사진을 불러올 수 없어요'));
+act(() => tree.unmount());
+// 공공누리 사진이 로드되면 전과 같이 원본 안내 문구(스케치 없음)
+render({ photo: kogl, name: '경복궁' });
+layout();
+act(() => { hero().props.onLoad(); });
+assert.equal(tree.root.findAllByProps({ testID: 'photo-original-notice' }).length, 1, '가공 금지 사진은 원본 안내(전과 같음)');
+assert.equal(tipsRows(), 0);
+act(() => tree.unmount());
+
+// 위키미디어가 아닌 URL(네이버 등): 썸네일 규칙이 없어 photo.url 하나, 첫 onError 에서 바로 실패
+settled = 0;
+const naver = { ...photo, url: 'https://postfiles.pstatic.net/a/b.jpg?type=w966' };
+render({ photo: naver, name: '경복궁' });
+assert.equal(hero().props.src, naver.url);
+assert.equal(hero().props.srcSet, undefined, '비위키미디어 URL에는 srcset 없음');
+assert.equal(hero().props.sizes, undefined);
+act(() => { hero().props.onError(); });
+assert.equal(settled, 1, '비위키미디어 URL은 첫 onError 에서 바로 실패');
+assert.equal(tree.root.findAll(n => n.type === 'img').length, 0);
 act(() => tree.unmount());
 
 // 사진 없음 → 바로 알림 1회 (부모가 썸네일을 기다리지 않게)
@@ -142,4 +223,4 @@ act(() => { nativeHero()[0].props.onError(); });
 assert.equal(settled, 1);
 act(() => tree.unmount());
 
-console.log('Pose photo priority: web <img fetchpriority=high eager> with alt label, native Image unchanged, onLoad/onError/no-photo settle once, pose guide ready/sketch/measure as before.');
+console.log('Pose photo priority: web <img fetchpriority=high eager> with alt label, 500px thumbnail + srcset 500w/960w + sizes (KOGL/non-wikimedia: photo.url only), thumbnail onError retries photo.url once then fails, native Image unchanged, onLoad/onError/no-photo settle once, pose guide ready/sketch/measure as before.');

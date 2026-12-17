@@ -160,6 +160,35 @@ const cappedCard = find(PlacePhoto({ photo: cardOriginal, fit: 'cover', thumbWid
 assert.equal(cappedCard.props.srcSet, `${thumbOf(500)} 500w, ${thumbOf(960)} 960w`, 'maxThumbWidth 960이면 1280만 빠진다');
 assert.equal(cappedCard.props.sizes, '100vw');
 
+// 2026-12-17 E안: 공개 상세 대표 사진(app/app/browse/[id].tsx)은 thumbWidth 500 + sizes 로 칸(모바일 348px·데스크톱 최대 636px)에 맞춰 받는다.
+// 경복궁 커버: 카탈로그 960px 썸네일 URL, 원본 3888×2592 → src 500px, srcset "500w, 960w"(1280은 960 URL과 같아 합침), eager, fetchpriority high.
+const HERO_SIZES = '(max-width: 680px) calc(100vw - 42px), 636px';
+const gyeongbok = { url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg' + utm,
+  attribution: 'G', license: 'CC BY-SA 2.0', license_url: 'https://creativecommons.org/licenses/by-sa/2.0', keep_aspect_ratio: true, width: 3888, height: 2592 };
+const publicHero = find(PlacePhoto({ photo: gyeongbok, naturalRatio: true, fit: 'contain', fetchPriority: 'high', thumbWidth: 500, sizes: HERO_SIZES, style: { width: '100%', minHeight: 60, borderRadius: 14 }, label: '경복궁' }), 'img');
+assert.equal(publicHero.props.src, 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/500px-2012-05-11_Gyeongbokgung.jpg' + utm, '공개 상세 대표 사진 src는 500px 썸네일');
+assert.equal(publicHero.props.srcSet, `${publicHero.props.src} 500w, ${gyeongbok.url} 960w`, 'srcset 500w·960w → DPR1 500, DPR2·데스크톱 636px 칸은 960');
+assert.equal(publicHero.props.sizes, HERO_SIZES, 'sizes 는 화면이 준 값 그대로');
+assert.equal(publicHero.props.loading, 'eager');
+assert.equal(publicHero.props.fetchPriority, 'high');
+assert.equal(publicHero.props.style.height, 'auto', 'naturalRatio 배치는 그대로');
+assert.equal(publicHero.props.width, 3888, 'width·height 속성(비율 예약)은 원본 크기 그대로');
+assert.equal(publicHero.props.height, 2592);
+const koglHero = find(PlacePhoto({ photo: { ...kogl, height: 2000 }, naturalRatio: true, fit: 'contain', fetchPriority: 'high', thumbWidth: 500, sizes: HERO_SIZES, style: { width: '100%', minHeight: 60 } }), 'img');
+assert.equal(koglHero.props.src, kogl.original_url, '공공누리 3유형 커버는 thumbWidth 를 줘도 원본 URL');
+assert.equal(koglHero.props.srcSet, undefined, '가공 금지 커버에는 srcset 없음');
+assert.equal(koglHero.props.sizes, undefined, 'srcset 이 없으면 sizes 도 없음');
+assert.equal(koglHero.props.fetchPriority, 'high');
+assert.equal(koglHero.props.loading, 'eager');
+const nativePlatform = platform.OS; platform.OS = 'ios';
+const nativeHero = find(PlacePhoto({ photo: gyeongbok, fit: 'contain', fetchPriority: 'high', style: { width: '100%', minHeight: 60, aspectRatio: 1 } }), 'Image');
+assert.equal(nativeHero.props.source.uri, gyeongbok.url, '네이티브 대표 사진(thumbWidth 없음)은 원래 URL 그대로');
+platform.OS = nativePlatform;
+// 공개 상세 화면이 실제로 그 값을 넘긴다 (웹만 500, 네이티브는 undefined)
+const browseDetail = fs.readFileSync(path.join(root, 'app/browse/[id].tsx'), 'utf8');
+assert.ok(browseDetail.includes("thumbWidth={Platform.OS === 'web' ? 500 : undefined}"), '공개 상세 PlacePhoto 에 웹 전용 thumbWidth 500');
+assert.ok(browseDetail.includes(`sizes="${HERO_SIZES}"`), '공개 상세 PlacePhoto 의 sizes');
+
 // 2026-12-11 A안 1단계: 글자 12px 이상, 빈 자리는 카메라 선 아이콘 + "사진 준비 중", 출처는 사진 위에 겹치지 않는다.
 const source = fs.readFileSync(path.join(root, 'src/components/place-photo.tsx'), 'utf8');
 const fontSizes = [...source.matchAll(/fontSize:\s*(\d+)/g)].map(m => Number(m[1]));
