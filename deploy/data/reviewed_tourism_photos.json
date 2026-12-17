@@ -1507,5 +1507,733 @@
     "form_analysis": false
    }
   }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "130118",
+  "provider_place": {
+   "contentid": "130118",
+   "title": "추리문학관",
+   "addr1": "부산광역시 해운대구 달맞이길117번나길 111",
+   "mapx": "129.1833013486",
+   "mapy": "35.1616535972"
+  },
+  "place": {
+   "id": "3f89be94-c267-59fe-a479-3c6fc4f77beb",
+   "name": "추리문학관",
+   "source_url": "https://www.openstreetmap.org/node/4904130151",
+   "address": null,
+   "lat": 35.1617096,
+   "lng": 129.1833079
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "130118_first",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/63/4126663_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/63/4126663_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/63/4126663_image3_1.jpg",
+   "title": "추리문학관",
+   "credit": "한국관광공사 · 추리문학관 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "1e89428b46d8485517a62e8fd30b06d654be21184947da437f025dd34fd23151",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(추리문학관), 공통정보(detailCommon2) 좌표 기준 거리 6m.",
+   "match_distance_m": 6,
+   "place_source": "https://www.openstreetmap.org/node/4904130151",
+   "rights_evidence": "detailCommon2 contentid=130118 행의 cpyrhtDivCd=Type1 (firstimage)",
+   "credit_basis": "원본 우하단 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "외관: 추리문학관 간판·고양이 벽화·MYSTERY·Book & Coffee, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2905340",
+  "provider_place": {
+   "contentid": "2905340",
+   "title": "살롱드라방",
+   "addr1": "제주특별자치도 제주시 하가로 146-9",
+   "mapx": "126.3490000000",
+   "mapy": "33.4579000000"
+  },
+  "place": {
+   "id": "ea71e2fa-eca3-5965-b679-bed914da3886",
+   "name": "살롱드라방",
+   "source_url": "https://www.openstreetmap.org/node/4202201794",
+   "address": "070-7797-3708",
+   "lat": 33.4579412,
+   "lng": 126.3489291
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "2905340_first",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/31/2905331_image2_1.JPG",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/31/2905331_image2_1.JPG",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/31/2905331_image3_1.JPG",
+   "title": "살롱드라방",
+   "credit": "한국관광공사 · 살롱드라방 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "6fccc3467b297bc5d05d17f86add05d30c9315b0d6ba3348b91e61556a6899b2",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(살롱드라방), 공통정보(detailCommon2) 좌표 기준 거리 8m.",
+   "match_distance_m": 8,
+   "place_source": "https://www.openstreetmap.org/node/4202201794",
+   "rights_evidence": "detailCommon2 contentid=2905340 행의 cpyrhtDivCd=Type3 (firstimage)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "외관: 맑은 날 돌담·\"146-9 Haga-ro\" 건물 간판, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2782690",
+  "provider_place": {
+   "contentid": "2782690",
+   "title": "티테라피",
+   "addr1": "서울특별시 종로구 윤보선길 74 (안국동)",
+   "mapx": "126.983551601223",
+   "mapy": "37.5791684375397"
+  },
+  "place": {
+   "id": "b81ee458-0b02-53c1-a1a3-d40d7a3a3259",
+   "name": "티테라피",
+   "source_url": "https://www.openstreetmap.org/node/13674788520",
+   "address": null,
+   "lat": 37.5791935,
+   "lng": 126.983539
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "2782690_first",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/58/3512358_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/58/3512358_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/58/3512358_image3_1.jpg",
+   "title": "티테라피",
+   "credit": "한국관광공사 · 티테라피 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "d02a4f2ae3e0da13436dc5845003631b2e6ea3a21796995210b1943ff1ae762f",
+   "width": 940,
+   "height": 705
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(티테라피), 공통정보(detailCommon2) 좌표 기준 거리 3m.",
+   "match_distance_m": 3,
+   "place_source": "https://www.openstreetmap.org/node/13674788520",
+   "rights_evidence": "detailCommon2 contentid=2782690 행의 cpyrhtDivCd=Type3 (firstimage)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "외관: 한옥 벽돌 건물·Tea Therapy 간판·노렌, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "3397897",
+  "provider_place": {
+   "contentid": "3397897",
+   "title": "더블유오앤",
+   "addr1": "서울특별시 마포구 잔다리로6길 20-9 (서교동)",
+   "mapx": "126.92065529068083",
+   "mapy": "37.55188066923754"
+  },
+  "place": {
+   "id": "2d4336c9-738b-5343-a162-a21acc5ee5cc",
+   "name": "더블유오앤",
+   "source_url": "https://www.openstreetmap.org/node/10923630487",
+   "address": "서울특별시 마포구  잔다리로6길 20-9",
+   "lat": 37.5519389,
+   "lng": 126.9206924
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "4069843_1",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/4069843_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/43/4069843_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/43/4069843_image2_1.jpg",
+   "title": "서울_더블유오앤 (2)",
+   "credit": "한국관광공사 · 서울_더블유오앤 (2) (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "4bcde1652c65c0bdd842b1ab92f33640f71301fefdcbc0a692f20e368383b874",
+   "width": 940,
+   "height": 931
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(더블유오앤), 공통정보(detailCommon2) 좌표 기준 거리 7m.",
+   "match_distance_m": 7,
+   "place_source": "https://www.openstreetmap.org/node/10923630487",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=4069843_1)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "실내: W BAKERY ROASTERY 로고·샹들리에·빵 진열대·잔디 계단, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2899928",
+  "provider_place": {
+   "contentid": "2899928",
+   "title": "발렁스",
+   "addr1": "서울특별시 종로구 계동길 50 (계동)",
+   "mapx": "126.9868425125",
+   "mapy": "37.5795006614"
+  },
+  "place": {
+   "id": "e2027786-4dae-5974-ba4c-2219fb53fdf7",
+   "name": "발렁스",
+   "source_url": "https://www.openstreetmap.org/node/13674825148",
+   "address": null,
+   "lat": 37.5795311,
+   "lng": 126.9868632
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "2899928_first",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/15/2899915_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/15/2899915_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/15/2899915_image3_1.jpg",
+   "title": "발렁스",
+   "credit": "한국관광공사 · 발렁스 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "1d714ec639bc47e7ba53fcec63d06f47f2c8e8b7d181d1537cd837d2171f8021",
+   "width": 940,
+   "height": 901
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(발렁스), 공통정보(detailCommon2) 좌표 기준 거리 4m.",
+   "match_distance_m": 4,
+   "place_source": "https://www.openstreetmap.org/node/13674825148",
+   "rights_evidence": "detailCommon2 contentid=2899928 행의 cpyrhtDivCd=Type3 (firstimage)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "외관: BALANCE pâtisserie 간판·아치 유리창 너머 실내, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2851231",
+  "provider_place": {
+   "contentid": "2851231",
+   "title": "시도 플레이스",
+   "addr1": "서울특별시 서대문구 연희맛로 7-7",
+   "mapx": "126.9283207940",
+   "mapy": "37.5662793824"
+  },
+  "place": {
+   "id": "0459c766-686a-5789-a19a-d044f7586b6b",
+   "name": "시도 플레이스",
+   "source_url": "https://www.openstreetmap.org/node/14238292307",
+   "address": null,
+   "lat": 37.5663034,
+   "lng": 126.9284049
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "2849789_4",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/89/2849789_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/89/2849789_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/89/2849789_image2_1.jpg",
+   "title": "비 와도 괜찮아! 주말 데이트를 책임질 서울 문화공간 5 4-5",
+   "credit": "한국관광공사 · 비 와도 괜찮아! 주말 데이트를 책임질 서울 문화공간 5 4-5 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "0b4a71cbc6882b10c3d1a2c3e6844767c711a8ae96012f6a7976ac556eb0b645",
+   "width": 700,
+   "height": 467
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(시도 플레이스), 공통정보(detailCommon2) 좌표 기준 거리 8m.",
+   "match_distance_m": 8,
+   "place_source": "https://www.openstreetmap.org/node/14238292307",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=2849789_4)",
+   "credit_basis": "원본 우하단 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "외관: croquis·SIIIDOO 간판 건물 1층 전면·전시 포스터·자전거, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "1945693",
+  "provider_place": {
+   "contentid": "1945693",
+   "title": "전통다원",
+   "addr1": "서울특별시 종로구 인사동10길 11-4",
+   "mapx": "126.9856982931",
+   "mapy": "37.5745294127"
+  },
+  "place": {
+   "id": "bc9450b3-f804-51d8-97b6-5ad381b43b6e",
+   "name": "전통다원",
+   "source_url": "https://www.openstreetmap.org/node/4455281404",
+   "address": "서울특별시 종로구  인사동10길 11-4",
+   "lat": 37.5745558,
+   "lng": 126.9854755
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3474852_1",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/52/3474852_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/52/3474852_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/52/3474852_image2_1.jpg",
+   "title": "전통다원 (1)_e",
+   "credit": "한국관광공사 · 전통다원 (1)_e (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "08962e2195e753f5dfb48918d4528bad4272af69a08b0d2cbb1c727b33c91566",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(전통다원), 공통정보(detailCommon2) 좌표 기준 거리 20m.",
+   "match_distance_m": 20,
+   "place_source": "https://www.openstreetmap.org/node/4455281404",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=3474852_1)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "한옥 마당 야외 테이블·나무·파라솔, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "4272218",
+  "provider_place": {
+   "contentid": "4272218",
+   "title": "스타더스트",
+   "addr1": "서울특별시 종로구 새문안로5길 5-7 (당주동)",
+   "mapx": "126.9744442748",
+   "mapy": "37.5708335179"
+  },
+  "place": {
+   "id": "d12338cc-97cd-54d5-8a58-2afd788273c4",
+   "name": "스타더스트",
+   "source_url": "https://www.openstreetmap.org/node/13957846521",
+   "address": null,
+   "lat": 37.5707987,
+   "lng": 126.9744156
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "4184946_2",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/46/4184946_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/46/4184946_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/46/4184946_image2_1.jpg",
+   "title": "걸어서 만나는 100년 서울, 광화문 도보 역사 여행_서울_종로_스타더스트_5",
+   "credit": "한국관광공사 · 걸어서 만나는 100년 서울, 광화문 도보 역사 여행_서울_종로_스타더스트_5 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "71e5b82ac2afca17ad280aaeb0050fe6e82c1eac6cdef61bc806d64e8557969b",
+   "width": 940,
+   "height": 705
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(스타더스트), 공통정보(detailCommon2) 좌표 기준 거리 5m.",
+   "match_distance_m": 5,
+   "place_source": "https://www.openstreetmap.org/node/13957846521",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=4184946_2)",
+   "credit_basis": "원본 우하단 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "실내: 카페 좌석·윌리엄 모리스 벽지·창, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "4107315",
+  "provider_place": {
+   "contentid": "4107315",
+   "title": "채그로",
+   "addr1": "서울특별시 마포구 마포대로4다길 31 (마포동)",
+   "mapx": "126.9442689395",
+   "mapy": "37.5356518665"
+  },
+  "place": {
+   "id": "ef69500f-7a00-55be-950c-9e56ee0b96bf",
+   "name": "채그로",
+   "source_url": "https://www.openstreetmap.org/node/10944057605",
+   "address": null,
+   "lat": 37.5356587,
+   "lng": 126.9442988
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "4107323_4",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/23/4107323_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/23/4107323_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/23/4107323_image2_1.jpg",
+   "title": "서울_채그로 (11)",
+   "credit": "한국관광공사 · 서울_채그로 (11) (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "af9dcb94a844bb42b66406995642058cac2767eae98450a5d1de1cd7df74185f",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(채그로), 공통정보(detailCommon2) 좌표 기준 거리 3m.",
+   "match_distance_m": 3,
+   "place_source": "https://www.openstreetmap.org/node/10944057605",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=4107323_4)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "실내: 책장 벽·긴 원목 테이블·좌석, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2783334",
+  "provider_place": {
+   "contentid": "2783334",
+   "title": "인왕산 더숲 초소책방",
+   "addr1": "서울특별시 종로구 인왕산로 172 (옥인동)",
+   "mapx": "126.9642776264",
+   "mapy": "37.5859537090"
+  },
+  "place": {
+   "id": "92be4a19-be37-5f0b-b005-79883ff47b91",
+   "name": "더숲 초소책방",
+   "source_url": "https://www.openstreetmap.org/node/12473155129",
+   "address": null,
+   "lat": 37.5859657,
+   "lng": 126.964251
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3300890_1",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/90/3300890_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/90/3300890_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/90/3300890_image2_1.jpg",
+   "title": "더숲 초소책방",
+   "credit": "한국관광공사 · 더숲 초소책방 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "09f94befcf7d13ac8ffa1d869ef19c476bcf49c4e52dbaf3de95e3ea55baf5f1",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 포함 일치(인왕산 더숲 초소책방), 공통정보(detailCommon2) 좌표 기준 거리 3m.",
+   "match_distance_m": 3,
+   "place_source": "https://www.openstreetmap.org/node/12473155129",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=3300890_1)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "실내: 베이커리 카운터·책장 벽, 카운터 직원·책장 앞 손님 각 1명 소형 뒷모습(식별 불가)",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "3434068",
+  "provider_place": {
+   "contentid": "3434068",
+   "title": "낙원역",
+   "addr1": "서울특별시 종로구 수표로28길 33-5 (익선동)",
+   "mapx": "126.9901395759664",
+   "mapy": "37.57336132325985"
+  },
+  "place": {
+   "id": "9ee8b1af-b414-59cc-88a0-52bc3082a855",
+   "name": "낙원역",
+   "source_url": "https://www.openstreetmap.org/node/12192243969",
+   "address": "서울특별시 종로구  수표로28길 33-5",
+   "lat": 37.5733716,
+   "lng": 126.9901011
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "4055549_1",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/49/4055549_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/49/4055549_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/49/4055549_image2_1.jpg",
+   "title": "서울_낙원역 (1)",
+   "credit": "한국관광공사 · 서울_낙원역 (1) (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "2ef2348421e26e194de5addfd061704d7f35ee015a31001fbfbb18162c4be350",
+   "width": 940,
+   "height": 705
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(낙원역), 공통정보(detailCommon2) 좌표 기준 거리 4m.",
+   "match_distance_m": 4,
+   "place_source": "https://www.openstreetmap.org/node/12192243969",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=4055549_1)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "한옥 마당 철길·꽃·조명, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "754052",
+  "provider_place": {
+   "contentid": "754052",
+   "title": "석촌호수",
+   "addr1": "서울특별시 송파구 잠실동",
+   "mapx": "127.0989440000",
+   "mapy": "37.5079160000"
+  },
+  "place": {
+   "id": "7c32489a-e3ed-55fa-84c4-66f3d884f98a",
+   "name": "석촌호수",
+   "source_url": "https://www.openstreetmap.org/relation/9856886",
+   "address": null,
+   "lat": 37.510072,
+   "lng": 127.1026382
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3500872_3",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/72/3500872_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/72/3500872_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/72/3500872_image2_1.jpg",
+   "title": "서울_송파나루공원(석촌호수) (2)",
+   "credit": "한국관광공사 · 서울_송파나루공원(석촌호수) (2) (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "1985fd3bfc87d2cf8718b77b33b696eb6bb65ee4888f396b8afd96accd5cd59d",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(석촌호수), 공통정보(detailCommon2) 좌표 기준 거리 405m.",
+   "match_distance_m": 405,
+   "place_source": "https://www.openstreetmap.org/relation/9856886",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=3500872_3)",
+   "credit_basis": "원본 우하단 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "호수 너머 롯데월드타워·매직아일랜드, 지상 시점, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "126080",
+  "provider_place": {
+   "contentid": "126080",
+   "title": "송정해수욕장",
+   "addr1": "부산광역시 해운대구 송정동 712-2",
+   "mapx": "129.1997220000",
+   "mapy": "35.1787280000"
+  },
+  "place": {
+   "id": "56772f35-922a-5c38-b6aa-246919d4e69e",
+   "name": "송정해수욕장",
+   "source_url": "https://www.openstreetmap.org/node/368950789",
+   "address": null,
+   "lat": 35.1804605,
+   "lng": 129.203347
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3495929_7",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/29/3495929_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/29/3495929_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/29/3495929_image2_1.jpg",
+   "title": "부산_송정해수욕장 (8)",
+   "credit": "한국관광공사 · 부산_송정해수욕장 (8) (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "9bc073bb799bcf3b15a46dd8f5d9f90a13f6e78cb8e326e4c85e7c44f76b26ff",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 3단계 (brand-asset 검수)",
+   "checked_at": "2026-12-17",
+   "match_evidence": "명칭 일치(송정해수욕장), 공통정보(detailCommon2) 좌표 기준 거리 382m.",
+   "match_distance_m": 382,
+   "place_source": "https://www.openstreetmap.org/node/368950789",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=3495929_7)",
+   "credit_basis": "원본 우하단 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "SONGJEONG 조형물·해변·죽도, 인물 원거리 소수(식별 불가)",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
  }
 ]
