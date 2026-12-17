@@ -114,7 +114,7 @@ export default function Place() {
         </Card> : place.error ? <ErrorBox message={errorMessage(place.error)} onRetry={place.reload} /> : null}
         {p ? (
           <>
-            <PlaceGallery key={`gallery:${id}`} placeId={id} photos={p.photos} onLiked={place.reload} deferThumbnails={!!cover && !heroSettled} />
+            <PlaceGallery key={`gallery:${id}`} placeId={id} photos={p.photos} total={p.discovery?.photo_count} onLiked={place.reload} deferThumbnails={!!cover && !heroSettled} />
             {!p.photos.length ? <InstagramPosts key={`sources:${id}`} posts={p.instagram_posts ?? []} /> : null}
             <PlaceHours place={p} />
             {DEMO ? <VisitorExamples placeId={id} placeName={p.name} /> : null}

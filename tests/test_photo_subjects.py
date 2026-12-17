@@ -6,8 +6,11 @@ import pytest
 from fastapi.encoders import jsonable_encoder
 from starlette.requests import Request
 
+from fastapi.testclient import TestClient
+
 from api import catalog_bridge, catalog_media
-from api.preview import PreviewIn, evaluate_response
+from api.media_constants import GALLERY_PAGE
+from api.preview import PreviewIn, app, evaluate_response
 from pipeline import catalog_photos, catalog_visuals, photo_subjects
 from pipeline.photo_viewpoints import bird_view
 
@@ -23,6 +26,20 @@ def photo_metadata(photo):
 
 def public_evaluation(body):
     return evaluate_response(body, Request({'type': 'http', 'headers': []}))
+
+
+def full_gallery(pid):
+    # F-2: 상세 응답의 photos 는 앞 GALLERY_PAGE 장뿐이므로, 숨김이 모든 쪽에 적용됐는지는 사진 쪽 요청을 끝까지 따라가 본다.
+    items, total = [], None
+    with TestClient(app) as client:
+        while total is None or len(items) < total:
+            page = client.get(f'/preview/places/{pid}/photos?offset={len(items)}&limit={GALLERY_PAGE * 4}').json()
+            total = page['total']
+            if not page['items']:
+                break
+            items += page['items']
+    assert len(items) == total
+    return items
 
 
 @pytest.fixture
@@ -189,8 +206,9 @@ def test_preview_replaces_yongsan_portrait_cover_and_keeps_gallery_counts(catalo
                     if p['file_title'] == 'File:HanSongi-photo by HunkinElvis2.JPG')
     result = jsonable_encoder(public_evaluation(PreviewIn(visit_date='2026-10-13', lat=37.523, lng=126.983,
                                                          place_ids=[pid], include_gallery=True)))
-    photos = result['places'][pid]['photos']
+    photos = full_gallery(pid)
     item = next(p for p in result['recommendations']['items'] if p['place_id'] == pid)
+    assert len(photos) > GALLERY_PAGE and result['places'][pid]['photos'] == photos[:GALLERY_PAGE]
     assert all(p['url'] != portrait['photo_url'] for p in photos)
     assert item['cover_photo'] == (photos[0] if photos else None)
     assert result['places'][pid]['discovery']['photo_count'] == item['discovery']['photo_count'] == len(photos)
@@ -256,7 +274,8 @@ def test_non_space_assets_cannot_return_as_liked_cover_gallery_summary_or_analys
     expected = catalog_media.photos_for([pid])[pid]
     assert expected and all(p['source_url'] != review['source_url'] for p in expected)
     result = jsonable_encoder(public_evaluation(PreviewIn(visit_date='2026-11-30', place_ids=[pid], include_gallery=True)))
-    shown = result['places'][pid]['photos']
+    shown = full_gallery(pid)
+    assert len(expected) > GALLERY_PAGE and result['places'][pid]['photos'] == shown[:GALLERY_PAGE]
     assert [photo_metadata(p) for p in shown] == expected
     assert result['places'][pid]['discovery']['photo_count'] == len(expected)
     assert photo_metadata(result['recommendations']['items'][0]['cover_photo']) == expected[0]

@@ -513,6 +513,13 @@ class Bookmark(BaseModel):
     cover_photo: Photo | None = None
 
 
+class PhotoPage(BaseModel):
+    """장소 사진 한 쪽(GET /preview/places/{id}/photos). 상세의 photos 와 같은 순서이며 offset 번째부터 잇는다."""
+    items: list[Photo]
+    total: int = Field(ge=0, description="이 장소의 표시 가능한 사진 전체 수(PlaceDetail.discovery.photo_count 와 같다)")
+    offset: int = Field(ge=0)
+
+
 # --- 자가진단 -----------------------------------------------------------------
 class DiagnosisQuestion(BaseModel):
     id: int

@@ -1,0 +1,8 @@
+== D:/Docu/Code/photospot-perf-landing/design/perf/2026-12-16-impl/remeasure/prod
+label, n, images(med), fails(med), imageKB(med), wikimedia(med)
+browse-desktop, 3, 14, 0, 1249, 11
+browse-detail-desktop, 3, 3, 0, 270, 1
+browse-detail-mobile, 3, 3, 0, 270, 1
+browse-mobile, 3, 13, 0, 1196, 10
+landing-desktop, 3, 4, 0, 368, 0
+landing-mobile, 4, 4, 0, 182, 0
