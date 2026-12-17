@@ -55,7 +55,8 @@ export default function PublicPlacePage() {
     {place && context ? <>
       <View style={{ gap: 3 }}><Title headingLevel={1} size={31}>{place.name}</Title>
         {place.address ? <Muted size={14}>{place.address}</Muted> : null}</View>
-      {place.cover_photo ? <View style={{ gap: 3 }}><PlacePhoto photo={place.cover_photo} naturalRatio={Platform.OS === 'web'} fit="contain" fetchPriority="high" style={{ width: '100%', minHeight: 60, borderRadius: 14, ...(Platform.OS !== 'web' ? { aspectRatio: 1 } : {}) }} label={place.name} />
+      {/* 2026-12-17 E안: 웹 대표 사진은 500px 썸네일 + srcset(500w·960w)으로 칸 폭(모바일 348px·데스크톱 최대 636px)에 맞춰 받는다. 가공 금지 사진은 PlacePhoto가 원본 그대로. 네이티브는 그대로. */}
+      {place.cover_photo ? <View style={{ gap: 3 }}><PlacePhoto photo={place.cover_photo} naturalRatio={Platform.OS === 'web'} fit="contain" fetchPriority="high" thumbWidth={Platform.OS === 'web' ? 500 : undefined} sizes="(max-width: 680px) calc(100vw - 42px), 636px" style={{ width: '100%', minHeight: 60, borderRadius: 14, ...(Platform.OS !== 'web' ? { aspectRatio: 1 } : {}) }} label={place.name} />
         <PhotoCredit photo={place.cover_photo} compact /></View> : <Muted>사진 준비 중</Muted>}
       <PublicVisitInfo key={`${place.place_id}:${context.date}`} place={place} date={context.date} openSource={openSource} />
       {background.length ? <Card style={{ gap: 10, borderRadius: 18 }}>

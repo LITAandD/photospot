@@ -1,0 +1,56 @@
+{
+ "browse-1280.png": {
+  "size": [
+   1280,
+   800
+  ],
+  "diff_pixels": 0,
+  "diff_ratio": 0.0,
+  "bbox": null
+ },
+ "browse-390.png": {
+  "size": [
+   780,
+   1688
+  ],
+  "diff_pixels": 0,
+  "diff_ratio": 0.0,
+  "bbox": null
+ },
+ "landing-1280.png": {
+  "size": [
+   1280,
+   800
+  ],
+  "diff_pixels": 0,
+  "diff_ratio": 0.0,
+  "bbox": null
+ },
+ "landing-390.png": {
+  "size": [
+   780,
+   1688
+  ],
+  "diff_pixels": 0,
+  "diff_ratio": 0.0,
+  "bbox": null
+ },
+ "public-1280.png": {
+  "size": [
+   1280,
+   800
+  ],
+  "diff_pixels": 0,
+  "diff_ratio": 0.0,
+  "bbox": null
+ },
+ "public-390.png": {
+  "size": [
+   780,
+   1688
+  ],
+  "diff_pixels": 0,
+  "diff_ratio": 0.0,
+  "bbox": null
+ }
+}

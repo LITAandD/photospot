@@ -98,7 +98,9 @@ act(() => tree.unmount());
 
 // 촬영 팁: 사진 위 겹침 없음, 스케치는 행을 펼쳤을 때만
 const { PlacePoseGuide } = loadTs('components/place-pose-guide.tsx', { ...common, 'react-native-svg': { __esModule: true, default: 'Svg', G: 'G', Path: 'Path' },
-  '@/pose-layout': loadTs('pose-layout.ts', {}), '@/poses': loadTs('poses.ts', {}) });
+  '@/pose-layout': loadTs('pose-layout.ts', {}), '@/poses': loadTs('poses.ts', {}),
+  // 2026-12-17 E안: 대표 사진 썸네일 규칙(thumbnailUrl·thumbnailSrcSet)을 실제 place-photo.tsx 에서 읽는다 (검사 의미는 그대로)
+  '@/components/place-photo': loadTs('components/place-photo.tsx', { ...common, 'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Circle: 'Circle', Path: 'Path', Rect: 'Rect' } }) });
 const photo = { url: 'https://upload.wikimedia.org/a.jpg', attribution: 'a', keep_aspect_ratio: false, width: 1200, height: 900, license_url: 'https://creativecommons.org/licenses/by-sa/4.0/' };
 act(() => { tree = create(React.createElement(PlacePoseGuide, { photo, name: '청계천', between: React.createElement('Text', { testID: 'between' }, '이름') })); });
 act(() => { tree.root.findByProps({ testID: 'pose-photo-frame' }).props.onLayout({ nativeEvent: { layout: { width: 390, height: 292 } } }); });
