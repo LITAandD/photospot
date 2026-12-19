@@ -1,0 +1,1402 @@
+[
+ {
+  "place": {
+   "id": "f83cb29c-3761-5544-9c02-249daff25902",
+   "name": "십장생굴뚝",
+   "category": "heritage",
+   "address": null,
+   "lat": 37.580422,
+   "lng": 126.9781905,
+   "source_url": "https://www.openstreetmap.org/way/791760611",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q12583645",
+  "match_review": "위키데이터 \"경복궁 자경전 십장생 굴뚝\"(Q12583645) 좌표와 카탈로그 지점 100m, 이름 포함 일치. 파일 설명 \"Wall outside of Jagyeongjeon in Gyeongbokgung\"과 사진 속 십장생 문양 굴뚝 벽 대조.",
+  "space_review": "자경전 뒤뜰 굴뚝 벽 정면, 지상 눈높이, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Korea-Gyeongbokgung-Jagyeongjeon-02.jpg",
+  "title": "File:Korea-Gyeongbokgung-Jagyeongjeon-02.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Korea-Gyeongbokgung-Jagyeongjeon-02.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Korea-Gyeongbokgung-Jagyeongjeon-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   1600,
+   1200
+  ],
+  "original_sha1": "a3a71c50e5ab554ae341201f0ca5b071c5b5622d",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Korea-Gyeongbokgung-Jagyeongjeon-02.jpg/960px-Korea-Gyeongbokgung-Jagyeongjeon-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   720
+  ],
+  "app_sha256": "750721eea9386ee220fa1a5e74595b69f0c5ecf49e3908429374140354b8ea75",
+  "credit": "abex",
+  "creator": "abex",
+  "rights_holder": "abex (파일 크레딧)",
+  "taken": "2006-09-18",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "559eee6f-2b8a-5c1d-ab84-89ed1a526c58",
+   "name": "가회민화박물관",
+   "category": "museum",
+   "address": "서울특별시 종로구  북촌로 52",
+   "lat": 37.5815454,
+   "lng": 126.985237,
+   "source_url": "https://www.openstreetmap.org/node/368733960",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q5516945",
+  "match_review": "카탈로그 지도 원출처의 위키데이터 태그 Q5516945(80m). 파일 제목 Gahoe Museum, 한국관광공사 촬영.",
+  "space_review": "북촌 골목의 한옥 대문과 돌담 외관, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Gahoe Museum 01.jpg",
+  "title": "File:Gahoe Museum 01.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Gahoe_Museum_01.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Gahoe_Museum_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   5616,
+   3744
+  ],
+  "original_sha1": "40e9930a5f24b612cd41c3b22209424707e6a0cf",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Gahoe_Museum_01.jpg/960px-Gahoe_Museum_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   640
+  ],
+  "app_sha256": "1495150fb2e9304582eaa9bb45c6809adc6df65e7850ea81363f7fdf351c5101",
+  "credit": "Lee Beomsu, Korea Tourism Organization",
+  "creator": "Lee Beomsu, Korea Tourism Organization",
+  "rights_holder": "Lee Beomsu, Korea Tourism Organization (파일 크레딧)",
+  "taken": "2011-04",
+  "license": "공공누리 제1유형",
+  "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+  "attribution_condition": "기관과 제작자 표시"
+ },
+ {
+  "place": {
+   "id": "8f7f77c5-7dcc-5e55-9867-2cbf283edd87",
+   "name": "초전섬유 퀼트박물관",
+   "category": "museum",
+   "address": null,
+   "lat": 37.558144,
+   "lng": 126.984157,
+   "source_url": "https://www.openstreetmap.org/node/368734273",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q5104180",
+  "match_review": "카탈로그 지도 원출처의 위키데이터 태그 Q5104180(6m). 파일 제목 Chojun Textile and Quilt Art Museum, 한국관광공사 촬영.",
+  "space_review": "상설 전시실 전경(진열장과 퀼트 전시대), 특정 작품 접사 아님, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Chojun Textile and Quilt Art Museum.jpg",
+  "title": "File:Chojun Textile and Quilt Art Museum.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Chojun_Textile_and_Quilt_Art_Museum.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Chojun_Textile_and_Quilt_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   5616,
+   3744
+  ],
+  "original_sha1": "ea47c91dcf1c1c01f1bdbc8f28d9c92b469244a3",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Chojun_Textile_and_Quilt_Art_Museum.jpg/960px-Chojun_Textile_and_Quilt_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   640
+  ],
+  "app_sha256": "86a709427cce4a94087de2ccf55e38c1fbf7cb48f942ab5915a0398d9142f78b",
+  "credit": "Korea Tourism Organization - Kim Jiho",
+  "creator": "Korea Tourism Organization - Kim Jiho",
+  "rights_holder": "Korea Tourism Organization - Kim Jiho (파일 크레딧)",
+  "taken": "2010-03",
+  "license": "공공누리 제1유형",
+  "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+  "attribution_condition": "기관과 제작자 표시"
+ },
+ {
+  "place": {
+   "id": "46ddd516-0133-5b5a-9d4e-20e66f187ba4",
+   "name": "기장향교",
+   "category": "attraction",
+   "address": "부산광역시 기장군  차성로417번길 35",
+   "lat": 35.2576162,
+   "lng": 129.2157649,
+   "source_url": "https://www.openstreetmap.org/way/892833088",
+   "city": "부산",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q19939482",
+  "match_review": "카탈로그 지도 원출처의 위키데이터 태그 Q19939482(297m). 국가유산청 제공 파일.",
+  "space_review": "향교 건물군과 뒤편 숲, 인물 없음. 원본 750px.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:기장향교.jpg",
+  "title": "File:기장향교.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%EA%B8%B0%EC%9E%A5%ED%96%A5%EA%B5%90.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/d/dc/%EA%B8%B0%EC%9E%A5%ED%96%A5%EA%B5%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   750,
+   380
+  ],
+  "original_sha1": "5b09d07a34059aff5e149f8a8d9105a70bb13924",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/%EA%B8%B0%EC%9E%A5%ED%96%A5%EA%B5%90.jpg/500px-%EA%B8%B0%EC%9E%A5%ED%96%A5%EA%B5%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   500,
+   253
+  ],
+  "app_sha256": "d6588ec33f97065168f1dfd7d190022cbd8aa11e3d5604a2e167604ebafc2379",
+  "credit": "Korean Cultural Heritage Administration",
+  "creator": "Korean Cultural Heritage Administration",
+  "rights_holder": "Korean Cultural Heritage Administration (파일 크레딧)",
+  "taken": null,
+  "license": "공공누리 제1유형",
+  "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+  "attribution_condition": "기관과 제작자 표시"
+ },
+ {
+  "place": {
+   "id": "65dcffe9-c984-56ab-9d02-364e081f522d",
+   "name": "석촌동 고분군",
+   "category": "park",
+   "address": null,
+   "lat": 37.502352,
+   "lng": 127.1021904,
+   "source_url": "https://www.openstreetmap.org/way/73067047",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q12601105",
+  "match_review": "위키데이터 \"서울 석촌동 고분군\"(Q12601105) 좌표와 153m, 이름 포함 일치. 뒤편 롯데월드타워로 위치 확인.",
+  "space_review": "잔디밭과 돌무지무덤, 지상 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Seoul Seokchon-dong Gobungun-1.JPG",
+  "title": "File:Seoul Seokchon-dong Gobungun-1.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:Seoul_Seokchon-dong_Gobungun-1.JPG",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/8/86/Seoul_Seokchon-dong_Gobungun-1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   6016,
+   4000
+  ],
+  "original_sha1": "8bab933bf71a385c8a27ddb455d0034a12be0c2b",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Seoul_Seokchon-dong_Gobungun-1.JPG/960px-Seoul_Seokchon-dong_Gobungun-1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   638
+  ],
+  "app_sha256": "9b319666a274942c554959b30f678c82ba97d0c95e78f8642d6630c128bc12c2",
+  "credit": "Saigen Jiro",
+  "creator": "Saigen Jiro",
+  "rights_holder": "Saigen Jiro (파일 크레딧)",
+  "taken": "2015-03-22",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_condition": "저작권 표시 의무 없음(공유 저작물). 저작자·파일 출처를 함께 표시."
+ },
+ {
+  "place": {
+   "id": "2e6209a7-60a1-5839-8383-351715ebcfb3",
+   "name": "보신각",
+   "category": "heritage",
+   "address": null,
+   "lat": 37.5697923,
+   "lng": 126.9834357,
+   "source_url": "https://www.openstreetmap.org/way/141957163",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q487603",
+  "match_review": "위키데이터 \"보신각\"(Q487603) 좌표와 12m, 이름 일치. 2024-04 정면 현판 확인.",
+  "space_review": "보신각 정면과 앞마당, 지상 시점, 행인 원거리 2명(식별 불가).",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:20240413 Bosingak 01.jpg",
+  "title": "File:20240413 Bosingak 01.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:20240413_Bosingak_01.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/d/db/20240413_Bosingak_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   4032,
+   2268
+  ],
+  "original_sha1": "ad3b04d13f2e93327ea954f61ddfcc21ed2b6e9a",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/20240413_Bosingak_01.jpg/960px-20240413_Bosingak_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   540
+  ],
+  "app_sha256": "68a40670aff638cf6d2be0d0e399ac54c97888e430bcfe01701914c3600fc1bc",
+  "credit": "Jjw",
+  "creator": "Jjw",
+  "rights_holder": "Jjw (파일 크레딧)",
+  "taken": "2024-04-13",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시."
+ },
+ {
+  "place": {
+   "id": "c0d4b2a0-72d4-591d-81f4-c4b3ea52096d",
+   "name": "국회박물관",
+   "category": "museum",
+   "address": null,
+   "lat": 37.5320306,
+   "lng": 126.9190415,
+   "source_url": "https://www.openstreetmap.org/way/682332395",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q120799063",
+  "match_review": "위키데이터 \"국회박물관\"(Q120799063) 좌표와 19m, 이름 일치. 파일 설명 \"2층에서 내려다 본 국회박물관의 모습\"(2023-07).",
+  "space_review": "중앙 홀 실내, 2층 난간에서 본 바닥 문양과 계단, 관람객 원거리 소수(식별 불가).",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:The inside of National Assembly museum in South Korea.jpg",
+  "title": "File:The inside of National Assembly museum in South Korea.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:The_inside_of_National_Assembly_museum_in_South_Korea.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/f/f4/The_inside_of_National_Assembly_museum_in_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   4032,
+   3024
+  ],
+  "original_sha1": "3beea45e9f891d3e98b64ed355e6cfebc7be6806",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/The_inside_of_National_Assembly_museum_in_South_Korea.jpg/960px-The_inside_of_National_Assembly_museum_in_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   720
+  ],
+  "app_sha256": "f2310a0e75ebba2efb3b4859f0e72f33cb5b79447390b18328062853b8657aa1",
+  "credit": "Cjb8293",
+  "creator": "Cjb8293",
+  "rights_holder": "Cjb8293 (파일 크레딧)",
+  "taken": "2023-07-22",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "255f2398-d0ed-5e7a-b186-708dcd6e1a03",
+   "name": "올림픽전시관",
+   "category": "museum",
+   "address": null,
+   "lat": 37.5167156,
+   "lng": 127.0746201,
+   "source_url": "https://www.openstreetmap.org/node/2669718680",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q118323279",
+  "match_review": "위키데이터 \"서울올림픽전시관\"(Q118323279) 좌표와 50m. 입구 간판 \"서울올림픽전시관 Seoul Olympic Exhibition Hall\" 확인(2018-12).",
+  "space_review": "전시관 입구 정면, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Seoul Olympic Exhibition Hall 17.jpg",
+  "title": "File:Seoul Olympic Exhibition Hall 17.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seoul_Olympic_Exhibition_Hall_17.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/2/23/Seoul_Olympic_Exhibition_Hall_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   3264,
+   2448
+  ],
+  "original_sha1": "de05a8876910bc556480e0f68bd2c577ad95dbe1",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Seoul_Olympic_Exhibition_Hall_17.jpg/960px-Seoul_Olympic_Exhibition_Hall_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   720
+  ],
+  "app_sha256": "b0bdf244af4fa0e1c51091006070c64bbeec886a83c07f9fa401466b6f4d82f7",
+  "credit": "JukoFF",
+  "creator": "JukoFF",
+  "rights_holder": "JukoFF (파일 크레딧)",
+  "taken": "2018-12-06",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시."
+ },
+ {
+  "place": {
+   "id": "c173b812-6d42-5d3b-90f6-221d886273e8",
+   "name": "망원정 터",
+   "category": "park",
+   "address": null,
+   "lat": 37.5498932,
+   "lng": 126.9046024,
+   "source_url": "https://www.openstreetmap.org/way/300416651",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q16094740",
+  "match_review": "위키데이터 \"망원정\"(Q16094740) 좌표와 24m. 카탈로그 이름 \"망원정 터\"와 같은 문화유산(서울 망원정 터) 파일.",
+  "space_review": "돌계단 위 정자 정면과 주변 나무, 지상 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:서울 망원정 터.jpg",
+  "title": "File:서울 망원정 터.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8_%EB%A7%9D%EC%9B%90%EC%A0%95_%ED%84%B0.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/7/79/%EC%84%9C%EC%9A%B8_%EB%A7%9D%EC%9B%90%EC%A0%95_%ED%84%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   1200,
+   801
+  ],
+  "original_sha1": "f634d62a389a28d88c447b53423bf58c56f356fe",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/%EC%84%9C%EC%9A%B8_%EB%A7%9D%EC%9B%90%EC%A0%95_%ED%84%B0.jpg/960px-%EC%84%9C%EC%9A%B8_%EB%A7%9D%EC%9B%90%EC%A0%95_%ED%84%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   641
+  ],
+  "app_sha256": "f9427eedb42c4b1b9f9dde182fcf2d3dcec9d7e36026050c2524bace283b718d",
+  "credit": "문화재청",
+  "creator": "문화재청",
+  "rights_holder": "문화재청 (파일 크레딧)",
+  "taken": "2015-08-14",
+  "license": "공공누리 제1유형",
+  "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+  "attribution_condition": "기관과 제작자 표시"
+ },
+ {
+  "place": {
+   "id": "83e766f2-65cd-5f67-866b-9efdda86851e",
+   "name": "올림픽홀",
+   "category": "cultural_venue",
+   "address": "서울특별시 송파구  올림픽로 424",
+   "lat": 37.5147322,
+   "lng": 127.1275874,
+   "source_url": "https://www.openstreetmap.org/way/75956846",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q52724068",
+  "match_review": "위키데이터 \"올림픽홀\"(Q52724068) 좌표와 6m, 이름 일치. 파일 설명 \"taken in the Seoul Olympic Hall\"(2022-06).",
+  "space_review": "빈 공연장 객석과 무대, 객석 위쪽 통로 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Seoul Olympic Hall.jpg",
+  "title": "File:Seoul Olympic Hall.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seoul_Olympic_Hall.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Seoul_Olympic_Hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   4032,
+   3024
+  ],
+  "original_sha1": "87dd7396a3fca55198e7d37e62b7a9736945a45c",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Seoul_Olympic_Hall.jpg/960px-Seoul_Olympic_Hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   720
+  ],
+  "app_sha256": "17e158aeb96fce05c7b6a72da94bf1e2ed9fdb56c5eef5afcc4c7632b87d28de",
+  "credit": "Tildin Han",
+  "creator": "Tildin Han",
+  "rights_holder": "Tildin Han (파일 크레딧)",
+  "taken": "2022-06-14",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "063b124d-802d-5678-97b1-fd9b44c928d9",
+   "name": "서대문 자연사박물관",
+   "category": "museum",
+   "address": null,
+   "lat": 37.5765914,
+   "lng": 126.9375227,
+   "source_url": "https://www.openstreetmap.org/way/174109593",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q7451507",
+  "match_review": "위키데이터 \"서대문자연사박물관\"(Q7451507) 좌표와 23m. 박물관 계정(Sdmmuseum)이 올린 \"서대문자연사박물관 중앙홀 모습\"(2021-09). 같은 이름의 카탈로그 장소가 둘(지도 원출처 way 174109593·174109591)이라 위키데이터 좌표에 더 가까운 쪽에만 붙임.",
+  "space_review": "중앙홀 실내(고래 모형·공룡 골격·안내 데스크), 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:중앙홀.jpg",
+  "title": "File:중앙홀.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%EC%A4%91%EC%95%99%ED%99%80.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/9/97/%EC%A4%91%EC%95%99%ED%99%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   5472,
+   3648
+  ],
+  "original_sha1": "426e5d9a46f5a158ba840c352cfd0de4d29d24b6",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/%EC%A4%91%EC%95%99%ED%99%80.jpg/960px-%EC%A4%91%EC%95%99%ED%99%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   640
+  ],
+  "app_sha256": "3cba4423ae9766a454b7b4e972ef2a186d7d31c59101990b65ee343bf70a7922",
+  "credit": "Sdmmuseum",
+  "creator": "Sdmmuseum",
+  "rights_holder": "Sdmmuseum (파일 크레딧)",
+  "taken": "2021-09-08",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "a02e6698-8b3d-53fb-8ee3-e62615875fc4",
+   "name": "코리아나 화장박물관",
+   "category": "museum",
+   "address": null,
+   "lat": 37.5240432,
+   "lng": 127.0328281,
+   "source_url": "https://www.openstreetmap.org/node/368734686",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q5170223",
+  "match_review": "위키데이터 \"코리아나 화장박물관\"(Q5170223) 좌표와 3m, 이름 일치. 전시실 안 안내판 \"Coreana Cosmetic Museum\" 확인.",
+  "space_review": "상설 전시실 전경(진열장·안내판), 특정 유물 접사 아님, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Coreana Cosmetic Museum.jpg",
+  "title": "File:Coreana Cosmetic Museum.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Coreana_Cosmetic_Museum.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Coreana_Cosmetic_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   5616,
+   3744
+  ],
+  "original_sha1": "930a40be0b4a2850a4de8f1b891dd524293eca96",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Coreana_Cosmetic_Museum.jpg/960px-Coreana_Cosmetic_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   640
+  ],
+  "app_sha256": "286ac212be9443c54c81cca97e7f430af1d1dd9ef5a31a978ff1b9aa1f708928",
+  "credit": "Korea Tourism Organization - Kim Jiho",
+  "creator": "Korea Tourism Organization - Kim Jiho",
+  "rights_holder": "Korea Tourism Organization - Kim Jiho (파일 크레딧)",
+  "taken": "2010-03",
+  "license": "공공누리 제1유형",
+  "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+  "attribution_condition": "기관과 제작자 표시"
+ },
+ {
+  "place": {
+   "id": "7d92c953-d799-5d0a-95bc-e7ba689618b1",
+   "name": "청계천박물관",
+   "category": "museum",
+   "address": "서울특별시 성동구  청계천로 530",
+   "lat": 37.5712628,
+   "lng": 127.0350335,
+   "source_url": "https://www.openstreetmap.org/way/487580779",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q12619063",
+  "match_review": "위키데이터 \"청계천박물관\"(Q12619063) 좌표와 7m, 이름 일치. 건물 기둥의 세로 간판 \"청계천박물관\"과 커먼즈 분류 확인(2012-04, 해외문화홍보원).",
+  "space_review": "박물관 건물과 앞 광장, 지상 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:KOCIS Cheonggyecheon (stream) in Seoul (6939800976).jpg",
+  "title": "File:KOCIS Cheonggyecheon (stream) in Seoul (6939800976).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:KOCIS_Cheonggyecheon_(stream)_in_Seoul_(6939800976).jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/7/7b/KOCIS_Cheonggyecheon_%28stream%29_in_Seoul_%286939800976%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   3456,
+   2304
+  ],
+  "original_sha1": "4fb7e64100972ed0047d1ba4775e1a6d78afae50",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/KOCIS_Cheonggyecheon_%28stream%29_in_Seoul_%286939800976%29.jpg/960px-KOCIS_Cheonggyecheon_%28stream%29_in_Seoul_%286939800976%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   640
+  ],
+  "app_sha256": "461215c45c9934b9db33ae792222e2a187b40d2c52890faff12d53f26273b2b9",
+  "credit": "Korea.net / Korean Culture and Information Service",
+  "creator": "Korea.net / Korean Culture and Information Service",
+  "rights_holder": "Korea.net / Korean Culture and Information Service (파일 크레딧)",
+  "taken": "2012-04-05",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "4aae563f-2d4c-56d7-8c58-a53983fbba50",
+   "name": "명달공원",
+   "category": "park",
+   "address": null,
+   "lat": 37.4984694,
+   "lng": 127.0210979,
+   "source_url": "https://www.openstreetmap.org/way/497994368",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q27301223",
+  "match_review": "위키데이터 \"명달공원\"(Q27301223) 좌표와 16m. 같은 분류의 표지판 사진 \"명달근린공원 Myeongdal Neighborhood Park · 서초구\"로 공원 확인(2021-03).",
+  "space_review": "나무 사이 산책로, 지상 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:명달근린공원 3.jpg",
+  "title": "File:명달근린공원 3.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%EB%AA%85%EB%8B%AC%EA%B7%BC%EB%A6%B0%EA%B3%B5%EC%9B%90_3.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/4/41/%EB%AA%85%EB%8B%AC%EA%B7%BC%EB%A6%B0%EA%B3%B5%EC%9B%90_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   3024,
+   3024
+  ],
+  "original_sha1": "1e87347c9f9999901bf511f2773e2b2b84daf0bd",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/%EB%AA%85%EB%8B%AC%EA%B7%BC%EB%A6%B0%EA%B3%B5%EC%9B%90_3.jpg/960px-%EB%AA%85%EB%8B%AC%EA%B7%BC%EB%A6%B0%EA%B3%B5%EC%9B%90_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   960
+  ],
+  "app_sha256": "4ba33a5010082fba098589544984a5a99a6cde6aa2c8916e62160b4f383e5bcc",
+  "credit": "홀리_수",
+  "creator": "홀리_수",
+  "rights_holder": "홀리_수 (파일 크레딧)",
+  "taken": "2021-03-16",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시."
+ },
+ {
+  "place": {
+   "id": "d39a5102-f184-5e43-8f59-836bf9c8292c",
+   "name": "양천향교",
+   "category": "attraction",
+   "address": "서울특별시 강서구  양천로47나길 53",
+   "lat": 37.5729736,
+   "lng": 126.8398458,
+   "source_url": "https://www.openstreetmap.org/node/3502245298",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q12606428",
+  "match_review": "위키데이터 \"양천향교 터\"(Q12606428) 좌표와 61m. 국가유산청(당시 문화재청) 제공 파일, 서울특별시 기념물 양천향교터. 1990년 촬영.",
+  "space_review": "향교 마당과 계단 위 대성전, 지상 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:양천향교터.jpg",
+  "title": "File:양천향교터.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%EC%96%91%EC%B2%9C%ED%96%A5%EA%B5%90%ED%84%B0.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/e/e6/%EC%96%91%EC%B2%9C%ED%96%A5%EA%B5%90%ED%84%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   887,
+   592
+  ],
+  "original_sha1": "51e168053292ceac27fe125ce140aee359a514f2",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/%EC%96%91%EC%B2%9C%ED%96%A5%EA%B5%90%ED%84%B0.jpg/500px-%EC%96%91%EC%B2%9C%ED%96%A5%EA%B5%90%ED%84%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   500,
+   334
+  ],
+  "app_sha256": "b48f19a13638d8ba067803b5a194cb72c4cef27e8df1740901cda9ded6792002",
+  "credit": "문화재청",
+  "creator": "문화재청",
+  "rights_holder": "문화재청 (파일 크레딧)",
+  "taken": "1990-06-18",
+  "license": "공공누리 제1유형",
+  "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+  "attribution_condition": "기관과 제작자 표시"
+ },
+ {
+  "place": {
+   "id": "95bcdaf5-8cf6-514c-8c79-417e40be1dc1",
+   "name": "용마랜드",
+   "category": "attraction",
+   "address": null,
+   "lat": 37.594723,
+   "lng": 127.1055765,
+   "source_url": "https://www.openstreetmap.org/node/5965945385",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q23044897",
+  "match_review": "위키데이터 \"용마랜드\"(Q23044897) 좌표와 41m, 이름 일치(2015-11).",
+  "space_review": "회전목마와 주변 놀이시설, 지상 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Yongma Land 3.jpg",
+  "title": "File:Yongma Land 3.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Yongma_Land_3.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/7/76/Yongma_Land_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   4158,
+   2505
+  ],
+  "original_sha1": "1c7cc6294f7a034c2caabe644697fc92b760e657",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Yongma_Land_3.jpg/960px-Yongma_Land_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   578
+  ],
+  "app_sha256": "a570efec27d5ed5ec249d9eba2d1ee3c391b886044aa20687e2995b10d13cfa8",
+  "credit": "Christian Bolz",
+  "creator": "Christian Bolz",
+  "rights_holder": "Christian Bolz (파일 크레딧)",
+  "taken": "2015-11-14",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "e9194f16-82ae-57bc-bc06-f02242c17bce",
+   "name": "서오릉",
+   "category": "attraction",
+   "address": null,
+   "lat": 37.6257368,
+   "lng": 126.8978057,
+   "source_url": "https://www.openstreetmap.org/node/8645684717",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q624623",
+  "match_review": "위키데이터 \"서오릉\"(Q624623), 이름 일치. 능역이 넓어 위키데이터 대표 좌표와 카탈로그 지점이 1,137m 떨어져 있으나 같은 사적. 파일 설명 \"경기도 고양시에 있는 서오릉\".",
+  "space_review": "홍살문에서 정자각으로 이어지는 참도, 지상 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Seooreung 2.JPG",
+  "title": "File:Seooreung 2.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:Seooreung_2.JPG",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Seooreung_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   2448,
+   3264
+  ],
+  "original_sha1": "1970811b75391036b1827f99594f7d7e1d1b7cb8",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Seooreung_2.JPG/960px-Seooreung_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   1280
+  ],
+  "app_sha256": "de9911f82a9ab66d0d10bf100785eea32555cc5ead9f36bbc97bc98255e18357",
+  "credit": "hyolee2",
+  "creator": "hyolee2",
+  "rights_holder": "hyolee2 (파일 크레딧)",
+  "taken": null,
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "b12b1408-7d25-5ec3-b295-2a13e14761e6",
+   "name": "순흥안씨양도공파묘군",
+   "category": "heritage",
+   "address": null,
+   "lat": 37.4583357,
+   "lng": 126.9092772,
+   "source_url": "https://www.openstreetmap.org/node/4992792616",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q12603489",
+  "match_review": "위키데이터 \"순흥 안씨 양도공파 묘군\"(Q12603489) 좌표와 89m. 국가유산청 제공 파일.",
+  "space_review": "봉분과 석물, 지상 시점, 인물 없음. 원본 750px.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:순흥안씨양도공파묘역.jpg",
+  "title": "File:순흥안씨양도공파묘역.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%EC%88%9C%ED%9D%A5%EC%95%88%EC%94%A8%EC%96%91%EB%8F%84%EA%B3%B5%ED%8C%8C%EB%AC%98%EC%97%AD.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/e/e0/%EC%88%9C%ED%9D%A5%EC%95%88%EC%94%A8%EC%96%91%EB%8F%84%EA%B3%B5%ED%8C%8C%EB%AC%98%EC%97%AD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   750,
+   510
+  ],
+  "original_sha1": "003054d0c8b20a51ba3b5204359c237bb1526500",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%EC%88%9C%ED%9D%A5%EC%95%88%EC%94%A8%EC%96%91%EB%8F%84%EA%B3%B5%ED%8C%8C%EB%AC%98%EC%97%AD.jpg/500px-%EC%88%9C%ED%9D%A5%EC%95%88%EC%94%A8%EC%96%91%EB%8F%84%EA%B3%B5%ED%8C%8C%EB%AC%98%EC%97%AD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   500,
+   340
+  ],
+  "app_sha256": "493e797be057ee5076420044bc58a5c1243d8c07fc4d91a20035ffb64457cc56",
+  "credit": "Korean Cultural Heritage Administration",
+  "creator": "Korean Cultural Heritage Administration",
+  "rights_holder": "Korean Cultural Heritage Administration (파일 크레딧)",
+  "taken": "2015",
+  "license": "공공누리 제1유형",
+  "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+  "attribution_condition": "기관과 제작자 표시"
+ },
+ {
+  "place": {
+   "id": "d61c9bc3-b7e1-54ec-b947-7a2b7763a553",
+   "name": "서울생활사박물관",
+   "category": "museum",
+   "address": "서울특별시 노원구  동일로174길 27",
+   "lat": 37.6198683,
+   "lng": 127.0769997,
+   "source_url": "https://www.openstreetmap.org/way/1126563219",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q97230330",
+  "match_review": "위키데이터 \"서울생활사박물관\"(Q97230330) 좌표와 40m, 이름 일치. 외벽 개관 현수막 \"서울생활사박물관\" 확인.",
+  "space_review": "박물관 외관과 앞 광장, 지상 시점, 행인 1명 원거리(식별 불가).",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Seoul Urban Life Museum.JPG",
+  "title": "File:Seoul Urban Life Museum.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:Seoul_Urban_Life_Museum.JPG",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/2/29/Seoul_Urban_Life_Museum.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   2560,
+   1585
+  ],
+  "original_sha1": "908807cfd9530f6fcc6886adb64ea1d681815b02",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Seoul_Urban_Life_Museum.JPG/960px-Seoul_Urban_Life_Museum.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   594
+  ],
+  "app_sha256": "f5bc486e404ff6bc3c7eb2feecfbbba62771ff046da3f9dbe654d28e57351c13",
+  "credit": "hyolee2",
+  "creator": "hyolee2",
+  "rights_holder": "hyolee2 (파일 크레딧)",
+  "taken": null,
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "618c002f-9e5f-569e-8f45-7d214c1ce0b4",
+   "name": "일광해수욕장",
+   "category": "waterfront",
+   "address": null,
+   "lat": 35.2610734,
+   "lng": 129.2349779,
+   "source_url": "https://www.openstreetmap.org/way/474962049",
+   "city": "부산",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q12613619",
+  "match_review": "위키데이터 \"일광해수욕장\"(Q12613619) 좌표와 119m, 이름 일치. 파일 설명 \"포켓 비치 형태의 일광해수욕장\"(2021-06).",
+  "space_review": "해변 옆 데크에서 본 백사장과 바다, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:일광해수욕장.jpg",
+  "title": "File:일광해수욕장.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%EC%9D%BC%EA%B4%91%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/2/2e/%EC%9D%BC%EA%B4%91%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   1440,
+   810
+  ],
+  "original_sha1": "95e74646c96fc4720bf022d9e9b343e8a0c1e96a",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/%EC%9D%BC%EA%B4%91%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5.jpg/960px-%EC%9D%BC%EA%B4%91%ED%95%B4%EC%88%98%EC%9A%95%EC%9E%A5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   540
+  ],
+  "app_sha256": "79371748d6dae656575946e7c4ce78b2f699c82abc426ba5b681a4bcf32f6276",
+  "credit": "Kma80jihun",
+  "creator": "Kma80jihun",
+  "rights_holder": "Kma80jihun (파일 크레딧)",
+  "taken": "2021-06-13",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "8dd2f77d-8a16-5b20-bd77-fb2ba554d5d4",
+   "name": "구리 동구릉",
+   "category": "attraction",
+   "address": null,
+   "lat": 37.6189569,
+   "lng": 127.1319209,
+   "source_url": "https://www.openstreetmap.org/node/6493367685",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q483295",
+  "match_review": "위키데이터 \"동구릉\"(Q483295), 이름 포함 일치. 능역이 넓어 대표 좌표와 406m. 국가유산청(당시 문화재청) 제공 건원릉 능침 사진.",
+  "space_review": "건원릉 봉분과 석물, 능침 앞 지상 시점, 인물 없음. 항공 사진 2장은 제외.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:구리 동구릉 건원릉 능침.jpg",
+  "title": "File:구리 동구릉 건원릉 능침.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%EA%B5%AC%EB%A6%AC_%EB%8F%99%EA%B5%AC%EB%A6%89_%EA%B1%B4%EC%9B%90%EB%A6%89_%EB%8A%A5%EC%B9%A8.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/7/79/%EA%B5%AC%EB%A6%AC_%EB%8F%99%EA%B5%AC%EB%A6%89_%EA%B1%B4%EC%9B%90%EB%A6%89_%EB%8A%A5%EC%B9%A8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   3750,
+   2500
+  ],
+  "original_sha1": "cf1599cb274c6508dd0159493c0d0cb7d41b2293",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/%EA%B5%AC%EB%A6%AC_%EB%8F%99%EA%B5%AC%EB%A6%89_%EA%B1%B4%EC%9B%90%EB%A6%89_%EB%8A%A5%EC%B9%A8.jpg/960px-%EA%B5%AC%EB%A6%AC_%EB%8F%99%EA%B5%AC%EB%A6%89_%EA%B1%B4%EC%9B%90%EB%A6%89_%EB%8A%A5%EC%B9%A8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   640
+  ],
+  "app_sha256": "06d5b7f6dd628df0e1bc343e0e4925590bb3204b55ff464d42f0e6d7d9669000",
+  "credit": "문화재청",
+  "creator": "문화재청",
+  "rights_holder": "문화재청 (파일 크레딧)",
+  "taken": "2005-10-05",
+  "license": "공공누리 제1유형",
+  "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+  "attribution_condition": "기관과 제작자 표시"
+ },
+ {
+  "place": {
+   "id": "f7181fdb-e639-55c1-be68-09735c8dfd77",
+   "name": "강릉솔향수목원",
+   "category": "park",
+   "address": null,
+   "lat": 37.6945642,
+   "lng": 128.8602063,
+   "source_url": "https://www.openstreetmap.org/way/1171495739",
+   "city": "강릉",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q24565460",
+  "match_review": "위키데이터 \"강릉솔향수목원\"(Q24565460) 좌표와 104m, 이름 일치. 파일 제목의 촬영 장소(2016-05).",
+  "space_review": "잔디 광장과 소나무 숲, 사슴 조형물, 지상 시점, 방문객 원거리 소수(식별 불가).",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:2016년 5월 22일 강원도 강릉시 솔향수목원 DSC00646.jpg",
+  "title": "File:2016년 5월 22일 강원도 강릉시 솔향수목원 DSC00646.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:2016%EB%85%84_5%EC%9B%94_22%EC%9D%BC_%EA%B0%95%EC%9B%90%EB%8F%84_%EA%B0%95%EB%A6%89%EC%8B%9C_%EC%86%94%ED%96%A5%EC%88%98%EB%AA%A9%EC%9B%90_DSC00646.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/f/f2/2016%EB%85%84_5%EC%9B%94_22%EC%9D%BC_%EA%B0%95%EC%9B%90%EB%8F%84_%EA%B0%95%EB%A6%89%EC%8B%9C_%EC%86%94%ED%96%A5%EC%88%98%EB%AA%A9%EC%9B%90_DSC00646.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   5472,
+   3648
+  ],
+  "original_sha1": "c2bdc3117a87eef96f105e9999f96de989d442e4",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/2016%EB%85%84_5%EC%9B%94_22%EC%9D%BC_%EA%B0%95%EC%9B%90%EB%8F%84_%EA%B0%95%EB%A6%89%EC%8B%9C_%EC%86%94%ED%96%A5%EC%88%98%EB%AA%A9%EC%9B%90_DSC00646.jpg/960px-2016%EB%85%84_5%EC%9B%94_22%EC%9D%BC_%EA%B0%95%EC%9B%90%EB%8F%84_%EA%B0%95%EB%A6%89%EC%8B%9C_%EC%86%94%ED%96%A5%EC%88%98%EB%AA%A9%EC%9B%90_DSC00646.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   640
+  ],
+  "app_sha256": "6a5ffc05d7533a8c7cabdc1c3c9d76cdc2f3fca7689fb7a00a76917ebfd7da3b",
+  "credit": "최광모 (Choe Kwangmo)",
+  "creator": "최광모 (Choe Kwangmo)",
+  "rights_holder": "최광모 (Choe Kwangmo) (파일 크레딧)",
+  "taken": "2016-05-22",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_condition": "저작권 표시 의무 없음(공유 저작물). 저작자·파일 출처를 함께 표시."
+ },
+ {
+  "place": {
+   "id": "428bf765-d95d-5035-a983-7b494239334a",
+   "name": "서삼릉",
+   "category": "viewpoint",
+   "address": null,
+   "lat": 37.6632444,
+   "lng": 126.8610966,
+   "source_url": "https://www.openstreetmap.org/node/5554521222",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q6656875",
+  "match_review": "위키데이터 \"서삼릉\"(Q6656875), 이름 일치. 능역이 넓어 대표 좌표와 784m. 대한민국 정부 계정의 서삼릉 사진(2015-06).",
+  "space_review": "박석 참도와 정자각, 지상 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Seosamneung Royal Tombs 09 (18851070700).jpg",
+  "title": "File:Seosamneung Royal Tombs 09 (18851070700).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seosamneung_Royal_Tombs_09_(18851070700).jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Seosamneung_Royal_Tombs_09_%2818851070700%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   5421,
+   3005
+  ],
+  "original_sha1": "e2da355284a5d86a6c2946bb0b65c529564b8311",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Seosamneung_Royal_Tombs_09_%2818851070700%29.jpg/960px-Seosamneung_Royal_Tombs_09_%2818851070700%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   532
+  ],
+  "app_sha256": "396225e09cc32b952d5a3b9f4665f19058ec2e9b5fce584a80eb2458c7d84a63",
+  "credit": "Republic of Korea (대한민국 정부)",
+  "creator": "Republic of Korea (대한민국 정부)",
+  "rights_holder": "Republic of Korea (대한민국 정부) (파일 크레딧)",
+  "taken": "2015-06-17",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "ce41e583-afef-5d57-bedf-562f42c30b06",
+   "name": "제주돌문화공원",
+   "category": "theme_park",
+   "address": null,
+   "lat": 33.449747,
+   "lng": 126.6592125,
+   "source_url": "https://www.openstreetmap.org/way/375490037",
+   "city": "제주",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q55734281",
+  "match_review": "위키데이터 \"제주돌문화공원\"(Q55734281) 좌표와 140m, 이름 일치. 파일 설명 \"Dol Hareubangs in Jeju Stone Park\"(2022-10).",
+  "space_review": "돌담 따라 늘어선 돌하르방과 산책로, 공원 풍경으로 봄(단일 작품 접사 아님), 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Dol Hareubangs in Jeju Stone Park 01.jpg",
+  "title": "File:Dol Hareubangs in Jeju Stone Park 01.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Dol_Hareubangs_in_Jeju_Stone_Park_01.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/5/57/Dol_Hareubangs_in_Jeju_Stone_Park_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   4906,
+   3271
+  ],
+  "original_sha1": "e80aa468945a0a6129c001f5f5cc46183bdd69f0",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Dol_Hareubangs_in_Jeju_Stone_Park_01.jpg/960px-Dol_Hareubangs_in_Jeju_Stone_Park_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   640
+  ],
+  "app_sha256": "aac39fec6e4665bb0ac479a5c94c7b53cf0981e2d5618cd059a8af55ee554ce2",
+  "credit": "Bernard Gagnon",
+  "creator": "Bernard Gagnon",
+  "rights_holder": "Bernard Gagnon (파일 크레딧)",
+  "taken": "2022-10-04",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_condition": "저작권 표시 의무 없음(공유 저작물). 저작자·파일 출처를 함께 표시."
+ },
+ {
+  "place": {
+   "id": "a09b4a25-0ec9-5060-a361-7629ecae7904",
+   "name": "에코랜드 테마파크",
+   "category": "theme_park",
+   "address": null,
+   "lat": 33.4474814,
+   "lng": 126.6721611,
+   "source_url": "https://www.openstreetmap.org/way/372147153",
+   "city": "제주",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q12606754",
+  "match_review": "위키데이터 \"에코랜드\"(Q12606754), 이름 포함 일치, 대표 좌표와 423m. 파일 설명 \"Ecoland auf der südkoreanischen Insel Jeju\".",
+  "space_review": "곶자왈 숲 사이 연못, 지상 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Jeju Ecoland.jpg",
+  "title": "File:Jeju Ecoland.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Jeju_Ecoland.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Jeju_Ecoland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   4288,
+   2416
+  ],
+  "original_sha1": "f3e102bcbdceb2c01ea33a720c43f713118f8184",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Jeju_Ecoland.jpg/960px-Jeju_Ecoland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   541
+  ],
+  "app_sha256": "c3af65b63b9322988f3f1ebbe51c37fc743d4ecaad0657a0803da799f7608d0f",
+  "credit": "Christian Bolz",
+  "creator": "Christian Bolz",
+  "rights_holder": "Christian Bolz (파일 크레딧)",
+  "taken": "2013-04-30",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "a541fbd8-3247-594d-8676-2b54e6c9784f",
+   "name": "벽제관지",
+   "category": "heritage",
+   "address": null,
+   "lat": 37.704234,
+   "lng": 126.9004139,
+   "source_url": "https://www.openstreetmap.org/way/476298169",
+   "city": "서울",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q12598160",
+  "match_review": "위키데이터 \"벽제관지\"(Q12598160) 좌표와 43m, 이름 일치. 사진 안 표석 \"벽제관지\" 확인(2024-11).",
+  "space_review": "주춧돌이 남은 터와 표석, 지상 시점, 인물 원거리(식별 불가).",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Goyang Byeokjegwanji.jpg",
+  "title": "File:Goyang Byeokjegwanji.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Goyang_Byeokjegwanji.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Goyang_Byeokjegwanji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   4000,
+   3000
+  ],
+  "original_sha1": "8c0a01c5fc5a531ab38992873e0f46909139470f",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Goyang_Byeokjegwanji.jpg/960px-Goyang_Byeokjegwanji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   720
+  ],
+  "app_sha256": "2783b2f3b63cc1127ba8d0bc4ddac6c90c6eb41dbf881d1815e1b15d8e49accb",
+  "credit": "Symtux",
+  "creator": "Symtux",
+  "rights_holder": "Symtux (파일 크레딧)",
+  "taken": "2024-11-13",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "57d0c737-cbd5-53f8-8558-9f6838b17b99",
+   "name": "금샘",
+   "category": "attraction",
+   "address": null,
+   "lat": 35.2806863,
+   "lng": 129.054615,
+   "source_url": "https://www.openstreetmap.org/node/1451272189",
+   "city": "부산",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q61101207",
+  "match_review": "위키데이터 \"금정산 금샘\"(Q61101207) 좌표와 10m. 파일 설명 \"Geumsaem, the golden fountain, on Geumjeongsan\"(2006-06).",
+  "space_review": "바위 위 물웅덩이(금샘)와 아래 숲, 등산로 바위에서 본 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:Geumsaem.jpg",
+  "title": "File:Geumsaem.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Geumsaem.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/2/28/Geumsaem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   1024,
+   768
+  ],
+  "original_sha1": "55d8937d7145c5c73e5aff082dd59c3497a2a846",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Geumsaem.jpg/960px-Geumsaem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   720
+  ],
+  "app_sha256": "28998ebe92d7be6794b9b4777908928c70dfc85a2d7533aeb583fc1e1edab8d3",
+  "credit": "Rémi Cormier",
+  "creator": "Rémi Cormier",
+  "rights_holder": "Rémi Cormier (파일 크레딧)",
+  "taken": "2006-06-17",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ },
+ {
+  "place": {
+   "id": "7962a5b7-cab3-5ef2-b4e0-9b772530b686",
+   "name": "거문오름",
+   "category": "scenic",
+   "address": null,
+   "lat": 33.4547869,
+   "lng": 126.7182215,
+   "source_url": "https://www.openstreetmap.org/node/10216545359",
+   "city": "제주",
+   "priority": null
+  },
+  "verified_at": "2026-12-19",
+  "identity_source": "https://www.wikidata.org/wiki/Q12583307",
+  "match_review": "위키데이터 \"거문오름\"(Q12583307) 좌표와 88m, 이름 일치. 파일 설명 \"거문오름 정상에서 본 분화구\"(2016-05).",
+  "space_review": "정상 전망 지점에서 본 분화구 숲, 지상 시점, 인물 없음.",
+  "permissions": {
+   "app_display": true,
+   "web_display": true,
+   "storage": true,
+   "resize": true,
+   "crop": true,
+   "color_analysis": true,
+   "form_analysis": true
+  },
+  "provider": "Wikimedia Commons",
+  "file_id": "File:거문오름.jpg",
+  "title": "File:거문오름.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:%EA%B1%B0%EB%AC%B8%EC%98%A4%EB%A6%84.jpg",
+  "original": "https://upload.wikimedia.org/wikipedia/commons/a/af/%EA%B1%B0%EB%AC%B8%EC%98%A4%EB%A6%84.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "acquisition": "커먼즈 API의 개별 파일 정보(라이선스·저작자·원본 SHA-1)와 앱 크기 썸네일을 직접 내려받아 검증",
+  "original_size": [
+   3264,
+   2448
+  ],
+  "original_sha1": "b462ed58a586c93d4be0f503e2f555a8886e8ae6",
+  "app_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%EA%B1%B0%EB%AC%B8%EC%98%A4%EB%A6%84.jpg/960px-%EA%B1%B0%EB%AC%B8%EC%98%A4%EB%A6%84.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "app_size": [
+   960,
+   720
+  ],
+  "app_sha256": "a58d31514706bacf309ba1833fa699d0b59ee59eee33ca889641300e24105a4d",
+  "credit": "Liszt uhm",
+  "creator": "Liszt uhm",
+  "rights_holder": "Liszt uhm (파일 크레딧)",
+  "taken": "2016-05-04",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "attribution_condition": "저작자·파일 출처와 라이선스 표시. 변경을 알리고 공개하는 개작물에 동일조건을 적용."
+ }
+]
