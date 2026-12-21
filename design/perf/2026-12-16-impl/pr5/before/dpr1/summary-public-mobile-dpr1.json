@@ -1,0 +1,100 @@
+{
+ "n": 1,
+ "screen": "public",
+ "form": "mobile-dpr1",
+ "path": "/browse/3e425403-dffd-54ed-8d4c-eecb2223c763?city=seoul&date=2026-12-17",
+ "fcp_ms": 3472,
+ "lcp_ms": 6944,
+ "cls": 0.0114,
+ "shifts_after_fcp": 0,
+ "transferKB_all": 1054.6,
+ "requests_all": 35,
+ "font_css_requests": 1,
+ "font_css_KB": 52.1,
+ "font_css_end_ms": 999,
+ "font_chunks": 28,
+ "font_chunks_ok": 28,
+ "font_chunks_KB": 384.5,
+ "font_first_chunk_start_ms": 3394,
+ "font_last_chunk_end_ms": 5747,
+ "alias_style_at_ms": 3127,
+ "link_rel_switched_at_ms": null,
+ "first_face_loaded_ms": 5773,
+ "hangul_face_loaded_ms": 5773,
+ "image_requests": 1,
+ "image_failed": 0,
+ "image_KB": 258.6,
+ "hero_KB": 258.6,
+ "hero_start_ms": 3912,
+ "hero_end_ms": 6921,
+ "render_blocking_font_css": [
+  true
+ ],
+ "render_blocking": [
+  {
+   "url": "om/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap",
+   "type": "link"
+  }
+ ],
+ "link": {
+  "rel": "stylesheet",
+  "as": null,
+  "media": null,
+  "crossorigin": "anonymous",
+  "hasSheet": true,
+  "href": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
+ },
+ "link_rel_initial": "stylesheet",
+ "alias_rules": 377,
+ "faces_by_family": {
+  "Gowun Batang": 0,
+  "IBM Plex Sans KR": 0,
+  "GowunBatang_700Bold": 0,
+  "IBMPlexSansKR_400Regular": 10,
+  "IBMPlexSansKR_500Medium": 10,
+  "IBMPlexSansKR_600SemiBold": 8
+ },
+ "h1_font": "IBMPlexSansKR_600SemiBold, system-ui, sans-serif",
+ "lcp_tags": [
+  "IMG"
+ ],
+ "hero": {
+  "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "srcset": null,
+  "sizes": null,
+  "naturalW": 960,
+  "rect": {
+   "x": 21,
+   "y": 172,
+   "w": 348,
+   "h": 232
+  },
+  "complete": true,
+  "fetchpriority": "high"
+ },
+ "hero_status": [
+  200
+ ],
+ "hero_priority": [
+  "High"
+ ],
+ "failed_urls": [],
+ "per_run": [
+  {
+   "fcp_ms": 3472,
+   "lcp_ms": 6944,
+   "cls": 0.0114,
+   "transferKB_all": 1054.6,
+   "font_css_KB": 52.1,
+   "font_chunks_ok": 28,
+   "font_chunks_KB": 384.5,
+   "alias_style_at_ms": 3127,
+   "hangul_face_loaded_ms": 5773,
+   "hero_KB": 258.6,
+   "image_failed": 0,
+   "quiet": true,
+   "errors": []
+  }
+ ]
+}

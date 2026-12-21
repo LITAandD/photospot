@@ -2,6 +2,7 @@
 from datetime import date, time
 from typing import Literal
 
+from .media_constants import THUMB_WIDTH
 from pydantic import BaseModel, Field, field_validator, model_validator
 from uuid import UUID
 from pipeline.catalog_visitors import today as kst_today
@@ -26,9 +27,19 @@ class Problem(BaseModel):
 
 
 # --- 프로필 -----------------------------------------------------------------
-class Profile(BaseModel):
+MINIMUM_AGE = 14  # 개인정보보호법 22조의2: 만 14세 미만 아동의 개인정보는 처리하지 않는다 (법정대리인 동의 절차 없음)
+
+
+def max_birth_year():
+    """가입할 수 있는 가장 늦은 출생연도 (한국 시각 기준 올해 − 14). 앱의 onboarding maxBirthYear와 같은 기준."""
+    return kst_today().year - MINIMUM_AGE
+
+
+class StoredProfile(BaseModel):
+    """계정에 저장됐거나 웹 체험 브라우저에 남아 있는 프로필을 읽는 모델(ProfileOut·PreviewQuery). 출생연도는 올해까지만 본다:
+    만 14세 기준은 입력(Profile)에서만 적용해, 기준이 생기기 전에 저장된 값이 응답 검증이나 추천 조회에서 막히지 않게 한다."""
     gender: Gender = "undisclosed"
-    birth_year: int | None = Field(None, ge=1900, le=2100)
+    birth_year: int | None = Field(None, ge=1900, le=2100)  # 상한은 valid_birth_year: 한국 시각 올해(입력은 Profile이 올해 − MINIMUM_AGE)
     height_cm: float | None = Field(None, ge=100, le=230)
     pc_season: Season | None = None
     pc_subtone: Subtone | None = None
@@ -49,7 +60,17 @@ class Profile(BaseModel):
         return self
 
 
-class ProfileOut(Profile):
+class Profile(StoredProfile):
+    # 프로필 입력(PUT /v1/me/profile, POST /preview/profile): 만 14세 미만의 출생연도는 받지 않는다. (주석인 이유: docstring은 OpenAPI 설명이 된다)
+    @field_validator("birth_year")
+    @classmethod
+    def valid_birth_year(cls, value):
+        if value is not None and value > max_birth_year():
+            raise ValueError(f"출생연도는 1900년부터 {max_birth_year()}년 사이로 입력해 주세요. 만 {MINIMUM_AGE}세 이상만 이용할 수 있어요")
+        return value
+
+
+class ProfileOut(StoredProfile):
     profile_exists: bool = False
     height_band: Literal["small", "medium", "tall"] | None = None
     saju_enabled: bool = False
@@ -148,6 +169,7 @@ class ScoreMetric(BaseModel):
     weight: float
     status: Literal["scored", "missing_input", "pending", "optional"]
     note: str = ""
+    evidence_status: Literal['ready', 'no_photo', 'analysis_pending', 'cover_mismatch', 'review_required', 'license_restricted', 'insufficient_evidence'] | None = None
     sources: list[MetricSource] = Field(default_factory=list)
 
 
@@ -177,6 +199,9 @@ class ScoreExplanation(BaseModel):
     metrics: list[ScoreMetric]
     evaluated_weight: float | None = None
     total_weight: float | None = None
+    evidence_ready_count: int | None = None
+    evidence_weight: float | None = None
+    preference_score: float | None = None
     evidence_url: str | None = None
     evidence_method: str | None = None
     evidence_photo_id: str | None = None
@@ -210,6 +235,7 @@ class Photo(BaseModel):
     like_count: int = Field(0, ge=0)
     liked: bool = False
     likes_enabled: bool = False
+    thumb_url: str | None = Field(None, description=f"목록 카드용 {THUMB_WIDTH}px 썸네일(위키미디어 사진만; 그 외 호스트는 원본 주소)")
     width: int | None = None
     height: int | None = None
     pose_reference: PoseReference | None = Field(None, description="해당 사진에서 검수한 인물 크기. 미검수 사진은 null이며 실제 신장(cm)이 아님")
@@ -268,12 +294,13 @@ class DiscoveryEvidence(BaseModel):
 
 
 class PlaceHours(BaseModel):
-    provider: Literal['naver', 'official', 'openstreetmap']
+    provider: Literal['naver', 'official', 'openstreetmap', 'directory']
     schedule_kind: Literal['regular', 'dated', 'source_text'] = 'regular'
     source_label: str
     source_url: str
     checked_at: date
     stale: bool
+    closed: bool = Field(False, description="촬영일이 확인된 휴무일(정기휴무·휴궁·휴관·휴점). 원문 보존·만료 일정은 false")
     summary: str
     weekly_hours: list[str]
     notes: list[str]
@@ -291,6 +318,22 @@ class ElementPriority(BaseModel):
     day_relation_label: str
     score: float = Field(ge=0, le=100, description="개인 부족 정도와 일진 관계의 합계. 사진 정합도가 아님")
     is_candidate: bool
+
+
+class PublicPlaceFact(BaseModel):
+    kind: Literal['setting', 'background', 'photo_point', 'recommended_time', 'admission', 'reservation']
+    label: str
+    value: str
+    source_label: str
+    source_url: str
+    checked_at: date
+
+
+class BrowseOrigin(BaseModel):
+    city: Literal['seoul', 'busan', 'gangneung', 'jeju']
+    label: str
+    lat: float
+    lng: float
 
 
 class RecommendationItem(BaseModel):
@@ -319,6 +362,7 @@ class RecommendationItem(BaseModel):
     element_profile: PlaceElementProfile | None = None
     discovery: DiscoveryEvidence | None = None
     hours: PlaceHours | None = None
+    public_facts: list[PublicPlaceFact] = Field(default_factory=list)
 
 
 class DailyContext(BaseModel):
@@ -346,6 +390,49 @@ class RecommendationList(BaseModel):
     catalog: DataSource | None = None
     place_group: PlaceGroup = "all"
     score_weights: list[ScoreWeight] = Field(default_factory=list)
+    browse_origin: BrowseOrigin | None = None
+
+
+class PublicCardHours(BaseModel):
+    summary: str
+    closed: bool
+
+
+class PublicCardPhoto(BaseModel):
+    url: str
+    attribution: str
+    license: str
+    license_url: str | None
+    source_url: str | None
+    original_url: str | None
+    keep_aspect_ratio: bool
+    width: int | None
+
+
+class PublicBrowseCard(BaseModel):
+    place_id: str
+    place_name: str
+    distance_m: int
+    cover_photo: PublicCardPhoto | None
+    hours: PublicCardHours | None
+    public_facts: list[PublicPlaceFact]
+
+
+class PublicBrowseList(BaseModel):
+    items: list[PublicBrowseCard]
+    browse_origin: BrowseOrigin
+
+
+class PublicPlaceDetail(BaseModel):
+    place_id: str
+    name: str
+    place_group: PlaceGroup
+    address: str | None
+    cover_photo: Photo | None
+    distance_m: int
+    browse_origin: BrowseOrigin
+    hours: PlaceHours | None
+    facts: list[PublicPlaceFact]
 
 
 class Tip(BaseModel):
@@ -424,6 +511,13 @@ class Bookmark(BaseModel):
     name: str
     address: str | None = None
     cover_photo: Photo | None = None
+
+
+class PhotoPage(BaseModel):
+    """장소 사진 한 쪽(GET /preview/places/{id}/photos). 상세의 photos 와 같은 순서이며 offset 번째부터 잇는다."""
+    items: list[Photo]
+    total: int = Field(ge=0, description="이 장소의 표시 가능한 사진 전체 수(PlaceDetail.discovery.photo_count 와 같다)")
+    offset: int = Field(ge=0)
 
 
 # --- 자가진단 -----------------------------------------------------------------

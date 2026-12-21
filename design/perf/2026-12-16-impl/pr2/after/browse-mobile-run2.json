@@ -1,0 +1,457 @@
+{
+ "fcp": 5300,
+ "lcp": {
+  "t": 13308,
+  "size": 75610,
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "node": {
+   "tag": "IMG",
+   "testid": "place-photo-image",
+   "within": "place-photo-image",
+   "label": null,
+   "role": null,
+   "text": ""
+  }
+ },
+ "cls": 0.012955307342177617,
+ "shifts": [
+  {
+   "t": 5027,
+   "v": 0.009478672985781991,
+   "sources": [
+    {
+     "node": {
+      "tag": "BODY",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "You need to enable JavaScript to run thi"
+     },
+     "from": {
+      "x": 8,
+      "y": 8,
+      "w": 374,
+      "h": 836
+     },
+     "to": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+     }
+    }
+   ]
+  },
+  {
+   "t": 7586,
+   "v": 0.00011299991893770672,
+   "sources": [
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "거리 기준 안내"
+     },
+     "from": {
+      "x": 273,
+      "y": 330,
+      "w": 95,
+      "h": 44
+     },
+     "to": {
+      "x": 277,
+      "y": 330,
+      "w": 91,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "강릉"
+     },
+     "from": {
+      "x": 220,
+      "y": 170,
+      "w": 58,
+      "h": 44
+     },
+     "to": {
+      "x": 215,
+      "y": 170,
+      "w": 58,
+      "h": 44
+     }
+    }
+   ]
+  },
+  {
+   "t": 7643,
+   "v": 0.002789809936998904,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "경복궁대표사진 배경 · 곡선이 있는 구조운영시간 · 영업시간 확인 필요 "
+     },
+     "from": {
+      "x": 22,
+      "y": 388,
+      "w": 346,
+      "h": 456
+     },
+     "to": {
+      "x": 22,
+      "y": 391,
+      "w": 346,
+      "h": 453
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": "촬영일 달력 열기",
+      "role": "button",
+      "text": "2026.12.16 (수)달력에서 선택"
+     },
+     "from": {
+      "x": 22,
+      "y": 254,
+      "w": 346,
+      "h": 54
+     },
+     "to": {
+      "x": 22,
+      "y": 257,
+      "w": 346,
+      "h": 54
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "서울 종로·북촌 · 12곳거리 기준 안내"
+     },
+     "from": {
+      "x": 22,
+      "y": 330,
+      "w": 346,
+      "h": 44
+     },
+     "to": {
+      "x": 22,
+      "y": 333,
+      "w": 346,
+      "h": 44
+     }
+    }
+   ]
+  },
+  {
+   "t": 7779,
+   "v": 0.0001927110240111408,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": "public-feature",
+      "within": "public-feature",
+      "label": null,
+      "role": null,
+      "text": "대표사진 배경 · 곡선이 있는 구조"
+     },
+     "from": {
+      "x": 39,
+      "y": 652,
+      "w": 312,
+      "h": 18
+     },
+     "to": {
+      "x": 39,
+      "y": 651,
+      "w": 312,
+      "h": 19
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": "hours-summary",
+      "within": "hours-summary",
+      "label": null,
+      "role": null,
+      "text": "운영시간 · 영업시간 확인 필요 (2026-11-12 확인)"
+     },
+     "from": {
+      "x": 39,
+      "y": 675,
+      "w": 312,
+      "h": 18
+     },
+     "to": {
+      "x": 39,
+      "y": 674,
+      "w": 312,
+      "h": 19
+     }
+    }
+   ]
+  },
+  {
+   "t": 7830,
+   "v": 0.000205553386215321,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": "public-feature",
+      "within": "public-feature",
+      "label": null,
+      "role": null,
+      "text": "대표사진 배경 · 곡선이 있는 구조"
+     },
+     "from": {
+      "x": 39,
+      "y": 651,
+      "w": 312,
+      "h": 19
+     },
+     "to": {
+      "x": 39,
+      "y": 651,
+      "w": 312,
+      "h": 19
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": "hours-summary",
+      "within": "hours-summary",
+      "label": null,
+      "role": null,
+      "text": "운영시간 · 영업시간 확인 필요 (2026-11-12 확인)"
+     },
+     "from": {
+      "x": 39,
+      "y": 674,
+      "w": 312,
+      "h": 19
+     },
+     "to": {
+      "x": 39,
+      "y": 674,
+      "w": 312,
+      "h": 19
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "달력에서 선택"
+     },
+     "from": {
+      "x": 275,
+      "y": 271,
+      "w": 80,
+      "h": 21
+     },
+     "to": {
+      "x": 280,
+      "y": 271,
+      "w": 75,
+      "h": 21
+     }
+    }
+   ]
+  },
+  {
+   "t": 7943,
+   "v": 8.377366860582646e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "거리 기준 안내"
+     },
+     "from": {
+      "x": 277,
+      "y": 333,
+      "w": 91,
+      "h": 44
+     },
+     "to": {
+      "x": 283,
+      "y": 333,
+      "w": 85,
+      "h": 44
+     }
+    }
+   ]
+  },
+  {
+   "t": 8096,
+   "v": 5.7131008904469744e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "강릉"
+     },
+     "from": {
+      "x": 214,
+      "y": 170,
+      "w": 58,
+      "h": 44
+     },
+     "to": {
+      "x": 211,
+      "y": 170,
+      "w": 57,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "제주"
+     },
+     "from": {
+      "x": 151,
+      "y": 170,
+      "w": 55,
+      "h": 44
+     },
+     "to": {
+      "x": 148,
+      "y": 170,
+      "w": 55,
+      "h": 44
+     }
+    }
+   ]
+  },
+  {
+   "t": 8217,
+   "v": 3.465541272225899e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "SPAN",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "· 12곳"
+     },
+     "from": {
+      "x": 22,
+      "y": 346,
+      "w": 138,
+      "h": 19
+     },
+     "to": {
+      "x": 22,
+      "y": 346,
+      "w": 134,
+      "h": 19
+     }
+    }
+   ]
+  }
+ ],
+ "marks": {
+  "place-card": {
+   "first": 5858,
+   "gone": null
+  },
+  "settings-profile": {
+   "first": null,
+   "gone": null
+  },
+  "place-card-placeholder": {
+   "first": 5288,
+   "gone": 5858
+  },
+  "settings-profile-placeholder": {
+   "first": null,
+   "gone": null
+  },
+  "start-over": {
+   "first": null,
+   "gone": null
+  },
+  "browse-customize": {
+   "first": null,
+   "gone": null
+  },
+  "progressbar": {
+   "first": 5288,
+   "gone": 5858
+  }
+ },
+ "longTasks": 5,
+ "api": [
+  {
+   "url": "/preview/browse?city=seoul&visit_date=2026-12-16",
+   "start": 5386,
+   "end": 5758
+  },
+  {
+   "url": "/preview/shots?visit_date=2026-12-16&view=entry",
+   "start": 5387,
+   "end": 5561
+  }
+ ],
+ "nav": {
+  "ttfb": 9.600000023841858,
+  "domContentLoaded": 5025,
+  "load": 5029.300000011921
+ },
+ "domNodes": 235,
+ "scrollY": 0,
+ "perfError": null,
+ "label": "browse",
+ "form": "mobile",
+ "path": "/browse?city=seoul&date=2026-12-16",
+ "run": 2,
+ "ready_wall_ms": 6271,
+ "network_quiet_reached": true,
+ "requests": 44,
+ "errors": [],
+ "cls_windowed": 0.009478672985781991
+}

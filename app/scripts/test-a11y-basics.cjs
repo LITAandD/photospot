@@ -22,13 +22,23 @@ const screens = [];
 })(path.join(root, 'app'));
 const userScreens = screens.filter(f => !f.endsWith('_layout.tsx') && f !== 'app/oauth/naver.tsx');
 assert.ok(userScreens.length >= 16, `사용자 화면이 16개 이상이어야 하는데 ${userScreens.length}개`);
+// 갈림길마다 h1이 하나씩 있어 소스에 headingLevel={1}이 두 번 나오는 화면 (한 번에 하나만 그려진다).
+const branchHeadings = {
+  'app/diagnosis/[kind].tsx': '질문 / 진단 결과',
+  'app/place/[id].tsx': '장소 / 장소를 찾을 수 없어요',
+  'app/privacy.tsx': '웹 체험 / 앱 안내',
+  'app/today-shot.tsx': '앱 준비 중 / 웹 화면',
+};
 for (const file of userScreens) {
   const source = read(file);
-  assert.equal(count(source, 'useDocumentTitle('), 1, `${file}: useDocumentTitle 호출이 정확히 하나여야 해요`);
-  assert.equal(count(source, 'headingLevel={1}'), 1, `${file}: headingLevel={1} 제목이 정확히 하나여야 해요`);
-  const titles = [...source.matchAll(/useDocumentTitle\(([^;]*)\);/g)].map(m => m[1]);
-  assert.ok(titles.every(t => t.includes('· 포토스팟')), `${file}: 탭 제목은 "화면 이름 · 포토스팟" 형식이어야 해요`);
-  assert.ok(/from ['"]@\/hooks['"]/.test(source), `${file}: useDocumentTitle은 @/hooks에서 가져와야 해요`);
+  // 없는 페이지(+not-found)는 useNoIndex(true, 제목)가 탭 제목도 함께 정한다.
+  const titleCalls = count(source, 'useDocumentTitle(') + count(source, 'useNoIndex(true, ');
+  assert.equal(titleCalls, 1, `${file}: 탭 제목 훅(useDocumentTitle) 호출이 정확히 하나여야 해요`);
+  const h1 = count(source, 'headingLevel={1}');
+  assert.equal(h1, branchHeadings[file] ? 2 : 1, `${file}: headingLevel={1} 제목이 ${branchHeadings[file] ? '갈림길마다 하나씩(2개)' : '정확히 하나'}여야 해요`);
+  const titles = [...source.matchAll(/(?:useDocumentTitle\(|useNoIndex\(true, )([^;]*)\);/g)].map(m => m[1]);
+  assert.ok(titles.length === 1 && titles.every(t => /· 포토스팟|['"`]포토스팟 · /.test(t)), `${file}: 탭 제목은 "화면 이름 · 포토스팟" 형식이어야 해요`);
+  assert.ok(/from ['"]@\/hooks['"]/.test(source), `${file}: 탭 제목 훅은 @/hooks에서 가져와야 해요`);
 }
 // 랜드마크와 초점 테두리는 화면마다 반복하지 않고 공용 부품·레이아웃이 책임진다.
 for (const file of userScreens) {
@@ -58,7 +68,7 @@ const expoRouter = { Link: 'Link', useRouter: () => ({}), useFocusEffect(effect)
 const reactNative = { Platform: { OS: 'ios' }, StyleSheet: { create: styles => styles },
   ...Object.fromEntries(['ActivityIndicator', 'Pressable', 'ScrollView', 'Text', 'TextInput', 'View'].map(n => [n, n])) };
 const ui = load('src/components/ui.tsx', { 'expo-router': expoRouter, 'react-native': reactNative,
-  'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' }, '@/theme': { colors: {}, fonts: {}, radius: {} } });
+  'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' }, '@/theme': { colors: {}, fonts: {}, radius: {}, typeScale: { title: 24, body: 15, caption: 13, credit: 12 } } });
 const hooksSandbox = {};   // 훅이 보는 전역: 여기에 document를 넣고 빼서 웹과 앱을 흉내 낸다
 const hooks = load('src/hooks.ts', { 'expo-router': { useFocusEffect(effect) { focusEffects.push(effect); } }, '@photospot/client': { ApiError: class extends Error {} } }, hooksSandbox);
 

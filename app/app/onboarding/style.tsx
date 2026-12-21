@@ -1,3 +1,4 @@
+import { BrowseReturn } from "@/components/browse-customization";
 import { Link, useRouter } from "expo-router";
 import React from "react";
 import { View } from "react-native";
@@ -20,7 +21,7 @@ const BODIES = [
   { id: "natural", name: "내추럴", desc: "골격감 있는 자연스러운 실루엣" },
 ] as const;
 
-const linkStyle = { fontFamily: fonts.body, fontSize: 13, color: colors.accent, textDecorationLine: "underline" as const };
+const linkStyle = { fontFamily: fonts.body, fontSize: 13, color: colors.accentInk, textDecorationLine: "underline" as const };
 
 export default function Style() {
   const router = useRouter();
@@ -29,6 +30,7 @@ export default function Style() {
   const p = draft.profile;
   return (
     <Screen>
+      <BrowseReturn />
       <StepHeader step={2} total={3} backHref="/onboarding/basic" skipHref="/onboarding/traits" />
       <View style={{ gap: 8 }}>
         <Label>2 / 3</Label>

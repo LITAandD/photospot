@@ -1394,6 +1394,29 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HTTPValidationError'
+  /v1/events:
+    post:
+      tags:
+      - system
+      summary: 선택 동의 이용 이벤트 기록
+      description: 허용된 이름의 이벤트만 저장한다. 개인정보·계정 ID·IP는 기록하지 않으며 저장소가 없으면 503과 운영 로그로
+        알린다.
+      operationId: account_event_v1_events_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EventIn'
+        required: true
+      responses:
+        '204':
+          description: Successful Response
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
 components:
   schemas:
     AppleDeletionProof:
@@ -1484,6 +1507,32 @@ components:
       - place_id
       - name
       title: Bookmark
+    BrowseOrigin:
+      properties:
+        city:
+          type: string
+          enum:
+          - seoul
+          - busan
+          - gangneung
+          - jeju
+          title: City
+        label:
+          type: string
+          title: Label
+        lat:
+          type: number
+          title: Lat
+        lng:
+          type: number
+          title: Lng
+      type: object
+      required:
+      - city
+      - label
+      - lat
+      - lng
+      title: BrowseOrigin
     CampaignApproval:
       properties:
         approved:
@@ -1877,6 +1926,61 @@ components:
       - title
       - url
       title: ElementSource
+    EventIn:
+      properties:
+        event:
+          type: string
+          enum:
+          - landing_view
+          - home_first_card
+          - result_view
+          - share_click
+          - place_view
+          - save
+          - consent_accept
+          - gps_allow
+          - client_error
+          - recommendation_request
+          - recommendation_result
+          - card_impression
+          - map_open
+          - empty_result
+          - recommendation_error
+          - shot_directions
+          - shot_alternative
+          - shot_completed
+          - shot_view
+          title: Event
+        route:
+          type: string
+          pattern: ^/[^\s?#]{0,119}$
+          title: Route
+        session_id:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{8,64}$
+          title: Session Id
+        utm:
+          additionalProperties:
+            type: string
+          type: object
+          title: Utm
+        props:
+          additionalProperties:
+            anyOf:
+            - type: string
+            - type: integer
+            - type: number
+            - type: boolean
+            - type: 'null'
+          type: object
+          title: Props
+      additionalProperties: false
+      type: object
+      required:
+      - event
+      - route
+      - session_id
+      title: EventIn
     FeedbackIn:
       properties:
         visited:
@@ -2253,6 +2357,12 @@ components:
           type: boolean
           title: Likes Enabled
           default: false
+        thumb_url:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Thumb Url
+          description: 목록 카드용 330px 썸네일(위키미디어 사진만; 그 외 호스트는 원본 주소)
         width:
           anyOf:
           - type: integer
@@ -2505,6 +2615,7 @@ components:
           - naver
           - official
           - openstreetmap
+          - directory
           title: Provider
         schedule_kind:
           type: string
@@ -2527,6 +2638,11 @@ components:
         stale:
           type: boolean
           title: Stale
+        closed:
+          type: boolean
+          title: Closed
+          description: 촬영일이 확인된 휴무일(정기휴무·휴궁·휴관·휴점). 원문 보존·만료 일정은 false
+          default: false
         summary:
           type: string
           title: Summary
@@ -2804,6 +2920,43 @@ components:
           title: Saju Percents
       type: object
       title: ProfileOut
+    PublicPlaceFact:
+      properties:
+        kind:
+          type: string
+          enum:
+          - setting
+          - background
+          - photo_point
+          - recommended_time
+          - admission
+          - reservation
+          title: Kind
+        label:
+          type: string
+          title: Label
+        value:
+          type: string
+          title: Value
+        source_label:
+          type: string
+          title: Source Label
+        source_url:
+          type: string
+          title: Source Url
+        checked_at:
+          type: string
+          format: date
+          title: Checked At
+      type: object
+      required:
+      - kind
+      - label
+      - value
+      - source_label
+      - source_url
+      - checked_at
+      title: PublicPlaceFact
     Reason:
       properties:
         label:
@@ -2944,6 +3097,11 @@ components:
           anyOf:
           - $ref: '#/components/schemas/PlaceHours'
           - type: 'null'
+        public_facts:
+          items:
+            $ref: '#/components/schemas/PublicPlaceFact'
+          type: array
+          title: Public Facts
       type: object
       required:
       - recommendation_id
@@ -3002,6 +3160,10 @@ components:
             $ref: '#/components/schemas/ScoreWeight'
           type: array
           title: Score Weights
+        browse_origin:
+          anyOf:
+          - $ref: '#/components/schemas/BrowseOrigin'
+          - type: 'null'
       type: object
       required:
       - visit_date
@@ -3391,6 +3553,21 @@ components:
           - type: number
           - type: 'null'
           title: Total Weight
+        evidence_ready_count:
+          anyOf:
+          - type: integer
+          - type: 'null'
+          title: Evidence Ready Count
+        evidence_weight:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Evidence Weight
+        preference_score:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Preference Score
         evidence_url:
           anyOf:
           - type: string
@@ -3467,6 +3644,19 @@ components:
           type: string
           title: Note
           default: ''
+        evidence_status:
+          anyOf:
+          - type: string
+            enum:
+            - ready
+            - no_photo
+            - analysis_pending
+            - cover_mismatch
+            - review_required
+            - license_restricted
+            - insufficient_evidence
+          - type: 'null'
+          title: Evidence Status
         sources:
           items:
             $ref: '#/components/schemas/MetricSource'

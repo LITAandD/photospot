@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 import pytest
-from fastapi import HTTPException
+from fastapi import BackgroundTasks, HTTPException
 
 from api import catalog_bridge, catalog_media, photo_likes, photo_like_routes
 from pipeline import catalog_photos, catalog_visuals, photo_subjects
@@ -108,12 +108,12 @@ def test_only_bird_views_have_no_fallback_or_scoring_evidence_or_likes(catalog_d
     assert not catalog_media.photos_for([pid]).get(pid)
     assert catalog_photos.photo_counts_for([pid], catalog_db).get(pid, 0) == 0
     assert catalog_bridge.bookmark_rows([pid])[pid]['cover_photo'] is None
-    photo = {'url': review['photo_url'], 'source_url': review['source_url']}
+    photo = {'url': review['photo_url'], 'source_url': review['source_url'], 'license_url': 'https://creativecommons.org/licenses/by/4.0/'}
     catalog_visuals.store(pid, photo, {'color_temp': 'warm'}, 'old-photo-analysis', catalog_db)
     assert pid not in catalog_visuals.evidence_for([pid], catalog_db)
     monkeypatch.setattr(photo_likes, 'set_like', lambda *args: pytest.fail('Excluded photos must never write votes'))
     with pytest.raises(HTTPException) as error:
-        photo_like_routes.change_like(pid, photo_like_routes.LikeIn(photo_id=photo_id(photo), liked=True), 'viewer')
+        photo_like_routes.change_like(pid, photo_like_routes.LikeIn(photo_id=photo_id(photo), liked=True), 'viewer', BackgroundTasks())
     assert error.value.status_code == 404
 
 

@@ -1,0 +1,8 @@
+== D:/Docu/Code/photospot-perf/design/perf/2026-12-12-audit/lighthouse/prod
+label, n, images(med), fails(med), imageKB(med), wikimedia(med)
+browse-desktop, 3, 24, 10, 2545, 21
+browse-detail-desktop, 3, 3, 0, 296, 1
+browse-detail-mobile, 3, 3, 0, 296, 1
+browse-mobile, 3, 21, 9, 2228, 18
+landing-desktop, 3, 4, 0, 369, 0
+landing-mobile, 4, 4, 0, 368, 0

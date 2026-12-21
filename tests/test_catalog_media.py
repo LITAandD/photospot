@@ -134,3 +134,42 @@ def test_ensure_schema_runs_each_script_once_per_file(tmp_path):
         conn.execute('DROP TABLE extra')
         catalog.ensure_schema(conn, script)                                   # Cached: not re-run.
         assert not conn.execute("SELECT 1 FROM sqlite_master WHERE name='extra'").fetchone()
+
+
+def test_wikimedia_thumbnails_shrink_without_touching_other_hosts():
+    from api.catalog_media import THUMB_WIDTH, cover_thumbnail, thumb_url
+    utm = '?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail'
+    big = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Pl%20ace.jpg/960px-Pl%20ace.jpg' + utm
+    # 320 요청은 위키미디어 허용 폭으로 올림해 330px 썸네일이 된다 (2026-12-16, 이전 기대값 320px)
+    assert thumb_url(big, 320) == 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Pl%20ace.jpg/330px-Pl%20ace.jpg' + utm
+    assert thumb_url(big, 960) == big and thumb_url(big, 1280) == big              # 이미 그 크기 이하면 그대로
+    original = 'https://upload.wikimedia.org/wikipedia/commons/5/5d/Noeul_Park.jpg?utm_content=thumbnail_unscaled'
+    # 위키미디어 허용 폭으로 올림: 320 → 330px (이전 기대값 320px)
+    assert thumb_url(original, 320, 732) == 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Noeul_Park.jpg/330px-Noeul_Park.jpg?utm_content=thumbnail_unscaled'
+    assert thumb_url(original, 320, 300) == original                              # 원본보다 크게는 요청하지 않는다
+    assert thumb_url('https://upload.wikimedia.org/wikipedia/commons/5/5d/Map.svg', 320) == 'https://upload.wikimedia.org/wikipedia/commons/5/5d/Map.svg'
+    for untouched in ('https://postfiles.pstatic.net/a/b.jpg?type=w966', 'https://image.istarbucks.co.kr/upload/store/x.jpg',
+                      'http://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/P.jpg/960px-P.jpg', '', None):
+        assert thumb_url(untouched, 320) == untouched
+    photo = {'url': big, 'width': 3000, 'license_url': 'https://creativecommons.org/licenses/by/4.0/'}
+    assert cover_thumbnail(photo) == thumb_url(big, THUMB_WIDTH) and cover_thumbnail({'url': big, 'width': 200}) == big
+
+
+def test_wikimedia_thumbnail_widths_snap_up_to_allowed_sizes():
+    """위키미디어는 w.wiki/GHai 목록의 폭만 만들어 준다(800 → HTTP 400). 요청 폭은 그 목록으로 올림한다."""
+    from api.catalog_media import THUMB_WIDTH, WIKIMEDIA_THUMB_WIDTHS, snap_thumb_width, thumb_url
+    assert WIKIMEDIA_THUMB_WIDTHS == (20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840)
+    assert THUMB_WIDTH in WIKIMEDIA_THUMB_WIDTHS                                   # 기본 폭 330은 올림해도 그대로
+    for requested, snapped in [(800, 960), (400, 500), (360, 500), (330, 330), (320, 330), (2000, 3840), (5000, 3840), (20, 20), (1, 20)]:
+        assert snap_thumb_width(requested) == snapped, (requested, snapped)
+    original = 'https://upload.wikimedia.org/wikipedia/commons/5/5d/Noeul_Park.jpg?utm_content=thumbnail_unscaled'
+    thumb = 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Noeul_Park.jpg/%dpx-Noeul_Park.jpg?utm_content=thumbnail_unscaled'
+    assert thumb_url(original, 800, 3000) == thumb % 960
+    assert thumb_url(original, 360, 3000) == thumb % 500
+    assert thumb_url(original, 330, 3000) == thumb % 330
+    assert thumb_url(original, 5000) == thumb % 3840
+    assert thumb_url(original, 800, 900) == original                              # 올림한 960이 원본 폭 900 이상 → 원본 그대로
+    big = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Pl%20ace.jpg/960px-Pl%20ace.jpg'
+    assert thumb_url(big, 800) == big                                             # 올림한 960 ≤ 기존 썸네일 960 → 그대로
+    assert thumb_url(big, 500) == 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Pl%20ace.jpg/500px-Pl%20ace.jpg'
+    assert thumb_url('https://postfiles.pstatic.net/a/b.jpg?type=w966', 800) == 'https://postfiles.pstatic.net/a/b.jpg?type=w966'

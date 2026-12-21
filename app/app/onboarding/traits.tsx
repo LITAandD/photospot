@@ -1,11 +1,14 @@
+import { clearBrowseCustomization } from "@/browse-context";
+import { BrowseReturn } from "@/components/browse-customization";
 import { finishOnboarding } from "@photospot/client";
-import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import { useRouter, type Href } from "expo-router";
+import React, { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { api } from "@/api";
+import { api, DEMO } from "@/api";
 import { Button, ErrorBox, Label, Muted, Screen, StepHeader, Title } from "@/components/ui";
 import { errorMessage, useDocumentTitle } from "@/hooks";
+import { takeIntendedRoute } from "@/state/auth-session";
 import { toOnboarding, useOnboarding } from "@/state/onboarding";
 import { colors, fonts } from "@/theme";
 
@@ -31,6 +34,8 @@ export default function Traits() {
   const [error, setError] = useState<string | null>(null);
   // 네 글자가 다 모이기 전까지는 화면에서만 들고 있다가, 완성되면 초안에 저장
   const [current, setCurrent] = useState(draft.profile.mbti ?? "____");
+  // 새로고침 뒤 _layout 이 기존 프로필을 늦게 불러오면 화면의 글자도 맞춘다
+  useEffect(() => { setCurrent(draft.profile.mbti ?? "____"); }, [draft.original]);   // eslint-disable-line react-hooks/exhaustive-deps
   const pick = (pos: number, letter: string) => {
     const chars = current.split("");
     chars[pos] = letter;
@@ -48,7 +53,10 @@ export default function Traits() {
       const mbti = draft.original ? draft.original.mbti : null;
       await finishOnboarding(api, toOnboarding(skipTraits ? { ...draft, profile: { ...draft.profile, mbti } } : draft));
       dispatch({ type: "reset" });
-      router.replace("/result");
+      // 공유 링크로 들어와 로그인·온보딩을 거친 사용자는 결과 대신 가려던 장소로 (F023)
+      const destination = (takeIntendedRoute() as Href | null) ?? "/result";
+      clearBrowseCustomization();
+      router.replace(destination);
     } catch (e) {
       setError(errorMessage(e));
     } finally {
@@ -58,6 +66,7 @@ export default function Traits() {
 
   return (
     <Screen>
+      <BrowseReturn />
       <StepHeader step={3} total={3} backHref="/onboarding/style" onSkip={() => submit(true)} disabled={busy} />
       <View style={{ gap: 8 }}>
         <Label>3 / 3 · 선택</Label>
@@ -72,8 +81,8 @@ export default function Traits() {
             {[[a, ad], [b, bd]].map(([letter, desc]) => {
               const on = current[pos] === letter;
               return (
-                <Pressable key={letter} onPress={() => pick(pos, letter)} accessibilityRole="button" accessibilityState={{ selected: on }}
-                  style={[s.pair, on && { borderColor: colors.accent, backgroundColor: colors.accentSoft }]}>
+                <Pressable key={letter} onPress={() => pick(pos, letter)} accessibilityRole="button" aria-pressed={on} accessibilityState={{ selected: on }}
+                  style={[s.pair, on && { borderColor: colors.accentBorder, backgroundColor: colors.accentSoft }]}>
                   <Text style={[s.letter, on && { color: colors.accentInk }]}>{letter}</Text>
                   <Muted size={13}>{desc}</Muted>
                 </Pressable>
@@ -87,6 +96,7 @@ export default function Traits() {
       <Muted size={12}>이 연결은 포토스팟의 장소 취향 기준이에요. 성격에 따라 촬영 취향이 정해지는 것은 아니므로 원하는 성향을 선택해 주세요.</Muted>
       <View style={{ flex: 1 }} />
       <Muted size={12}>추천 받기를 누르면 선택한 프로필 정보를 맞춤 추천에 사용하고 저장해요. 모든 항목은 선택이며 설정에서 수정·삭제할 수 있어요.</Muted>
+      {DEMO ? <Muted size={12}>프로필은 이 브라우저에 저장돼요. 다른 기기와 자동 동기화되지 않고, 브라우저 데이터를 지우면 사라져요.</Muted> : null}
       {error ? <ErrorBox message={error} /> : null}
       <Button title="추천 받기" onPress={() => submit()} loading={busy} />
 

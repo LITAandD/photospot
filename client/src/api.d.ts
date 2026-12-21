@@ -787,6 +787,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 선택 동의 이용 이벤트 기록
+         * @description 허용된 이름의 이벤트만 저장한다. 개인정보·계정 ID·IP는 기록하지 않으며 저장소가 없으면 503과 운영 로그로 알린다.
+         */
+        post: operations["account_event_v1_events_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -832,6 +852,20 @@ export interface components {
             /** Address */
             address?: string | null;
             cover_photo?: components["schemas"]["Photo"] | null;
+        };
+        /** BrowseOrigin */
+        BrowseOrigin: {
+            /**
+             * City
+             * @enum {string}
+             */
+            city: "seoul" | "busan" | "gangneung" | "jeju";
+            /** Label */
+            label: string;
+            /** Lat */
+            lat: number;
+            /** Lng */
+            lng: number;
         };
         /** CampaignApproval */
         CampaignApproval: {
@@ -1035,6 +1069,26 @@ export interface components {
             title: string;
             /** Url */
             url: string;
+        };
+        /** EventIn */
+        EventIn: {
+            /**
+             * Event
+             * @enum {string}
+             */
+            event: "landing_view" | "home_first_card" | "result_view" | "share_click" | "place_view" | "save" | "consent_accept" | "gps_allow" | "client_error" | "recommendation_request" | "recommendation_result" | "card_impression" | "map_open" | "empty_result" | "recommendation_error" | "shot_directions" | "shot_alternative" | "shot_completed" | "shot_view";
+            /** Route */
+            route: string;
+            /** Session Id */
+            session_id: string;
+            /** Utm */
+            utm?: {
+                [key: string]: string;
+            };
+            /** Props */
+            props?: {
+                [key: string]: string | number | boolean | null;
+            };
         };
         /** FeedbackIn */
         FeedbackIn: {
@@ -1260,6 +1314,11 @@ export interface components {
              * @default false
              */
             likes_enabled: boolean;
+            /**
+             * Thumb Url
+             * @description 목록 카드용 330px 썸네일(위키미디어 사진만; 그 외 호스트는 원본 주소)
+             */
+            thumb_url?: string | null;
             /** Width */
             width?: number | null;
             /** Height */
@@ -1369,7 +1428,7 @@ export interface components {
              * Provider
              * @enum {string}
              */
-            provider: "naver" | "official" | "openstreetmap";
+            provider: "naver" | "official" | "openstreetmap" | "directory";
             /**
              * Schedule Kind
              * @default regular
@@ -1387,6 +1446,12 @@ export interface components {
             checked_at: string;
             /** Stale */
             stale: boolean;
+            /**
+             * Closed
+             * @description 촬영일이 확인된 휴무일(정기휴무·휴궁·휴관·휴점). 원문 보존·만료 일정은 false
+             * @default false
+             */
+            closed: boolean;
             /** Summary */
             summary: string;
             /** Weekly Hours */
@@ -1509,6 +1574,27 @@ export interface components {
                 [key: string]: number;
             } | null;
         };
+        /** PublicPlaceFact */
+        PublicPlaceFact: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "setting" | "background" | "photo_point" | "recommended_time" | "admission" | "reservation";
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
+            /** Source Label */
+            source_label: string;
+            /** Source Url */
+            source_url: string;
+            /**
+             * Checked At
+             * Format: date
+             */
+            checked_at: string;
+        };
         /** Reason */
         Reason: {
             /** Label */
@@ -1586,6 +1672,8 @@ export interface components {
             element_profile?: components["schemas"]["PlaceElementProfile"] | null;
             discovery?: components["schemas"]["DiscoveryEvidence"] | null;
             hours?: components["schemas"]["PlaceHours"] | null;
+            /** Public Facts */
+            public_facts?: components["schemas"]["PublicPlaceFact"][];
         };
         /** RecommendationList */
         RecommendationList: {
@@ -1613,6 +1701,7 @@ export interface components {
             place_group: "all" | "cafe" | "travel" | "festival";
             /** Score Weights */
             score_weights?: components["schemas"]["ScoreWeight"][];
+            browse_origin?: components["schemas"]["BrowseOrigin"] | null;
         };
         /** RefreshIn */
         RefreshIn: {
@@ -1793,6 +1882,12 @@ export interface components {
             evaluated_weight?: number | null;
             /** Total Weight */
             total_weight?: number | null;
+            /** Evidence Ready Count */
+            evidence_ready_count?: number | null;
+            /** Evidence Weight */
+            evidence_weight?: number | null;
+            /** Preference Score */
+            preference_score?: number | null;
             /** Evidence Url */
             evidence_url?: string | null;
             /** Evidence Method */
@@ -1832,6 +1927,8 @@ export interface components {
              * @default
              */
             note: string;
+            /** Evidence Status */
+            evidence_status?: ("ready" | "no_photo" | "analysis_pending" | "cover_mismatch" | "review_required" | "license_restricted" | "insufficient_evidence") | null;
             /** Sources */
             sources?: components["schemas"]["MetricSource"][];
         };
@@ -3563,6 +3660,37 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["LikeOut"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    account_event_v1_events_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EventIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

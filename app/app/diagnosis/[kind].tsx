@@ -16,8 +16,11 @@ export default function Diagnosis() {
   const { kind: param } = useLocalSearchParams<{ kind: string }>();
   const kind = isKind(param) ? param : null;
   const router = useRouter();
-  const close = () => router.canGoBack() ? router.back() : router.replace('/onboarding/style');
-  const { dispatch } = useOnboarding();
+  const { draft, dispatch } = useOnboarding();
+  // 돌아갈 화면이 없을 때(딥링크·새 탭): 닫기는 프로필이 이미 있으면 홈으로, 아직 온보딩 중이면 2단계로 (F022·F077).
+  // 결과 적용은 초안에만 들어가므로 저장할 수 있게 항상 2단계로 보낸다 (기존 프로필은 _layout 이 불러와 함께 유지된다)
+  const close = () => router.canGoBack() ? router.back() : router.replace(draft.original ? '/home' : '/onboarding/style');
+  const back = () => router.canGoBack() ? router.back() : router.replace('/onboarding/style');
   const questions = useAsync(() => kind ? api.diagnosisQuestions(kind) : Promise.reject(new Error("알 수 없는 자가진단이에요")), [kind]);
   const [answers, setAnswers] = useState<number[]>([]);
   const [result, setResult] = useState<{ result: DiagnosisOut; patch: Record<string, unknown> } | null>(null);
@@ -48,16 +51,16 @@ export default function Diagnosis() {
   };
   const apply = () => {
     if (result) dispatch({ type: "profile", patch: result.patch });
-    close();
+    back();
   };
 
   return (
     <Screen>
       <View style={s.header}>
         <Pressable onPress={close} accessibilityRole="button" accessibilityLabel="닫기" style={s.iconButton}><Text style={{ fontSize: 20 }}>×</Text></Pressable>
-        <Title headingLevel={1} size={14} style={{ fontFamily: fonts.semibold, letterSpacing: 0 }}>{title}</Title>
+        <Label>{title}</Label>
       </View>
-      {(questions.loading && !questions.data) || busy ? <ActivityIndicator color={colors.accent} /> : null}
+      {(questions.loading && !questions.data) || busy ? <ActivityIndicator color={colors.accentInk} /> : null}
       {questions.error || error ? <ErrorBox message={error ?? errorMessage(questions.error)} onRetry={kind ? retry : undefined} /> : null}
       {questions.data && !result ? (() => {
         const step = Math.min(answers.length, questions.data.length - 1);
@@ -70,7 +73,7 @@ export default function Diagnosis() {
               </View>
               <Label>질문 {step + 1} / {questions.data.length}</Label>
             </View>
-            <Title size={26}>{q.text}</Title>
+            <Title headingLevel={1} size={26}>{q.text}</Title>
             <View style={{ gap: 10 }}>
               {q.options.map((o, i) => (
                 <Pressable key={o} onPress={() => answer(i)} disabled={busy} accessibilityRole="button" accessibilityState={{ disabled: busy }} style={[s.option, busy && { opacity: 0.6 }]}><Body size={16}>{o}</Body></Pressable>
@@ -85,7 +88,7 @@ export default function Diagnosis() {
         <View style={{ flex: 1, gap: 20 }}>
           <Card style={{ gap: 14, padding: 24 }}>
             <Label>진단 결과 · {{ high: "가능성 높음", medium: "가능성 보통", low: "판단이 애매해요" }[result.result.confidence]}</Label>
-            <Title size={32}>{result.result.result_label}</Title>
+            <Title headingLevel={1} size={32}>{result.result.result_label}</Title>
             {result.result.second_label ? <Muted>다음 후보: {result.result.second_label}</Muted> : null}
           </Card>
           <Muted size={13}>{result.result.note}</Muted>

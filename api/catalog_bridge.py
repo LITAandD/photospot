@@ -4,9 +4,8 @@ from pipeline import place_catalog as catalog
 from pipeline.place_quality import row_exclusion
 from .catalog_media import photos_for
 from .catalog_models import CatalogQuery
-from .catalog_recommendations import recommend
-from .schemas import Profile
-from pipeline.cafe_photos import display_name
+from .catalog_recommendations import recommend, public_name
+from .schemas import StoredProfile
 
 
 def enabled(request):
@@ -14,7 +13,8 @@ def enabled(request):
 
 
 def evaluate(profile, visit, nearby=True, voter=None, **kwargs):
-    body = CatalogQuery(profile=Profile.model_validate(profile), element=profile.get('element'),
+    # 저장된 프로필은 입력 검증(Profile)보다 느슨하게 읽는다: 만 14세 기준 전에 저장된 연도로 추천이 500이 되면 안 된다
+    body = CatalogQuery(profile=StoredProfile.model_validate(profile), element=profile.get('element'),
                         percents=profile.get('saju_percents'), visit_date=visit, **kwargs)
     return recommend(body, None, nearby, voter=voter)
 
@@ -58,5 +58,41 @@ def bookmark_rows(ids):
     from . import photo_likes
     votes, enabled = photo_likes.snapshot(photos)
     photos = photo_likes.rank(photos, votes, enabled)
-    return {pid: {'place_id': pid, 'name': display_name(p), 'address': p['address'],
+    return {pid: {'place_id': pid, 'name': public_name(p), 'address': p['address'],
                   'cover_photo': next(iter(photos.get(pid, [])), None)} for pid, p in places.items()}
+
+
+def preview_summaries(ids, visit, voter=None):
+    """Resolve saved IDs without scoring, galleries or nearby-place searches.
+
+    Preserve the preview's existing name/address/cover behavior, including saved
+    inactive records that remain displayable. This neither persists saved IDs nor
+    creates a voter cookie; photo rights and live vote-based cover choice still apply.
+    """
+    from . import photo_likes
+    from .catalog_media import cover_thumbnail
+    from .scoring_cache import catalog_scope
+    from pipeline.place_hours import hours_for
+    ids = list(dict.fromkeys(ids))
+    if not ids:
+        return []
+    with catalog_scope():
+        if not catalog.metadata()['count']:
+            raise HTTPException(503, '추천할 장소를 준비하고 있어요. 잠시 후 다시 확인해 주세요.')
+        places = {p['id']: p for p in catalog.search(37.5796, 126.977, 5000, ids, nearby=False)}
+        photos = photos_for(places)
+        votes, _, enabled = photo_likes.read(photos, voter)
+        photos = photo_likes.rank(photos, votes, enabled)
+        result = []
+        for pid in ids:
+            if pid not in places:
+                continue
+            place = places[pid]
+            hours = hours_for(place, visit)
+            cover = next(iter(photos.get(pid, [])), None)
+            if cover:
+                cover['thumb_url'] = cover_thumbnail(cover)
+            result.append({'place_id': pid, 'name': public_name(place),
+                           'address': (hours['address'] or place['address']) if hours else place['address'],
+                           'cover_photo': cover})
+        return result

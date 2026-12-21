@@ -1,3 +1,4 @@
+import { measuredRecommendations } from "@/analytics";
 import type { TimeSlot, PlaceGroup } from "@photospot/client";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
@@ -5,7 +6,7 @@ import { ActivityIndicator, Linking, Pressable, Text, View } from "react-native"
 import { api, today } from "@/api";
 import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from "@/components/ui";
 import { ShootPlan } from "@/components/shoot-plan";
-import { PlaceRecommendation } from "@/components/place-recommendation";
+import { RecommendationRow } from "@/components/recommendation-row";
 import { StartOver } from "@/components/start-over";
 import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { colors, fonts } from "@/theme";
@@ -37,8 +38,8 @@ export default function SajuRecommendations() {
         <Text style={{ fontFamily: fonts.body, color: colors.muted, textAlign: "center" }}>기본 추천</Text>
       </Pressable>
       <View accessibilityRole="tab" accessibilityState={{ selected: true }} aria-selected={true}
-        style={{ flex: 1, paddingVertical: 16, borderBottomWidth: 2, borderColor: colors.accent }}>
-        <Text style={{ fontFamily: fonts.semibold, color: colors.accent, textAlign: "center" }}>오행·일진 추천</Text>
+        style={{ flex: 1, paddingVertical: 16, borderBottomWidth: 2, borderColor: colors.accentBorder }}>
+        <Text style={{ fontFamily: fonts.semibold, color: colors.accentInk, textAlign: "center" }}>오행·일진 추천</Text>
       </View>
     </View>
     <Title headingLevel={1} size={26}>나의 오행과 촬영일에 맞는 장소</Title>
@@ -55,15 +56,15 @@ export default function SajuRecommendations() {
 }
 
 function Results({ date, search, revision, onEdit }: { date: string; search: { lat: number; lng: number; radiusM: number; timeSlot?: TimeSlot; placeGroup: PlaceGroup }; revision: number; onEdit: () => void }) {
-  const router = useRouter();
   const [linkError, setLinkError] = useState<string | null>(null);
   const [showBasis, setShowBasis] = useState(false);
-  const result = useAsync(() => api.getRecommendations({ ...search, date, useSaju: true }), [date, search.lat, search.lng, search.radiusM, search.timeSlot, search.placeGroup], revision);
-  if (result.loading && !result.data) return <ActivityIndicator color={colors.accent} />;
+  const result = useAsync(() => measuredRecommendations(() => api.getRecommendations({ ...search, date, useSaju: true }), "saju"), [date, search.lat, search.lng, search.radiusM, search.timeSlot, search.placeGroup], revision);
+  if (result.loading && !result.data) return <ActivityIndicator color={colors.accentInk} />;
   if (result.error && !result.data) return <ErrorBox message={errorMessage(result.error)} onRetry={result.reload} />;
   const data = result.data;
   if (!data?.daily) return <Card style={{ gap: 12 }}><Body>저장된 오행 비율이 없어요. 사주 정보를 다시 계산해 주세요.</Body><Button title="사주 정보 입력" onPress={onEdit} /></Card>;
   const daily = data.daily;
+  const requestId = (data as typeof data & { analytics_request_id?: string }).analytics_request_id;
   return <>
     <Card style={{ gap: 8 }}>
       <Body>{daily.deficient_labels.length ? `보완할 오행 · ${daily.deficient_labels.join("·")} (각 ${daily.minimum_percent}%)` : "오행 비율이 균형을 이루고 있어요"}</Body>
@@ -93,8 +94,6 @@ function Results({ date, search, revision, onEdit }: { date: string; search: { l
       <Muted>기본 추천에서 지역이나 반경을 바꿔보세요. 오행이 확인되지 않거나 기본 정합도가 0점인 장소는 제외해요.</Muted>
     </Card> : <Body>오행·일진 추가 추천 · {data.items.length}곳</Body>}
     {data.items.some((item) => item.discovery) ? <Muted size={12}>정합도가 높은 순서로, 동점이면 평가된 항목이 많은 순서로 보여드려요. 두 기준이 모두 같을 때 오행 종합 점수를 참고해요.</Muted> : null}
-    {data.items.map((item) => <PlaceRecommendation key={item.recommendation_id} item={item} onPress={() => router.push({ pathname: "/place/[id]", params: {
-      id: item.place_id, rec: String(item.recommendation_id), date, spot: item.spot_id, scene: item.scene_id, saju: "1",
-    } })} />)}
+    {data.items.map((item, index) => <RecommendationRow key={item.place_id} item={item} date={date} requestId={requestId} rank={index + 1} useSaju />)}
   </>;
 }

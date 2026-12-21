@@ -28,8 +28,10 @@ with sync_playwright() as playwright:
     context = browser.new_context(viewport={'width':390,'height':844}, locale='ko-KR',
                                   geolocation={'latitude': 37.5796, 'longitude': 126.977}, permissions=['geolocation'])
     if args.offline_images:
-        # Test-only raster response: never written to the catalog or served to the user.
-        pixel = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jWZkAAAAASUVORK5CYII=')
+        # Test-only raster response (32x32 gray PNG): never written to the catalog or served to the user.
+        # 32x32: card/saved-tile <img> carry srcset (500w·960w) and sizes, so naturalWidth is the pixel width divided by the
+        # chosen density (500w / ~170px ≈ 2.9). A 1x1 stand-in rounded to naturalWidth 0 and failed loaded() (run 49659887322).
+        pixel = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJklEQVR42u3NMQ0AAAwDoDqv9arYsQQMkB6LQCAQCAQCgUAg+BIMaZf0THiEKRAAAAAASUVORK5CYII=')
         context.route('https://*.wikimedia.org/**', lambda route: route.fulfill(status=200,content_type='image/png',body=pixel))
     page = context.new_page()
     page.set_default_timeout(20000)
@@ -73,8 +75,8 @@ with sync_playwright() as playwright:
     try:
         page.goto('http://localhost:8081', wait_until='domcontentloaded')
         click('시작하기')
-        visible(page.get_by_role('checkbox')).click()
-        click('체험용 로그인')
+        page.get_by_role('checkbox').locator('visible=true').first.click()  # '모두 동의' (약관·개인정보·14세 일괄)
+        click('추천 시작하기')
         click('다음')
         click('웨이브')
         click('다음')
@@ -82,7 +84,8 @@ with sync_playwright() as playwright:
         click('추천 장소 보기')
         page.goto('http://localhost:8081/place/' + candidate['id'] + '?date=2026-10-10')
         gallery = visible(page.get_by_test_id('place-gallery'))
-        expect(gallery).to_contain_text(f"장소 사진 · {candidate['n']}장")
+        expect(gallery).to_contain_text('장소 사진')
+        expect(gallery).to_contain_text(f"{candidate['n']}장")
         first = gallery.get_by_test_id('place-photo-image').first
         expect(first).to_be_visible()
         # RN Web can render an image as a wrapper containing img; inspect rendered pixels.
@@ -98,6 +101,8 @@ with sync_playwright() as playwright:
         expect(page.get_by_test_id('place-photo-source-links')).to_have_count(0)
         guide = visible(page.get_by_test_id('place-pose-guide'))
         guide.scroll_into_view_if_needed()
+        expect(guide.get_by_test_id('chalk-pose')).to_have_count(0)         # 접힌 상태: 사진 위에 아무것도 없다
+        guide.get_by_test_id('pose-tips').click()                            # '스케치로 보는 촬영 팁' 행을 펼친다
         pose = guide.get_by_test_id('chalk-pose')
         expect(pose).to_be_visible()
         expect(guide.get_by_test_id('pose-scale-status')).to_contain_text('사진 속 인물 기준')
@@ -156,6 +161,9 @@ with sync_playwright() as playwright:
         assert '-1' in pose.locator('svg > g').get_attribute('transform'), 'Mirror must change the drawing'
         guide.get_by_test_id('pose-photo-frame').scroll_into_view_if_needed()
         page.screenshot(path=str(shots / '11_pose_variety.png'))
+        gallery.get_by_test_id('gallery-toggle').click()                     # 큰 사진·좋아요·이전/다음은 머리를 펼쳐야 나온다
+        first = gallery.get_by_test_id('place-photo-image').first
+        loaded(first)
         first_url = image_url(first)
         gallery.scroll_into_view_if_needed()
         expect(gallery.get_by_test_id('photo-credit')).to_contain_text('사진 이용 조건')
