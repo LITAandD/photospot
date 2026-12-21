@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혼잡도 시범 시안 · 2026-12-21 · 포토스팟</title>
+<style>
+/* 글꼴: 앱과 같은 IBM Plex Sans KR. 저장소에서 app/node_modules 가 설치돼 있으면 그 파일을 쓰고, 없으면 시스템 글꼴로 보입니다 */
+@font-face{font-family:"Plex";font-weight:400;src:local("IBM Plex Sans KR"),url("../../../app/node_modules/@expo-google-fonts/ibm-plex-sans-kr/400Regular/IBMPlexSansKR_400Regular.ttf")}
+@font-face{font-family:"Plex";font-weight:500;src:local("IBM Plex Sans KR Medium"),url("../../../app/node_modules/@expo-google-fonts/ibm-plex-sans-kr/500Medium/IBMPlexSansKR_500Medium.ttf")}
+@font-face{font-family:"Plex";font-weight:600;src:local("IBM Plex Sans KR SemiBold"),url("../../../app/node_modules/@expo-google-fonts/ibm-plex-sans-kr/600SemiBold/IBMPlexSansKR_600SemiBold.ttf")}
+
+/* app/src/theme.ts 값 그대로 (새 색 없음) */
+:root{
+  --bg:#FCF5EF; --card:#FFFFFF; --line:#E4DAD2; --lineStrong:#8D8178;
+  --ink:#24211F; --muted:#665D56; --divider:#F1E9E2;
+  --accent:#00C3FF; --accentInk:#006580; --accentBorder:#007B9E;
+  --radiusCard:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#EDE6E0;font-family:"Plex","Noto Sans CJK KR",system-ui,sans-serif;color:var(--ink)}
+h1.page{font-size:22px;margin:0 0 4px}
+p.lead{font-size:14px;color:var(--muted);margin:0 0 20px;max-width:1100px;line-height:1.6}
+h2.group{font-size:17px;margin:32px 0 12px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0}
+figcaption{font-size:13px;line-height:1.5;color:var(--ink);width:390px;margin-top:8px}
+figcaption b{font-weight:600}
+
+/* 휴대폰 한 화면 (390×844) */
+.phone{position:relative;width:390px;height:844px;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px #CFC4BB}
+.phone .content{position:absolute;left:0;top:0;width:390px}
+.slice{width:390px;background-repeat:no-repeat}
+.ov{position:absolute;left:0;width:390px;z-index:2;background-repeat:no-repeat}
+.unknown{height:120px;margin:12px 22px 0;border-radius:16px;border:1px dashed var(--lineStrong);color:var(--muted);font-size:12px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;background:repeating-linear-gradient(135deg,transparent 0 8px,#F1E9E2 8px 9px)}
+
+/* ---- 기존 부품 재현 (app/src/components/ui.tsx · section-card.tsx) ---- */
+.sec{margin:12px 22px 0}                 /* 장소 상세 sections: 좌우 22, 간격 12 */
+.sec.browse{margin:12px 21px 0}          /* 둘러보기 상세: 좌우 21, 간격 12 */
+/* SectionCard */
+.sectionCard{background:var(--card);border:1px solid var(--line);border-radius:var(--radiusCard);overflow:hidden}
+/* SectionRow: listRow minHeight 52, padding 8/16, 제목 600 15px, 보조 13px muted, › lineStrong */
+.sectionRow{all:unset;box-sizing:border-box;display:flex;width:100%;min-height:52px;padding:8px 16px;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
+.sectionRow:focus-visible{outline:2px solid var(--accentBorder);outline-offset:-2px;border-radius:var(--radiusCard)}
+.srTitle{font-family:inherit;font-weight:600;font-size:15px;line-height:21px;color:var(--ink);flex-shrink:0}
+.srSide{display:flex;align-items:center;gap:8px;flex-shrink:1;min-width:0}
+.srDetail{font-weight:400;font-size:13px;line-height:18.2px;color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chev{font-size:20px;line-height:22px;color:var(--lineStrong);display:inline-block;transition:transform .15s}
+.sectionRow[aria-expanded="true"] .chev{transform:rotate(90deg)}
+/* SECTION_BODY: padding 4/16/16, gap 8 */
+.sectionBody{display:flex;flex-direction:column;gap:8px;padding:4px 16px 16px}
+.sectionBody[hidden]{display:none}
+/* Card: padding 16, 테두리 line, 모서리 16 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radiusCard);padding:16px;display:flex;flex-direction:column;gap:6px}
+/* 글자 */
+.inline{display:block;margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
+.body15{font-size:15px;line-height:23.25px;color:var(--ink);font-weight:400;margin:0}
+.body14{font-size:14px;line-height:21.7px;color:var(--ink);margin:0}
+.label{font-weight:600;font-size:14px;line-height:20px;color:var(--ink);margin:0}
+.m14{font-size:14px;line-height:22.4px;color:var(--muted);margin:0}
+.m13{font-size:13px;line-height:20.8px;color:var(--muted);margin:0}
+.m12{font-size:12px;line-height:19.2px;color:var(--muted);margin:0}
+.divider{height:1px;background:var(--divider)}
+
+/* 폭별 패널 */
+.strip{background:var(--bg);padding:12px 0;box-shadow:0 0 0 1px #CFC4BB}
+.strip .sec{margin:0 22px}
+</style>
+</head>
+<body>
+<h1 class="page">혼잡도 시범 시안 · 2026-12-21</h1>
+<p class="lead">
+장소 상세(덕수궁)와 둘러보기 상세(덕수궁)에 혼잡도를 넣는 두 가지 방법입니다. 390px 폭, 첫 화면 844px.
+회색 바탕 위 휴대폰 그림에서 <b>새로 그린 부분은 혼잡도 줄·카드뿐</b>이고, 나머지(머리·사진 자리·운영시간 줄·아래 고정 바)는 2026-12-21 검수 때 실제 화면 캡처를 잘라 붙였습니다.
+혼잡도 값(약간 붐빔 · 13:31 관측, 지수 32/68)은 검수 때 넣은 모킹 값입니다. 사진은 그 환경에서 외부 사진이 막혀 "사진을 불러올 수 없어요"로 보입니다.
+줄을 누르면(또는 Tab → Enter) 실제로 펼쳐지고 접힙니다.
+</p>
+
+<!-- ===================== 장소 상세 ===================== -->
+<h2 class="group">장소 상세 — 안 2 (접힌 한 줄, 운영시간 바로 아래)</h2>
+<div class="row">
+
+  <figure>
+    <div class="phone" id="place-2-top" data-scroll="0">
+      <div class="content">
+        <div class="slice" style="height:759px;background-image:url(before-place-390.png);background-position:0 0"></div>
+        <div class="sec" data-crowd="place"></div>
+      </div>
+      <div class="ov" style="bottom:0;height:73px;background-image:url(before-place-390.png);background-position:0 -771px"></div>
+    </div>
+    <figcaption><b>안 2 · 첫 화면</b> — 지금과 똑같아요. 혼잡도 줄은 운영시간 줄 아래 771px에서 시작해, 아래 고정 바(지도·저장) 바로 뒤에 있어요.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone" id="place-2-nudge" data-scroll="67">
+      <div class="content">
+        <div class="slice" style="height:759px;background-image:url(before-place-390.png);background-position:0 0"></div>
+        <div class="sec" data-crowd="place"></div>
+      </div>
+      <div class="ov" style="top:0;height:25px;background-image:url(before-place-390.png);background-position:0 0"></div>
+      <div class="ov" style="bottom:0;height:73px;background-image:url(before-place-390.png);background-position:0 -771px"></div>
+    </div>
+    <figcaption><b>안 2 · 67px 내린 화면</b> — 엄지로 한 번 살짝 밀면 운영시간 바로 아래에 "주변 혼잡도 · 약간 붐빔 · 13:31 관측 ›" 한 줄(54px)이 보여요.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone" id="place-2-open" data-scroll="fit-open" data-open="1">
+      <div class="content">
+        <div class="slice" style="height:759px;background-image:url(before-place-390.png);background-position:0 0"></div>
+        <div class="sec" data-crowd="place"></div>
+      </div>
+      <div class="ov" style="top:0;height:25px;background-image:url(before-place-390.png);background-position:0 0"></div>
+      <div class="ov" style="bottom:0;height:73px;background-image:url(before-place-390.png);background-position:0 -771px"></div>
+    </div>
+    <figcaption><b>안 2 · 펼친 화면</b> — 줄을 누르면 지금 PR 카드 2장의 글을 그대로 한 카드 안에 보여 줘요. 붐빔 정도는 글("약간 붐빔", "4단계 중 3단계")로 전하고 색은 쓰지 않아요. 출처·한계 안내도 그대로 있어요.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="phone" id="place-2alt-top" data-scroll="0">
+      <div class="content">
+        <div class="slice" style="height:693px;background-image:url(before-place-390.png);background-position:0 0"></div>
+        <div class="sec" data-crowd="place"></div>
+        <div class="slice" style="height:54px;margin-top:12px;background-image:url(before-place-390.png);background-position:0 -705px"></div>
+      </div>
+      <div class="ov" style="bottom:0;height:73px;background-image:url(before-place-390.png);background-position:0 -771px"></div>
+    </div>
+    <figcaption><b>안 2′ · PR 위치(사진 모음 다음)에 둘 때</b> — 혼잡도 줄이 첫 화면(705px)에 보이는 대신 운영시간 줄이 66px 밀려 고정 바 뒤(771px)로 들어가요.</figcaption>
+  </figure>
+</div>
+
+<h2 class="group">장소 상세 — 안 1 (PR 그대로) HTML 재현 · 실제 캡처와 높이 대조용</h2>
+<div class="row">
+  <figure>
+    <div class="phone" id="place-1-replica" data-scroll="385">
+      <div class="content">
+        <div class="slice" style="height:693px;background-image:url(before-place-390.png);background-position:0 0"></div>
+        <div class="sec" data-plan1="place"></div>
+        <div class="slice" style="height:54px;margin-top:12px;background-image:url(before-place-390.png);background-position:0 -705px"></div>
+        <div class="unknown">이 아래는 그리지 않았어요 (지금 화면과 같음)</div>
+      </div>
+      <div class="ov" style="top:0;height:25px;background-image:url(before-place-390.png);background-position:0 0"></div>
+      <div class="ov" style="bottom:0;height:73px;background-image:url(before-place-390.png);background-position:0 -771px"></div>
+    </div>
+    <figcaption><b>안 1 재현 · 385px 내린 화면</b> — 옆 <code>plan1-place-scrolled-390.png</code>(실제 캡처)와 카드 높이 156·182px, 운영시간 줄 위치가 같은지 대조했어요.</figcaption>
+  </figure>
+  <figure>
+    <img src="plan1-place-scrolled-390.png" width="390" height="844" alt="안 1 실제 캡처, 385px 내린 화면" style="display:block;box-shadow:0 0 0 1px #CFC4BB">
+    <figcaption><b>안 1 · 실제 캡처</b> (PR #26 스위치 켬, 모킹 값)</figcaption>
+  </figure>
+</div>
+
+<!-- ===================== 둘러보기 상세 ===================== -->
+<h2 class="group">둘러보기 상세 — 안 2 (접힌 한 줄, PR과 같은 자리)</h2>
+<div class="row">
+  <figure>
+    <div class="phone" id="browse-2-top" data-scroll="0">
+      <div class="content">
+        <div class="slice" style="height:568px;background-image:url(before-browse-390.png);background-position:0 0"></div>
+        <div class="sec browse" data-crowd="browse"></div>
+        <div class="slice" style="height:132px;margin-top:12px;background-image:url(before-browse-390.png);background-position:0 -580px"></div>
+      </div>
+      <div class="ov" style="bottom:0;height:66px;background-image:url(before-browse-390.png);background-position:0 -778px"></div>
+    </div>
+    <figcaption><b>안 2 · 첫 화면</b> — 날짜·거리 줄 바로 아래(580px)에 혼잡도 한 줄. "방문 전 확인"은 66px만 내려가 첫 화면 안(646px)에 그대로 있어요.</figcaption>
+  </figure>
+  <figure>
+    <div class="phone" id="browse-2-open" data-scroll="fit-open" data-open="1">
+      <div class="content">
+        <div class="slice" style="height:568px;background-image:url(before-browse-390.png);background-position:0 0"></div>
+        <div class="sec browse" data-crowd="browse"></div>
+        <div class="slice" style="height:132px;margin-top:12px;background-image:url(before-browse-390.png);background-position:0 -580px"></div>
+      </div>
+      <div class="ov" style="top:0;height:25px;background-image:url(before-browse-390.png);background-position:0 0"></div>
+      <div class="ov" style="bottom:0;height:66px;background-image:url(before-browse-390.png);background-position:0 -778px"></div>
+    </div>
+    <figcaption><b>안 2 · 펼친 화면</b> — 장소 상세와 같은 내용·같은 모양.</figcaption>
+  </figure>
+  <figure>
+    <div class="phone" id="browse-1-replica" data-scroll="256">
+      <div class="content">
+        <div class="slice" style="height:568px;background-image:url(before-browse-390.png);background-position:0 0"></div>
+        <div class="sec browse" data-plan1="browse"></div>
+        <div class="slice" style="height:132px;margin-top:12px;background-image:url(before-browse-390.png);background-position:0 -580px"></div>
+      </div>
+      <div class="ov" style="top:0;height:25px;background-image:url(before-browse-390.png);background-position:0 0"></div>
+      <div class="ov" style="bottom:0;height:66px;background-image:url(before-browse-390.png);background-position:0 -778px"></div>
+    </div>
+    <figcaption><b>안 1 재현 · 256px 내린 화면</b> — <code>plan1-browse-scrolled-390.png</code>(실제 캡처)와 대조용.</figcaption>
+  </figure>
+</div>
+
+<!-- ===================== 폭별 ===================== -->
+<h2 class="group">폭별 접힌 줄 (320 · 390 · 1280px) 과 다른 경우의 글</h2>
+<div class="row" id="widths" style="flex-direction:column;gap:16px">
+  <div class="strip" style="width:320px" id="w320"><div class="sec" data-crowd="place"></div></div>
+  <div class="strip" style="width:320px" id="w320-open"><div class="sec" data-crowd="place" data-open="1"></div></div>
+  <div class="strip" style="width:390px" id="w390-forecast"><div class="sec" data-crowd="forecast-only"></div></div>
+  <div class="strip" style="width:680px" id="w1280"><div class="sec" data-crowd="place"></div></div>
+</div>
+<p class="lead" style="margin-top:12px">위에서부터: 320px 접힘 · 320px 펼침 · 관측이 없고 방문일 전망만 있을 때(390px) · 1280px(본문 폭 680px 제한 안).</p>
+
+<template id="tpl-crowd">
+  <section class="sectionCard" data-testid="place-crowding">
+    <h2 class="inline">
+      <button class="sectionRow" type="button" aria-expanded="false" aria-controls="">
+        <span class="srTitle">주변 혼잡도</span>
+        <span class="srSide"><span class="srDetail">약간 붐빔 · 13:31 관측</span><span class="chev" aria-hidden="true">›</span></span>
+      </button>
+    </h2>
+    <div class="sectionBody" hidden>
+      <p class="label">지금 주변</p>
+      <p class="body15">광화문·덕수궁 일대 · 약간 붐빔</p>
+      <p class="m13">4단계(여유·보통·약간 붐빔·붐빔) 중 3단계예요.</p>
+      <p class="m12">13:31 관측 · 서울시 실시간 인구 · 한국시간 기준</p>
+      <p class="m12">구역 전체의 인구 밀집 정도예요. 매장 내부 인원이나 대기 시간은 알 수 없어요.</p>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="label">방문일 전망</p>
+      <p class="body15">12월 21일(월) · 예상 집중률 지수 32</p>
+      <p class="m14">12월 22일(화)와 비교하면 선택일이 덜 붐빌 전망이에요.</p>
+      <p class="m12">한국관광공사 관광지 집중률 · 이 관광지의 가장 붐비는 시기를 100으로 본 날짜별 상대 지수예요.</p>
+    </div>
+  </section>
+</template>
+
+<template id="tpl-forecast-only">
+  <section class="sectionCard" data-testid="place-crowding">
+    <h2 class="inline">
+      <button class="sectionRow" type="button" aria-expanded="false">
+        <span class="srTitle">방문일 붐빔 전망</span>
+        <span class="srSide"><span class="srDetail">지수 32 · 덜 붐빌 전망</span><span class="chev" aria-hidden="true">›</span></span>
+      </button>
+    </h2>
+    <div class="sectionBody" hidden>
+      <p class="body15">12월 21일(월) · 예상 집중률 지수 32</p>
+      <p class="m14">12월 22일(화)와 비교하면 선택일이 덜 붐빌 전망이에요.</p>
+      <p class="m12">한국관광공사 관광지 집중률 · 이 관광지의 가장 붐비는 시기를 100으로 본 날짜별 상대 지수예요.</p>
+    </div>
+  </section>
+</template>
+
+<!-- 안 1: PR #26 place-crowding.tsx 의 카드 2장을 같은 글·같은 크기로 재현 -->
+<template id="tpl-plan1">
+  <div class="card" data-testid="area-observation">
+    <h2 class="inline body15">주변 혼잡도 · 13:31 관측</h2>
+    <p class="body15">광화문·덕수궁 일대 · 약간 붐빔</p>
+    <p class="m12">서울시 실시간 인구 · 한국시간 기준</p>
+    <p class="m12">구역 전체의 인구 밀집 정도예요. 매장 내부 인원이나 대기 시간은 알 수 없어요.</p>
+  </div>
+  <div class="card" data-testid="visit-forecast" style="margin-top:12px">
+    <h2 class="inline body15">방문일별 붐빔 전망</h2>
+    <p class="body15">12월 21일(월) · 예상 집중률 지수 32</p>
+    <p class="m14">12월 22일(화)와 비교하면 선택일이 덜 붐빌 전망이에요.</p>
+    <p class="m12">한국관광공사 관광지 집중률 · 이 관광지의 가장 붐비는 시기를 100으로 본 날짜별 상대 지수예요.</p>
+  </div>
+</template>
+
+<script>
+let uid = 0;
+function mount(el, tplId) {
+  el.appendChild(document.getElementById(tplId).content.cloneNode(true));
+  const btn = el.querySelector('.sectionRow'), body = el.querySelector('.sectionBody');
+  if (!btn) return;
+  body.id = 'crowd-body-' + (++uid); btn.setAttribute('aria-controls', body.id);
+  const set = open => { btn.setAttribute('aria-expanded', String(open)); body.hidden = !open; };
+  btn.addEventListener('click', () => { set(btn.getAttribute('aria-expanded') !== 'true'); fit(el.closest('.phone')); });
+  if (el.dataset.open === '1' || el.closest('[data-open="1"]')) set(true);
+}
+// 'fit-open': 펼친 카드 아래가 고정 바 위 24px에 오도록 화면을 내린다
+function fit(phone) {
+  if (!phone) return;
+  const content = phone.querySelector('.content'), mode = phone.dataset.scroll;
+  let y = Number(mode) || 0;
+  if (mode === 'fit-open') {
+    content.style.transform = '';
+    const card = phone.querySelector('.sectionCard');
+    const barTop = phone.querySelector('.ov[style*="bottom:0"]').offsetTop;
+    y = Math.max(0, Math.round(card.getBoundingClientRect().bottom - phone.getBoundingClientRect().top - (barTop - 24)));
+  }
+  content.style.transform = `translateY(${-y}px)`;
+  phone.dataset.appliedScroll = y;
+}
+document.querySelectorAll('[data-crowd]').forEach(el => mount(el, el.dataset.crowd === 'forecast-only' ? 'tpl-forecast-only' : 'tpl-crowd'));
+document.querySelectorAll('[data-plan1]').forEach(el => mount(el, 'tpl-plan1'));
+const ready = document.fonts ? document.fonts.ready : Promise.resolve();
+ready.then(() => document.querySelectorAll('.phone').forEach(fit));
+</script>
+</body>
+</html>
