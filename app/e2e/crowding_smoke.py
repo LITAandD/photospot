@@ -1,4 +1,7 @@
-"""Local exported web bundle + opt-in Seoul public sample; no production traffic."""
+"""Local exported web bundle + opt-in Seoul public sample; no production traffic.
+
+Build the bundle with EXPO_PUBLIC_CROWD_PILOT=1; without it the detail screens never call /crowding.
+"""
 import argparse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path

@@ -80,7 +80,15 @@ function VisitForecast({ placeId, visitDate }: { placeId: string; visitDate: str
   </Card>;
 }
 
-export function PlaceCrowding({ placeId, visitDate }: { placeId: string; visitDate: string }) {
+// 시범 스위치. 빌드에 EXPO_PUBLIC_CROWD_PILOT=1 이 있을 때만 혼잡도 주소를 부른다(서버 쪽 PHOTOSPOT_SEOUL_PUBLIC_SAMPLE·관광공사 키와 함께 켠다).
+// 꺼져 있으면 요청도 화면도 없다. 상세 화면을 열 때마다 공개 요청 한도(/preview/ 분당 120회)를 한 번 더 쓰지 않게 한다.
+export const crowdPilotEnabled = process.env.EXPO_PUBLIC_CROWD_PILOT === '1';
+
+export function PlaceCrowding(props: { placeId: string; visitDate: string }) {
+  return crowdPilotEnabled ? <CrowdCards {...props} /> : null;
+}
+
+function CrowdCards({ placeId, visitDate }: { placeId: string; visitDate: string }) {
   const sources = usePublicData<CrowdSources>('/places/' + encodeURIComponent(placeId));
   return <>
     {sources?.area ? <AreaObservation key={sources.area} area={sources.area} /> : null}

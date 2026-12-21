@@ -1,5 +1,6 @@
 // 혼잡도 시범(PR #26)을 A안 상세 화면에 얹은 뒤의 약속.
 // - 확인된 장소만 카드가 보이고, 그 밖의 장소에는 아무것도 그리지 않는다(빈 자리·안내문 없음).
+// - 시범 스위치(EXPO_PUBLIC_CROWD_PILOT=1)가 없는 빌드는 혼잡도 주소를 부르지 않는다.
 // - 카드 제목은 2단계 제목, 글자는 모두 12px 이상. 계정·위치 없이(credentials: 'omit') 공개 경로만 부른다.
 // - 화면 배치: 둘러보기 상세는 날짜·거리 줄 다음·'방문 전 확인' 앞, 장소 상세는 사진 모음 다음·운영시간 앞.
 //   장소 이름·대표 사진·공유/지도/저장 버튼보다 앞에 오지 않는다.
@@ -16,7 +17,7 @@ const kstDay = (offset = 0) => new Date(Date.now() + 9 * 3600_000 + offset * 864
 const today = kstDay(), tomorrow = kstDay(1);
 const pid = '7f590a31-602f-5277-8534-ea1f7d86bc7c';
 
-function load(routes, calls) {
+function load(routes, calls, env = { EXPO_PUBLIC_CROWD_PILOT: '1' }) {
   const fetch = (url, init) => {
     calls.push({ url, init });
     const key = Object.keys(routes).find(k => url.endsWith(k));
@@ -29,7 +30,7 @@ function load(routes, calls) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React, esModuleInterop: true },
   }).outputText, {
     module: mod, exports: mod.exports, fetch, AbortController, setTimeout, clearTimeout, setInterval, clearInterval,
-    process: { env: { EXPO_PUBLIC_PREVIEW_API_URL: 'http://preview.test' } },
+    process: { env: { EXPO_PUBLIC_PREVIEW_API_URL: 'http://preview.test', ...env } },
     require: name => {
       if (name === 'react') return React;
       if (name === 'react-native') return { AppState: { addEventListener: () => ({ remove() {} }) } };
@@ -41,9 +42,9 @@ function load(routes, calls) {
   return mod.exports;
 }
 
-async function render(routes, visitDate = today) {
+async function render(routes, visitDate = today, env) {
   const calls = [];
-  const { PlaceCrowding } = load(routes, calls);
+  const { PlaceCrowding } = load(routes, calls, env);
   let tree;
   await act(async () => { tree = create(React.createElement(PlaceCrowding, { placeId: pid, visitDate })); });
   for (let i = 0; i < 4; i++) await act(async () => { await new Promise(r => setImmediate(r)); });
@@ -98,6 +99,14 @@ const sizes = tree => tree.root.findAll(n => typeof n.type === 'string' && n.pro
   }));
   assert.equal(tree.toJSON(), null);
   act(() => tree.unmount());
+
+  // 시범 스위치가 꺼진 빌드(기본값): 확인된 장소라도 요청을 보내지 않고 아무것도 그리지 않는다
+  for (const env of [{}, { EXPO_PUBLIC_CROWD_PILOT: '0' }]) {
+    ({ tree, calls } = await render({ [`/places/${pid}`]: { area: 'POI009', forecast: true }, '/areas/POI009': fresh }, today, env));
+    assert.equal(tree.toJSON(), null);
+    assert.equal(calls.length, 0, `스위치 ${JSON.stringify(env)}: 혼잡도 요청 없음`);
+    act(() => tree.unmount());
+  }
 
   // 화면 배치 순서
   const screen = file => fs.readFileSync(path.resolve(__dirname, '../app', file), 'utf8');

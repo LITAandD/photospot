@@ -55,9 +55,13 @@
 - Python 전체 757건 통과, 환경 조건에 따른 57건 건너뜀. 서울 공식 4단계, 정상 25~30분 지연과 관측 시각, 40분 만료·미래값·대체값·API 오류, 같은 구역 공유 호출, 장소 이전, 관광지 동일성·30일 경계·날짜 누락·상충값을 검증했다.
 - 웹 내보내기, 앱 TypeScript 검사·단위 테스트, 클라이언트 24건, Ruff 통과. 생성한 OpenAPI와 클라이언트 타입을 포함했다.
 - 로컬 Chrome 데스크톱 1100×760과 모바일 웹 390×844에서 공개 상세·동의 후 맞춤 상세를 열었다. 실제 서울 관측, 단독 전망, 두 항목 동시 표시, 방문일 변경, 미매칭, 만료·빈 응답·HTTP 503을 확인했다. 검사 중 이용 통계 요청은 0건이었다. Android·iOS 실기기와 운영 CDN은 미검증이다.
-- 재현은 로컬 웹 빌드 후 샘플 설정을 켜고 `python -m uvicorn deploy.vercel.index:app --port 8774`, 이어서 `python app/e2e/crowding_smoke.py --channel chrome`을 실행한다. 관광공사 테스트 값은 브라우저 테스트에서만 주입한다.
+- 재현은 `EXPO_PUBLIC_CROWD_PILOT=1`로 로컬 웹 빌드(`node scripts/build-web-preview.cjs`)한 뒤 샘플 설정을 켜고 `python -m uvicorn deploy.vercel.index:app --port 8774`, 이어서 `python app/e2e/crowding_smoke.py --channel chrome`을 실행한다. 관광공사 테스트 값은 브라우저 테스트에서만 주입한다.
 
 | 화면 | 데스크톱 | 모바일 웹 |
 |---|---|---|
 | 덕수궁 상세 · 서울시 실제 관측 | [열기](crowd-pilot-images/desktop-observation.png) | [열기](crowd-pilot-images/mobile-observation.png) |
 | 서울시 실제 관측 + 관광공사 형식의 **테스트 전망** | [열기](crowd-pilot-images/desktop-both-fixture.png) | [열기](crowd-pilot-images/mobile-both-fixture.png) |
+
+## 2026-12-21 main 병합 뒤 시범 스위치
+
+상세 화면은 빌드 값 `EXPO_PUBLIC_CROWD_PILOT=1`일 때만 혼잡도 주소를 부른다. 기본값(꺼짐)에서는 요청도 카드도 없다. 상세를 열 때마다 공개 요청 한도(`/preview/` IP당 분당 120회)를 한 번 더 쓰던 것을 막기 위해서다. 시범을 켜려면 서버의 `PHOTOSPOT_SEOUL_PUBLIC_SAMPLE`·관광공사 키와 함께 이 값을 켠다.
