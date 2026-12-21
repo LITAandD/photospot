@@ -4,15 +4,15 @@ from __future__ import annotations
 import json
 import math
 import os
+import socket
+import ssl
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
-from http.client import HTTPException
+from http.client import HTTPConnection, HTTPSConnection
 from pathlib import Path
-from threading import Lock
+from threading import Lock, Timer
 from time import monotonic
-from urllib.error import URLError
-from urllib.parse import quote, urlencode
-from urllib.request import HTTPRedirectHandler, build_opener
+from urllib.parse import quote, urlencode, urlsplit
 from typing import Literal, TypedDict
 from uuid import UUID
 
@@ -27,6 +27,9 @@ LEVELS = ('여유', '보통', '약간 붐빔', '붐빔')
 PLACES = {row['place_id']: row for row in json.loads(Path(__file__).with_name('crowd_places.json').read_text('utf-8'))}
 AREAS = {row['area_code']: row['area_name'] for row in PLACES.values() if row['area_code']}
 SAMPLE_AREA = 'POI009'
+READ_DEADLINE = 3.5  # seconds for one whole provider read: connect, TLS, headers and body
+LOCK_WAIT = READ_DEADLINE + 0.5  # a caller waits this long for another caller's read of the same key
+MAX_BODY = 200_000
 
 
 @dataclass(frozen=True)
@@ -58,22 +61,110 @@ class ForecastDay(TypedDict):
     index: float
 
 
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
+class Deadline:
+    """Shuts the provider socket once the whole read passes its deadline.
+
+    A socket timeout only limits a single recv, so a server dripping one byte at a time
+    (in the headers, the TLS handshake or the body) could otherwise hold the read, and every
+    caller queued on the same SharedReads key, for as long as it likes.
+    """
+    def __init__(self, seconds):
+        self.end = monotonic() + seconds
+        self.guard = Lock()
+        self.socks = []
+        self.over = False
+        self.timer = Timer(seconds, self.expire)
+        self.timer.daemon = True
+        self.timer.start()
+
+    def left(self):
+        left = self.end - monotonic()
+        if left <= 0:
+            raise TimeoutError('provider read deadline')
+        return left
+
+    def watch(self, sock):
+        with self.guard:
+            if self.over:
+                raise TimeoutError('provider read deadline')
+            self.socks.append(sock)
+
+    def expire(self):
+        with self.guard:
+            self.over = True
+            for sock in self.socks:
+                try:
+                    # Base-class shutdown also unblocks a TLS read without touching its SSL state.
+                    socket.socket.shutdown(sock, socket.SHUT_RDWR)
+                except OSError:
+                    pass
+
+    def stop(self):
+        self.timer.cancel()
+        with self.guard:
+            self.over = True
+            self.socks.clear()
+
+
+def connect(host, port, deadline):
+    error = None
+    for family, kind, proto, _, address in socket.getaddrinfo(host, port, type=socket.SOCK_STREAM):
+        sock = socket.socket(family, kind, proto)
+        try:
+            deadline.watch(sock)
+            sock.settimeout(deadline.left())
+            sock.connect(address)
+            return sock
+        except OSError as exc:
+            sock.close()
+            error = exc
+    raise error or OSError('no address')
 
 
 def read_json(url):
-    # Fixed provider URLs only. A key in a KTO query must never follow a redirect or enter logs.
+    # Fixed provider URLs only. A key in a KTO query must never follow a redirect or enter logs,
+    # so this speaks HTTP directly: no redirects, no proxies, and only a 200 body is read.
+    deadline, sock, conn = Deadline(READ_DEADLINE), None, None
     try:
-        with build_opener(NoRedirect()).open(url, timeout=4) as response:
-            body = response.read(200_001)
-        if len(body) <= 200_000:
+        parts = urlsplit(url)
+        secure = parts.scheme == 'https'
+        if parts.scheme not in ('http', 'https') or not parts.hostname:
+            return {}
+        sock = connect(parts.hostname, parts.port or (443 if secure else 80), deadline)
+        if secure:
+            sock = ssl.create_default_context().wrap_socket(
+                sock, server_hostname=parts.hostname, do_handshake_on_connect=False)
+            deadline.watch(sock)
+            sock.do_handshake()
+        conn = (HTTPSConnection if secure else HTTPConnection)(parts.hostname, parts.port, timeout=deadline.left())
+        conn.sock = sock
+        conn.request('GET', parts.path + ('?' + parts.query if parts.query else ''), headers={'Accept': 'application/json'})
+        response = conn.getresponse()
+        if response.status != 200:
+            return {}
+        body = bytearray()
+        while len(body) <= MAX_BODY:
+            deadline.left()
+            chunk = response.read1(min(16_384, MAX_BODY + 1 - len(body)))
+            if not chunk:
+                break
+            body += chunk
+        if len(body) <= MAX_BODY:
             payload = json.loads(body)
             if isinstance(payload, dict):
                 return payload
-    except (URLError, OSError, HTTPException, ValueError):
+    except Exception:  # noqa: BLE001
+        # Deliberately broad: the body comes from outside. Besides network errors, a nested
+        # payload raises RecursionError, and an unexpected one could raise anything else.
+        # Every such read must become {} so SharedReads stores its 30-second failure entry
+        # instead of a 500 that sends the next request straight back to the provider.
         pass
+    finally:
+        deadline.stop()
+        if conn is not None:
+            conn.close()  # also closes the response and the socket it was handed
+        elif sock is not None:
+            sock.close()
     return {}
 
 
@@ -145,13 +236,19 @@ class SharedReads:
     def get(self, key, loader, ttl):
         with self.guard:
             lock = self.locks.setdefault(key, Lock())
-        with lock:
+        # Waiting is bounded too: if another caller's read of this key is still running,
+        # give up with None and let the route hide the card.
+        if not lock.acquire(timeout=LOCK_WAIT):
+            return None, 0
+        try:
             until, value = self.entries.get(key, (0, None))
             if monotonic() >= until:
                 value = loader()
                 until = monotonic() + (ttl if value else 30)
                 self.entries[key] = until, value
             return value, max(0, int(until - monotonic()))
+        finally:
+            lock.release()
 
 
 reads = SharedReads()
@@ -188,7 +285,7 @@ def area_observation(code: str, response: Response) -> AreaReading | None:
     url = 'http://openapi.seoul.go.kr:8088/sample/json/citydata_ppltn/1/5/' + quote(AREAS[code])
     payload, remaining = reads.get(('seoul', code), lambda: read_json(url), 300)
     now = datetime.now(KST)
-    result = observation(payload, code, now)
+    result = observation(payload or {}, code, now)
     if result:
         seconds = int((datetime.fromisoformat(result['expires_at']) - now).total_seconds())
         # Canonical area URL shares the response across venues and Vercel instances.
@@ -208,4 +305,4 @@ def visit_forecast(place_id: UUID) -> list[ForecastDay]:
                        'MobileApp': 'PhotoSpot', '_type': 'json', 'areaCd': area, 'signguCd': district, 'tAtsNm': name})
     url = 'https://apis.data.go.kr/B551011/TatsCnctrRateService/tatsCnctrRatedList?' + query
     payload, _ = reads.get(('kto', pid), lambda: read_json(url), 300)
-    return forecast_days(payload, site.provider, datetime.now(KST).date())
+    return forecast_days(payload or {}, site.provider, datetime.now(KST).date())

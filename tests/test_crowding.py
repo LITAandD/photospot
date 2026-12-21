@@ -116,3 +116,179 @@ def test_detail_routes_independent_exact_places_and_canonical_cache(monkeypatch)
         monkeypatch.setattr(c, 'find_many', lambda ids: {PID: {**place, 'lat': 37.0}})
         assert c.place_sources(UUID(PID)) == {'area': None, 'forecast': False}
         assert client.get(f'{base}/places/{PID}/forecast').json() == []
+
+
+# --- Real provider reads against a local fake server (no read_json stub) -------------------
+
+import ast
+import inspect
+import socket
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
+
+DEEP = b'[' * 90_000 + b']' * 90_000  # 180KB: inside the size cap, deeper than the parser allows
+
+
+class FakeProvider(BaseHTTPRequestHandler):
+    hits: list = []
+
+    def log_message(self, *args):
+        pass
+
+    def send(self, body, status=200):
+        self.send_response(status)
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        FakeProvider.hits.append(self.path)
+        if self.path == '/ok':
+            return self.send(b'{"a": 1}')
+        if self.path == '/redirect':
+            self.send_response(302)
+            self.send_header('Location', '/ok')
+            self.send_header('Content-Length', '0')
+            return self.end_headers()
+        if self.path == '/big':
+            return self.send(b'{"a": "' + b'x' * 200_000 + b'"}')
+        if self.path == '/deep':
+            return self.send(DEEP)
+        if self.path == '/list':
+            return self.send(b'[1, 2]')
+        if self.path == '/error':
+            return self.send(b'{"a": 1}', 500)
+        if self.path == '/slow-body':
+            self.send_response(200)
+            self.send_header('Content-Length', '100')
+            self.end_headers()
+        try:
+            for _ in range(40):  # one byte every 0.15s, each well inside any per-recv timeout
+                self.wfile.write(b' ')
+                self.wfile.flush()
+                time.sleep(.15)
+        except OSError:
+            pass
+
+    def handle_one_request(self):
+        if self.server.slow_headers:
+            try:
+                for byte in b'HTTP/1.1 200 OK\r\nContent-Length: 8\r\n\r\n{"a": 1}':
+                    self.wfile.write(bytes([byte]))
+                    self.wfile.flush()
+                    time.sleep(.15)
+            except OSError:
+                pass
+            self.close_connection = True
+            return
+        super().handle_one_request()
+
+
+@pytest.fixture
+def provider():
+    FakeProvider.hits = []
+    servers = []
+
+    def start(slow_headers=False):
+        server = ThreadingHTTPServer(('127.0.0.1', 0), FakeProvider)
+        server.daemon_threads = True
+        server.slow_headers = slow_headers
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        servers.append(server)
+        return f'http://127.0.0.1:{server.server_address[1]}'
+    yield start
+    for server in servers:
+        server.shutdown()
+        server.server_close()
+
+
+def timed_read(url):
+    started = time.monotonic()
+    value = c.read_json(url)
+    return value, time.monotonic() - started
+
+
+def test_real_read_accepts_a_small_json_object(provider):
+    assert c.read_json(provider() + '/ok') == {'a': 1}
+
+
+@pytest.mark.parametrize('path', ['/redirect', '/big', '/deep', '/list', '/error'])
+def test_real_read_turns_odd_responses_into_empty(provider, path):
+    assert c.read_json(provider() + path) == {}
+    assert FakeProvider.hits == [path]  # a redirect is never followed, so /ok is never requested
+
+
+def test_deep_json_is_cached_as_a_failure_instead_of_a_500(provider, monkeypatch):
+    url = provider() + '/deep'
+    cache = c.SharedReads()
+    assert cache.get(('seoul', CODE), lambda: c.read_json(url), 300)[0] == {}
+    assert cache.get(('seoul', CODE), lambda: c.read_json(url), 300)[0] == {}
+    assert FakeProvider.hits == ['/deep']  # the second request used the 30s failure cache
+
+
+@pytest.mark.parametrize('slow_headers', [False, True])
+def test_dripping_server_is_cut_at_the_total_deadline(provider, monkeypatch, slow_headers):
+    monkeypatch.setattr(c, 'READ_DEADLINE', 1.0)
+    value, elapsed = timed_read(provider(slow_headers) + '/slow-body')
+    assert value == {} and elapsed < 2.0
+
+
+def test_silent_tls_handshake_is_cut_at_the_total_deadline(monkeypatch):
+    monkeypatch.setattr(c, 'READ_DEADLINE', 1.0)
+    listener = socket.create_server(('127.0.0.1', 0))
+    accepted = []
+    threading.Thread(target=lambda: accepted.append(listener.accept()), daemon=True).start()
+    try:
+        value, elapsed = timed_read(f'https://127.0.0.1:{listener.getsockname()[1]}/')
+    finally:
+        listener.close()
+        for conn, _ in accepted:
+            conn.close()
+    assert value == {} and elapsed < 2.0
+
+
+def test_waiters_give_up_on_a_busy_area_and_hide_the_card(monkeypatch):
+    monkeypatch.setattr(c, 'LOCK_WAIT', .2)
+    cache, release = c.SharedReads(), threading.Event()
+    holder = threading.Thread(target=lambda: cache.get('k', lambda: release.wait(5) and {'row': 1}, 300))
+    holder.start()
+    time.sleep(.05)
+    started = time.monotonic()
+    assert cache.get('k', lambda: {'row': 2}, 300) == (None, 0)
+    assert time.monotonic() - started < 1
+    release.set()
+    holder.join()
+    assert cache.get('k', lambda: {'row': 3}, 300)[0] == {'row': 1}
+
+
+def test_busy_area_route_returns_null(monkeypatch):
+    class Busy:
+        def get(self, key, loader, ttl):
+            return None, 0
+    monkeypatch.setattr(c, 'reads', Busy())
+    monkeypatch.setenv('PHOTOSPOT_SEOUL_PUBLIC_SAMPLE', '1')
+    with TestClient(app) as client:
+        r = client.get(f'/preview/crowding/areas/{CODE}')
+    assert r.json() is None and 'vercel-cdn-cache-control' not in r.headers
+
+
+def test_plain_http_seoul_urls_only_use_the_keyless_sample_path(monkeypatch):
+    # Every http:// address in the module must be the anonymous sample route.
+    literals = [node.value for node in ast.walk(ast.parse(inspect.getsource(c)))
+                if isinstance(node, ast.Constant) and isinstance(node.value, str) and 'http://' in node.value]
+    assert literals and all(urlsplit(v).path.startswith('/sample/') for v in literals)
+    # ...and every URL the area route really requests over http:// is a /sample/ path with no key.
+    calls = []
+    monkeypatch.setattr(c, 'read_json', lambda url: calls.append(url) or {})
+    monkeypatch.setattr(c, 'reads', c.SharedReads())
+    monkeypatch.setenv('PHOTOSPOT_SEOUL_PUBLIC_SAMPLE', '1')
+    monkeypatch.setenv('KTO_CONCENTRATION_SERVICE_KEY', 'fixture-only')
+    with TestClient(app) as client:
+        client.get(f'/preview/crowding/areas/{CODE}')
+    assert calls
+    for url in calls:
+        parts = urlsplit(url)
+        assert parts.scheme == 'http' and parts.path.startswith('/sample/') and not parts.query
+        assert 'fixture-only' not in url
