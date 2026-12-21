@@ -91,8 +91,8 @@ def preview_summaries(ids, visit, voter=None):
     creates a voter cookie; photo rights and live vote-based cover choice still apply.
 
     One entry per resolvable requested id, in request order. A hidden duplicate id
-    resolves to its representative (place_id is the representative's), so the browser
-    can map its stored ids position by position and drop repeats.
+    resolves to its representative: place_id is the representative's and requested_id
+    names the id that was asked for, so the browser can rewrite its stored ids.
     """
     from . import photo_likes
     from .catalog_media import cover_thumbnail
@@ -109,8 +109,8 @@ def preview_summaries(ids, visit, voter=None):
         votes, _, enabled = photo_likes.read(photos, voter)
         photos = photo_likes.rank(photos, votes, enabled)
         result = []
-        for pid in ids:
-            pid = canonical(pid)
+        for requested in ids:
+            pid = canonical(requested)
             if pid not in places:
                 continue
             place = places[pid]
@@ -119,7 +119,7 @@ def preview_summaries(ids, visit, voter=None):
             if cover:
                 cover = dict(cover)           # the same representative may be listed twice
                 cover['thumb_url'] = cover_thumbnail(cover)
-            result.append({'place_id': pid, 'name': public_name(place),
+            result.append({'place_id': pid, 'requested_id': requested, 'name': public_name(place),
                            'address': (hours['address'] or place['address']) if hours else place['address'],
                            'cover_photo': cover})
         return result

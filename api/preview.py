@@ -165,7 +165,7 @@ def browse_detail(place_id: UUID, city: Literal['seoul', 'busan', 'gangneung', '
                               hours=place.hours, facts=item.public_facts)
 
 
-@app.post('/preview/places/summary', response_model=list[S.Bookmark])
+@app.post('/preview/places/summary', response_model=list[S.PlaceSummary])
 def place_summaries(body: PlaceSummaryQuery, request: Request):
     from .catalog_bridge import preview_summaries
     return preview_summaries(body.place_ids, body.visit_date, browser_identity(request))

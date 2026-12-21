@@ -134,8 +134,8 @@ export const demoFetch: typeof fetch = async (input, init) => {
   }
   if (path === "/v1/me/bookmarks") {
     const places: Record<string, Bookmark> = {};
-    // 같은 장소의 중복 등록을 숨긴 뒤(2026-12-21) 예전에 저장한 ID는 대표 장소로 온다. 서버는 찾은 ID마다
-    // 요청 순서대로 하나씩 돌려주므로, 개수가 같을 때만 자리로 짝지어 저장 목록을 대표 ID로 바꾼다.
+    // 같은 장소의 중복 등록을 숨긴 뒤(2026-12-21) 예전에 저장한 ID는 대표 장소로 온다. 서버가 요청한 ID
+    // (requested_id)를 함께 알려 주므로 그 짝대로만 저장 목록을 대표 ID로 바꾼다. 찾지 못한 다른 ID는 예전처럼 그대로 둔다.
     const moved: Record<string, string> = {};
     // Keep each summary request within the 100-ID limit; do not truncate saved places.
     for (let start = 0; start < state.bookmarks.length; start += 100) {
@@ -143,9 +143,10 @@ export const demoFetch: typeof fetch = async (input, init) => {
       const ids = state.bookmarks.slice(start, start + 100);
       const response = await compute('places/summary', { place_ids: ids, visit_date: today() }, init?.signal);
       if (!response.ok) return response;
-      const list = await response.json() as Bookmark[];
-      if (list.length === ids.length) ids.forEach((id, i) => { if (list[i].place_id !== id) moved[id] = list[i].place_id; });
-      for (const place of list) places[place.place_id] = place;
+      for (const { requested_id, ...place } of await response.json() as (Bookmark & { requested_id?: string | null })[]) {
+        if (requested_id && requested_id !== place.place_id && ids.includes(requested_id)) moved[requested_id] = place.place_id;
+        places[place.place_id] = place;
+      }
     }
     const saved = [...new Set(state.bookmarks.map((id) => moved[id] ?? id))];
     if (Object.keys(moved).length && version === generation) { state.bookmarks = saved; save({ ...load(), bookmarks: saved }); }

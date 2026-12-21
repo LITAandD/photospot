@@ -157,10 +157,11 @@ def test_hidden_id_resolves_to_representative_for_detail_and_saved_places(catalo
 def test_preview_saved_summaries_and_detail_follow_the_representative(catalog_db):
     from api.preview import app
     with TestClient(app) as client:
-        summary = client.post('/preview/places/summary', json={'place_ids': [HIDDEN_ID, REP_ID], 'visit_date': '2026-12-21'})
+        missing = str(uuid.uuid4())          # e.g. a saved place that is no longer displayable
+        summary = client.post('/preview/places/summary', json={'place_ids': [missing, HIDDEN_ID, REP_ID], 'visit_date': '2026-12-21'})
         assert summary.status_code == 200
-        # One entry per requested id, in order, so the browser can map and drop the repeat.
-        assert [p['place_id'] for p in summary.json()] == [REP_ID, REP_ID]
+        # Each found id says which id was asked for, so the browser maps it whatever else is missing.
+        assert [(p['requested_id'], p['place_id']) for p in summary.json()] == [(HIDDEN_ID, REP_ID), (REP_ID, REP_ID)]
         detail = client.post('/preview/evaluate', json={'visit_date': '2026-12-21', 'profile': {}, 'place_ids': [HIDDEN_ID], 'include_gallery': True})
         assert detail.status_code == 200 and list(detail.json()['places']) == [REP_ID]
         page = client.get(f'/preview/places/{HIDDEN_ID}/photos')
