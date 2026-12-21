@@ -1,0 +1,562 @@
+{
+ "screen": "landing",
+ "form": "mobile",
+ "css_delay_ms": 0,
+ "pre": {
+  "t": 3163,
+  "text": true,
+  "alias": true,
+  "loaded": 0,
+  "hangul": false,
+  "fcp": null,
+  "shot_done": {
+   "t": 3260,
+   "loaded": 0
+  }
+ },
+ "post": {
+  "t": 5969,
+  "fonts": {
+   "aliasStyleAt": 2825.5,
+   "linkRelAt": 2825.5,
+   "linkRelInitial": "preload",
+   "firstFaceLoadedAt": 5669.700000047684,
+   "hangulLoadedAt": 5669.700000047684,
+   "loadingdone": [
+    {
+     "t": 5669.700000047684,
+     "loaded": 31
+    }
+   ],
+   "postFcpShift": 0
+  }
+ },
+ "states": [
+  {
+   "t": 212,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 282,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 358,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 434,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 510,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 586,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 662,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 738,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 800,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 876,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 951,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1026,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1103,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1180,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1256,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1333,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1411,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1487,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1562,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1640,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1715,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1792,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1867,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 1943,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2020,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2098,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2173,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2250,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2326,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2714,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 2859,
+   "text": false,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3163,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3331,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3409,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3484,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3560,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3637,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3713,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3790,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3866,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 3943,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4019,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4097,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4173,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4249,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4326,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4401,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4476,
+   "text": true,
+   "alias": true,
+   "loaded": 1,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4554,
+   "text": true,
+   "alias": true,
+   "loaded": 2,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4631,
+   "text": true,
+   "alias": true,
+   "loaded": 2,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4707,
+   "text": true,
+   "alias": true,
+   "loaded": 2,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4783,
+   "text": true,
+   "alias": true,
+   "loaded": 2,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4860,
+   "text": true,
+   "alias": true,
+   "loaded": 2,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4936,
+   "text": true,
+   "alias": true,
+   "loaded": 2,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5016,
+   "text": true,
+   "alias": true,
+   "loaded": 4,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5089,
+   "text": true,
+   "alias": true,
+   "loaded": 5,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5163,
+   "text": true,
+   "alias": true,
+   "loaded": 5,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5253,
+   "text": true,
+   "alias": true,
+   "loaded": 6,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5333,
+   "text": true,
+   "alias": true,
+   "loaded": 9,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5409,
+   "text": true,
+   "alias": true,
+   "loaded": 10,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5498,
+   "text": true,
+   "alias": true,
+   "loaded": 16,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5564,
+   "text": true,
+   "alias": true,
+   "loaded": 21,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5656,
+   "text": true,
+   "alias": true,
+   "loaded": 30,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5729,
+   "text": true,
+   "alias": true,
+   "loaded": 31,
+   "hangul": true,
+   "fcp": null
+  }
+ ],
+ "final_fonts": {
+  "aliasStyleAt": 2825.5,
+  "linkRelAt": 2825.5,
+  "linkRelInitial": "preload",
+  "firstFaceLoadedAt": 5669.700000047684,
+  "hangulLoadedAt": 5669.700000047684,
+  "loadingdone": [
+   {
+    "t": 5669.700000047684,
+    "loaded": 31
+   }
+  ],
+  "postFcpShift": 0
+ }
+}

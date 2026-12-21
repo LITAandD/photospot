@@ -11,4 +11,7 @@ export const colors = {
 };
 const family = (name: string, fallback = 'system-ui, sans-serif') => Platform.OS === 'web' ? `${name}, ${fallback}` : name;
 export const fonts = { display: family("IBMPlexSansKR_600SemiBold"), body: family("IBMPlexSansKR_400Regular"), medium: family("IBMPlexSansKR_500Medium"), semibold: family("IBMPlexSansKR_600SemiBold") };
-export const radius = { control: 14, card: 22, button: 16 };
+/** 모서리 2종: 카드 16 / 버튼·입력칸 12 (칩은 완전 둥글게 999) */
+export const radius = { control: 12, card: 16, button: 12 };
+/** 글자 단계: 제목 24 / 본문 15 / 보조 13 / 출처 12 — 12px 미만 글자는 쓰지 않는다 */
+export const typeScale = { title: 24, body: 15, caption: 13, credit: 12 } as const;

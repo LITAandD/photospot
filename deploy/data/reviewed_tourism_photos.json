@@ -1,167 +1,1511 @@
 [
-  {
-    "provider": "kor",
-    "provider_id": "125790",
-    "provider_place": {
-      "contentid": "125790",
-      "title": "강릉 경포대",
-      "addr1": "강원특별자치도 강릉시 경포로 365",
-      "mapx": "128.8964839666",
-      "mapy": "37.7955136762"
-    },
-    "place": {
-      "id": "cbf00293-f9ab-5625-ac2d-1d7cca4858dc",
-      "name": "경포대",
-      "source_url": "https://www.openstreetmap.org/way/468962074",
-      "address": null,
-      "lat": 37.7948073,
-      "lng": 128.896287
-    },
-    "photo": {
-      "operation": "detailImage2",
-      "provider_id": "4119533_4",
-      "license_code": "Type1",
-      "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
-      "url": "https://tong.visitkorea.or.kr/cms/resource/33/4119533_image2_1.jpg",
-      "provider_original": "https://tong.visitkorea.or.kr/cms/resource/33/4119533_image2_1.jpg",
-      "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/33/4119533_image2_1.jpg",
-      "title": "배움에서 풍류로, 옛 선비를 따라가는 강릉 여행_강원_강릉_경포대_3.jpg",
-      "credit": "한국관광공사 · 배움에서 풍류로, 옛 선비를 따라가는 강릉 여행_강원_강릉_경포대_3 (개별 촬영자 미표기)",
-      "photographer": null,
-      "capture_date": null,
-      "sha256": "24dbdfeadda68a523410bdb6f5ec135860acbc84ea2d689dd5f635a82d54c1ea",
-      "width": 940,
-      "height": 627
-    },
-    "review": {
-      "status": "approved",
-      "reviewer": "PhotoSpot / Codex",
-      "checked_at": "2026-11-16",
-      "match_evidence": "강릉 접두어를 제외한 명칭·80.4m 좌표와 경포로 365 누각 확인. 경포대오션호텔은 다른 시설이므로 제외.",
-      "place_source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=110841",
-      "rights_evidence": "detailImage2 동일 contentid·serialnum·originimgurl 행의 cpyrhtDivCd=Type1",
-      "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자와 촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
-      "subject_review": "누각에서 본 호수와 기둥의 지상 시점. 식별되는 인물이나 독립 작품이 주 피사체로 보이지 않음.",
-      "subject": "ground_level_space",
-      "third_party_cleared": true,
-      "permissions": {
-        "display": true,
-        "store": true,
-        "resize": true,
-        "crop": true,
-        "color_analysis": true,
-        "form_analysis": true
-      }
-    }
+ {
+  "provider": "kor",
+  "provider_id": "125790",
+  "provider_place": {
+   "contentid": "125790",
+   "title": "강릉 경포대",
+   "addr1": "강원특별자치도 강릉시 경포로 365",
+   "mapx": "128.8964839666",
+   "mapy": "37.7955136762"
   },
-  {
-    "provider": "kor",
-    "provider_id": "2717933",
-    "provider_place": {
-      "contentid": "2717933",
-      "title": "경포가시연습지",
-      "addr1": "강원특별자치도 강릉시 운정동",
-      "mapx": "128.8986506156",
-      "mapy": "37.7894061273"
-    },
-    "place": {
-      "id": "e28eb211-1f93-52fc-b8f8-e07f14ee0def",
-      "name": "경포가시연습지",
-      "source_url": "https://www.openstreetmap.org/node/13988334403",
-      "address": null,
-      "lat": 37.7888002,
-      "lng": 128.8974168
-    },
-    "photo": {
-      "operation": "detailImage2",
-      "provider_id": "3492914_5",
-      "license_code": "Type1",
-      "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
-      "url": "https://tong.visitkorea.or.kr/cms/resource/14/3492914_image2_1.jpg",
-      "provider_original": "https://tong.visitkorea.or.kr/cms/resource/14/3492914_image2_1.jpg",
-      "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/14/3492914_image2_1.jpg",
-      "title": "경포가시연습지",
-      "credit": "한국관광공사 · 경포가시연습지 (개별 촬영자 미표기)",
-      "photographer": null,
-      "capture_date": null,
-      "sha256": "eb5568b97cdaecfd8cc3b2e617c186a29fce0573d5ad08ceec9f835df57260cb",
-      "width": 940,
-      "height": 626
-    },
-    "review": {
-      "status": "approved",
-      "reviewer": "PhotoSpot / Codex",
-      "checked_at": "2026-11-16",
-      "match_evidence": "동일 명칭·127.7m 좌표, 경포호 습지 설명 및 현장 표지 확인.",
-      "place_source": "https://www.ecotour.go.kr/front/tour/choice/detail/17",
-      "rights_evidence": "detailImage2 동일 contentid·serialnum·originimgurl 행의 cpyrhtDivCd=Type1",
-      "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자와 촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
-      "subject_review": "습지 데크와 정원의 지상 시점. 식별되는 인물이나 독립 작품이 주 피사체로 보이지 않음.",
-      "subject": "ground_level_space",
-      "third_party_cleared": true,
-      "permissions": {
-        "display": true,
-        "store": true,
-        "resize": true,
-        "crop": true,
-        "color_analysis": true,
-        "form_analysis": true
-      }
-    }
+  "place": {
+   "id": "cbf00293-f9ab-5625-ac2d-1d7cca4858dc",
+   "name": "경포대",
+   "source_url": "https://www.openstreetmap.org/way/468962074",
+   "address": null,
+   "lat": 37.7948073,
+   "lng": 128.896287
   },
-  {
-    "provider": "kor",
-    "provider_id": "129384",
-    "provider_place": {
-      "contentid": "129384",
-      "title": "제주성지",
-      "addr1": "제주특별자치도 제주시 오현길 61",
-      "mapx": "126.5255810579",
-      "mapy": "33.5102931048"
-    },
-    "place": {
-      "id": "cb9594d6-714d-5d6a-929d-a1f802ec0895",
-      "name": "제주성지",
-      "source_url": "https://www.openstreetmap.org/relation/20995086",
-      "address": null,
-      "lat": 33.5098756,
-      "lng": 126.5259745
-    },
-    "photo": {
-      "operation": "detailImage2",
-      "provider_id": "3556196_4",
-      "license_code": "Type1",
-      "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
-      "url": "https://tong.visitkorea.or.kr/cms/resource/96/3556196_image2_1.jpg",
-      "provider_original": "http://tong.visitkorea.or.kr/cms/resource/96/3556196_image2_1.jpg",
-      "provider_thumbnail": "http://tong.visitkorea.or.kr/cms/resource/96/3556196_image3_1.jpg",
-      "title": "제주_제주성지 (6)",
-      "credit": "한국관광공사 · 제주_제주성지 (6) (개별 촬영자 미표기)",
-      "photographer": null,
-      "capture_date": null,
-      "sha256": "b89fb9926c22844ed9d6ce3b2b2f422a40d4a31361e338cb4c9e24c5c809fde0",
-      "width": 940,
-      "height": 626
-    },
-    "review": {
-      "status": "approved",
-      "reviewer": "PhotoSpot / Codex",
-      "checked_at": "2026-11-16",
-      "match_evidence": "동일 명칭·59m 좌표,공식 검색 결과 이도1동 소재지와 성벽 대조. 국가유산 원문은 직접 열기 403; 오현단 건물 위주 사진은 보류.",
-      "place_source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333900030000&pageNo=1_1_2_0",
-      "rights_evidence": "detailImage2 동일 contentid·serialnum·originimgurl 행의 cpyrhtDivCd=Type1",
-      "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자와 촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
-      "subject_review": "성벽과 성곽 앞 잔디의 지상 시점. 식별되는 인물이나 독립 작품이 주 피사체로 보이지 않음.",
-      "subject": "ground_level_space",
-      "third_party_cleared": true,
-      "permissions": {
-        "display": true,
-        "store": true,
-        "resize": true,
-        "crop": true,
-        "color_analysis": true,
-        "form_analysis": true
-      }
-    }
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "4119533_4",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/33/4119533_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/33/4119533_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/33/4119533_image2_1.jpg",
+   "title": "배움에서 풍류로, 옛 선비를 따라가는 강릉 여행_강원_강릉_경포대_3.jpg",
+   "credit": "한국관광공사 · 배움에서 풍류로, 옛 선비를 따라가는 강릉 여행_강원_강릉_경포대_3 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "24dbdfeadda68a523410bdb6f5ec135860acbc84ea2d689dd5f635a82d54c1ea",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Codex",
+   "checked_at": "2026-11-16",
+   "match_evidence": "강릉 접두어를 제외한 명칭·80.4m 좌표와 경포로 365 누각 확인. 경포대오션호텔은 다른 시설이므로 제외.",
+   "place_source": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=110841",
+   "rights_evidence": "detailImage2 동일 contentid·serialnum·originimgurl 행의 cpyrhtDivCd=Type1",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자와 촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "누각에서 본 호수와 기둥의 지상 시점. 식별되는 인물이나 독립 작품이 주 피사체로 보이지 않음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
   }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2717933",
+  "provider_place": {
+   "contentid": "2717933",
+   "title": "경포가시연습지",
+   "addr1": "강원특별자치도 강릉시 운정동",
+   "mapx": "128.8986506156",
+   "mapy": "37.7894061273"
+  },
+  "place": {
+   "id": "e28eb211-1f93-52fc-b8f8-e07f14ee0def",
+   "name": "경포가시연습지",
+   "source_url": "https://www.openstreetmap.org/node/13988334403",
+   "address": null,
+   "lat": 37.7888002,
+   "lng": 128.8974168
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3492914_5",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/14/3492914_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/14/3492914_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/14/3492914_image2_1.jpg",
+   "title": "경포가시연습지",
+   "credit": "한국관광공사 · 경포가시연습지 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "eb5568b97cdaecfd8cc3b2e617c186a29fce0573d5ad08ceec9f835df57260cb",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Codex",
+   "checked_at": "2026-11-16",
+   "match_evidence": "동일 명칭·127.7m 좌표, 경포호 습지 설명 및 현장 표지 확인.",
+   "place_source": "https://www.ecotour.go.kr/front/tour/choice/detail/17",
+   "rights_evidence": "detailImage2 동일 contentid·serialnum·originimgurl 행의 cpyrhtDivCd=Type1",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자와 촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "습지 데크와 정원의 지상 시점. 식별되는 인물이나 독립 작품이 주 피사체로 보이지 않음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "129384",
+  "provider_place": {
+   "contentid": "129384",
+   "title": "제주성지",
+   "addr1": "제주특별자치도 제주시 오현길 61",
+   "mapx": "126.5255810579",
+   "mapy": "33.5102931048"
+  },
+  "place": {
+   "id": "cb9594d6-714d-5d6a-929d-a1f802ec0895",
+   "name": "제주성지",
+   "source_url": "https://www.openstreetmap.org/relation/20995086",
+   "address": null,
+   "lat": 33.5098756,
+   "lng": 126.5259745
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3556196_4",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/96/3556196_image2_1.jpg",
+   "provider_original": "http://tong.visitkorea.or.kr/cms/resource/96/3556196_image2_1.jpg",
+   "provider_thumbnail": "http://tong.visitkorea.or.kr/cms/resource/96/3556196_image3_1.jpg",
+   "title": "제주_제주성지 (6)",
+   "credit": "한국관광공사 · 제주_제주성지 (6) (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "b89fb9926c22844ed9d6ce3b2b2f422a40d4a31361e338cb4c9e24c5c809fde0",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Codex",
+   "checked_at": "2026-11-16",
+   "match_evidence": "동일 명칭·59m 좌표,공식 검색 결과 이도1동 소재지와 성벽 대조. 국가유산 원문은 직접 열기 403; 오현단 건물 위주 사진은 보류.",
+   "place_source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333900030000&pageNo=1_1_2_0",
+   "rights_evidence": "detailImage2 동일 contentid·serialnum·originimgurl 행의 cpyrhtDivCd=Type1",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자와 촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "성벽과 성곽 앞 잔디의 지상 시점. 식별되는 인물이나 독립 작품이 주 피사체로 보이지 않음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "3350880",
+  "provider_place": {
+   "contentid": "3350880",
+   "title": "카페윤",
+   "addr1": "부산광역시 기장군 기장읍 기장해안로 34-16",
+   "mapx": "129.2112380000",
+   "mapy": "35.1819920000"
+  },
+  "place": {
+   "id": "242ed151-10d9-5cfc-a80f-02132e805951",
+   "name": "카페윤",
+   "source_url": "https://www.openstreetmap.org/node/5059790838",
+   "address": null,
+   "lat": 35.1819431,
+   "lng": 129.2114363
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3350896_1",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/96/3350896_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/96/3350896_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/96/3350896_image2_1.jpg",
+   "title": "부산_기장_카페윤 (4)",
+   "credit": "한국관광공사 · 카페윤 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "408e31471024aad018414d665505dec0c4f54de0e4a112f33e6092670b4834a9",
+   "width": 940,
+   "height": 705
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 19m. 공통정보 주소 확인. 공통정보(detailCommon2) 좌표 기준 거리 18.8m.",
+   "match_distance_m": 18.8,
+   "place_source": "https://www.openstreetmap.org/node/5059790838",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=3350896_1)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "실내 좌석과 통창 너머 바다. 지상 시점, 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2775583",
+  "provider_place": {
+   "contentid": "2775583",
+   "title": "346커피스토리",
+   "addr1": "강원특별자치도 강릉시 창해로 348 (강문동)",
+   "mapx": "128.9187615199",
+   "mapy": "37.7944884999"
+  },
+  "place": {
+   "id": "a528fbd9-24c7-571e-8c9a-3da60a6120a0",
+   "name": "346커피스토리",
+   "source_url": "https://www.openstreetmap.org/node/13082821301",
+   "address": null,
+   "lat": 37.7943042,
+   "lng": 128.9190457
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "2775583_first",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/3571799_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/99/3571799_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/99/3571799_image3_1.jpg",
+   "title": "firstimage",
+   "credit": "한국관광공사 · 346커피스토리 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "ba6130c271b363f9b81edb6ded111538349fc25c57cc3c6504a2c2699e4ef42c",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 32m. 11-16 표본에서 같은 지점 확인. 공통정보(detailCommon2) 좌표 기준 거리 32.3m.",
+   "match_distance_m": 32.3,
+   "place_source": "https://www.openstreetmap.org/node/13082821301",
+   "rights_evidence": "detailCommon2 동일 contentid 행의 cpyrhtDivCd=Type3 (대표사진 firstimage)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "매장 내부 진열대와 카운터. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2717933",
+  "provider_place": {
+   "contentid": "2717933",
+   "title": "경포가시연습지",
+   "addr1": "강원특별자치도 강릉시 운정동",
+   "mapx": "128.8986506156",
+   "mapy": "37.7894061273"
+  },
+  "place": {
+   "id": "5120c532-932d-56d3-81c5-7dd9c0c31786",
+   "name": "가시연습지",
+   "source_url": "https://www.openstreetmap.org/way/471360033",
+   "address": null,
+   "lat": 37.7903355,
+   "lng": 128.9018215
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3492916_3",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/16/3492916_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/16/3492916_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/16/3492916_image2_1.jpg",
+   "title": "경포가시연습지",
+   "credit": "한국관광공사 · 경포가시연습지 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "98ecfbea31d9f75a7931d0913467e1fe891bc8d4f771a28fa43c3d49c03f0cdd",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "아카이브 명칭 \"경포가시연습지\", 좌표 차이 297m(습지 도형의 다른 지점). 11-16 검수에서 같은 공급자 ID를 경포가시연습지로 확인. 공통정보(detailCommon2) 좌표 기준 거리 297.2m.",
+   "match_distance_m": 297.2,
+   "place_source": "https://www.openstreetmap.org/way/471360033",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=3492916_3)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "버드나무와 연꽃 습지, 데크 산책로. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "585522",
+  "provider_place": {
+   "contentid": "585522",
+   "title": "강문해변",
+   "addr1": "강원특별자치도 강릉시 창해로 352",
+   "mapx": "128.9190151470",
+   "mapy": "37.7947975418"
+  },
+  "place": {
+   "id": "3b4a5ff1-f225-50f9-86a9-fe6951138590",
+   "name": "강문해변",
+   "source_url": "https://www.openstreetmap.org/way/648051405",
+   "address": null,
+   "lat": 37.7958401,
+   "lng": 128.9184981
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "585522_first",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/52/4120552_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/52/4120552_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/52/4120552_image3_1.jpg",
+   "title": "firstimage",
+   "credit": "한국관광공사 · 강문해변 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "3c526af333dde4d5cc9f1b37916017ca04cdbfcd6439da5082a9e9deae65cd53",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 125m. 공통정보(detailCommon2) 좌표 기준 거리 124.5m.",
+   "match_distance_m": 124.5,
+   "place_source": "https://www.openstreetmap.org/way/648051405",
+   "rights_evidence": "detailCommon2 동일 contentid 행의 cpyrhtDivCd=Type1 (대표사진 firstimage)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "해변 모래사장과 하트 조형물, 바다. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "128727",
+  "provider_place": {
+   "contentid": "128727",
+   "title": "사근진해변(사근진해수욕장)",
+   "addr1": "강원특별자치도 강릉시 해안로604번길 16",
+   "mapx": "128.8987998700",
+   "mapy": "37.8127060786"
+  },
+  "place": {
+   "id": "f4f576ad-8d3b-5a7b-b7ff-587fe30b891d",
+   "name": "사근진해변",
+   "source_url": "https://www.openstreetmap.org/node/2375891382",
+   "address": null,
+   "lat": 37.8128204,
+   "lng": 128.8987427
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "128727_first",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/04/4095604_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/04/4095604_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/04/4095604_image3_1.jpg",
+   "title": "firstimage",
+   "credit": "한국관광공사 · 사근진해변(사근진해수욕장) (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "4c20ccd16349b9a127b51b139f381c1e34e4e7c4eca26270b0de7b93aaa1942a",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "아카이브 명칭 \"사근진해변(사근진해수욕장)\", 좌표 차이 14m. 공통정보(detailCommon2) 좌표 기준 거리 13.7m.",
+   "match_distance_m": 13.7,
+   "place_source": "https://www.openstreetmap.org/node/2375891382",
+   "rights_evidence": "detailCommon2 동일 contentid 행의 cpyrhtDivCd=Type1 (대표사진 firstimage)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "테트라포드 방파제와 해변. 원거리 인물 소수.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "128727",
+  "provider_place": {
+   "contentid": "128727",
+   "title": "사근진해변(사근진해수욕장)",
+   "addr1": "강원특별자치도 강릉시 해안로604번길 16",
+   "mapx": "128.8987998700",
+   "mapy": "37.8127060786"
+  },
+  "place": {
+   "id": "5c19d625-29da-5b8c-aea4-7d6b9edd700f",
+   "name": "사근진해수욕장",
+   "source_url": "https://www.openstreetmap.org/way/671165990",
+   "address": null,
+   "lat": 37.812569,
+   "lng": 128.8988371
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "4095599_3",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/99/4095599_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/99/4095599_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/99/4095599_image2_1.jpg",
+   "title": "강원_강릉_사근진해변_외부_6.jpg",
+   "credit": "한국관광공사 · 사근진해변(사근진해수욕장) (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "40af011244a04744ab15454a2fc5d12ef9affcd5394eb1f06478b2f30290566e",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "같은 공급자 ID, 좌표 차이 16m. 카탈로그에 해변 노드와 해수욕장 도형이 따로 있어 다른 사진을 배정. 공통정보(detailCommon2) 좌표 기준 거리 15.6m.",
+   "match_distance_m": 15.6,
+   "place_source": "https://www.openstreetmap.org/way/671165990",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=4095599_3)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "해변 앞 그네 조형물. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "129784",
+  "provider_place": {
+   "contentid": "129784",
+   "title": "강릉 오죽헌·시립박물관",
+   "addr1": "강원특별자치도 강릉시 율곡로3139번길 24 (죽헌동)",
+   "mapx": "128.8796621017",
+   "mapy": "37.7791388748"
+  },
+  "place": {
+   "id": "3bcff7cc-2202-5c63-b690-4e0704ec3df8",
+   "name": "오죽헌",
+   "source_url": "https://www.openstreetmap.org/way/657468634",
+   "address": "강릉시   율곡로3139번길 24",
+   "lat": 37.7786471,
+   "lng": 128.8780774
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "129784_first",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/16/4143316_image2_1.JPG",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/16/4143316_image2_1.JPG",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/16/4143316_image3_1.JPG",
+   "title": "firstimage",
+   "credit": "한국관광공사 · 강릉 오죽헌·시립박물관 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "4e179d7d4a6ff010e69240399330d8ef7b4092a09e459b97ebab5f16916595d5",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "아카이브 명칭 \"강릉 오죽헌·시립박물관\", 도로명 주소 일치, 좌표 차이 150m. 공통정보(detailCommon2) 좌표 기준 거리 149.6m.",
+   "match_distance_m": 149.6,
+   "place_source": "https://www.openstreetmap.org/way/657468634",
+   "rights_evidence": "detailCommon2 동일 contentid 행의 cpyrhtDivCd=Type1 (대표사진 firstimage)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "오죽헌 정문과 정원. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "3416220",
+  "provider_place": {
+   "contentid": "3416220",
+   "title": "체크이스트",
+   "addr1": "강원특별자치도 강릉시 강변북길 153 (포남동)",
+   "mapx": "128.9129248546",
+   "mapy": "37.7661905233"
+  },
+  "place": {
+   "id": "97440c97-176d-5677-bdf5-b9fe5c5d3c55",
+   "name": "체크이스트",
+   "source_url": "https://www.openstreetmap.org/node/11074674473",
+   "address": "강릉시   강변북길 153",
+   "lat": 37.7661287,
+   "lng": 128.9128735
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "3416220_first",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/42/3415842_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/42/3415842_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/42/3415842_image3_1.jpg",
+   "title": "firstimage",
+   "credit": "한국관광공사 · 체크이스트 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "5512b6bbf52cda31b5fab6306dbbe3cbad6292bdfba4f5bd5423236a87d91c02",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭·주소 일치, 좌표 차이 8m. 공통정보(detailCommon2) 좌표 기준 거리 8.2m.",
+   "match_distance_m": 8.2,
+   "place_source": "https://www.openstreetmap.org/node/11074674473",
+   "rights_evidence": "detailCommon2 동일 contentid 행의 cpyrhtDivCd=Type3 (대표사진 firstimage)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "건물 외관과 야외 좌석. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "3576963",
+  "provider_place": {
+   "contentid": "3576963",
+   "title": "커피내리는 버스정류장",
+   "addr1": "강원특별자치도 강릉시 율곡로 2934 (교동)",
+   "mapx": "128.8919622194628",
+   "mapy": "37.76454937632358"
+  },
+  "place": {
+   "id": "a9a2e45a-3ee0-5d73-a78c-67de83de74bb",
+   "name": "커피내리는 버스정류장",
+   "source_url": "https://www.openstreetmap.org/node/4633793421",
+   "address": "강릉시   율곡로 (Yulgok-ro) 2934",
+   "lat": 37.7645533,
+   "lng": 128.8919675
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3576943_7",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/43/3576943_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/43/3576943_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/43/3576943_image2_1.jpg",
+   "title": "강릉_커피내리는 버스정류장_ (6)",
+   "credit": "한국관광공사 · 커피내리는 버스정류장 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "b762483f213f1ded8235368d5bf739f53b1af045582c815872a1248059a0f41c",
+   "width": 940,
+   "height": 705
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 1m. 공통정보(detailCommon2) 좌표 기준 거리 0.6m.",
+   "match_distance_m": 0.6,
+   "place_source": "https://www.openstreetmap.org/node/4633793421",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=3576943_7)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "매장 내부 벽면과 좌석. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "1069292",
+  "provider_place": {
+   "contentid": "1069292",
+   "title": "별도봉",
+   "addr1": "제주특별자치도 제주시 선반로 화북일동",
+   "mapx": "126.5531000000",
+   "mapy": "33.5192000000"
+  },
+  "place": {
+   "id": "04ef1ba5-69cd-5e8f-9500-21749c008899",
+   "name": "별도봉",
+   "source_url": "https://www.openstreetmap.org/node/3746158256",
+   "address": null,
+   "lat": 33.5194463,
+   "lng": 126.5531095
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3527107_2",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/07/3527107_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/07/3527107_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/07/3527107_image2_1.jpg",
+   "title": "제주_별도봉 (3)",
+   "credit": "한국관광공사 · 별도봉 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "c728e5a1a6b907858bb9bdba725641f18d8b830f4a2d88a6d6117402d6a558fb",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 27m. 공통정보(detailCommon2) 좌표 기준 거리 27.4m.",
+   "match_distance_m": 27.4,
+   "place_source": "https://www.openstreetmap.org/node/3746158256",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=3527107_2)",
+   "credit_basis": "원본 우하단 \"제주관광공사 비짓제주\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "능선 산책로와 난간. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "1069144",
+  "provider_place": {
+   "contentid": "1069144",
+   "title": "사라봉",
+   "addr1": "제주특별자치도 제주시 사라봉동길 61",
+   "mapx": "126.5461385165",
+   "mapy": "33.5175946428"
+  },
+  "place": {
+   "id": "0cd3aba9-5c7c-5227-abae-9d05f6dc93a9",
+   "name": "사라봉",
+   "source_url": "https://www.openstreetmap.org/node/3746150325",
+   "address": null,
+   "lat": 33.5181076,
+   "lng": 126.5448002
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "4105453_1",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/53/4105453_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/53/4105453_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/53/4105453_image2_1.jpg",
+   "title": "제주_사라봉_망향정.jpg",
+   "credit": "한국관광공사 · 사라봉 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "88d464e49a5f0a022eb701b2f3eeded515eb51d6fab6c33d650d62b843f5c7c8",
+   "width": 940,
+   "height": 705
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 137m. 공통정보(detailCommon2) 좌표 기준 거리 136.6m.",
+   "match_distance_m": 136.6,
+   "place_source": "https://www.openstreetmap.org/node/3746150325",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=4105453_1)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "정상 정자(망양정)와 계단. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "126454",
+  "provider_place": {
+   "contentid": "126454",
+   "title": "사라봉공원",
+   "addr1": "제주특별자치도 제주시 사라봉길 75 (건입동)",
+   "mapx": "126.5461911127",
+   "mapy": "33.5160073749"
+  },
+  "place": {
+   "id": "ae79e6a2-0ca0-53b4-ab38-dab5fd603c69",
+   "name": "사라봉공원",
+   "source_url": "https://www.openstreetmap.org/way/572268256",
+   "address": null,
+   "lat": 33.5173679,
+   "lng": 126.5468164
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "Luz3ze",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/59/3406859_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource_photo/59/3406859_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource_photo/59/3406859_image2_1.jpg",
+   "title": "사라봉공원",
+   "credit": "한국관광공사 · 사라봉공원 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "9d744b03a4bd6a54f41f692fa83a2e053c2a188a70ed6faaa97a4ef9c269f68a",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 162m. 공통정보(detailCommon2) 좌표 기준 거리 162.0m.",
+   "match_distance_m": 162.0,
+   "place_source": "https://www.openstreetmap.org/way/572268256",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=Luz3ze)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "공원에서 본 제주항 일몰. 지상 시점, 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2853484",
+  "provider_place": {
+   "contentid": "2853484",
+   "title": "삼무공원",
+   "addr1": "제주특별자치도 제주시 신대로10길 48-9 (연동)",
+   "mapx": "126.4924541997",
+   "mapy": "33.4914567959"
+  },
+  "place": {
+   "id": "dd64becc-db99-515f-a84b-9df046f67462",
+   "name": "삼무공원",
+   "source_url": "https://www.openstreetmap.org/way/370961784",
+   "address": null,
+   "lat": 33.4916506,
+   "lng": 126.4914882
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "4067837_3",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/4067837_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/37/4067837_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/37/4067837_image2_1.jpg",
+   "title": "제주_삼무공원 (5).jpg",
+   "credit": "한국관광공사 · 삼무공원 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "906c1d25dae7e6d64a48a6c805cb13329ecee015982635b92158d6603a3368fb",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 92m. 공통정보(detailCommon2) 좌표 기준 거리 92.1m.",
+   "match_distance_m": 92.1,
+   "place_source": "https://www.openstreetmap.org/way/370961784",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=4067837_3)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "공원 산책로와 운동기구. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2414812",
+  "provider_place": {
+   "contentid": "2414812",
+   "title": "신산공원",
+   "addr1": "제주특별자치도 제주시 신산로 92-12",
+   "mapx": "126.5337788377",
+   "mapy": "33.5052486604"
+  },
+  "place": {
+   "id": "82fc49c9-c5bf-5b49-b6c3-16705e6c049c",
+   "name": "신산공원",
+   "source_url": "https://www.openstreetmap.org/way/245113652",
+   "address": null,
+   "lat": 33.5058205,
+   "lng": 126.5325194
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3554937_4",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/37/3554937_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/37/3554937_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/37/3554937_image2_1.jpg",
+   "title": "제주_신산공원 (4)",
+   "credit": "한국관광공사 · 신산공원 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "83f1114ba81c4d93b4d883010fda2a5d69cee663e027c7dea64ca69a39aef4cd",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 133m. 공통정보(detailCommon2) 좌표 기준 거리 133.0m.",
+   "match_distance_m": 133.0,
+   "place_source": "https://www.openstreetmap.org/way/245113652",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=3554937_4)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "공원 산책로와 가로등. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "228853",
+  "provider_place": {
+   "contentid": "228853",
+   "title": "용두암",
+   "addr1": "제주특별자치도 제주시 용두암길 15 (용담이동)",
+   "mapx": "126.5124978463",
+   "mapy": "33.5147526573"
+  },
+  "place": {
+   "id": "a10cbcd1-6fd0-53db-a30e-89abab9faad8",
+   "name": "용두암",
+   "source_url": "https://www.openstreetmap.org/node/538148519",
+   "address": null,
+   "lat": 33.5160353,
+   "lng": 126.511988
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "228853_first",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource_photo/22/4127222_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource_photo/22/4127222_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource_photo/22/4127222_image3_1.jpg",
+   "title": "firstimage",
+   "credit": "한국관광공사 · 용두암 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "2d8813089a66f02ffab92978df4e3997c9655a9d7449ade7c85da6a7f22ceddf",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 150m. 공통정보(detailCommon2) 좌표 기준 거리 150.3m.",
+   "match_distance_m": 150.3,
+   "place_source": "https://www.openstreetmap.org/node/538148519",
+   "rights_evidence": "detailCommon2 동일 contentid 행의 cpyrhtDivCd=Type1 (대표사진 firstimage)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "용두암 바위와 바다. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "130088",
+  "provider_place": {
+   "contentid": "130088",
+   "title": "제주교육박물관",
+   "addr1": "제주특별자치도 제주시 오복4길 25",
+   "mapx": "126.5379120297",
+   "mapy": "33.4946138543"
+  },
+  "place": {
+   "id": "727ebd7e-fa50-5536-b295-beebdd7b58e8",
+   "name": "제주교육박물관",
+   "source_url": "https://www.openstreetmap.org/node/368734526",
+   "address": null,
+   "lat": 33.4945868,
+   "lng": 126.5379487
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "130088_first",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/05/3553205_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/05/3553205_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/05/3553205_image3_1.jpg",
+   "title": "firstimage",
+   "credit": "한국관광공사 · 제주교육박물관 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "7546618c89d8bb3739366fa23e9214dc61a53e3ddf1163e291e2ca4cfad8cbd3",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 5m. 공통정보(detailCommon2) 좌표 기준 거리 4.5m.",
+   "match_distance_m": 4.5,
+   "place_source": "https://www.openstreetmap.org/node/368734526",
+   "rights_evidence": "detailCommon2 동일 contentid 행의 cpyrhtDivCd=Type1 (대표사진 firstimage)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "박물관 건물 외관. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2788436",
+  "provider_place": {
+   "contentid": "2788436",
+   "title": "탑동광장",
+   "addr1": "제주특별자치도 제주시 중앙로 1",
+   "mapx": "126.5265650000",
+   "mapy": "33.5180700000"
+  },
+  "place": {
+   "id": "3acb4e87-004a-5a8d-850f-46c8dfdec69e",
+   "name": "탑동광장",
+   "source_url": "https://www.openstreetmap.org/way/372948141",
+   "address": null,
+   "lat": 33.5180929,
+   "lng": 126.5265841
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "2788436_first",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/77/4145477_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/77/4145477_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/77/4145477_image3_1.jpg",
+   "title": "firstimage",
+   "credit": "한국관광공사 · 탑동광장 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "d2a2e85749d0cca5f2458b463e6de211438a7e73f0d73f68c587579f1ab23775",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 3m. 공통정보(detailCommon2) 좌표 기준 거리 3.1m.",
+   "match_distance_m": 3.1,
+   "place_source": "https://www.openstreetmap.org/way/372948141",
+   "rights_evidence": "detailCommon2 동일 contentid 행의 cpyrhtDivCd=Type1 (대표사진 firstimage)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "방파제 산책로와 바다. 원거리 인물 소수.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2608977",
+  "provider_place": {
+   "contentid": "2608977",
+   "title": "국립민속박물관",
+   "addr1": "서울특별시 종로구 삼청로 37 (세종로)",
+   "mapx": "126.9788899556",
+   "mapy": "37.5816745310"
+  },
+  "place": {
+   "id": "5be7ac6c-a35d-52a7-beee-5db236cf289a",
+   "name": "국립민속박물관",
+   "source_url": "https://www.openstreetmap.org/relation/5501521",
+   "address": null,
+   "lat": 37.5815879,
+   "lng": 126.9790583
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "4167736_8",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/36/4167736_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/36/4167736_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/36/4167736_image2_1.jpg",
+   "title": "가볼래터기사외_서울_종로_국립민속박물관과 국립민속박물관 어린이박물관_4.jpg",
+   "credit": "한국관광공사 · 국립민속박물관 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "8e6904154116b56e09b3e6e748d878af847867cda70bfcbe6ab598ca1d5f35af",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 18m. 공통정보(detailCommon2) 좌표 기준 거리 17.7m.",
+   "match_distance_m": 17.7,
+   "place_source": "https://www.openstreetmap.org/relation/5501521",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=4167736_8)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "박물관 입구 표지와 담장. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "130536",
+  "provider_place": {
+   "contentid": "130536",
+   "title": "국립민속박물관 어린이박물관",
+   "addr1": "서울특별시 종로구 삼청로 37 (세종로)",
+   "mapx": "126.9788899556",
+   "mapy": "37.5816745310"
+  },
+  "place": {
+   "id": "6a77ce2b-4314-50ec-aa26-7f468a38582f",
+   "name": "국립민속박물관 어린이박물관",
+   "source_url": "https://www.openstreetmap.org/node/4392456392",
+   "address": null,
+   "lat": 37.581905,
+   "lng": 126.9787649
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "130536_first",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/88/3512688_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/88/3512688_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/88/3512688_image3_1.jpg",
+   "title": "firstimage",
+   "credit": "한국관광공사 · 국립민속박물관 어린이박물관 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "a428ccf8a93c153584e6a11ffca7c29879055bdaa0fc5e9269394486b9530b55",
+   "width": 940,
+   "height": 587
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 28m. 공통정보(detailCommon2) 좌표 기준 거리 27.9m.",
+   "match_distance_m": 27.9,
+   "place_source": "https://www.openstreetmap.org/node/4392456392",
+   "rights_evidence": "detailCommon2 동일 contentid 행의 cpyrhtDivCd=Type3 (대표사진 firstimage)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "어린이박물관 외부 놀이 구조물. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2988399",
+  "provider_place": {
+   "contentid": "2988399",
+   "title": "널담은공간",
+   "addr1": "서울특별시 종로구 삼청로 24",
+   "mapx": "126.9798333970",
+   "mapy": "37.5780497652"
+  },
+  "place": {
+   "id": "318a9d29-0e41-5748-a04d-5a920049f923",
+   "name": "널담은공간",
+   "source_url": "https://www.openstreetmap.org/node/12974129226",
+   "address": null,
+   "lat": 37.5782788,
+   "lng": 126.9798532
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "2991911_5",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/2991911_image2_1.jpeg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/11/2991911_image2_1.jpeg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/11/2991911_image2_1.jpeg",
+   "title": "널담은공간6",
+   "credit": "한국관광공사 · 널담은공간 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "38b45cf7592a8555c9c2362665570bea028bd6e528ee9bb9863616d91328b0b6",
+   "width": 705,
+   "height": 940
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 26m. 공통정보(detailCommon2) 좌표 기준 거리 25.5m.",
+   "match_distance_m": 25.5,
+   "place_source": "https://www.openstreetmap.org/node/12974129226",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=2991911_5)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "카페 내부 좌석과 창. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2481866",
+  "provider_place": {
+   "contentid": "2481866",
+   "title": "백인제가옥",
+   "addr1": "서울특별시 종로구 북촌로7길 16 (가회동)",
+   "mapx": "126.9841263383",
+   "mapy": "37.5804153635"
+  },
+  "place": {
+   "id": "7e323e90-8b02-5ffd-a8ea-e4df05ee1356",
+   "name": "백인제가옥",
+   "source_url": "https://www.openstreetmap.org/node/7230569985",
+   "address": null,
+   "lat": 37.5823845,
+   "lng": 126.9821147
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3096687_6",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/3096687_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/87/3096687_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/87/3096687_image2_1.jpg",
+   "title": "백인제가옥_3",
+   "credit": "한국관광공사 · 백인제가옥 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "e7e1426e4e27168a95c76b9db25a3a764105ee3655d57db524d3c5012db651d8",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치(북촌의 유일한 동명 가옥), 좌표 차이 282m(가옥 부지 내 다른 지점). 공통정보(detailCommon2) 좌표 기준 거리 281.7m.",
+   "match_distance_m": 281.7,
+   "place_source": "https://www.openstreetmap.org/node/7230569985",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=3096687_6)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "한옥 안채 외관과 마당. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "1874105",
+  "provider_place": {
+   "contentid": "1874105",
+   "title": "응봉산(서울)",
+   "addr1": "서울특별시 성동구 응봉동",
+   "mapx": "127.0298000000",
+   "mapy": "37.5482000000"
+  },
+  "place": {
+   "id": "0f65b557-c900-5522-b53c-a70cc1139c2c",
+   "name": "응봉산",
+   "source_url": "https://www.openstreetmap.org/node/2668327734",
+   "address": null,
+   "lat": 37.5476323,
+   "lng": 127.0298604
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3510887_5",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/87/3510887_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/87/3510887_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/87/3510887_image2_1.jpg",
+   "title": "서울 야경 명소 추천, 야간 데이트 가볼만한곳_응봉산_2-9",
+   "credit": "한국관광공사 · 응봉산(서울) (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "1ea55e38f439d596c86a7915bf79ba09da5816fb3aa94c20de7ecdd1e07c26b8",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "아카이브 명칭 \"응봉산(서울)\", 좌표 차이 63m. 공통정보(detailCommon2) 좌표 기준 거리 63.3m.",
+   "match_distance_m": 63.3,
+   "place_source": "https://www.openstreetmap.org/node/2668327734",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=3510887_5)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "정상 전망 데크와 망원경, 야경. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "3058205",
+  "provider_place": {
+   "contentid": "3058205",
+   "title": "응봉산 암벽등반공원",
+   "addr1": "서울특별시 성동구 독서당로60길 13-1 (응봉동)",
+   "mapx": "127.03101699684495",
+   "mapy": "37.54865918828518"
+  },
+  "place": {
+   "id": "efd7057e-ed08-5655-b2f9-9d933f42dd7b",
+   "name": "응봉암벽등반공원",
+   "source_url": "https://www.openstreetmap.org/way/158624121",
+   "address": null,
+   "lat": 37.54856,
+   "lng": 127.0307976
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3514932_4",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/32/3514932_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/32/3514932_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/32/3514932_image2_1.jpg",
+   "title": "서울_응봉산 암벽등반공원 (4)",
+   "credit": "한국관광공사 · 응봉산 암벽등반공원 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "a0c63512351940d5c9293029b3761b648deae6ca436ac4e34c18556d47ca7505",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "아카이브 명칭 \"응봉산 암벽등반공원\". 카탈로그 응봉암벽등반공원 도형과의 거리는 아래 match_distance_m. 공통정보(detailCommon2) 좌표 기준 거리 22.3m.",
+   "match_distance_m": 22.3,
+   "place_source": "https://www.openstreetmap.org/way/158624121",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=3514932_4)",
+   "credit_basis": "원본 우하단 한국관광공사 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지.",
+   "subject_review": "인공 암벽과 공원 바닥. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "3318451",
+  "provider_place": {
+   "contentid": "3318451",
+   "title": "커피한약방",
+   "addr1": "서울특별시 중구 삼일대로12길 16-6 (을지로2가)",
+   "mapx": "126.98860806587392",
+   "mapy": "37.566569979554565"
+  },
+  "place": {
+   "id": "dfd636d8-961d-5b79-8e35-274648b125ea",
+   "name": "커피한약방",
+   "source_url": "https://www.openstreetmap.org/node/5847850385",
+   "address": null,
+   "lat": 37.5665713,
+   "lng": 126.9884525
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3318444_3",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/44/3318444_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/44/3318444_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/44/3318444_image2_1.jpg",
+   "title": "커피한약방 (4)",
+   "credit": "한국관광공사 · 커피한약방 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "e5ed38e8b6180a9fbab5ff246618be2e23081f75bd585e9902390ce01892fe06",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 2단계",
+   "checked_at": "2026-12-10",
+   "match_evidence": "명칭 일치, 좌표 차이 14m. 공통정보(detailCommon2) 좌표 기준 거리 13.7m.",
+   "match_distance_m": 13.7,
+   "place_source": "https://www.openstreetmap.org/node/5847850385",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=3318444_3)",
+   "credit_basis": "원본 우하단 \"커피한약방\" 표기(공급자 등록 사진). 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "카페 내부 좌석과 장식 벽. 인물 없음.",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ }
 ]

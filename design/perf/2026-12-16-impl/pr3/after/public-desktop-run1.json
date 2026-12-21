@@ -1,0 +1,864 @@
+{
+ "fcp": 1220,
+ "lcp": {
+  "t": 2124,
+  "size": 269505,
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "tag": "IMG",
+  "testid": "place-photo-image",
+  "text": ""
+ },
+ "cls": 0.006764902114868164,
+ "shifts": [
+  {
+   "t": 1097.7000000476837,
+   "v": 0.00625,
+   "nodes": [
+    "BODY#:\n    \n    \n      You need to e"
+   ]
+  }
+ ],
+ "longTasks": [
+  {
+   "t": 923.9000000357628,
+   "d": 173
+  }
+ ],
+ "tbt": 0,
+ "resources": [
+  {
+   "url": "http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable",
+   "type": "script",
+   "start": 79.5,
+   "end": 914.6000000238419,
+   "dur": 835.1000000238419,
+   "transfer": 907489,
+   "encoded": 907189,
+   "decoded": 5155706
+  },
+  {
+   "url": "http://localhost:8081/src/demo/fetch.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable&modulesOnly=true&runModule=false",
+   "type": "fetch",
+   "start": 1127.1000000238419,
+   "end": 1179,
+   "dur": 51.89999997615814,
+   "transfer": 6344,
+   "encoded": 6044,
+   "decoded": 18103
+  },
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap",
+   "type": "link",
+   "start": 1129.6000000238419,
+   "end": 1397.2000000476837,
+   "dur": 267.60000002384186,
+   "transfer": 53105,
+   "encoded": 52805,
+   "decoded": 238290
+  },
+  {
+   "url": "http://localhost:8001/preview/browse/3e425403-dffd-54ed-8d4c-eecb2223c763?city=seoul&visit_date=2026-12-16",
+   "type": "fetch",
+   "start": 1227,
+   "end": 1294.7000000476837,
+   "dur": 67.70000004768372,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 1315.9000000357628,
+   "end": 2087.600000023842,
+   "dur": 771.6999999880791,
+   "transfer": 235668,
+   "encoded": 235368,
+   "decoded": 235368
+  },
+  {
+   "url": "http://localhost:8001/preview/visitor-photos/policy",
+   "type": "fetch",
+   "start": 1342.6000000238419,
+   "end": 1387.2000000476837,
+   "dur": 44.60000002384186,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacT7HmqQ.woff2",
+   "type": "css",
+   "start": 1423.1000000238419,
+   "end": 1620.4000000357628,
+   "dur": 197.30000001192093,
+   "transfer": 16604,
+   "encoded": 16304,
+   "decoded": 16304
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "css",
+   "start": 1423.300000011921,
+   "end": 1585.300000011921,
+   "dur": 162,
+   "transfer": 14128,
+   "encoded": 13828,
+   "decoded": 13828
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "css",
+   "start": 1423.300000011921,
+   "end": 1597.5,
+   "dur": 174.19999998807907,
+   "transfer": 13060,
+   "encoded": 12760,
+   "decoded": 12760
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "css",
+   "start": 1423.4000000357628,
+   "end": 1669.5,
+   "dur": 246.0999999642372,
+   "transfer": 14444,
+   "encoded": 14144,
+   "decoded": 14144
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "css",
+   "start": 1423.5,
+   "end": 1652.800000011921,
+   "dur": 229.30000001192093,
+   "transfer": 15612,
+   "encoded": 15312,
+   "decoded": 15312
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.108.woff2",
+   "type": "css",
+   "start": 1423.5,
+   "end": 1712.6000000238419,
+   "dur": 289.10000002384186,
+   "transfer": 16076,
+   "encoded": 15776,
+   "decoded": 15776
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.113.woff2",
+   "type": "css",
+   "start": 1424.1000000238419,
+   "end": 1813.5,
+   "dur": 389.39999997615814,
+   "transfer": 16696,
+   "encoded": 16396,
+   "decoded": 16396
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbT7HmqQ.woff2",
+   "type": "css",
+   "start": 1424.6000000238419,
+   "end": 1829.6000000238419,
+   "dur": 405,
+   "transfer": 16892,
+   "encoded": 16592,
+   "decoded": 16592
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "css",
+   "start": 1424.6000000238419,
+   "end": 1920.800000011921,
+   "dur": 496.19999998807907,
+   "transfer": 12988,
+   "encoded": 12688,
+   "decoded": 12688
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.114.woff2",
+   "type": "css",
+   "start": 1424.800000011921,
+   "end": 1844.7000000476837,
+   "dur": 419.9000000357628,
+   "transfer": 16352,
+   "encoded": 16052,
+   "decoded": 16052
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "css",
+   "start": 1424.800000011921,
+   "end": 1859.7000000476837,
+   "dur": 434.9000000357628,
+   "transfer": 14488,
+   "encoded": 14188,
+   "decoded": 14188
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNOwtW_Wg.woff2",
+   "type": "css",
+   "start": 1425.1000000238419,
+   "end": 1920.9000000357628,
+   "dur": 495.80000001192093,
+   "transfer": 15412,
+   "encoded": 15112,
+   "decoded": 15112
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.119.woff2",
+   "type": "css",
+   "start": 1425.2000000476837,
+   "end": 1893,
+   "dur": 467.7999999523163,
+   "transfer": 13056,
+   "encoded": 12756,
+   "decoded": 12756
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.117.woff2",
+   "type": "css",
+   "start": 1425.300000011921,
+   "end": 1875.7000000476837,
+   "dur": 450.4000000357628,
+   "transfer": 13228,
+   "encoded": 12928,
+   "decoded": 12928
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.118.woff2",
+   "type": "css",
+   "start": 1425.300000011921,
+   "end": 1889.9000000357628,
+   "dur": 464.60000002384186,
+   "transfer": 12236,
+   "encoded": 11936,
+   "decoded": 11936
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.116.woff2",
+   "type": "css",
+   "start": 1425.300000011921,
+   "end": 1892.800000011921,
+   "dur": 467.5,
+   "transfer": 14648,
+   "encoded": 14348,
+   "decoded": 14348
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.114.woff2",
+   "type": "css",
+   "start": 1425.4000000357628,
+   "end": 1875.4000000357628,
+   "dur": 450,
+   "transfer": 14684,
+   "encoded": 14384,
+   "decoded": 14384
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.0.woff2",
+   "type": "css",
+   "start": 1426,
+   "end": 1829.300000011921,
+   "dur": 403.30000001192093,
+   "transfer": 6148,
+   "encoded": 5848,
+   "decoded": 5848
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.112.woff2",
+   "type": "css",
+   "start": 1426.5,
+   "end": 1875.800000011921,
+   "dur": 449.30000001192093,
+   "transfer": 14376,
+   "encoded": 14076,
+   "decoded": 14076
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "css",
+   "start": 1426.7000000476837,
+   "end": 1922.2000000476837,
+   "dur": 495.5,
+   "transfer": 15976,
+   "encoded": 15676,
+   "decoded": 15676
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "css",
+   "start": 1427.2000000476837,
+   "end": 1920.800000011921,
+   "dur": 493.5999999642372,
+   "transfer": 14044,
+   "encoded": 13744,
+   "decoded": 13744
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "css",
+   "start": 1427.2000000476837,
+   "end": 1935.7000000476837,
+   "dur": 508.5,
+   "transfer": 15756,
+   "encoded": 15456,
+   "decoded": 15456
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.0.woff2",
+   "type": "css",
+   "start": 1427.800000011921,
+   "end": 1798.2000000476837,
+   "dur": 370.4000000357628,
+   "transfer": 6172,
+   "encoded": 5872,
+   "decoded": 5872
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.113.woff2",
+   "type": "css",
+   "start": 1428.4000000357628,
+   "end": 1921.1000000238419,
+   "dur": 492.69999998807907,
+   "transfer": 15044,
+   "encoded": 14744,
+   "decoded": 14744
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.115.woff2",
+   "type": "css",
+   "start": 1430.1000000238419,
+   "end": 1920.5,
+   "dur": 490.39999997615814,
+   "transfer": 14568,
+   "encoded": 14268,
+   "decoded": 14268
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "css",
+   "start": 1430.300000011921,
+   "end": 1935.5,
+   "dur": 505.19999998807907,
+   "transfer": 16116,
+   "encoded": 15816,
+   "decoded": 15816
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.112.woff2",
+   "type": "css",
+   "start": 1430.7000000476837,
+   "end": 1921.2000000476837,
+   "dur": 490.5,
+   "transfer": 16140,
+   "encoded": 15840,
+   "decoded": 15840
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.106.woff2",
+   "type": "css",
+   "start": 1626.4000000357628,
+   "end": 1921.5,
+   "dur": 295.0999999642372,
+   "transfer": 14116,
+   "encoded": 13816,
+   "decoded": 13816
+  }
+ ],
+ "imgElements": [
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "w": 636,
+   "h": 424,
+   "nw": 960,
+   "nh": 640,
+   "complete": true,
+   "fetchpriority": "high",
+   "loading": "eager",
+   "testid": "place-photo-image"
+  }
+ ],
+ "domTimeline": {
+  "heroSeen": null,
+  "heroTag": null,
+  "heroLoad": null,
+  "heroError": null,
+  "pendingFirst": null,
+  "pendingGone": null,
+  "pendingMax": 0,
+  "thumbImgFirst": null,
+  "thumbImgLoads": []
+ },
+ "nav": {
+  "ttfb": 14.900000035762787,
+  "domContentLoaded": 1096.4000000357628,
+  "load": 1099.5,
+  "transfer": 1585,
+  "decoded": 1285
+ },
+ "domNodes": 93,
+ "perfError": null,
+ "title": "경복궁 · 서울 종로·북촌 · 포토스팟",
+ "scrollY": 0,
+ "label": "public",
+ "form": "desktop",
+ "path": "/browse/3e425403-dffd-54ed-8d4c-eecb2223c763?city=seoul&date=2026-12-16",
+ "run": 1,
+ "content_ready_ms": 1621,
+ "errors": [],
+ "console": [],
+ "hero_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+ "images": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 237617,
+   "mime": "image/webp",
+   "failed": null,
+   "width": 960,
+   "start_ms": 1315,
+   "first_byte_ms": 1558,
+   "end_ms": 2087,
+   "priority": "High",
+   "priority_changes": [],
+   "seq_all": 6,
+   "initiator": "other",
+   "kind": "hero"
+  }
+ ],
+ "requests_all": [
+  {
+   "url": "http://localhost:8081/browse/3e425403-dffd-54ed-8d4c-eecb2223c763?city=seoul&date=2026-12-16",
+   "type": "Document",
+   "start_ms": 0,
+   "end_ms": 73,
+   "status": 200,
+   "bytes": 1597,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_",
+   "type": "Script",
+   "start_ms": 79,
+   "end_ms": 914,
+   "status": 200,
+   "bytes": 908359,
+   "priority": "Low"
+  },
+  {
+   "url": "http://localhost:8081/src/demo/fetch.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile",
+   "type": "Fetch",
+   "start_ms": 1126,
+   "end_ms": 1179,
+   "status": 200,
+   "bytes": 6791,
+   "priority": "High"
+  },
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap",
+   "type": "Stylesheet",
+   "start_ms": 1129,
+   "end_ms": 1397,
+   "status": 200,
+   "bytes": 53341,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "http://localhost:8001/preview/browse/3e425403-dffd-54ed-8d4c-eecb2223c763?city=seoul&visit_date=2026-12-16",
+   "type": "Fetch",
+   "start_ms": 1227,
+   "end_ms": 1294,
+   "status": 200,
+   "bytes": 1590,
+   "priority": "High"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_ca",
+   "type": "Image",
+   "start_ms": 1315,
+   "end_ms": 2087,
+   "status": 200,
+   "bytes": 237617,
+   "priority": "High"
+  },
+  {
+   "url": "http://localhost:8001/preview/visitor-photos/policy",
+   "type": "Fetch",
+   "start_ms": 1341,
+   "end_ms": 1387,
+   "status": 200,
+   "bytes": 479,
+   "priority": "High"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacT7HmqQ.woff2",
+   "type": "Font",
+   "start_ms": 1423,
+   "end_ms": 1620,
+   "status": 200,
+   "bytes": 16422,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "Font",
+   "start_ms": 1423,
+   "end_ms": 1585,
+   "status": 200,
+   "bytes": 14361,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "Font",
+   "start_ms": 1423,
+   "end_ms": 1597,
+   "status": 200,
+   "bytes": 12826,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "Font",
+   "start_ms": 1423,
+   "end_ms": 1669,
+   "status": 200,
+   "bytes": 14239,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "Font",
+   "start_ms": 1423,
+   "end_ms": 1652,
+   "status": 200,
+   "bytes": 15430,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.108.woff2",
+   "type": "Font",
+   "start_ms": 1423,
+   "end_ms": 1712,
+   "status": 200,
+   "bytes": 15894,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.113.woff2",
+   "type": "Font",
+   "start_ms": 1424,
+   "end_ms": 1813,
+   "status": 200,
+   "bytes": 16523,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbT7HmqQ.woff2",
+   "type": "Font",
+   "start_ms": 1424,
+   "end_ms": 1829,
+   "status": 200,
+   "bytes": 16719,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "Font",
+   "start_ms": 1424,
+   "end_ms": 1920,
+   "status": 200,
+   "bytes": 12796,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "Font",
+   "start_ms": 1424,
+   "end_ms": 1859,
+   "status": 200,
+   "bytes": 14306,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.114.woff2",
+   "type": "Font",
+   "start_ms": 1424,
+   "end_ms": 1844,
+   "status": 200,
+   "bytes": 16141,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNOwtW_Wg.woff2",
+   "type": "Font",
+   "start_ms": 1425,
+   "end_ms": 1921,
+   "status": 200,
+   "bytes": 15205,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.119.woff2",
+   "type": "Font",
+   "start_ms": 1425,
+   "end_ms": 1893,
+   "status": 200,
+   "bytes": 12874,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.118.woff2",
+   "type": "Font",
+   "start_ms": 1425,
+   "end_ms": 1890,
+   "status": 200,
+   "bytes": 12054,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.117.woff2",
+   "type": "Font",
+   "start_ms": 1425,
+   "end_ms": 1875,
+   "status": 200,
+   "bytes": 13023,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.116.woff2",
+   "type": "Font",
+   "start_ms": 1425,
+   "end_ms": 1892,
+   "status": 200,
+   "bytes": 14466,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.114.woff2",
+   "type": "Font",
+   "start_ms": 1425,
+   "end_ms": 1875,
+   "status": 200,
+   "bytes": 14502,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.0.woff2",
+   "type": "Font",
+   "start_ms": 1426,
+   "end_ms": 1829,
+   "status": 200,
+   "bytes": 5978,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.112.woff2",
+   "type": "Font",
+   "start_ms": 1426,
+   "end_ms": 1875,
+   "status": 200,
+   "bytes": 14171,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "Font",
+   "start_ms": 1426,
+   "end_ms": 1922,
+   "status": 200,
+   "bytes": 15755,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "Font",
+   "start_ms": 1427,
+   "end_ms": 1920,
+   "status": 200,
+   "bytes": 13875,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "Font",
+   "start_ms": 1427,
+   "end_ms": 1935,
+   "status": 200,
+   "bytes": 15587,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.0.woff2",
+   "type": "Font",
+   "start_ms": 1427,
+   "end_ms": 1798,
+   "status": 200,
+   "bytes": 5979,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.113.woff2",
+   "type": "Font",
+   "start_ms": 1428,
+   "end_ms": 1921,
+   "status": 200,
+   "bytes": 14852,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.115.woff2",
+   "type": "Font",
+   "start_ms": 1430,
+   "end_ms": 1920,
+   "status": 200,
+   "bytes": 14395,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "Font",
+   "start_ms": 1430,
+   "end_ms": 1935,
+   "status": 200,
+   "bytes": 15947,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.112.woff2",
+   "type": "Font",
+   "start_ms": 1430,
+   "end_ms": 1921,
+   "status": 200,
+   "bytes": 15941,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.106.woff2",
+   "type": "Font",
+   "start_ms": 1626,
+   "end_ms": 1921,
+   "status": 200,
+   "bytes": 13925,
+   "priority": "VeryHigh"
+  }
+ ],
+ "network_quiet_reached": true,
+ "summary": {
+  "image_requests": 1,
+  "image_ok": 1,
+  "image_failed": 0,
+  "failed_urls": [],
+  "image_transferKB": 232.0,
+  "image_transferKB_all": 232.0,
+  "widths_ok": {
+   "960": 1
+  },
+  "hero_requests": 1,
+  "hero_rank": 1,
+  "hero_start_ms": 1315,
+  "hero_end_ms": 2087,
+  "hero_kb": 232.0,
+  "hero_priority": "High",
+  "hero_priority_changes": [],
+  "thumb_requests": 0,
+  "thumb_ok": 0,
+  "thumb_kb": 0.0,
+  "thumb_first_start_ms": null,
+  "thumb_last_end_ms": null,
+  "thumb_priorities": {},
+  "thumb_first_minus_hero_start_ms": null,
+  "thumbs_started_before_hero_end": 0,
+  "images_started_before_hero": [],
+  "dom_hero_seen_ms": null,
+  "dom_hero_load_ms": null,
+  "dom_hero_tag": null,
+  "dom_pending_first_ms": null,
+  "dom_pending_gone_ms": null,
+  "dom_pending_max": 0,
+  "dom_thumb_img_first_ms": null,
+  "dom_thumb_imgs": 0,
+  "dom_thumb_loaded": 0,
+  "lcp_ms": 2124,
+  "lcp_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "lcp_tag": "IMG",
+  "lcp_testid": "place-photo-image"
+ },
+ "timeline": [
+  "  1315ms →   2087ms  hero  w=960  High     200   232KB  …s.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ ],
+ "dom": {
+  "kind": "public",
+  "title": "경복궁 · 서울 종로·북촌 · 포토스팟",
+  "viewport": {
+   "w": 1280,
+   "h": 800
+  },
+  "h1": [
+   "경복궁"
+  ],
+  "hero": {
+   "data-testid": "place-photo-image",
+   "alt": "경복궁",
+   "loading": "eager",
+   "decoding": "async",
+   "fetchpriority": "high",
+   "width": "3888",
+   "height": "2592",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "rect": {
+    "x": 322,
+    "y": 172,
+    "w": 636,
+    "h": 424
+   },
+   "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "naturalW": 960,
+   "naturalH": 640,
+   "complete": true,
+   "objectFit": "contain"
+  },
+  "heroParentRect": {
+   "x": 322,
+   "y": 172,
+   "w": 636,
+   "h": 424
+  },
+  "credit": {
+   "rect": {
+    "x": 322,
+    "y": 599,
+    "w": 636,
+    "h": 65
+   },
+   "text": "Mario Sánchez Prada · CC BY-SA 2.0\n사진 출처\n사진 이용 조건\n사진 안내 ＋"
+  },
+  "allImgs": [
+   {
+    "data-testid": "place-photo-image",
+    "alt": "경복궁",
+    "loading": "eager",
+    "decoding": "async",
+    "fetchpriority": "high",
+    "width": "3888",
+    "height": "2592",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "tag": "IMG",
+    "rect": {
+     "x": 322,
+     "y": 172,
+     "w": 636,
+     "h": 424
+    },
+    "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "naturalW": 960,
+    "naturalH": 640,
+    "complete": true,
+    "objectFit": "contain"
+   }
+  ]
+ }
+}

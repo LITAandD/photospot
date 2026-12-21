@@ -1,0 +1,403 @@
+{
+ "browse": {
+  "n": 3,
+  "form": "desktop",
+  "path": "/browse?city=seoul&date=2026-12-16",
+  "cls": 0.13933121086359027,
+  "cls_runs": [
+   0.1393,
+   0.179,
+   0.1378
+  ],
+  "cls_windowed": 0.13933121086359027,
+  "cls_windowed_runs": [
+   0.1393,
+   0.179,
+   0.1378
+  ],
+  "shift_count": 7,
+  "fcp": 1288,
+  "lcp": 3516,
+  "ready_wall_ms": 1948,
+  "key_first_ms": 1691,
+  "placeholder_first_ms": null,
+  "placeholder_gone_ms": null,
+  "progressbar_first_ms": 1277,
+  "progressbar_gone_ms": 1691,
+  "shift_nodes": [
+   {
+    "node": "DIV#@:내 취향으로 더 좁혀볼까요?맞춤 설정은 선택이에요. 도",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.1655,
+    "count": 4,
+    "first_t": 1671
+   },
+   {
+    "node": "BUTTON#@:개인정보 안내 · 통계 선택",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.1655,
+    "count": 4,
+    "first_t": 1671
+   },
+   {
+    "node": "BUTTON#@:촬영일 달력 열기",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0348,
+    "count": 3,
+    "first_t": 1671
+   },
+   {
+    "node": "BUTTON#@:강릉",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0344,
+    "count": 4,
+    "first_t": 1708
+   },
+   {
+    "node": "BUTTON#@:제주",
+    "runs": [
+     2
+    ],
+    "value_sum": 0.0343,
+    "count": 1,
+    "first_t": 1708
+   },
+   {
+    "node": "BODY#@:You need to enable JavaScript ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0188,
+    "count": 3,
+    "first_t": 1142
+   },
+   {
+    "node": "BUTTON#place-card@place-card:국립현대미술관 서울관, 운영시간 · 등록 운영시간 · ",
+    "runs": [
+     1,
+     2
+    ],
+    "value_sum": 0.0004,
+    "count": 2,
+    "first_t": 1938
+   },
+   {
+    "node": "BUTTON#place-card@place-card:국립민속박물관, 대표사진 배경 · 입체적인 구조, 서울",
+    "runs": [
+     1,
+     2
+    ],
+    "value_sum": 0.0004,
+    "count": 2,
+    "first_t": 1938
+   },
+   {
+    "node": "DIV#place-distance@place-distance:서울 종로·북촌 기준 · 0.0km (직선)",
+    "runs": [
+     1,
+     2
+    ],
+    "value_sum": 0.0004,
+    "count": 2,
+    "first_t": 1938
+   },
+   {
+    "node": "DIV#public-feature@public-feature:대표사진 배경 · 곡선이 있는 구조",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0004,
+    "count": 4,
+    "first_t": 1896
+   },
+   {
+    "node": "DIV#hours-summary@hours-summary:운영시간 · 영업시간 확인 필요 (2026-11-12 ",
+    "runs": [
+     1,
+     2
+    ],
+    "value_sum": 0.0004,
+    "count": 3,
+    "first_t": 1896
+   },
+   {
+    "node": "DIV#@:경복궁대표사진 배경 · 곡선이 있는 구조운영시간 · 영",
+    "runs": [
+     1
+    ],
+    "value_sum": 0.0003,
+    "count": 1,
+    "first_t": 1783
+   }
+  ],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ],
+  "errors": []
+ },
+ "home": {
+  "n": 3,
+  "form": "desktop",
+  "path": "/home",
+  "cls": 0.058569979417324065,
+  "cls_runs": [
+   0.0748,
+   0.0474,
+   0.0586
+  ],
+  "cls_windowed": 0.058569979417324065,
+  "cls_windowed_runs": [
+   0.0748,
+   0.0474,
+   0.0586
+  ],
+  "shift_count": 8,
+  "fcp": 1264,
+  "lcp": 3216,
+  "ready_wall_ms": 1977,
+  "key_first_ms": 1923,
+  "placeholder_first_ms": null,
+  "placeholder_gone_ms": null,
+  "progressbar_first_ms": 1250,
+  "progressbar_gone_ms": 1923,
+  "shift_nodes": [
+   {
+    "node": "DIV#@:서울 종로·북촌 주변 추천이에요. 지금은 서울·부산·강",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.061,
+    "count": 13,
+    "first_t": 1637
+   },
+   {
+    "node": "DIV#@:처음으로",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0596,
+    "count": 4,
+    "first_t": 1819
+   },
+   {
+    "node": "BODY#@:You need to enable JavaScript ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0188,
+    "count": 3,
+    "first_t": 1105
+   },
+   {
+    "node": "BUTTON#@:축제·행사 공간",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0138,
+    "count": 10,
+    "first_t": 1604
+   },
+   {
+    "node": "BUTTON#@:여행 명소",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0138,
+    "count": 9,
+    "first_t": 1604
+   },
+   {
+    "node": "BUTTON#@:카페 및 식당",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0136,
+    "count": 3,
+    "first_t": 1825
+   },
+   {
+    "node": "BUTTON#@:추천 기준 보기",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0001,
+    "count": 4,
+    "first_t": 1604
+   },
+   {
+    "node": "H2#@:전체 추천",
+    "runs": [
+     2,
+     3
+    ],
+    "value_sum": 0.0,
+    "count": 2,
+    "first_t": 1825
+   }
+  ],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ],
+  "errors": []
+ },
+ "settings": {
+  "n": 3,
+  "form": "desktop",
+  "path": "/settings",
+  "cls": 0.05249481774568558,
+  "cls_runs": [
+   0.0525,
+   0.0525,
+   0.0525
+  ],
+  "cls_windowed": 0.05249481774568558,
+  "cls_windowed_runs": [
+   0.0525,
+   0.0525,
+   0.0525
+  ],
+  "shift_count": 6,
+  "fcp": 1268,
+  "lcp": 1268,
+  "ready_wall_ms": 1441,
+  "key_first_ms": 1321,
+  "placeholder_first_ms": null,
+  "placeholder_gone_ms": null,
+  "progressbar_first_ms": 1257,
+  "progressbar_gone_ms": 1321,
+  "shift_nodes": [
+   {
+    "node": "DIV#settings-group-account@settings-group-account:브라우저 데이터 · 포토스팟과 함께하기SNS 계정 연결",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0345,
+    "count": 3,
+    "first_t": 1316
+   },
+   {
+    "node": "DIV#settings-group-privacy@settings-group-privacy:개인정보이용 통계 공유 허용 안 함›개인정보 및 서비스",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0345,
+    "count": 3,
+    "first_t": 1316
+   },
+   {
+    "node": "DIV#settings-group-exit@settings-group-exit:맞춤 추천 종료›이 브라우저의 데이터 삭제›",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0345,
+    "count": 3,
+    "first_t": 1316
+   },
+   {
+    "node": "DIV#settings-group-type@settings-group-type:나의 포토 타입 보기›",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0345,
+    "count": 3,
+    "first_t": 1316
+   },
+   {
+    "node": "BODY#@:You need to enable JavaScript ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0188,
+    "count": 3,
+    "first_t": 1110
+   },
+   {
+    "node": "DIV#@stats-toggle:허용 안 함›",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0005,
+    "count": 7,
+    "first_t": 1293
+   },
+   {
+    "node": "DIV#@settings-profile:여름 쿨 라이트 · 웨이브 · INFP",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0003,
+    "count": 6,
+    "first_t": 1628
+   },
+   {
+    "node": "H2#@settings-profile:여성 · 1998년 · 162cm",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0,
+    "count": 3,
+    "first_t": 1700
+   }
+  ],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ],
+  "errors": []
+ }
+}

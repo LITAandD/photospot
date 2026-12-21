@@ -1,7 +1,8 @@
 import type { RecommendationItem } from "@photospot/client";
 import React, { useState } from "react";
 import { Linking, Pressable, View } from "react-native";
-import { Body, Card, Muted } from "@/components/ui";
+import { Body, Muted, SectionRow } from "@/components/ui";
+import { SECTION_BODY, SectionCard } from "@/components/section-card";
 
 type Evidence = NonNullable<RecommendationItem["discovery"]>;
 
@@ -17,10 +18,15 @@ export function DiscoverySummary({ evidence }: { evidence?: Evidence | null }) {
   return parts.length ? <View testID="discovery-summary"><Muted size={12}>{parts.join(" · ")}</Muted></View> : null;
 }
 
+/** 접힘 행: 머리에는 '사진 명소 선정' 또는 첫 지표만, 근거 문장·출처는 펼쳤을 때만 */
 export function DiscoveryDetails({ evidence }: { evidence?: Evidence | null }) {
   const [error, setError] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState(false);
   if (!evidence?.popularity?.length && !evidence?.curation) return null;
-  return <View testID="discovery-details"><Card style={{ gap: 10 }}>
+  const detail = evidence.curation ? "사진 명소 선정" : signalText(evidence.popularity![0]);
+  return <SectionCard testID="discovery-details">
+    <SectionRow title="사진 명소·리뷰 참고" detail={detail} expanded={expanded} headingLevel={2} testID="discovery-toggle" onPress={() => setExpanded(!expanded)} />
+    {expanded ? <View style={{ ...SECTION_BODY, gap: 10 }}>
     {evidence.curation ? <View style={{ gap: 8 }}>
       <Body>사진 명소 선정 이유</Body>
       <Body size={14}>{evidence.curation.note}</Body>
@@ -40,5 +46,6 @@ export function DiscoveryDetails({ evidence }: { evidence?: Evidence | null }) {
     </View>)}
     {evidence.popularity?.length ? <Muted size={12}>확인 시점의 공개 집계예요. 방문자·블로그 리뷰가 포함될 수 있으며, 현재 수치와 다를 수 있어요. 추천 순서에 참고하고 정합도 점수에는 더하지 않아요.</Muted> : null}
     {error ? <Muted>{error}</Muted> : null}
-  </Card></View>;
+    </View> : null}
+  </SectionCard>;
 }

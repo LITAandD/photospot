@@ -30,7 +30,8 @@ function graph(lock) {
     const kinds = ['dependencies', 'optionalDependencies', 'peerDependencies', ...(from === '' ? ['devDependencies'] : [])];
     for (const kind of kinds) {
       for (const name of Object.keys(meta[kind] || {}).sort()) {
-        const to = resolve(from, name);
+        // Node resolves a linked package's dependencies from its real directory.
+        const to = resolve(pkg.link ? pkg.resolved : from, name);
         if (!to) continue; // Optional/peer packages need not be installed; npm ci validates required packages.
         edges.push({ from, to, name, kind });
         if (!reached.has(to)) { reached.add(to); pending.push(to); }
@@ -57,7 +58,7 @@ function dependencyEvidence(g, nodes) {
     const { node, chain } = queue.shift();
     if (nodes.includes(node)) paths.push(chain.join(' > '));
     for (const e of edges.filter(e => e.from === node)) {
-      if (!seen.has(e.to)) { seen.add(e.to); queue.push({ node: e.to, chain: [...chain, `${e.name}@${g.packages[e.to].version}`] }); }
+      if (!seen.has(e.to)) { seen.add(e.to); queue.push({ node: e.to, chain: [...chain, `${e.name}@${g.packages[e.to].version || 'link'}`] }); }
     }
   }
   return { path_sha256: hash(stable(serialized)), representative_paths: paths.sort() };

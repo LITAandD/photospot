@@ -1,0 +1,377 @@
+{
+ "browse": {
+  "n": 3,
+  "form": "mobile",
+  "path": "/browse?city=seoul&date=2026-12-16",
+  "cls": 0.012955307342177617,
+  "cls_runs": [
+   0.013,
+   0.013,
+   0.0129
+  ],
+  "cls_windowed": 0.009478672985781991,
+  "cls_windowed_runs": [
+   0.0095,
+   0.0095,
+   0.0095
+  ],
+  "shift_count": 7,
+  "fcp": 5300,
+  "lcp": 13308,
+  "ready_wall_ms": 6233,
+  "key_first_ms": 5823,
+  "placeholder_first_ms": 5288,
+  "placeholder_gone_ms": 5823,
+  "progressbar_first_ms": 5288,
+  "progressbar_gone_ms": 5823,
+  "shift_nodes": [
+   {
+    "node": "BODY#@:You need to enable JavaScript ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0284,
+    "count": 3,
+    "first_t": 5027
+   },
+   {
+    "node": "DIV#@:경복궁대표사진 배경 · 곡선이 있는 구조운영시간 · 영",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0028,
+    "count": 3,
+    "first_t": 7643
+   },
+   {
+    "node": "BUTTON#@:촬영일 달력 열기",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0028,
+    "count": 3,
+    "first_t": 7643
+   },
+   {
+    "node": "DIV#@:서울 종로·북촌 · 12곳거리 기준 안내",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0028,
+    "count": 3,
+    "first_t": 7643
+   },
+   {
+    "node": "BUTTON#@:거리 기준 안내",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0005,
+    "count": 6,
+    "first_t": 7480
+   },
+   {
+    "node": "DIV#public-feature@public-feature:대표사진 배경 · 곡선이 있는 구조",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0005,
+    "count": 5,
+    "first_t": 7774
+   },
+   {
+    "node": "DIV#hours-summary@hours-summary:운영시간 · 영업시간 확인 필요 (2026-11-12 ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0005,
+    "count": 5,
+    "first_t": 7774
+   },
+   {
+    "node": "DIV#@:달력에서 선택",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0003,
+    "count": 3,
+    "first_t": 7774
+   },
+   {
+    "node": "BUTTON#@:강릉",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0002,
+    "count": 4,
+    "first_t": 7480
+   },
+   {
+    "node": "SPAN#@:· 12곳",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0001,
+    "count": 3,
+    "first_t": 8007
+   },
+   {
+    "node": "BUTTON#@:제주",
+    "runs": [
+     2
+    ],
+    "value_sum": 0.0,
+    "count": 1,
+    "first_t": 8096
+   }
+  ],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ],
+  "errors": []
+ },
+ "home": {
+  "n": 3,
+  "form": "mobile",
+  "path": "/home",
+  "cls": 0.010240678002753238,
+  "cls_runs": [
+   0.0103,
+   0.0102,
+   0.0102
+  ],
+  "cls_windowed": 0.009478672985781991,
+  "cls_windowed_runs": [
+   0.0095,
+   0.0095,
+   0.0095
+  ],
+  "shift_count": 6,
+  "fcp": 5292,
+  "lcp": 12024,
+  "ready_wall_ms": 6207,
+  "key_first_ms": 6030,
+  "placeholder_first_ms": 5285,
+  "placeholder_gone_ms": 6030,
+  "progressbar_first_ms": 5285,
+  "progressbar_gone_ms": 6030,
+  "shift_nodes": [
+   {
+    "node": "BODY#@:You need to enable JavaScript ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0284,
+    "count": 3,
+    "first_t": 4993
+   },
+   {
+    "node": "BUTTON#@:축제·행사 공간",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0009,
+    "count": 12,
+    "first_t": 7381
+   },
+   {
+    "node": "BUTTON#@:여행 명소",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0007,
+    "count": 9,
+    "first_t": 7536
+   },
+   {
+    "node": "BUTTON#@:카페 및 식당",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0002,
+    "count": 3,
+    "first_t": 7536
+   },
+   {
+    "node": "H2#@:전체 추천 · 30곳",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0002,
+    "count": 3,
+    "first_t": 7536
+   },
+   {
+    "node": "DIV#@place-card:정합도 77.5점",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0002,
+    "count": 3,
+    "first_t": 7536
+   },
+   {
+    "node": "BUTTON#@:추천 기준 보기",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0002,
+    "count": 3,
+    "first_t": 7649
+   },
+   {
+    "node": "SPAN#@:· 30곳",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0001,
+    "count": 3,
+    "first_t": 7651
+   }
+  ],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ],
+  "errors": []
+ },
+ "settings": {
+  "n": 3,
+  "form": "mobile",
+  "path": "/settings",
+  "cls": 0.03133523200022937,
+  "cls_runs": [
+   0.0313,
+   0.0313,
+   0.0313
+  ],
+  "cls_windowed": 0.03082030797804148,
+  "cls_windowed_runs": [
+   0.0308,
+   0.0308,
+   0.0308
+  ],
+  "shift_count": 6,
+  "fcp": 5244,
+  "lcp": 5244,
+  "ready_wall_ms": 5690,
+  "key_first_ms": 5371,
+  "placeholder_first_ms": 5235,
+  "placeholder_gone_ms": 5371,
+  "progressbar_first_ms": 5235,
+  "progressbar_gone_ms": 5371,
+  "shift_nodes": [
+   {
+    "node": "DIV#settings-group-privacy@settings-group-privacy:개인정보이용 통계 공유 허용 안 함›개인정보 및 서비스",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0314,
+    "count": 3,
+    "first_t": 5374
+   },
+   {
+    "node": "DIV#settings-group-exit@settings-group-exit:맞춤 추천 종료›이 브라우저의 데이터 삭제›",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0314,
+    "count": 3,
+    "first_t": 5374
+   },
+   {
+    "node": "BODY#@:You need to enable JavaScript ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0284,
+    "count": 3,
+    "first_t": 4963
+   },
+   {
+    "node": "DIV#@stats-toggle:허용 안 함›",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0019,
+    "count": 8,
+    "first_t": 5321
+   },
+   {
+    "node": "DIV#@settings-profile:여름 쿨 라이트 · 웨이브 · INFP",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0008,
+    "count": 7,
+    "first_t": 7113
+   },
+   {
+    "node": "H2#@settings-profile:여성 · 1998년 · 162cm",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0001,
+    "count": 3,
+    "first_t": 7145
+   }
+  ],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ],
+  "errors": []
+ }
+}

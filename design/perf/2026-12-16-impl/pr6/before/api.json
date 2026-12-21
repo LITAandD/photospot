@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-16",
+ "rows": [
+  {
+   "label": "홈 evaluate",
+   "method": "POST",
+   "path": "/preview/evaluate",
+   "status": 200,
+   "raw": 191485,
+   "transfer": 15372,
+   "ms_median": 156,
+   "ms_runs": [
+    156,
+    165,
+    155
+   ],
+   "cache_control": "no-store",
+   "vary": "Accept-Encoding, Origin",
+   "set_cookie": false
+  },
+  {
+   "label": "상세 evaluate(경복궁, 갤러리)",
+   "method": "POST",
+   "path": "/preview/evaluate",
+   "status": 200,
+   "raw": 218666,
+   "transfer": 25913,
+   "ms_median": 32,
+   "ms_runs": [
+    45,
+    32,
+    30
+   ],
+   "cache_control": "no-store",
+   "vary": "Accept-Encoding, Origin",
+   "set_cookie": false
+  },
+  {
+   "label": "둘러보기 목록",
+   "method": "GET",
+   "path": "/preview/browse",
+   "status": 200,
+   "raw": 12609,
+   "transfer": 2226,
+   "ms_median": 148,
+   "ms_runs": [
+    138,
+    152,
+    148
+   ],
+   "cache_control": "no-store",
+   "vary": "Accept-Encoding, Origin",
+   "set_cookie": false
+  },
+  {
+   "label": "공개 상세",
+   "method": "GET",
+   "path": "/preview/browse/3e425403-dffd-54ed-8d4c-eecb2223c763",
+   "status": 200,
+   "raw": 2372,
+   "transfer": 1228,
+   "ms_median": 28,
+   "ms_runs": [
+    28,
+    28,
+    40
+   ],
+   "cache_control": "no-store",
+   "vary": "Accept-Encoding, Origin",
+   "set_cookie": false
+  },
+  {
+   "label": "방문객 사진 목록(visitor-photos/places/{id})",
+   "method": "GET",
+   "path": "/preview/visitor-photos/places/3e425403-dffd-54ed-8d4c-eecb2223c763",
+   "status": 200,
+   "raw": 28,
+   "transfer": 28,
+   "ms_median": 13,
+   "ms_runs": [
+    15,
+    2,
+    13
+   ],
+   "cache_control": "no-store",
+   "vary": "Origin",
+   "set_cookie": false
+  },
+  {
+   "label": "한 컷 입구",
+   "method": "GET",
+   "path": "/preview/shots",
+   "status": 200,
+   "raw": 58,
+   "transfer": 58,
+   "ms_median": 29,
+   "ms_runs": [
+    29,
+    31,
+    8
+   ],
+   "cache_control": "no-store",
+   "vary": "Origin",
+   "set_cookie": false
+  }
+ ]
+}

@@ -1,0 +1,463 @@
+{
+ "fcp": 1284,
+ "lcp": {
+  "t": 1720,
+  "size": 127004,
+  "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/p-ark-interior.webp",
+  "tag": "DIV.css-view-g5y9jx r-backgroundColor-1niwhz",
+  "text": ""
+ },
+ "cls": 0.007814423680305481,
+ "tbt": 0,
+ "longTasks": 2,
+ "resources": [
+  {
+   "url": "http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable",
+   "type": "script",
+   "start": 75,
+   "dur": 861.5,
+   "transfer": 904819,
+   "encoded": 904519,
+   "decoded": 5149496
+  },
+  {
+   "url": "http://localhost:8081/src/demo/fetch.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable&modulesOnly=true&runModule=false",
+   "type": "fetch",
+   "start": 1159.199999988079,
+   "dur": 53.09999996423721,
+   "transfer": 6344,
+   "encoded": 6044,
+   "decoded": 18103
+  },
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap",
+   "type": "link",
+   "start": 1161.7999999523163,
+   "dur": 319.80000001192093,
+   "transfer": 53105,
+   "encoded": 52805,
+   "decoded": 238290
+  },
+  {
+   "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/p-ark-interior.webp",
+   "type": "img",
+   "start": 1297.5,
+   "dur": 362.7999999523163,
+   "transfer": 253574,
+   "encoded": 253274,
+   "decoded": 253274
+  },
+  {
+   "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/momos-window.webp",
+   "type": "img",
+   "start": 1297.699999988079,
+   "dur": 237.39999997615814,
+   "transfer": 84996,
+   "encoded": 84696,
+   "decoded": 84696
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacT7HmqQ.woff2",
+   "type": "css",
+   "start": 1506.5,
+   "dur": 180.5,
+   "transfer": 16604,
+   "encoded": 16304,
+   "decoded": 16304
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "css",
+   "start": 1506.699999988079,
+   "dur": 180.39999997615814,
+   "transfer": 14128,
+   "encoded": 13828,
+   "decoded": 13828
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "css",
+   "start": 1506.699999988079,
+   "dur": 223.69999998807907,
+   "transfer": 13060,
+   "encoded": 12760,
+   "decoded": 12760
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "css",
+   "start": 1506.8999999761581,
+   "dur": 238,
+   "transfer": 14444,
+   "encoded": 14144,
+   "decoded": 14144
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "css",
+   "start": 1506.8999999761581,
+   "dur": 263.5,
+   "transfer": 15612,
+   "encoded": 15312,
+   "decoded": 15312
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.108.woff2",
+   "type": "css",
+   "start": 1507,
+   "dur": 332.5999999642372,
+   "transfer": 16076,
+   "encoded": 15776,
+   "decoded": 15776
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbT7HmqQ.woff2",
+   "type": "css",
+   "start": 1507.5999999642372,
+   "dur": 295.4000000357628,
+   "transfer": 16892,
+   "encoded": 16592,
+   "decoded": 16592
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "css",
+   "start": 1508,
+   "dur": 419.7999999523163,
+   "transfer": 15976,
+   "encoded": 15676,
+   "decoded": 15676
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "css",
+   "start": 1508.7999999523163,
+   "dur": 358.30000001192093,
+   "transfer": 12988,
+   "encoded": 12688,
+   "decoded": 12688
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "css",
+   "start": 1508.8999999761581,
+   "dur": 449.80000001192093,
+   "transfer": 15756,
+   "encoded": 15456,
+   "decoded": 15456
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "css",
+   "start": 1509,
+   "dur": 464.39999997615814,
+   "transfer": 14488,
+   "encoded": 14188,
+   "decoded": 14188
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.113.woff2",
+   "type": "css",
+   "start": 1509,
+   "dur": 480.2999999523163,
+   "transfer": 16440,
+   "encoded": 16140,
+   "decoded": 16140
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNOwtW_Wg.woff2",
+   "type": "css",
+   "start": 1509.5,
+   "dur": 463.7999999523163,
+   "transfer": 15412,
+   "encoded": 15112,
+   "decoded": 15112
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.118.woff2",
+   "type": "css",
+   "start": 1509.5999999642372,
+   "dur": 495.10000002384186,
+   "transfer": 12236,
+   "encoded": 11936,
+   "decoded": 11936
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.117.woff2",
+   "type": "css",
+   "start": 1509.5999999642372,
+   "dur": 511.19999998807907,
+   "transfer": 13228,
+   "encoded": 12928,
+   "decoded": 12928
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.119.woff2",
+   "type": "css",
+   "start": 1509.5999999642372,
+   "dur": 511.30000001192093,
+   "transfer": 13056,
+   "encoded": 12756,
+   "decoded": 12756
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.113.woff2",
+   "type": "css",
+   "start": 1509.699999988079,
+   "dur": 495.5,
+   "transfer": 15044,
+   "encoded": 14744,
+   "decoded": 14744
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.115.woff2",
+   "type": "css",
+   "start": 1509.699999988079,
+   "dur": 511,
+   "transfer": 14568,
+   "encoded": 14268,
+   "decoded": 14268
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.114.woff2",
+   "type": "css",
+   "start": 1509.7999999523163,
+   "dur": 511.2000000476837,
+   "transfer": 14684,
+   "encoded": 14384,
+   "decoded": 14384
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.116.woff2",
+   "type": "css",
+   "start": 1509.7999999523163,
+   "dur": 511.30000001192093,
+   "transfer": 14648,
+   "encoded": 14348,
+   "decoded": 14348
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.114.woff2",
+   "type": "css",
+   "start": 1510.199999988079,
+   "dur": 494.89999997615814,
+   "transfer": 16584,
+   "encoded": 16284,
+   "decoded": 16284
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.113.woff2",
+   "type": "css",
+   "start": 1510.2999999523163,
+   "dur": 510,
+   "transfer": 16696,
+   "encoded": 16396,
+   "decoded": 16396
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "css",
+   "start": 1511,
+   "dur": 202.89999997615814,
+   "transfer": 14044,
+   "encoded": 13744,
+   "decoded": 13744
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.114.woff2",
+   "type": "css",
+   "start": 1511.0999999642372,
+   "dur": 478.4000000357628,
+   "transfer": 16352,
+   "encoded": 16052,
+   "decoded": 16052
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.107.woff2",
+   "type": "css",
+   "start": 1511.3999999761581,
+   "dur": 189.39999997615814,
+   "transfer": 14660,
+   "encoded": 14360,
+   "decoded": 14360
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.112.woff2",
+   "type": "css",
+   "start": 1511.8999999761581,
+   "dur": 493.10000002384186,
+   "transfer": 14376,
+   "encoded": 14076,
+   "decoded": 14076
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.110.woff2",
+   "type": "css",
+   "start": 1511.8999999761581,
+   "dur": 508.60000002384186,
+   "transfer": 15156,
+   "encoded": 14856,
+   "decoded": 14856
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.98.woff2",
+   "type": "css",
+   "start": 1512,
+   "dur": 370.19999998807907,
+   "transfer": 6348,
+   "encoded": 6048,
+   "decoded": 6048
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "css",
+   "start": 1512.5999999642372,
+   "dur": 508.9000000357628,
+   "transfer": 16116,
+   "encoded": 15816,
+   "decoded": 15816
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.112.woff2",
+   "type": "css",
+   "start": 1513.3999999761581,
+   "dur": 508.30000001192093,
+   "transfer": 15860,
+   "encoded": 15560,
+   "decoded": 15560
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.98.woff2",
+   "type": "css",
+   "start": 1513.5,
+   "dur": 383.89999997615814,
+   "transfer": 6472,
+   "encoded": 6172,
+   "decoded": 6172
+  }
+ ],
+ "nav": {
+  "ttfb": 13.199999988079071,
+  "domContentLoaded": 1128.8999999761581,
+  "load": 1132.199999988079,
+  "transfer": 1585
+ },
+ "domNodes": 93,
+ "perfError": null,
+ "photo_dom": {
+  "dpr": 1,
+  "innerWidth": 1280,
+  "nodes": [
+   {
+    "kind": "background",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/p-ark-interior.webp",
+    "file": "p-ark-interior.webp",
+    "cssW": 295,
+    "cssH": 430,
+    "top": 165,
+    "left": 623,
+    "naturalW": null,
+    "naturalH": null,
+    "alt": null,
+    "visible": true
+   },
+   {
+    "kind": "img",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/p-ark-interior.webp",
+    "file": "p-ark-interior.webp",
+    "cssW": 295,
+    "cssH": 430,
+    "top": 165,
+    "left": 623,
+    "naturalW": 1400,
+    "naturalH": 934,
+    "alt": "피아크의 바다를 향한 창과 계단식 실내 공간",
+    "visible": true
+   },
+   {
+    "kind": "background",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/momos-window.webp",
+    "file": "momos-window.webp",
+    "cssW": 227,
+    "cssH": 341,
+    "top": 230,
+    "left": 931,
+    "naturalW": null,
+    "naturalH": null,
+    "alt": null,
+    "visible": true
+   },
+   {
+    "kind": "img",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/momos-window.webp",
+    "file": "momos-window.webp",
+    "cssW": 227,
+    "cssH": 341,
+    "top": 230,
+    "left": 931,
+    "naturalW": 499,
+    "naturalH": 750,
+    "alt": "모모스 영도 카페의 창가 좌석과 항구 풍경",
+    "visible": true
+   }
+  ]
+ },
+ "form": "desktop",
+ "dpr": 1,
+ "run": 1,
+ "cta_visible_ms": 1478,
+ "errors": [],
+ "images": [
+  {
+   "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/p-ark-interior.webp",
+   "file": "p-ark-interior.webp",
+   "status": 200,
+   "bytes": 253589,
+   "mime": "image/webp",
+   "failed": null
+  },
+  {
+   "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/momos-window.webp",
+   "file": "momos-window.webp",
+   "status": 200,
+   "bytes": 85010,
+   "mime": "image/webp",
+   "failed": null
+  }
+ ],
+ "img_summary": {
+  "image_requests": 2,
+  "image_ok": 2,
+  "image_failed": 0,
+  "image_transferKB": 330.7,
+  "photo_transferKB": 330.7,
+  "photos": [
+   {
+    "file": "p-ark-interior.webp",
+    "status": 200,
+    "bytes": 253589
+   },
+   {
+    "file": "momos-window.webp",
+    "status": 200,
+    "bytes": 85010
+   }
+  ],
+  "p_ark_files": [
+   "p-ark-interior.webp"
+  ],
+  "all": [
+   {
+    "file": "p-ark-interior.webp",
+    "status": 200,
+    "bytes": 253589
+   },
+   {
+    "file": "momos-window.webp",
+    "status": 200,
+    "bytes": 85010
+   }
+  ]
+ },
+ "network_quiet_reached": true
+}
