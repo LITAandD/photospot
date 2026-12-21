@@ -44,3 +44,4 @@ def test_embed_execution_is_not_allowed_by_hosted_web_policy():
     assert "script-src 'self';" in csp and "frame-src 'none';" in csp
     assert 'instagram.com' not in csp
     assert 'https://www.visitbusan.net' in csp.split('img-src ')[1].split(';')[0]
+    assert 'https://archive.visitseoul.net' in csp.split('img-src ')[1].split(';')[0]  # 서울관광아카이브(2026-12-21 요청자 허락)
