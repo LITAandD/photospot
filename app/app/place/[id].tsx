@@ -117,8 +117,8 @@ export default function Place() {
           <>
             <PlaceGallery key={`gallery:${id}`} placeId={id} photos={p.photos} total={p.discovery?.photo_count} onLiked={place.reload} deferThumbnails={!!cover && !heroSettled} />
             {!p.photos.length ? <InstagramPosts key={`sources:${id}`} posts={p.instagram_posts ?? []} /> : null}
-            <PlaceCrowding key={id} placeId={id} visitDate={date ?? today()} />
             <PlaceHours place={p} />
+            <PlaceCrowding key={id} placeId={id} visitDate={date ?? today()} />
             {DEMO ? <VisitorExamples placeId={id} placeName={p.name} /> : null}
             <ScoreDetails key={`score:${id}`} scoring={best?.scoring ?? p.scoring} />
             {saju === "1" && p.saju_match ? <Card style={{ gap: 8 }}>
