@@ -149,7 +149,11 @@ export const demoFetch: typeof fetch = async (input, init) => {
       }
     }
     const saved = [...new Set(state.bookmarks.map((id) => moved[id] ?? id))];
-    if (Object.keys(moved).length && version === generation) { state.bookmarks = saved; save({ ...load(), bookmarks: saved }); }
+    // 요약을 받는 동안 다른 화면에서 저장·해제했을 수 있다: 지금 저장된 목록을 다시 읽어 숨긴 ID만 바꾼다
+    if (Object.keys(moved).length && version === generation) {
+      const latest = load();
+      save({ ...latest, bookmarks: [...new Set(latest.bookmarks.map((id) => moved[id] ?? id))] });
+    }
     return json(saved.filter((id) => places[id]).map((id) => places[id]));
   }
   // 장소 사진의 다음 쪽(2026-12-16 F-2): 상세 응답에는 앞 12장만 오고, 나머지는 같은 순서로 쪽마다 받는다

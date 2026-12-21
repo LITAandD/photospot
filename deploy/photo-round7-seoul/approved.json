@@ -636,13 +636,13 @@
  },
  {
   "place": {
-   "id": "0502b823-4b1c-5d29-9997-ac610d2eb2ee",
-   "name": "덕수궁 미술관",
-   "category": "cultural_venue",
-   "address": null,
+   "id": "bfcbd539-f1c5-5dff-97ad-a2fd0d8d8bec",
+   "name": "국립현대미술관 덕수궁관",
+   "category": "museum",
+   "address": "서울특별시 중구  세종대로 99",
    "lat": 37.5658861,
    "lng": 126.9737645,
-   "source_url": "https://www.openstreetmap.org/way/181574568",
+   "source_url": "https://www.openstreetmap.org/relation/10718798",
    "city": "서울",
    "priority": null
   },
@@ -695,7 +695,24 @@
    "중구",
    "덕수궁",
    "석어당"
-  ]
+  ],
+  "place_repinned": {
+   "from": {
+    "id": "0502b823-4b1c-5d29-9997-ac610d2eb2ee",
+    "name": "덕수궁 미술관",
+    "category": "cultural_venue",
+    "address": null,
+    "lat": 37.5658861,
+    "lng": 126.9737645,
+    "source_url": "https://www.openstreetmap.org/way/181574568",
+    "city": "서울",
+    "priority": null
+   },
+   "reason": "duplicate_of_reviewed_place",
+   "checked_at": "2026-12-21",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261221.md",
+   "note": "요청자 결정(2026-12-21)으로 덕수궁 미술관(way/181574568)을 숨기고 같은 건물(좌표 동일)인 국립현대미술관 덕수궁관(relation/10718798)을 대표로 함. 사진·라이선스·출처·검수 내용은 그대로."
+  }
  },
  {
   "place": {

@@ -26,6 +26,7 @@ PROFILE = dict(gender='female', height_cm=170, pc_season='spring_warm', pc_subto
 def clear_caches():
     for fn in (duplicates._data, duplicates.entries, duplicates._by_id, duplicates._aliases):
         fn.cache_clear()
+    duplicates._valid_cache.clear()
 
 
 @pytest.fixture
@@ -154,6 +155,20 @@ def test_hidden_id_resolves_to_representative_for_detail_and_saved_places(catalo
     assert client.delete('/v1/me/bookmarks/' + REP_ID).status_code == 204 and saved == []
 
 
+def test_renamed_hidden_record_is_its_own_place_again(catalog_db):
+    """Review #84: once OSM renames a hidden record, the review no longer applies, so the id
+    must stop redirecting to the old representative (the same condition as hidden_reason)."""
+    from api import catalog_bridge
+    assert duplicates.canonical(HIDDEN_ID) == REP_ID and duplicates.aliases_of(REP_ID) == (HIDDEN_ID,)
+    catalog.import_response('seoul', overpass(name='새 이름 갤러리'))
+    assert active(catalog_db, HIDDEN_ID) == 1
+    assert duplicates.canonical(HIDDEN_ID) == HIDDEN_ID and duplicates.aliases_of(REP_ID) == ()
+    renamed = catalog_bridge.find(HIDDEN_ID)
+    assert renamed['id'] == HIDDEN_ID and renamed['name'] == '새 이름 갤러리'
+    assert set(catalog_bridge.find_many([HIDDEN_ID, REP_ID])) == {HIDDEN_ID, REP_ID}
+    assert catalog_bridge.find_many([HIDDEN_ID])[HIDDEN_ID]['id'] == HIDDEN_ID
+
+
 def test_preview_saved_summaries_and_detail_follow_the_representative(catalog_db):
     from api.preview import app
     with TestClient(app) as client:
@@ -168,7 +183,7 @@ def test_preview_saved_summaries_and_detail_follow_the_representative(catalog_db
         assert page.status_code == 200 and page.json()['total'] == 1
 
 
-def test_likes_saved_under_a_hidden_id_count_for_the_representative(monkeypatch, manifest):
+def test_likes_saved_under_a_hidden_id_count_for_the_representative(monkeypatch, catalog_db):
     from api import photo_likes as likes
     monkeypatch.setattr(likes, 'available', lambda: True)
     asked = []
@@ -214,7 +229,7 @@ def test_moved_photos_show_on_the_representative(shipped):
     from api.catalog_media import photos_for
     data = json.loads(duplicates.MANIFEST.read_text(encoding='utf-8'))
     moves = [(g['key'], g['representative']['id'], m['url']) for g in data['groups'] for h in g['hidden'] for m in h.get('move_photos', [])]
-    assert {key for key, _, _ in moves} == {'국립민속박물관', '송정해수욕장'}
+    assert {key for key, _, _ in moves} == {'국립민속박물관', '송정해수욕장', '국립현대미술관 덕수궁관·덕수궁 미술관'}
     for key, rep, url in moves:
         shown = photos_for([rep]).get(rep, [])
         assert url in [p['url'] for p in shown], key

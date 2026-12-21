@@ -105,6 +105,23 @@ function load(file) {
   for(const id of ['gone','hidden-dup','other'])await call('/me/bookmarks/'+id,'PUT');
   assert.deepEqual((await (await call('/me/bookmarks')).json()).map(p=>p.place_id),['rep-place','other']);
   assert.deepEqual(JSON.parse(values.get('photospot.personal-preview.v1')).bookmarks,['gone','rep-place','other']);
+  // 리뷰(#84): 요약을 받는 동안 저장·해제한 것이 대표 ID로 바꾸는 쓰기에 덮이지 않는다.
+  {
+    const summary=previewFetch;
+    let during=null;
+    previewFetch=async(url,init)=>{if(during&&url==='/preview/places/summary'){const run=during;during=null;await run();}return summary(url,init);};
+    await call('/me','DELETE');
+    for(const id of ['hidden-dup','other'])await call('/me/bookmarks/'+id,'PUT');
+    during=()=>call('/me/bookmarks/new-during','PUT');
+    await call('/me/bookmarks');
+    assert.deepEqual(JSON.parse(values.get('photospot.personal-preview.v1')).bookmarks,['rep-place','other','new-during']);
+    await call('/me','DELETE');
+    for(const id of ['hidden-dup','other'])await call('/me/bookmarks/'+id,'PUT');
+    during=()=>call('/me/bookmarks/other','DELETE');
+    await call('/me/bookmarks');
+    assert.deepEqual(JSON.parse(values.get('photospot.personal-preview.v1')).bookmarks,['rep-place']);
+    previewFetch=summary;
+  }
   // requested_id가 없는 예전 서버 응답이면 아무 ID도 바꾸지 않는다(이전 동작).
   const current=previewFetch;
   previewFetch=async(url,init)=>{const r=await current(url,init);if(url!=='/preview/places/summary')return r;return new Response(JSON.stringify((await r.json()).map(({requested_id,...p})=>p)));};
