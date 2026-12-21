@@ -49,7 +49,7 @@ function AreaObservation({ area }: { area: string }) {
   const [day, time] = observation.observed_at.split('T');
   const stamp = (day === today() ? '' : day.slice(5) + ' ') + time.slice(0, 5);
   return <Card testID="area-observation" style={{ gap: 6 }}>
-    <Body>주변 혼잡도 · {stamp} 관측</Body>
+    <Body headingLevel={2}>주변 혼잡도 · {stamp} 관측</Body>
     <Body size={15}>{observation.area_name} 일대 · {observation.level}</Body>
     <Muted size={12}>서울시 실시간 인구 · 한국시간 기준</Muted>
     <Muted size={12}>구역 전체의 인구 밀집 정도예요. 매장 내부 인원이나 대기 시간은 알 수 없어요.</Muted>
@@ -73,7 +73,7 @@ function VisitForecast({ placeId, visitDate }: { placeId: string; visitDate: str
   const comparison = other && (selected.index === other.index ? '비슷하게 붐빌 전망이에요.'
     : selected.index < other.index ? '선택일이 덜 붐빌 전망이에요.' : '선택일이 더 붐빌 전망이에요.');
   return <Card testID="visit-forecast" style={{ gap: 6 }}>
-    <Body>방문일별 붐빔 전망</Body>
+    <Body headingLevel={2}>방문일별 붐빔 전망</Body>
     <Body size={15}>{shortDate(visitDate)} · 예상 집중률 지수 {selected.index}</Body>
     {other ? <Muted>{shortDate(other.date)}와 비교하면 {comparison}</Muted> : null}
     <Muted size={12}>한국관광공사 관광지 집중률 · 이 관광지의 가장 붐비는 시기를 100으로 본 날짜별 상대 지수예요.</Muted>

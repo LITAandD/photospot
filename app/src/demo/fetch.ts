@@ -1,5 +1,5 @@
 /** Browser-local profile, shared Python calculations and the imported real place DB. */
-import type { AppFeedback, Profile, ProfileOut, SajuOut, PlaceDetail, RecommendationList, TypeCard } from "@photospot/client";
+import type { AppFeedback, Bookmark, Profile, ProfileOut, SajuOut, PlaceDetail, RecommendationList, TypeCard } from "@photospot/client";
 import questions from "./diagnosis-questions.json";
 import { diagnose } from "./diagnose";
 
@@ -25,6 +25,15 @@ const server = (process.env.EXPO_PUBLIC_PREVIEW_API_URL ?? "").replace(/\/$/, ""
 async function compute(path: string, body: unknown, signal?: AbortSignal | null) {
   try {
     return await fetch(`${server}/preview/${path}`, { method: "POST", credentials: 'include', headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal });
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    return problem(503, "계산 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  }
+}
+/** 계산 서버의 GET 조회(좋아요 쿠키 포함). 지금은 장소 사진의 다음 쪽(places/{id}/photos)에 쓴다. */
+async function read(path: string, signal?: AbortSignal | null) {
+  try {
+    return await fetch(`${server}/preview/${path}`, { method: "GET", credentials: 'include', signal });
   } catch (error) {
     if (signal?.aborted) throw error;
     return problem(503, "계산 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
@@ -124,17 +133,21 @@ export const demoFetch: typeof fetch = async (input, init) => {
     save(state); return noContent();
   }
   if (path === "/v1/me/bookmarks") {
-    const places: Evaluation["places"] = {};
-    // Keep each public request within PreviewQuery's 100-ID limit; do not truncate saved places.
+    const places: Record<string, Bookmark> = {};
+    // Keep each summary request within the 100-ID limit; do not truncate saved places.
     for (let start = 0; start < state.bookmarks.length; start += 100) {
       init?.signal?.throwIfAborted();
-      const response = await evaluate(state.bookmarks.slice(start, start + 100));
+      const response = await compute('places/summary', {
+        place_ids: state.bookmarks.slice(start, start + 100), visit_date: today(),
+      }, init?.signal);
       if (!response.ok) return response;
-      Object.assign(places, (await response.json() as Evaluation).places);
+      for (const place of await response.json() as Bookmark[]) places[place.place_id] = place;
     }
-    return json(state.bookmarks.filter((id) => places[id]).map((id) => ({ place_id: id, name: places[id].name,
-      address: places[id].address, cover_photo: places[id].photos[0] ?? null })));
+    return json(state.bookmarks.filter((id) => places[id]).map((id) => places[id]));
   }
+  // 장소 사진의 다음 쪽(2026-12-16 F-2): 상세 응답에는 앞 12장만 오고, 나머지는 같은 순서로 쪽마다 받는다
+  const photoPage = path.match(/^\/v1\/places\/([^/]+)\/photos$/);
+  if (photoPage && method === "GET") return read(`places/${photoPage[1]}/photos?${url.searchParams}`, init?.signal);
   if (path === "/v1/recommendations" || path.startsWith("/v1/places/")) {
     const response = await evaluate();
     if (!response.ok) return response;

@@ -1,0 +1,1802 @@
+[
+ {
+  "id": "ec4c85e3-025b-5c76-a846-6d0c10a25f3a",
+  "name": "거울연못",
+  "city": "seoul",
+  "sample_group": "waterfront",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "55497776-028e-5e32-803c-08da780fc9ea",
+  "name": "습지조화원",
+  "city": "seoul",
+  "sample_group": "waterfront",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "f0bf3332-1f90-59e6-8edf-b600c0fa464b",
+  "name": "향림공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "efd7057e-ed08-5655-b2f9-9d933f42dd7b",
+  "name": "응봉암벽등반공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "0f65b557-c900-5522-b53c-a70cc1139c2c",
+  "name": "응봉산",
+  "city": "seoul",
+  "sample_group": "scenic",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "a9318684-2daa-580e-a048-ce55318617e4",
+  "name": "행당한신 공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "cd13c19e-4a67-5c37-b549-a6e2fc1a48ef",
+  "name": "행당한신 정자",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "a3790be7-34a1-53a0-ad4e-74735f4cf210",
+  "name": "Seongsam Park",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "9b1d27d9-9e36-5335-a413-2201ed1dbe71",
+  "name": "독서당공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "c46f6a20-9ffd-5c4f-ae3e-d37089a044c8",
+  "name": "행원파크",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "e03f2763-914c-5ed6-a389-58bf9c7c3cf5",
+  "name": "Rose Garden",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "df18719d-a67b-5d7f-9944-105020b49363",
+  "name": "대현산공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "0e5d889c-c7ce-5550-b193-8edb3e4cf11b",
+  "name": "Seonghwa Children's Park",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "471855c5-f01a-5726-8974-84ac83dcf0d5",
+  "name": "아남공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "2fc357e9-2af3-5d74-a192-c68b682066ec",
+  "name": "압구정은행공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "586d8187-6ccc-526d-9631-81c4a950fe03",
+  "name": "왕십리광장",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "f35e1b77-87b0-5cf4-aeb2-624ae2535ad2",
+  "name": "논골새싹공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "84b12a69-48c5-5c88-8f81-1cbc1ad6b3e8",
+  "name": "금옥공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "66d72085-8c0d-5139-a248-c07f37d477c9",
+  "name": "사잇길",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 성수·서울숲, all)"
+ },
+ {
+  "id": "accb1518-1acc-527a-be00-b1a64c2b1a0b",
+  "name": "(주)디자인수목원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 홍대·연남, all)"
+ },
+ {
+  "id": "428634f3-38db-546b-96fd-699121cab436",
+  "name": "경의선 숲길",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 홍대·연남, all)"
+ },
+ {
+  "id": "ac51dbe2-6b03-5414-a1b3-13b7c7343174",
+  "name": "경의선숲길공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 홍대·연남, all)"
+ },
+ {
+  "id": "dfdeb2bd-e7ae-5d6a-86e5-5edd2b441606",
+  "name": "창천동 골목공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 홍대·연남, all)"
+ },
+ {
+  "id": "c40bae24-d508-5475-8858-2260791ee503",
+  "name": "홍익문화공원",
+  "city": "seoul",
+  "sample_group": "park",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 홍대·연남, all)"
+ },
+ {
+  "id": "f1bfd0de-8536-5c45-a7f7-a6c2a4900503",
+  "name": "와우산",
+  "city": "seoul",
+  "sample_group": "scenic",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 홍대·연남, all)"
+ },
+ {
+  "id": "c4402cc9-9565-5faa-a2e8-b62fcff91eb4",
+  "name": "효자각",
+  "city": "seoul",
+  "sample_group": "attraction",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #19 (공공 조사)"
+ },
+ {
+  "id": "7294fd4e-ece5-54f0-b922-f104fdd13a88",
+  "name": "십이지상",
+  "city": "seoul",
+  "sample_group": "attraction",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #67 (공공 조사)"
+ },
+ {
+  "id": "44c54927-ad74-58ee-8137-1edbd364c6aa",
+  "name": "전통문화체험스튜디오",
+  "city": "seoul",
+  "sample_group": "attraction",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #115 (공공 조사)"
+ },
+ {
+  "id": "9a4ddfe8-43e4-5d39-96f8-f46db63e2443",
+  "name": "추억의거리",
+  "city": "seoul",
+  "sample_group": "attraction",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #163 (공공 조사)"
+ },
+ {
+  "id": "4f747adc-bb60-56a5-a31d-0539573d2f55",
+  "name": "월대",
+  "city": "seoul",
+  "sample_group": "attraction",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #211 (공공 조사)"
+ },
+ {
+  "id": "c0b5b3fc-28f8-5ffa-9b77-11e928c3edb2",
+  "name": "독립운동가의길",
+  "city": "seoul",
+  "sample_group": "attraction",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #259 (공공 조사)"
+ },
+ {
+  "id": "7e323e90-8b02-5ffd-a8ea-e4df05ee1356",
+  "name": "백인제가옥",
+  "city": "seoul",
+  "sample_group": "attraction",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #307 (공공 조사)"
+ },
+ {
+  "id": "439c3c5e-c720-5c4a-901e-04c7afb1d8cd",
+  "name": "북촌한옥마을 돌계단길",
+  "city": "seoul",
+  "sample_group": "attraction",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #355 (공공 조사)"
+ },
+ {
+  "id": "1b9e55c6-2abe-512f-a451-9aceebb68283",
+  "name": "가회동이준구가옥",
+  "city": "seoul",
+  "sample_group": "attraction",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #403 (공공 조사)"
+ },
+ {
+  "id": "5cdbd129-dc14-5be3-8d3b-53f02bdcea44",
+  "name": "이준 집터",
+  "city": "seoul",
+  "sample_group": "attraction",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #451 (공공 조사)"
+ },
+ {
+  "id": "e3c9f85f-ef62-58b9-af23-a2cd509a6b0b",
+  "name": "인사동길 전통 문화의 거리",
+  "city": "seoul",
+  "sample_group": "attraction",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #495 (공공 조사)"
+ },
+ {
+  "id": "45bbed1e-78ac-52a8-b3ee-87fe29b9ef0b",
+  "name": "영혼당과 등소",
+  "city": "seoul",
+  "sample_group": "museum",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #43 (상설 시설 운영자)"
+ },
+ {
+  "id": "5be7ac6c-a35d-52a7-beee-5db236cf289a",
+  "name": "국립민속박물관",
+  "city": "seoul",
+  "sample_group": "museum",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #91 (상설 시설 운영자)"
+ },
+ {
+  "id": "a90c62b7-cb5e-5e10-9f89-f00b85e7067f",
+  "name": "어린이민속박물관",
+  "city": "seoul",
+  "sample_group": "museum",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #139 (상설 시설 운영자)"
+ },
+ {
+  "id": "6a77ce2b-4314-50ec-aa26-7f468a38582f",
+  "name": "국립민속박물관 어린이박물관",
+  "city": "seoul",
+  "sample_group": "museum",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "우선순위 500 #187 (상설 시설 운영자)"
+ },
+ {
+  "id": "dfd636d8-961d-5b79-8e35-274648b125ea",
+  "name": "커피한약방",
+  "city": "seoul",
+  "sample_group": "cafe",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 종로·북촌, cafe)"
+ },
+ {
+  "id": "318a9d29-0e41-5748-a04d-5a920049f923",
+  "name": "널담은공간",
+  "city": "seoul",
+  "sample_group": "cafe",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 종로·북촌, cafe)"
+ },
+ {
+  "id": "d0a0eaf7-d6f7-582a-88ad-4b7d338bbacc",
+  "name": "백미당",
+  "city": "seoul",
+  "sample_group": "cafe",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 종로·북촌, cafe)"
+ },
+ {
+  "id": "cc7a5ec0-7f03-53b7-bd71-1f865c9a8a28",
+  "name": "카멜커피",
+  "city": "seoul",
+  "sample_group": "cafe",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 종로·북촌, cafe)"
+ },
+ {
+  "id": "75324ecc-97af-5c08-bc18-5c4be2dfc20e",
+  "name": "크레마노",
+  "city": "seoul",
+  "sample_group": "cafe",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 종로·북촌, cafe)"
+ },
+ {
+  "id": "830546e4-9447-5626-a15b-f06853e9a1a5",
+  "name": "Blue Bottle Coffee",
+  "city": "seoul",
+  "sample_group": "cafe",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 종로·북촌, cafe)"
+ },
+ {
+  "id": "9e570d9e-7e52-5f9f-b0d4-1dd0272a8185",
+  "name": "RadioM",
+  "city": "seoul",
+  "sample_group": "cafe",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 종로·북촌, cafe)"
+ },
+ {
+  "id": "cf1b1ff8-1a70-5a60-ab6e-a6e81c205596",
+  "name": "라 카페 갤러리, 서촌",
+  "city": "seoul",
+  "sample_group": "cafe",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 종로·북촌, cafe)"
+ },
+ {
+  "id": "50464403-f64f-53ea-b88f-f1bebfdcaf7b",
+  "name": "오설록",
+  "city": "seoul",
+  "sample_group": "cafe",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 종로·북촌, cafe)"
+ },
+ {
+  "id": "ac91a4b2-57a0-5ab6-a1ab-0a31c05dabe5",
+  "name": "Cafe Cordialement",
+  "city": "seoul",
+  "sample_group": "cafe",
+  "legal_region": 11,
+  "legal_district": null,
+  "reason": "추천 상위30 (서울 종로·북촌, cafe)"
+ },
+ {
+  "id": "be70c6ce-214d-53fc-90e9-026c42abde63",
+  "name": "그린레일 산책로",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "46c8c8bb-373f-5b24-9fc0-197877dfce6c",
+  "name": "운대산",
+  "city": "busan",
+  "sample_group": "scenic",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "321f4c2e-35a3-5fa6-a10a-a1190d5f4df0",
+  "name": "APEC 공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "527c50fe-e280-521d-929d-4fc77db3f356",
+  "name": "봉대산",
+  "city": "busan",
+  "sample_group": "scenic",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "8c8b9005-b033-5bdd-aec0-db0c06ed7181",
+  "name": "오산공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "329c6f08-2bac-5a02-a4f9-14bdc3bbf3de",
+  "name": "요트경기장",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "391418ba-2467-5ad7-a773-d86e69e8cfc9",
+  "name": "쌈지공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "3b86bcdc-6abc-58dc-8818-629ff2c796d0",
+  "name": "와우산",
+  "city": "busan",
+  "sample_group": "scenic",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "bd9f3be8-7e81-5ddd-99c4-841c3e6e0f82",
+  "name": "해운대 달맞이공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "82ffea7d-23d2-54c7-9082-5a4646d1ac4c",
+  "name": "와우공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "1ec592c2-f771-543d-9c29-3831726a7cf1",
+  "name": "분수공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "415335d0-2da1-5f42-b614-4ab5949d5ff7",
+  "name": "그린레일 산책로",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "df2af11b-2621-5999-a9b4-a10e9b5d29ed",
+  "name": "부흥공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "b7dc5429-d3bd-546e-96d3-ae1c0a0dc406",
+  "name": "햇살공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "a83ab33f-462f-500f-84fa-f8d38b18c76f",
+  "name": "이산봉",
+  "city": "busan",
+  "sample_group": "scenic",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "f55965a3-1e23-56c3-904c-ee07a8db04e0",
+  "name": "대천공원 호수",
+  "city": "busan",
+  "sample_group": "waterfront",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "1dee5bca-e8dc-5d68-aa9c-d3332a7a4a2b",
+  "name": "수변 공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "3a78d0be-3ffd-5ac0-926c-f50d05d0033a",
+  "name": "부산올림픽공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "b898f544-4e29-5fa3-a081-953a320b2a84",
+  "name": "진조말산",
+  "city": "busan",
+  "sample_group": "scenic",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "80ba4261-3128-58b5-98c6-2809196ad80a",
+  "name": "와우산",
+  "city": "busan",
+  "sample_group": "scenic",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "27bb248e-03f7-5a5c-9b3e-42a73a26250e",
+  "name": "널구지 공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "94cc3fe0-0730-5097-9787-0406e52776d1",
+  "name": "옥녀봉",
+  "city": "busan",
+  "sample_group": "scenic",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "ef8d635d-3bdb-52e0-8aa1-871f468d7e3b",
+  "name": "수영 수영강변공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "73315584-ec0a-5a8d-a8ce-3a96c440183a",
+  "name": "중봉",
+  "city": "busan",
+  "sample_group": "scenic",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, all)"
+ },
+ {
+  "id": "68201ae5-48d1-55fd-9842-4f0d226370ca",
+  "name": "광안해변공원",
+  "city": "busan",
+  "sample_group": "park",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 광안리, all)"
+ },
+ {
+  "id": "7536071f-21b5-53d0-9d72-fa3157c96f05",
+  "name": "클럽 101",
+  "city": "busan",
+  "sample_group": "attraction",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #20 (공공 조사)"
+ },
+ {
+  "id": "7cf69ab9-51f3-519e-ba3f-b937139d2500",
+  "name": "봉수대",
+  "city": "busan",
+  "sample_group": "attraction",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #116 (공공 조사)"
+ },
+ {
+  "id": "99b691f2-ed38-511e-970c-54697539e088",
+  "name": "월석아트홀",
+  "city": "busan",
+  "sample_group": "attraction",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #164 (공공 조사)"
+ },
+ {
+  "id": "57d8779a-e14e-5d8d-a815-08d7a8478258",
+  "name": "초화원",
+  "city": "busan",
+  "sample_group": "attraction",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #212 (공공 조사)"
+ },
+ {
+  "id": "5231151f-c779-5088-988c-3c38fa6ce3fc",
+  "name": "광안리 M 드론 라이트쇼",
+  "city": "busan",
+  "sample_group": "attraction",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #304 (공공 조사)"
+ },
+ {
+  "id": "138259a0-04a3-53a4-a93f-73ff17b98abb",
+  "name": "이기대출렁다리",
+  "city": "busan",
+  "sample_group": "attraction",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #348 (공공 조사)"
+ },
+ {
+  "id": "242ed151-10d9-5cfc-a80f-02132e805951",
+  "name": "카페윤",
+  "city": "busan",
+  "sample_group": "attraction",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #392 (공공 조사)"
+ },
+ {
+  "id": "4cb6f56b-00f7-5df4-8b20-a2e9b4307a77",
+  "name": "주천조각보박물관",
+  "city": "busan",
+  "sample_group": "museum",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #44 (상설 시설 운영자)"
+ },
+ {
+  "id": "429f8592-60df-57fc-8522-b1263e817108",
+  "name": "대우건설거제동전시관",
+  "city": "busan",
+  "sample_group": "museum",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #92 (상설 시설 운영자)"
+ },
+ {
+  "id": "844c0c16-85fd-58f3-b43e-b7b779d01572",
+  "name": "그은사진미술관",
+  "city": "busan",
+  "sample_group": "museum",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #140 (상설 시설 운영자)"
+ },
+ {
+  "id": "c726ca86-0639-5e01-a0e5-c96bc0578840",
+  "name": "Museum1",
+  "city": "busan",
+  "sample_group": "museum",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #188 (상설 시설 운영자)"
+ },
+ {
+  "id": "d2f3fe58-0be1-5674-bea1-b2ee60c64951",
+  "name": "대한불교전시관",
+  "city": "busan",
+  "sample_group": "museum",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #236 (상설 시설 운영자)"
+ },
+ {
+  "id": "968ab0df-4972-5fe5-a81c-8bf222d04a5e",
+  "name": "부경대학교 박물관",
+  "city": "busan",
+  "sample_group": "museum",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #280 (상설 시설 운영자)"
+ },
+ {
+  "id": "87ba2522-1fa9-5967-9315-4bf509569680",
+  "name": "부산관",
+  "city": "busan",
+  "sample_group": "museum",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #324 (상설 시설 운영자)"
+ },
+ {
+  "id": "356651ef-ca8b-5dc6-b5c4-afa631ee35c4",
+  "name": "기념관",
+  "city": "busan",
+  "sample_group": "museum",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "우선순위 500 #368 (상설 시설 운영자)"
+ },
+ {
+  "id": "51feb66a-dc9b-5a1d-96f6-8c29c00c85f5",
+  "name": "MIX",
+  "city": "busan",
+  "sample_group": "cafe",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, cafe)"
+ },
+ {
+  "id": "0301fabd-152a-5865-a1c2-bf0c68b4221f",
+  "name": "Baekmidang",
+  "city": "busan",
+  "sample_group": "cafe",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, cafe)"
+ },
+ {
+  "id": "f8a6cb62-4340-51e3-a461-2d349feb78c8",
+  "name": "Cafe Creamà",
+  "city": "busan",
+  "sample_group": "cafe",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, cafe)"
+ },
+ {
+  "id": "5595da6a-c728-577d-bcda-e1f5c894c1f8",
+  "name": "오설록",
+  "city": "busan",
+  "sample_group": "cafe",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, cafe)"
+ },
+ {
+  "id": "6c4355e7-9dd2-52ec-8955-31e308d81a07",
+  "name": "Coffee Smith",
+  "city": "busan",
+  "sample_group": "cafe",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, cafe)"
+ },
+ {
+  "id": "765640ae-8f3b-5de3-90b0-cef182e34993",
+  "name": "Homestead Coffee",
+  "city": "busan",
+  "sample_group": "cafe",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, cafe)"
+ },
+ {
+  "id": "8c50d3f5-d822-5cfa-80fd-56f0b765d3cb",
+  "name": "Café Bom Bom",
+  "city": "busan",
+  "sample_group": "cafe",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, cafe)"
+ },
+ {
+  "id": "5e111fae-f5e8-5dfc-9fa3-a81c7c90bb9a",
+  "name": "아월스커피",
+  "city": "busan",
+  "sample_group": "cafe",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, cafe)"
+ },
+ {
+  "id": "f8ec2834-82c8-5a32-bce1-3b6497848d5d",
+  "name": "Duplit",
+  "city": "busan",
+  "sample_group": "cafe",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, cafe)"
+ },
+ {
+  "id": "7fd0a3fa-fde7-5bbf-ae6c-1d57cc74f052",
+  "name": "EZ Coffee",
+  "city": "busan",
+  "sample_group": "cafe",
+  "legal_region": 26,
+  "legal_district": null,
+  "reason": "추천 상위30 (부산 해운대·미포, cafe)"
+ },
+ {
+  "id": "aa4efed0-272f-5836-8e29-d8e4f0d523b4",
+  "name": "경포생태습지원",
+  "city": "gangneung",
+  "sample_group": "park",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "a3c4044e-48b7-5024-93ef-5a8dd9da9df2",
+  "name": "경포생태습지원",
+  "city": "gangneung",
+  "sample_group": "park",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "3b4a5ff1-f225-50f9-86a9-fe6951138590",
+  "name": "강문해변",
+  "city": "gangneung",
+  "sample_group": "waterfront",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "5120c532-932d-56d3-81c5-7dd9c0c31786",
+  "name": "가시연습지",
+  "city": "gangneung",
+  "sample_group": "waterfront",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "61d8a357-cf27-5ae2-b434-7fd2702df038",
+  "name": "우성 주민공원",
+  "city": "gangneung",
+  "sample_group": "park",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "d0df4ce4-b896-56f2-afa8-de3da6349c4b",
+  "name": "초당분수공원",
+  "city": "gangneung",
+  "sample_group": "park",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "7daff09a-e0da-5e15-83e2-2b1757c79a3e",
+  "name": "허균문학공원",
+  "city": "gangneung",
+  "sample_group": "park",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "d477f7ce-f182-5d6d-a50f-3de094d5f706",
+  "name": "거울분수공원",
+  "city": "gangneung",
+  "sample_group": "park",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "5f2f7a22-c933-57ab-9281-7a33197ec99d",
+  "name": "시루봉",
+  "city": "gangneung",
+  "sample_group": "scenic",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "5c19d625-29da-5b8c-aea4-7d6b9edd700f",
+  "name": "사근진해수욕장",
+  "city": "gangneung",
+  "sample_group": "waterfront",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "f4f576ad-8d3b-5a7b-b7ff-587fe30b891d",
+  "name": "사근진해변",
+  "city": "gangneung",
+  "sample_group": "waterfront",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "b6be289d-24b3-5914-a118-884d160c78d6",
+  "name": "연지",
+  "city": "gangneung",
+  "sample_group": "waterfront",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "b21237ce-2f96-5a9f-8b66-0ea1c4b3dfc7",
+  "name": "생태하천저류지",
+  "city": "gangneung",
+  "sample_group": "waterfront",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "bc49b69c-8026-5863-b958-1d12a94f517b",
+  "name": "(주)솔숲수목원",
+  "city": "gangneung",
+  "sample_group": "park",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "d4d4269a-14d8-52a5-a55d-4b5aeea906d2",
+  "name": "초충도 화",
+  "city": "gangneung",
+  "sample_group": "park",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "8540d1d8-6e00-5065-a0f5-9879056b7591",
+  "name": "취연정",
+  "city": "gangneung",
+  "sample_group": "scenic",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "3a7bf5d2-d103-5ad9-91b6-817844277bcf",
+  "name": "된봉",
+  "city": "gangneung",
+  "sample_group": "scenic",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "ca75b977-7c6b-53ee-8819-9802e0824f00",
+  "name": "화부산",
+  "city": "gangneung",
+  "sample_group": "scenic",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "aa7693fd-3404-50d4-8e91-b28747475430",
+  "name": "말산",
+  "city": "gangneung",
+  "sample_group": "scenic",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "ac0bef00-4090-5d0f-ab02-ed0bb212167d",
+  "name": "포남동공원",
+  "city": "gangneung",
+  "sample_group": "park",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "cc19860c-d062-5e74-bdc1-c9ad9d15f7ef",
+  "name": "월대산",
+  "city": "gangneung",
+  "sample_group": "scenic",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "558421eb-6e88-5ec7-adb3-66d18acee006",
+  "name": "강릉 수문리 당간 지주",
+  "city": "gangneung",
+  "sample_group": "park",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "7bf654ca-812a-5d1c-97d2-4bb939b57ce4",
+  "name": "교동3공원",
+  "city": "gangneung",
+  "sample_group": "park",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "c9ef2bf5-37e1-5565-ac0d-1699d248dbf7",
+  "name": "안목해수욕장",
+  "city": "gangneung",
+  "sample_group": "waterfront",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, all)"
+ },
+ {
+  "id": "cbe01820-697b-5f47-a593-bde90dd26794",
+  "name": "죽도봉",
+  "city": "gangneung",
+  "sample_group": "scenic",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 안목·남항진, all)"
+ },
+ {
+  "id": "eda85eb8-e120-56cb-94db-fbb709b20cd5",
+  "name": "경포아쿠아리움",
+  "city": "gangneung",
+  "sample_group": "attraction",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #21 (공공 조사)"
+ },
+ {
+  "id": "3bcff7cc-2202-5c63-b690-4e0704ec3df8",
+  "name": "오죽헌",
+  "city": "gangneung",
+  "sample_group": "attraction",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #61 (공공 조사)"
+ },
+ {
+  "id": "fa54610c-63fe-5e88-8876-415c1d9b1709",
+  "name": "교문암",
+  "city": "gangneung",
+  "sample_group": "attraction",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #165 (공공 조사)"
+ },
+ {
+  "id": "80447998-1761-5fdb-8ae4-1e25e3dbc4d4",
+  "name": "Time Museum",
+  "city": "gangneung",
+  "sample_group": "attraction",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #261 (공공 조사)"
+ },
+ {
+  "id": "34db42a5-beaa-568c-b3e8-3f03bf739c45",
+  "name": "Rail Bike",
+  "city": "gangneung",
+  "sample_group": "attraction",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #289 (공공 조사)"
+ },
+ {
+  "id": "6fea7f68-0ced-5cd9-9712-663f14a1c7a7",
+  "name": "바다부채길 입구",
+  "city": "gangneung",
+  "sample_group": "attraction",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #313 (공공 조사)"
+ },
+ {
+  "id": "a840a2ba-7004-5ca3-932b-8b73d9e9f8f3",
+  "name": "대관령 양떼목장",
+  "city": "gangneung",
+  "sample_group": "attraction",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #337 (공공 조사)"
+ },
+ {
+  "id": "0331ee06-ce2a-5da1-8c66-d6a6fd1e3549",
+  "name": "대관령주주파크",
+  "city": "gangneung",
+  "sample_group": "attraction",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #361 (공공 조사)"
+ },
+ {
+  "id": "9c997a36-1ca2-5e5f-ac0f-5fd7e601fdc9",
+  "name": "대관령순수양떼목장",
+  "city": "gangneung",
+  "sample_group": "attraction",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #385 (공공 조사)"
+ },
+ {
+  "id": "12afafff-13e6-5a8e-81aa-38678c7b17a2",
+  "name": "허균허난설헌 기념관",
+  "city": "gangneung",
+  "sample_group": "museum",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #17 (상설 시설 운영자)"
+ },
+ {
+  "id": "37fc1d64-f830-521f-a3da-4cac2d518cda",
+  "name": "참소리축음기에디슨박물관",
+  "city": "gangneung",
+  "sample_group": "museum",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #37 (상설 시설 운영자)"
+ },
+ {
+  "id": "6dc24568-2568-5029-b2ef-b0f8ca9f1072",
+  "name": "참소리축음기에디슨박물관",
+  "city": "gangneung",
+  "sample_group": "museum",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #73 (상설 시설 운영자)"
+ },
+ {
+  "id": "c6edf209-16f1-5aeb-9758-553f14fb12ab",
+  "name": "생활유물전시관",
+  "city": "gangneung",
+  "sample_group": "museum",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #109 (상설 시설 운영자)"
+ },
+ {
+  "id": "d8b198f8-457d-545f-a287-6a0e1f3d74e2",
+  "name": "선교장박물관",
+  "city": "gangneung",
+  "sample_group": "museum",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #145 (상설 시설 운영자)"
+ },
+ {
+  "id": "55c4d092-b52d-5314-bdf2-fcea902b14b8",
+  "name": "참소리축음기에디슨박물관",
+  "city": "gangneung",
+  "sample_group": "museum",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "우선순위 500 #177 (상설 시설 운영자)"
+ },
+ {
+  "id": "9221101c-8d71-59d2-bcc9-2866c353a151",
+  "name": "디바빈",
+  "city": "gangneung",
+  "sample_group": "cafe",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, cafe)"
+ },
+ {
+  "id": "b081dd5c-e14f-5bd3-9ebf-c53d29ffb3e9",
+  "name": "덴켄",
+  "city": "gangneung",
+  "sample_group": "cafe",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, cafe)"
+ },
+ {
+  "id": "a528fbd9-24c7-571e-8c9a-3da60a6120a0",
+  "name": "346커피스토리",
+  "city": "gangneung",
+  "sample_group": "cafe",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, cafe)"
+ },
+ {
+  "id": "abd87798-6ca5-5885-816d-89371abf73d5",
+  "name": "카페 리몽",
+  "city": "gangneung",
+  "sample_group": "cafe",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, cafe)"
+ },
+ {
+  "id": "b254086b-dc28-5c8e-9237-ac2e378f3b85",
+  "name": "카페 죽헌길",
+  "city": "gangneung",
+  "sample_group": "cafe",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, cafe)"
+ },
+ {
+  "id": "3959e818-9a49-53bb-b119-6cd9478838bd",
+  "name": "카페칠공공",
+  "city": "gangneung",
+  "sample_group": "cafe",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, cafe)"
+ },
+ {
+  "id": "ede661f5-48a6-593a-9f6e-8c91039391ff",
+  "name": "청풍카페",
+  "city": "gangneung",
+  "sample_group": "cafe",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, cafe)"
+ },
+ {
+  "id": "97440c97-176d-5677-bdf5-b9fe5c5d3c55",
+  "name": "체크이스트",
+  "city": "gangneung",
+  "sample_group": "cafe",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, cafe)"
+ },
+ {
+  "id": "edaa35ea-5c41-572b-9cdc-a6d662cc0509",
+  "name": "모카트리",
+  "city": "gangneung",
+  "sample_group": "cafe",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, cafe)"
+ },
+ {
+  "id": "a9a2e45a-3ee0-5d73-a78c-67de83de74bb",
+  "name": "커피내리는 버스정류장",
+  "city": "gangneung",
+  "sample_group": "cafe",
+  "legal_region": 51,
+  "legal_district": 150,
+  "reason": "추천 상위30 (강릉 경포·초당, cafe)"
+ },
+ {
+  "id": "82fc49c9-c5bf-5b49-b6c3-16705e6c049c",
+  "name": "신산공원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "adaa2c46-3189-56ee-891d-6eed58f5a4dc",
+  "name": "운주당지구역사공원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "ae537436-0921-504e-af13-7d1131652eda",
+  "name": "북수구광장",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "1a033947-2cac-59d2-82f3-c4fe0441cade",
+  "name": "금산 생태원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "de399227-97fb-51fa-aec7-eb053f23c6d8",
+  "name": "제주목관아 연못과 우련당",
+  "city": "jeju",
+  "sample_group": "waterfront",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "43e010de-8bd8-51b8-99b0-5cad947d3383",
+  "name": "산짓물공원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "7712cd29-594b-58f8-8287-3091195516ab",
+  "name": "영주관 객사터",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "3acb4e87-004a-5a8d-850f-46c8dfdec69e",
+  "name": "탑동광장",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "2733f317-25db-5824-bf4c-93dbe2de6584",
+  "name": "탑동제1공원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "0cd3aba9-5c7c-5227-abae-9d05f6dc93a9",
+  "name": "사라봉",
+  "city": "jeju",
+  "sample_group": "scenic",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "ae79e6a2-0ca0-53b4-ab38-dab5fd603c69",
+  "name": "사라봉공원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "a10cbcd1-6fd0-53db-a30e-89abab9faad8",
+  "name": "용두암",
+  "city": "jeju",
+  "sample_group": "scenic",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "392dad8c-285d-597d-8a93-3c9e14b0347b",
+  "name": "알오름",
+  "city": "jeju",
+  "sample_group": "scenic",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "4adca8fb-43ff-5f31-8e65-3abd20b9012f",
+  "name": "가삿기오름",
+  "city": "jeju",
+  "sample_group": "scenic",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "04ef1ba5-69cd-5e8f-9500-21749c008899",
+  "name": "별도봉",
+  "city": "jeju",
+  "sample_group": "scenic",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "2fbd8539-9e64-5f5b-9355-daec2e9312b3",
+  "name": "금산공원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "8df70693-f645-5145-8533-0ddcecb58ef8",
+  "name": "오구시오름",
+  "city": "jeju",
+  "sample_group": "scenic",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "37212922-96c1-5200-beb7-8bb31a9941b7",
+  "name": "오등봉",
+  "city": "jeju",
+  "sample_group": "scenic",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "f7e4ebd7-5654-579e-8b40-e4e9933fd53c",
+  "name": "민오름",
+  "city": "jeju",
+  "sample_group": "scenic",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "1a6e795c-a3e0-5a7d-a2f5-2dcd0a9e8e3e",
+  "name": "용담레포츠 공원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "dd64becc-db99-515f-a84b-9df046f67462",
+  "name": "삼무공원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "6820b41a-2bfc-5b09-95e6-71abf0e413e4",
+  "name": "연동공원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "dded50b8-fe51-5a81-b638-837fc5ecc751",
+  "name": "망동산공원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "d7ee9226-edd2-5040-b443-5cd144dec7fe",
+  "name": "남좃은오름",
+  "city": "jeju",
+  "sample_group": "scenic",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "874707f0-5182-582b-8c2c-fd8456709657",
+  "name": "모란공원",
+  "city": "jeju",
+  "sample_group": "park",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, all)"
+ },
+ {
+  "id": "6fa45947-51b6-5f14-bbc8-1d2e3f451b57",
+  "name": "Odeung Gamgyul Orange Farm",
+  "city": "jeju",
+  "sample_group": "attraction",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #66 (공공 조사)"
+ },
+ {
+  "id": "fde8adf6-3c69-5f9c-9b3e-ad1733293f28",
+  "name": "Jeju Tangerine Farm",
+  "city": "jeju",
+  "sample_group": "attraction",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #110 (공공 조사)"
+ },
+ {
+  "id": "6a2ed616-81ef-5127-89c4-d238d1a87b2e",
+  "name": "Brick campus",
+  "city": "jeju",
+  "sample_group": "attraction",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #198 (공공 조사)"
+ },
+ {
+  "id": "b39a2eff-3a27-53e8-adb8-6cfccac434b3",
+  "name": "제주 도깨비도로(신비의 도로)",
+  "city": "jeju",
+  "sample_group": "attraction",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #242 (공공 조사)"
+ },
+ {
+  "id": "146a3c18-3d80-534e-9447-787988caa83b",
+  "name": "제주레포츠",
+  "city": "jeju",
+  "sample_group": "attraction",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #286 (공공 조사)"
+ },
+ {
+  "id": "2dc943c5-effe-5c24-a156-8f6f3dcf2200",
+  "name": "사려니숲길입구",
+  "city": "jeju",
+  "sample_group": "attraction",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #330 (공공 조사)"
+ },
+ {
+  "id": "f336ee06-9087-5289-aa8c-9f381977a720",
+  "name": "Jeju Stone Park",
+  "city": "jeju",
+  "sample_group": "attraction",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #374 (공공 조사)"
+ },
+ {
+  "id": "c3549c65-9341-55b1-bf92-6af54f406602",
+  "name": "한라산국립공원",
+  "city": "jeju",
+  "sample_group": "attraction",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #418 (공공 조사)"
+ },
+ {
+  "id": "542f7f62-e948-5368-a449-d50645cf0430",
+  "name": "에코랜드 테마파크",
+  "city": "jeju",
+  "sample_group": "attraction",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #462 (공공 조사)"
+ },
+ {
+  "id": "4da131c9-123f-5697-b2ac-07e4325e9541",
+  "name": "제주민속자연사박물관",
+  "city": "jeju",
+  "sample_group": "museum",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #42 (상설 시설 운영자)"
+ },
+ {
+  "id": "e8391505-57fb-51af-bd27-6da321ef787d",
+  "name": "제주도 민속자연사박물관;제주민속자연사박물관",
+  "city": "jeju",
+  "sample_group": "museum",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #86 (상설 시설 운영자)"
+ },
+ {
+  "id": "727ebd7e-fa50-5536-b295-beebdd7b58e8",
+  "name": "제주교육박물관",
+  "city": "jeju",
+  "sample_group": "museum",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #130 (상설 시설 운영자)"
+ },
+ {
+  "id": "8893e9db-2f36-5f5b-919a-5ce9a67d727d",
+  "name": "제주융합과학연구원 제주SWAI체험관",
+  "city": "jeju",
+  "sample_group": "museum",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #174 (상설 시설 운영자)"
+ },
+ {
+  "id": "a1a41043-c978-5620-9474-a9944ce4fc32",
+  "name": "제주융합과학연구원 제주수학체험관",
+  "city": "jeju",
+  "sample_group": "museum",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #218 (상설 시설 운영자)"
+ },
+ {
+  "id": "c4fe30d1-e6f4-5b0b-ab5e-3a0c3a6a7771",
+  "name": "아라리오뮤지엄",
+  "city": "jeju",
+  "sample_group": "museum",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "우선순위 500 #262 (상설 시설 운영자)"
+ },
+ {
+  "id": "352a1faf-d9cf-5338-925e-0c15bc0aad4a",
+  "name": "커피피플",
+  "city": "jeju",
+  "sample_group": "cafe",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, cafe)"
+ },
+ {
+  "id": "2a54e120-ff9a-566b-9231-9c029b426783",
+  "name": "모카",
+  "city": "jeju",
+  "sample_group": "cafe",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, cafe)"
+ },
+ {
+  "id": "df1d4154-4a89-53fd-99a4-36254d59881c",
+  "name": "로즈마리",
+  "city": "jeju",
+  "sample_group": "cafe",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, cafe)"
+ },
+ {
+  "id": "71d02719-5e5b-5681-a742-c7cb8aee6608",
+  "name": "머뭄",
+  "city": "jeju",
+  "sample_group": "cafe",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, cafe)"
+ },
+ {
+  "id": "d2ecb3cb-f544-5c30-9eee-c80d41588f21",
+  "name": "누옥",
+  "city": "jeju",
+  "sample_group": "cafe",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, cafe)"
+ },
+ {
+  "id": "69b49329-4d53-5a5f-8030-0343e84e02c7",
+  "name": "치지레이지 CHEESYLAZY",
+  "city": "jeju",
+  "sample_group": "cafe",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, cafe)"
+ },
+ {
+  "id": "4b69c7cd-8298-5afc-bd72-60465230df89",
+  "name": "카페 달",
+  "city": "jeju",
+  "sample_group": "cafe",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, cafe)"
+ },
+ {
+  "id": "9e375fce-c20d-59aa-acb3-3b891edf7d9a",
+  "name": "오커스트",
+  "city": "jeju",
+  "sample_group": "cafe",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, cafe)"
+ },
+ {
+  "id": "8f1a969b-f2d2-5e73-9904-d15458808d5d",
+  "name": "제주와나",
+  "city": "jeju",
+  "sample_group": "cafe",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, cafe)"
+ },
+ {
+  "id": "a6acbf85-41fc-5ba6-8efe-8838c86e4731",
+  "name": "Cafe semoi",
+  "city": "jeju",
+  "sample_group": "cafe",
+  "legal_region": 50,
+  "legal_district": null,
+  "reason": "추천 상위30 (제주 제주시, cafe)"
+ }
+]

@@ -360,7 +360,7 @@ def prune_completed_links(place_ids, accepted, path=None):
         conn.execute('''DELETE FROM catalog_photos WHERE place_id IN (SELECT id FROM refreshed_places)
             AND match_method NOT LIKE 'official:%'
             AND match_method != 'licensed:naver'
-            AND match_method NOT IN ('licensed:kogl','reviewed:kto')
+            AND match_method NOT IN ('licensed:kogl','reviewed:kto','reviewed:manifest','licensed:owner')
             AND NOT EXISTS (SELECT 1 FROM accepted_photos a WHERE a.place_id=catalog_photos.place_id AND a.file_title=catalog_photos.file_title)''')
 
 
@@ -396,7 +396,7 @@ def branch_photo(row):
         place = dict(row)
         place.update(id=row['place_id'], source_url=row['place_source'])
         return verified(row, place)
-    if row['match_method'] in {'licensed:naver', 'licensed:kogl'}:
+    if row['match_method'] in {'licensed:naver', 'licensed:kogl', 'licensed:owner'}:
         from .naver_photos import valid_branch
         try:
             return valid_branch(dict(row), json.loads(row['match_ref']))
@@ -445,7 +445,7 @@ def photos_for(ids, path=None):
                                for pid, photos in official_photos_for(ids).items()})
     for row in rows:
         if not branch_photo(row) or not recommended_photo(row['place_id'], row['url'], row['source_url'], row['file_title'], row['description']): continue
-        title = (row['description'] if row['match_method'] in {'licensed:naver', 'licensed:kogl', 'reviewed:kto'} else json.loads(row['match_ref'])['branch'] + ' · 공식 매장 사진'
+        title = (row['description'] if row['match_method'] in {'licensed:naver', 'licensed:kogl', 'reviewed:kto', 'reviewed:manifest', 'licensed:owner'} else json.loads(row['match_ref'])['branch'] + ' · 공식 매장 사진'
                  if row['match_method'] == 'official:starbucks' else row['file_title'].removeprefix('File:'))
         rank = thumbnail_rank(row['file_title'], row['description'], row['match_method'], row['url'], row['source_url'])
         result[row['place_id']].append((rank, {'url': row['url'], 'attribution': row['attribution'], 'license': row['license'],

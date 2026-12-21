@@ -37,6 +37,8 @@ export type LoginIn = S["LoginIn"];
 export type DeleteAccountIn = S["DeleteAccountIn"];
 export type IdentityOut = S["IdentityOut"];
 export type AuthProvider = IdentityOut["provider"];
+/** GET /v1/places/{id}/photos 한 쪽: 상세 photos 와 같은 순서, total 은 discovery.photo_count 와 같다 */
+export type PhotoPage = { items: S['Photo'][]; total: number; offset: number };
 export type AppFeedback = { id: string; category: 'bug'|'idea'|'place'|'other'; message: string; ai_consent: boolean; reviewed_text: string|null; created_at: string };
 export type BillingStatus = { user_id: string; premium: boolean; configured: boolean; premium_until: string|null; management_url: string|null };
 export type GrowthSession = { user_id: string; is_admin: boolean; instagram_configured: boolean; billing_configured: boolean; ai_configured: boolean };
@@ -255,6 +257,11 @@ export class PhotoSpotClient {
   }
   getPlace(placeId: string, date?: string, useSaju = false) {
     return this.request<PlaceDetail>("GET", `/v1/places/${seg(placeId)}`, { query: { date, use_saju: useSaju } });
+  }
+  /** 장소 갤러리의 다음 쪽(2026-12-16 성능 F-2). 상세의 photos(앞 12장)와 같은 순서로 offset 번째부터 limit 장.
+   *  전체 수는 PlaceDetail.discovery.photo_count 와 같다. 웹 체험(preview 서버)에서 제공된다 */
+  getPlacePhotos(placeId: string, offset: number, limit = 12) {
+    return this.request<PhotoPage>("GET", `/v1/places/${seg(placeId)}/photos`, { query: { offset, limit } });
   }
   sendFeedback(recommendationId: number, body: FeedbackIn) {
     return this.request<{ ok: boolean }>("POST", `/v1/recommendations/${seg(recommendationId)}/feedback`, { body });

@@ -1,0 +1,1348 @@
+{
+ "form": "desktop",
+ "delay_ms": 8000,
+ "browse": {
+  "placeholder": {
+   "ariaHidden": "true",
+   "role": null,
+   "text": "",
+   "textContent": "",
+   "rect": {
+    "x": 322,
+    "y": 384.609375,
+    "w": 636,
+    "h": 654
+   },
+   "tabIndexAttr": null,
+   "focusableInside": 0,
+   "cells": [
+    {
+     "x": 322,
+     "y": 385,
+     "w": 308.453125,
+     "h": 320,
+     "bg": "rgb(255, 255, 255)",
+     "border": "rgb(228, 218, 210)"
+    },
+    {
+     "x": 644,
+     "y": 385,
+     "w": 308.453125,
+     "h": 320,
+     "bg": "rgb(255, 255, 255)",
+     "border": "rgb(228, 218, 210)"
+    },
+    {
+     "x": 322,
+     "y": 719,
+     "w": 308.453125,
+     "h": 320,
+     "bg": "rgb(255, 255, 255)",
+     "border": "rgb(228, 218, 210)"
+    },
+    {
+     "x": 644,
+     "y": 719,
+     "w": 308.453125,
+     "h": 320,
+     "bg": "rgb(255, 255, 255)",
+     "border": "rgb(228, 218, 210)"
+    }
+   ],
+   "inner": 320
+  },
+  "loading_order": {
+   "text": "LIT A&D · 포토스팟 베타 photospot. 어디를 둘러볼까요 개인정보 입력 없이 공간 사진과 방문 정보를 살펴보세요. 서울 부산 제주 강릉 촬영일 2026.12.16 (수) 달력에서 선택 서울 · 2026-12-16 장소를 불러오고 있어요. 내 취향으로 더 좁혀볼까요? 맞춤 설정은 선택이에요. 도시·촬영일과 보던 장소를 이어서 볼 수 있어요. 필수 동의와 만 14세 이상 확인은 그대로 적용돼요. 이 조건으로 맞춤 추천 설정 개인정보 안내 · 통계 선택",
+   "testids": [
+    "place-card-placeholder",
+    "place-card-placeholder-cell",
+    "place-card-placeholder-cell",
+    "place-card-placeholder-cell",
+    "place-card-placeholder-cell"
+   ],
+   "headings": [
+    "어디를 둘러볼까요",
+    "내 취향으로 더 좁혀볼까요?"
+   ],
+   "docHeight": 800,
+   "focusables": [
+    "처음으로",
+    "서울",
+    "부산",
+    "제주",
+    "강릉",
+    "촬영일 달력 열기",
+    "이 조건으로 맞춤 추천 설정",
+    "개인정보 안내 · 통계 선택"
+   ]
+  },
+  "tab_order_while_loading": [
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "처음으로",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "서울",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "부산",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "제주",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "강릉",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "촬영일 달력 열기",
+    "text": "2026.12.16 (수)달력에서 선택",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "이 조건으로 맞춤 추천 설정",
+    "text": "이 조건으로 맞춤 추천 설정",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "개인정보 안내 · 통계 선택",
+    "text": "개인정보 안내 · 통계 선택",
+    "inPlaceholder": false
+   },
+   {
+    "body": true
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "처음으로",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "서울",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "부산",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "제주",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "강릉",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "촬영일 달력 열기",
+    "text": "2026.12.16 (수)달력에서 선택",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "이 조건으로 맞춤 추천 설정",
+    "text": "이 조건으로 맞춤 추천 설정",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "개인정보 안내 · 통계 선택",
+    "text": "개인정보 안내 · 통계 선택",
+    "inPlaceholder": false
+   },
+   {
+    "body": true
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "처음으로",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "서울",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "부산",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "제주",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "강릉",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "촬영일 달력 열기",
+    "text": "2026.12.16 (수)달력에서 선택",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "이 조건으로 맞춤 추천 설정",
+    "text": "이 조건으로 맞춤 추천 설정",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "개인정보 안내 · 통계 선택",
+    "text": "개인정보 안내 · 통계 선택",
+    "inPlaceholder": false
+   },
+   {
+    "body": true
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "처음으로",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "서울",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "부산",
+    "inPlaceholder": false
+   }
+  ],
+  "tab_hit_placeholder": false,
+  "real": [
+   {
+    "h": 320,
+    "w": 308.453125,
+    "y": 391,
+    "name": "경복궁",
+    "noPhoto": false,
+    "bodyLines": 3
+   },
+   {
+    "h": 278,
+    "w": 308.453125,
+    "y": 391,
+    "name": "경회지",
+    "noPhoto": false,
+    "bodyLines": 1
+   },
+   {
+    "h": 301,
+    "w": 308.453125,
+    "y": 725,
+    "name": "국립민속박물관",
+    "noPhoto": false,
+    "bodyLines": 2
+   },
+   {
+    "h": 320,
+    "w": 308.453125,
+    "y": 725,
+    "name": "국립현대미술관 서울관",
+    "noPhoto": false,
+    "bodyLines": 3
+   },
+   {
+    "h": 320,
+    "w": 308.453125,
+    "y": 1059,
+    "name": "금호미술관",
+    "noPhoto": false,
+    "bodyLines": 3
+   },
+   {
+    "h": 320,
+    "w": 308.453125,
+    "y": 1059,
+    "name": "국립고궁박물관",
+    "noPhoto": false,
+    "bodyLines": 3
+   }
+  ],
+  "loaded_order": {
+   "text": "LIT A&D · 포토스팟 베타 photospot. 어디를 둘러볼까요 개인정보 입력 없이 공간 사진과 방문 정보를 살펴보세요. 서울 부산 제주 강릉 촬영일 2026.12.16 (수) 달력에서 선택 서울 종로·북촌 · 12곳 거리 기준 안내 경복궁 대표사진 배경 · 곡선이 있는 구조 운영시간 · 영업시간 확인 필요 (2026-11-12 확인) 서울 종로·북촌 기준 · 0.0km (직선) 경회지 서울 종로·북촌 기준 · 0.1km (직선) 국립민속박물관 대표사진 배경 · 입체적인 구조 서울 종로·북촌 기준 · 0.2km (직선) 국립현대미술관 서울관 대표사진 배경 · 직선적인 구조 운영시간 · 등록 운영시간 · 재확인 필요 서울 종로·북촌 기준 · 0.3km (직선) 금호미술관 대표사진 배경 · 입체적인 구조 운영시간 · 등록 운영시간 · 재확인 필요 서울 종로·북촌 기준 · 0.3km (직선) 국립고궁박물관 대표사진 배경 · 곡선이 있는 구조 운영시간 · 영업시간 확인 필요 (2026-11-12 확인) 서울 종로·북촌 기준 · 0.4km (직선) 대림미술관 대표사진 배경 · 직선적인 구조 서울 종로·북촌 기준 · 0.4km (직선) 아트선재센터 대표사진 배경 · 곡선이 있는 구조 운영시간 · 등록 운영시간 · 재확인 필요 서울 종로·북촌 기준 · 0.4km (직선) 세계 장신구 박물관 대표사진 배경 · 직선적인 구조 서울 종로·북촌 기준 · 0.5km (직선) 백인제가옥 서울 종로·북촌 기준 · 0.5km (직선) 서울교육박물관 대표사진 배경 · 직선적인 구조 서울 종로·북촌 기준 · 0.6km (직선) 대한민국역사박물관 대표사진 배경 · 직선적인 구조 운영시간 · 등록 운영시간 · 재확인 필요 서울 종로·북촌 기준 · 0.6km (직선) 내 취향으로 더 좁혀볼까요? 맞춤 설정은 선택이에요. 도시·촬영일과 보던 장소를 이어서 볼 수 있어요. 필수 동의와 만 14세 이상 확인은 그대로 적용돼요. 이 조건으로 맞춤 추천 설정 개인정보 안내 · 통계 선택",
+   "testids": [
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "public-feature",
+    "hours-summary",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "public-feature",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "public-feature",
+    "hours-summary",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "public-feature",
+    "hours-summary",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "public-feature",
+    "hours-summary",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "public-feature",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "public-feature",
+    "hours-summary",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "public-feature",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "public-feature",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "public-feature",
+    "hours-summary",
+    "place-distance"
+   ],
+   "headings": [
+    "어디를 둘러볼까요",
+    "서울 종로·북촌 · 12곳",
+    "내 취향으로 더 좁혀볼까요?"
+   ],
+   "docHeight": 800,
+   "focusables": [
+    "처음으로",
+    "서울",
+    "부산",
+    "제주",
+    "강릉",
+    "촬영일 달력 열기",
+    "거리 기준 안내",
+    "경복궁, 운영시간 · 영업시간 확인 필요 (2026-1",
+    "경회지, 서울 종로·북촌 기준 · 0.1km (직선)",
+    "국립민속박물관, 대표사진 배경 · 입체적인 구조, 서울",
+    "국립현대미술관 서울관, 운영시간 · 등록 운영시간 · ",
+    "금호미술관, 운영시간 · 등록 운영시간 · 재확인 필요",
+    "국립고궁박물관, 운영시간 · 영업시간 확인 필요 (20",
+    "대림미술관, 대표사진 배경 · 직선적인 구조, 서울 종",
+    "아트선재센터, 운영시간 · 등록 운영시간 · 재확인 필",
+    "세계 장신구 박물관, 대표사진 배경 · 직선적인 구조,",
+    "백인제가옥, 서울 종로·북촌 기준 · 0.5km (직선",
+    "서울교육박물관, 대표사진 배경 · 직선적인 구조, 서울",
+    "대한민국역사박물관, 운영시간 · 등록 운영시간 · 재확",
+    "이 조건으로 맞춤 추천 설정",
+    "개인정보 안내 · 통계 선택"
+   ]
+  },
+  "placeholder_after_load": 0,
+  "height_diff_px": [
+   0,
+   42,
+   19,
+   0
+  ]
+ },
+ "home": {
+  "placeholder": {
+   "ariaHidden": "true",
+   "role": null,
+   "text": "",
+   "textContent": "",
+   "rect": {
+    "x": 322,
+    "y": 376.40625,
+    "w": 636,
+    "h": 654
+   },
+   "tabIndexAttr": null,
+   "focusableInside": 0,
+   "cells": [
+    {
+     "x": 322,
+     "y": 376,
+     "w": 308.453125,
+     "h": 320,
+     "bg": "rgb(255, 255, 255)",
+     "border": "rgb(228, 218, 210)"
+    },
+    {
+     "x": 644,
+     "y": 376,
+     "w": 308.453125,
+     "h": 320,
+     "bg": "rgb(255, 255, 255)",
+     "border": "rgb(228, 218, 210)"
+    },
+    {
+     "x": 322,
+     "y": 710,
+     "w": 308.453125,
+     "h": 320,
+     "bg": "rgb(255, 255, 255)",
+     "border": "rgb(228, 218, 210)"
+    },
+    {
+     "x": 644,
+     "y": 710,
+     "w": 308.453125,
+     "h": 320,
+     "bg": "rgb(255, 255, 255)",
+     "border": "rgb(228, 218, 210)"
+    }
+   ],
+   "inner": 320
+  },
+  "loading_order": {
+   "text": "LIT A&D · 포토스팟 베타 photospot. 오늘 어디서 찍을까요 시작 장소 서울 종로·북촌 촬영일 · 반경 12.16 · 5km 전체 카페 및 식당 여행 명소 축제·행사 공간 전체 추천 추천 기준 보기",
+   "testids": [
+    "condition-place",
+    "condition-when",
+    "place-card-placeholder",
+    "place-card-placeholder-cell",
+    "place-card-placeholder-cell",
+    "place-card-placeholder-cell",
+    "place-card-placeholder-cell"
+   ],
+   "headings": [
+    "오늘 어디서 찍을까요",
+    "전체 추천"
+   ],
+   "docHeight": 800,
+   "focusables": [
+    "저장한 장소",
+    "내 정보 · 설정",
+    "시작 장소서울 종로·북촌",
+    "촬영일 · 반경12.16 · 5km",
+    "전체",
+    "카페 및 식당",
+    "여행 명소",
+    "축제·행사 공간",
+    "추천 기준 보기"
+   ]
+  },
+  "tab_order_while_loading": [
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "저장한 장소",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "내 정보 · 설정",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "condition-place",
+    "label": null,
+    "text": "시작 장소서울 종로·북촌",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "condition-when",
+    "label": null,
+    "text": "촬영일 · 반경12.16 · 5km",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "전체",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "카페 및 식당",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "여행 명소",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "축제·행사 공간",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "추천 기준 보기",
+    "inPlaceholder": false
+   },
+   {
+    "body": true
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "저장한 장소",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "내 정보 · 설정",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "condition-place",
+    "label": null,
+    "text": "시작 장소서울 종로·북촌",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "condition-when",
+    "label": null,
+    "text": "촬영일 · 반경12.16 · 5km",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "전체",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "카페 및 식당",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "여행 명소",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "축제·행사 공간",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "추천 기준 보기",
+    "inPlaceholder": false
+   },
+   {
+    "body": true
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "저장한 장소",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "내 정보 · 설정",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "condition-place",
+    "label": null,
+    "text": "시작 장소서울 종로·북촌",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "condition-when",
+    "label": null,
+    "text": "촬영일 · 반경12.16 · 5km",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "전체",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "카페 및 식당",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "여행 명소",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "축제·행사 공간",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": null,
+    "text": "추천 기준 보기",
+    "inPlaceholder": false
+   },
+   {
+    "body": true
+   }
+  ],
+  "tab_hit_placeholder": false,
+  "real": [
+   {
+    "h": 300,
+    "w": 308.453125,
+    "y": 342,
+    "name": "청계천공원",
+    "noPhoto": false,
+    "bodyLines": 3
+   },
+   {
+    "h": 300,
+    "w": 308.453125,
+    "y": 342,
+    "name": "청계천",
+    "noPhoto": false,
+    "bodyLines": 3
+   },
+   {
+    "h": 300,
+    "w": 308.453125,
+    "y": 656,
+    "name": "우정총국",
+    "noPhoto": false,
+    "bodyLines": 3
+   },
+   {
+    "h": 300,
+    "w": 308.453125,
+    "y": 1032,
+    "name": "식민지역사박물관",
+    "noPhoto": false,
+    "bodyLines": 3
+   },
+   {
+    "h": 340,
+    "w": 308.453125,
+    "y": 1032,
+    "name": "국립고궁박물관",
+    "noPhoto": false,
+    "bodyLines": 4
+   },
+   {
+    "h": 321,
+    "w": 308.453125,
+    "y": 1386,
+    "name": "아트선재센터",
+    "noPhoto": false,
+    "bodyLines": 4
+   }
+  ],
+  "loaded_order": {
+   "text": "LIT A&D · 포토스팟 베타 photospot. 오늘 어디서 찍을까요 시작 장소 서울 종로·북촌 촬영일 · 반경 12.16 · 5km 전체 카페 및 식당 여행 명소 축제·행사 공간 전체 추천 · 30곳 추천 기준 보기 청계천공원 정합도 77.5점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 1.9km 청계천 정합도 77.5점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 2.5km 우정총국 정합도 72.5점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 0.8km 사주·일진까지 반영해 다시 추천받기 식민지역사박물관 정합도 72.5점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 3.9km 국립고궁박물관 정합도 65점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 운영시간 · 영업시간 확인 필요 (2026-11-12 확인) 0.4km 아트선재센터 정합도 65점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 운영시간 · 등록 운영시간 · 재확인 필요 0.4km 북촌미술관 정합도 65점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 0.7km 탑골공원 팔각정 정합도 65점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 1.4km 덕수궁 중명전 정합도 65점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 1.5km 환구단 정합도 65점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 4/7항목 · 사진 분석 반영 1.6km 한국의집 정합도 65점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 4/7항목 · 사진 분석 반영 2.7km 서울 동관왕묘 정합도 60점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 3.7km 서울시립미술관 정합도 50.2점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 6/7항목 · 사진 분석 반영 1.7km 운현궁 정합도 47.5점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 1.0km 경희궁 정합도 47.5점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 1.2km 북악산 정합도 47.5점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 1.5km 안산 정합도 47.5점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 2.8km 서울광장 정합도 47.5점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 4/7항목 · 사진 분석 반영 1.6km 와룡공원 정합도 47.5점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 4/7항목 · 사진 분석 반영 1.7km 마로니에공원 정합도 47.5점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 4/7항목 · 사진 분석 반영 2.3km 창덕궁 정합도 43.2점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 6/7항목 · 사진 분석 반영 1.3km 사비나 미술관 정합도 42.5점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 0.8km 국립현대미술관 서울관 정합도 42.2점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 6/7항목 · 사진 분석 반영 운영시간 · 등록 운영시간 · 재확인 필요 0.3km 인왕산 정합도 40점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 1.8km 손기정체육공원 정합도 40점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 2.8km 장충단공원 정합도 40점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 3.4km 탑골공원 정합도 40점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 4/7항목 · 사진 분석 반영 1.4km 서대문독립공원 정합도 40점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 4/7항목 · 사진 분석 반영 1.9km 남산 정합도 40점 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 평가 4/7항목 · 사진 분석 반영 3.2km 남산서울타워 정합도 37.5점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 5/7항목 · 사진 분석 반영 운영시간 · 등록 운영시간 · 재확인 필요 3.3km 서울 종로·북촌 주변 추천이에요. 지금은 서울·부산·강릉·제주 일부 지역 베타예요. 방문 전 영업 여부와 행사 일정을 확인해 주세요. © OpenStreetMap contributors · 이용 조건 처음으로",
+   "testids": [
+    "condition-place",
+    "condition-when",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "hours-summary",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "hours-summary",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "hours-summary",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "place-distance",
+    "place-card",
+    "place-photo-image",
+    "place-name",
+    "recommendation-badge",
+    "recommendation-reason",
+    "recommendation-evidence",
+    "hours-summary",
+    "place-distance"
+   ],
+   "headings": [
+    "오늘 어디서 찍을까요",
+    "전체 추천 · 30곳"
+   ],
+   "docHeight": 800,
+   "focusables": [
+    "저장한 장소",
+    "내 정보 · 설정",
+    "시작 장소서울 종로·북촌",
+    "촬영일 · 반경12.16 · 5km",
+    "전체",
+    "카페 및 식당",
+    "여행 명소",
+    "축제·행사 공간",
+    "추천 기준 보기",
+    "청계천공원정합도 77.5점체형 · 형태 · 입력한 취향",
+    "청계천정합도 77.5점체형 · 형태 · 입력한 취향과 ",
+    "우정총국정합도 72.5점체형 · 형태 · 입력한 취향과",
+    "사주·일진까지 반영해 다시 추천받기",
+    "식민지역사박물관정합도 72.5점체형 · 형태 · 입력한",
+    "국립고궁박물관정합도 65점체형 · 형태 · 입력한 취향",
+    "아트선재센터정합도 65점체형 · 형태 · 입력한 취향과",
+    "북촌미술관정합도 65점체형 · 형태 · 입력한 취향과 ",
+    "탑골공원 팔각정정합도 65점체형 · 형태 · 입력한 취",
+    "덕수궁 중명전정합도 65점체형 · 형태 · 입력한 취향",
+    "환구단정합도 65점체형 · 형태 · 입력한 취향과 잘 ",
+    "한국의집정합도 65점체형 · 형태 · 입력한 취향과 잘",
+    "서울 동관왕묘정합도 60점체형 · 형태 · 입력한 취향",
+    "서울시립미술관정합도 50.2점체형 · 형태 · 입력한 ",
+    "운현궁정합도 47.5점체형 · 형태 · 입력한 취향과 ",
+    "경희궁정합도 47.5점체형 · 형태 · 입력한 취향과 ",
+    "북악산정합도 47.5점퍼스널컬러 · 사진 색조 · 입력",
+    "안산정합도 47.5점퍼스널컬러 · 사진 색조 · 입력한",
+    "서울광장정합도 47.5점퍼스널컬러 · 사진 색조 · 입",
+    "와룡공원정합도 47.5점퍼스널컬러 · 사진 색조 · 입",
+    "마로니에공원정합도 47.5점퍼스널컬러 · 사진 색조 ·",
+    "창덕궁정합도 43.2점체형 · 형태 · 입력한 취향과 ",
+    "사비나 미술관정합도 42.5점퍼스널컬러 · 사진 색조 ",
+    "국립현대미술관 서울관정합도 42.2점퍼스널컬러 · 사진",
+    "인왕산정합도 40점퍼스널컬러 · 사진 색조 · 입력한 ",
+    "손기정체육공원정합도 40점퍼스널컬러 · 사진 색조 · ",
+    "장충단공원정합도 40점퍼스널컬러 · 사진 색조 · 입력",
+    "탑골공원정합도 40점퍼스널컬러 · 사진 색조 · 입력한",
+    "서대문독립공원정합도 40점퍼스널컬러 · 사진 색조 · ",
+    "남산정합도 40점퍼스널컬러 · 사진 색조 · 입력한 취",
+    "남산서울타워정합도 37.5점체형 · 형태 · 입력한 취",
+    "© OpenStreetMap contributors ·",
+    "처음으로"
+   ]
+  },
+  "placeholder_after_load": 0,
+  "height_diff_px": [
+   20,
+   20,
+   20,
+   20
+  ]
+ },
+ "settings": {
+  "placeholder": {
+   "ariaHidden": null,
+   "role": null,
+   "text": "",
+   "textContent": "",
+   "rect": {
+    "x": 322,
+    "y": 125.40625,
+    "w": 636,
+    "h": 119.59375
+   },
+   "tabIndexAttr": null,
+   "focusableInside": 0,
+   "cells": [],
+   "inner": 93.59375
+  },
+  "loading_order": {
+   "text": "LIT A&D · 포토스팟 베타 추천 목록 내 정보 · 설정 나의 포토 타입 보기 › 브라우저 데이터 · 포토스팟과 함께하기 SNS 계정 연결 › 개발자 후원 · 포토스팟 Plus › 의견 메모 · 브라우저에 저장 › 개인정보 이용 통계 공유 허용 안 함 › 개인정보 및 서비스 안내 › 내 사진 삭제 및 분석 동의 철회 › 맞춤 추천 종료 › 이 브라우저의 데이터 삭제 ›",
+   "testids": [
+    "settings-profile-placeholder",
+    "settings-group-type",
+    "settings-group-account",
+    "settings-group-privacy",
+    "stats-toggle",
+    "revoke-photos",
+    "settings-group-exit",
+    "logout",
+    "delete-account"
+   ],
+   "headings": [
+    "내 정보 · 설정",
+    "브라우저 데이터 · 포토스팟과 함께하기",
+    "개인정보"
+   ],
+   "docHeight": 800,
+   "focusables": [
+    "추천 목록으로",
+    "나의 포토 타입 보기",
+    "SNS 계정 연결",
+    "개발자 후원 · 포토스팟 Plus",
+    "의견 메모 · 브라우저에 저장",
+    "이용 통계 공유, 허용 안 함",
+    "개인정보 및 서비스 안내",
+    "내 사진 삭제 및 분석 동의 철회",
+    "맞춤 추천 종료",
+    "이 브라우저의 데이터 삭제"
+   ]
+  },
+  "tab_order_while_loading": [
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "추천 목록으로",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "나의 포토 타입 보기",
+    "text": "나의 포토 타입 보기›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "SNS 계정 연결",
+    "text": "SNS 계정 연결›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "개발자 후원 · 포토스팟 Plus",
+    "text": "개발자 후원 · 포토스팟 Plus›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "의견 메모 · 브라우저에 저장",
+    "text": "의견 메모 · 브라우저에 저장›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "stats-toggle",
+    "label": "이용 통계 공유, 허용 안 함",
+    "text": "이용 통계 공유 허용 안 함›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "개인정보 및 서비스 안내",
+    "text": "개인정보 및 서비스 안내›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "revoke-photos",
+    "label": "내 사진 삭제 및 분석 동의 철회",
+    "text": "내 사진 삭제 및 분석 동의 철회›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "logout",
+    "label": "맞춤 추천 종료",
+    "text": "맞춤 추천 종료›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "delete-account",
+    "label": "이 브라우저의 데이터 삭제",
+    "text": "이 브라우저의 데이터 삭제›",
+    "inPlaceholder": false
+   },
+   {
+    "body": true
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "추천 목록으로",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "나의 포토 타입 보기",
+    "text": "나의 포토 타입 보기›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "SNS 계정 연결",
+    "text": "SNS 계정 연결›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "개발자 후원 · 포토스팟 Plus",
+    "text": "개발자 후원 · 포토스팟 Plus›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "의견 메모 · 브라우저에 저장",
+    "text": "의견 메모 · 브라우저에 저장›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "stats-toggle",
+    "label": "이용 통계 공유, 허용 안 함",
+    "text": "이용 통계 공유 허용 안 함›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "개인정보 및 서비스 안내",
+    "text": "개인정보 및 서비스 안내›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "revoke-photos",
+    "label": "내 사진 삭제 및 분석 동의 철회",
+    "text": "내 사진 삭제 및 분석 동의 철회›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "logout",
+    "label": "맞춤 추천 종료",
+    "text": "맞춤 추천 종료›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "delete-account",
+    "label": "이 브라우저의 데이터 삭제",
+    "text": "이 브라우저의 데이터 삭제›",
+    "inPlaceholder": false
+   },
+   {
+    "body": true
+   },
+   {
+    "tag": "BUTTON",
+    "testid": null,
+    "label": "추천 목록으로",
+    "text": "",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "나의 포토 타입 보기",
+    "text": "나의 포토 타입 보기›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "SNS 계정 연결",
+    "text": "SNS 계정 연결›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "개발자 후원 · 포토스팟 Plus",
+    "text": "개발자 후원 · 포토스팟 Plus›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "의견 메모 · 브라우저에 저장",
+    "text": "의견 메모 · 브라우저에 저장›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "stats-toggle",
+    "label": "이용 통계 공유, 허용 안 함",
+    "text": "이용 통계 공유 허용 안 함›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "A",
+    "testid": null,
+    "label": "개인정보 및 서비스 안내",
+    "text": "개인정보 및 서비스 안내›",
+    "inPlaceholder": false
+   },
+   {
+    "tag": "BUTTON",
+    "testid": "revoke-photos",
+    "label": "내 사진 삭제 및 분석 동의 철회",
+    "text": "내 사진 삭제 및 분석 동의 철회›",
+    "inPlaceholder": false
+   }
+  ],
+  "tab_hit_placeholder": false,
+  "real": [
+   {
+    "h": 119.609375,
+    "w": 636,
+    "y": 123,
+    "name": null,
+    "noPhoto": false,
+    "bodyLines": 0
+   }
+  ],
+  "loaded_order": {
+   "text": "LIT A&D · 포토스팟 베타 추천 목록 내 정보 · 설정 여성 · 1998년 · 162cm 수정 여름 쿨 라이트 · 웨이브 · INFP 퍼스널컬러 40 · 체형 30 · MBTI 30점으로 추천해요 나의 포토 타입 보기 › 브라우저 데이터 · 포토스팟과 함께하기 SNS 계정 연결 › 개발자 후원 · 포토스팟 Plus › 의견 메모 · 브라우저에 저장 › 운영 관리 미리보기 › 개인정보 이용 통계 공유 허용 안 함 › 개인정보 및 서비스 안내 › 내 사진 삭제 및 분석 동의 철회 › 맞춤 추천 종료 › 이 브라우저의 데이터 삭제 ›",
+   "testids": [
+    "settings-profile",
+    "profile-edit",
+    "settings-group-type",
+    "settings-group-account",
+    "settings-group-privacy",
+    "stats-toggle",
+    "revoke-photos",
+    "settings-group-exit",
+    "logout",
+    "delete-account"
+   ],
+   "headings": [
+    "내 정보 · 설정",
+    "여성 · 1998년 · 162cm",
+    "브라우저 데이터 · 포토스팟과 함께하기",
+    "개인정보"
+   ],
+   "docHeight": 800,
+   "focusables": [
+    "추천 목록으로",
+    "수정, 프로필 수정하기",
+    "나의 포토 타입 보기",
+    "SNS 계정 연결",
+    "개발자 후원 · 포토스팟 Plus",
+    "의견 메모 · 브라우저에 저장",
+    "운영 관리 미리보기",
+    "이용 통계 공유, 허용 안 함",
+    "개인정보 및 서비스 안내",
+    "내 사진 삭제 및 분석 동의 철회",
+    "맞춤 추천 종료",
+    "이 브라우저의 데이터 삭제"
+   ]
+  },
+  "placeholder_after_load": 0,
+  "height_diff_px": [
+   -0.0
+  ]
+ }
+}

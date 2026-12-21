@@ -1,0 +1,86 @@
+{
+ "n": 1,
+ "screen": "landing",
+ "form": "desktop",
+ "path": "/",
+ "fcp_ms": 716,
+ "lcp_ms": 1432,
+ "cls": 0.0076,
+ "shifts_after_fcp": 0,
+ "transferKB_all": 1172.4,
+ "requests_all": 37,
+ "font_css_requests": 1,
+ "font_css_KB": 52.1,
+ "font_css_end_ms": 363,
+ "font_chunks": 31,
+ "font_chunks_ok": 31,
+ "font_chunks_KB": 432.2,
+ "font_first_chunk_start_ms": 647,
+ "font_last_chunk_end_ms": 1247,
+ "alias_style_at_ms": 600,
+ "link_rel_switched_at_ms": null,
+ "first_face_loaded_ms": 1252,
+ "hangul_face_loaded_ms": 1252,
+ "image_requests": 2,
+ "image_failed": 0,
+ "image_KB": 330.5,
+ "hero_KB": null,
+ "hero_start_ms": null,
+ "hero_end_ms": null,
+ "render_blocking_font_css": [
+  true
+ ],
+ "render_blocking": [
+  {
+   "url": "om/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap",
+   "type": "link"
+  }
+ ],
+ "link": {
+  "rel": "stylesheet",
+  "as": null,
+  "media": null,
+  "crossorigin": "anonymous",
+  "hasSheet": true,
+  "href": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
+ },
+ "link_rel_initial": "stylesheet",
+ "alias_rules": 377,
+ "faces_by_family": {
+  "Gowun Batang": 0,
+  "IBM Plex Sans KR": 0,
+  "GowunBatang_700Bold": 0,
+  "IBMPlexSansKR_400Regular": 12,
+  "IBMPlexSansKR_500Medium": 11,
+  "IBMPlexSansKR_600SemiBold": 8
+ },
+ "h1_font": "IBMPlexSansKR_600SemiBold, system-ui, sans-serif",
+ "lcp_tags": [
+  "DIV"
+ ],
+ "hero": {},
+ "hero_status": [
+  null
+ ],
+ "hero_priority": [
+  null
+ ],
+ "failed_urls": [],
+ "per_run": [
+  {
+   "fcp_ms": 716,
+   "lcp_ms": 1432,
+   "cls": 0.0076,
+   "transferKB_all": 1172.4,
+   "font_css_KB": 52.1,
+   "font_chunks_ok": 31,
+   "font_chunks_KB": 432.2,
+   "alias_style_at_ms": 600,
+   "hangul_face_loaded_ms": 1252,
+   "hero_KB": null,
+   "image_failed": 0,
+   "quiet": true,
+   "errors": []
+  }
+ ]
+}

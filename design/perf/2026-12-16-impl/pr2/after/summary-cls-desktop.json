@@ -1,0 +1,360 @@
+{
+ "browse": {
+  "n": 3,
+  "form": "desktop",
+  "path": "/browse?city=seoul&date=2026-12-16",
+  "cls": 0.008006073200702669,
+  "cls_runs": [
+   0.0074,
+   0.0082,
+   0.008
+  ],
+  "cls_windowed": 0.008006073200702669,
+  "cls_windowed_runs": [
+   0.0074,
+   0.0082,
+   0.008
+  ],
+  "shift_count": 5,
+  "fcp": 1252,
+  "lcp": 3472,
+  "ready_wall_ms": 1961,
+  "key_first_ms": 1677,
+  "placeholder_first_ms": 1240,
+  "placeholder_gone_ms": 1677,
+  "progressbar_first_ms": 1240,
+  "progressbar_gone_ms": 1677,
+  "shift_nodes": [
+   {
+    "node": "BODY#@:You need to enable JavaScript ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0188,
+    "count": 3,
+    "first_t": 1092
+   },
+   {
+    "node": "BUTTON#@:촬영일 달력 열기",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0006,
+    "count": 3,
+    "first_t": 1601
+   },
+   {
+    "node": "BUTTON#place-card@place-card:국립민속박물관, 대표사진 배경 · 입체적인 구조, 서울",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0006,
+    "count": 3,
+    "first_t": 1874
+   },
+   {
+    "node": "BUTTON#place-card@place-card:국립현대미술관 서울관, 운영시간 · 등록 운영시간 · ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0006,
+    "count": 3,
+    "first_t": 1874
+   },
+   {
+    "node": "DIV#place-distance@place-distance:서울 종로·북촌 기준 · 0.0km (직선)",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0006,
+    "count": 3,
+    "first_t": 1874
+   },
+   {
+    "node": "DIV#public-feature@public-feature:대표사진 배경 · 곡선이 있는 구조",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0006,
+    "count": 4,
+    "first_t": 1724
+   },
+   {
+    "node": "DIV#hours-summary@hours-summary:운영시간 · 영업시간 확인 필요 (2026-11-12 ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0006,
+    "count": 3,
+    "first_t": 1874
+   },
+   {
+    "node": "DIV#@:경복궁대표사진 배경 · 곡선이 있는 구조운영시간 · 영",
+    "runs": [
+     2
+    ],
+    "value_sum": 0.0003,
+    "count": 1,
+    "first_t": 1696
+   },
+   {
+    "node": "DIV#@:서울 종로·북촌 · 12곳거리 기준 안내",
+    "runs": [
+     2
+    ],
+    "value_sum": 0.0003,
+    "count": 1,
+    "first_t": 1696
+   },
+   {
+    "node": "DIV#place-card-placeholder@place-card-placeholder:",
+    "runs": [
+     3
+    ],
+    "value_sum": 0.0003,
+    "count": 1,
+    "first_t": 1601
+   },
+   {
+    "node": "DIV#@:선택한 도시와 날짜의 장소를 불러오는 중",
+    "runs": [
+     3
+    ],
+    "value_sum": 0.0003,
+    "count": 1,
+    "first_t": 1601
+   },
+   {
+    "node": "BUTTON#@:강릉",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0,
+    "count": 3,
+    "first_t": 1617
+   }
+  ],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ],
+  "errors": []
+ },
+ "home": {
+  "n": 3,
+  "form": "desktop",
+  "path": "/home",
+  "cls": 0.006416842555999756,
+  "cls_runs": [
+   0.0064,
+   0.0064,
+   0.0064
+  ],
+  "cls_windowed": 0.006416842555999756,
+  "cls_windowed_runs": [
+   0.0064,
+   0.0064,
+   0.0064
+  ],
+  "shift_count": 5,
+  "fcp": 1268,
+  "lcp": 3848,
+  "ready_wall_ms": 1958,
+  "key_first_ms": 1901,
+  "placeholder_first_ms": 1256,
+  "placeholder_gone_ms": 1901,
+  "progressbar_first_ms": 1256,
+  "progressbar_gone_ms": 1901,
+  "shift_nodes": [
+   {
+    "node": "BODY#@:You need to enable JavaScript ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0188,
+    "count": 3,
+    "first_t": 1125
+   },
+   {
+    "node": "BUTTON#@:축제·행사 공간",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0002,
+    "count": 12,
+    "first_t": 1592
+   },
+   {
+    "node": "BUTTON#@:여행 명소",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0002,
+    "count": 9,
+    "first_t": 1592
+   },
+   {
+    "node": "BUTTON#@:추천 기준 보기",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0001,
+    "count": 3,
+    "first_t": 1592
+   },
+   {
+    "node": "BUTTON#@:카페 및 식당",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0,
+    "count": 3,
+    "first_t": 1626
+   },
+   {
+    "node": "H2#@:전체 추천",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0,
+    "count": 3,
+    "first_t": 1626
+   }
+  ],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ],
+  "errors": []
+ },
+ "settings": {
+  "n": 3,
+  "form": "desktop",
+  "path": "/settings",
+  "cls": 0.013521105623245239,
+  "cls_runs": [
+   0.0136,
+   0.0135,
+   0.0135
+  ],
+  "cls_windowed": 0.013521105623245239,
+  "cls_windowed_runs": [
+   0.0136,
+   0.0135,
+   0.0135
+  ],
+  "shift_count": 6,
+  "fcp": 1268,
+  "lcp": 1268,
+  "ready_wall_ms": 1442,
+  "key_first_ms": 1324,
+  "placeholder_first_ms": 1257,
+  "placeholder_gone_ms": 1324,
+  "progressbar_first_ms": 1257,
+  "progressbar_gone_ms": 1324,
+  "shift_nodes": [
+   {
+    "node": "BODY#@:You need to enable JavaScript ",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0188,
+    "count": 3,
+    "first_t": 1110
+   },
+   {
+    "node": "DIV#settings-group-privacy@settings-group-privacy:개인정보이용 통계 공유 허용 안 함›개인정보 및 서비스",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0105,
+    "count": 3,
+    "first_t": 1317
+   },
+   {
+    "node": "DIV#settings-group-exit@settings-group-exit:맞춤 추천 종료›이 브라우저의 데이터 삭제›",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0105,
+    "count": 3,
+    "first_t": 1317
+   },
+   {
+    "node": "DIV#@stats-toggle:허용 안 함›",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0005,
+    "count": 7,
+    "first_t": 1293
+   },
+   {
+    "node": "DIV#@settings-profile:여름 쿨 라이트 · 웨이브 · INFP",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0003,
+    "count": 6,
+    "first_t": 1628
+   },
+   {
+    "node": "H2#@settings-profile:여성 · 1998년 · 162cm",
+    "runs": [
+     1,
+     2,
+     3
+    ],
+    "value_sum": 0.0001,
+    "count": 3,
+    "first_t": 1801
+   }
+  ],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ],
+  "errors": []
+ }
+}

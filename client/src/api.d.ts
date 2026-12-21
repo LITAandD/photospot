@@ -1141,7 +1141,7 @@ export interface components {
              * Event
              * @enum {string}
              */
-            event: "landing_view" | "home_first_card" | "result_view" | "share_click" | "place_view" | "save" | "consent_accept" | "gps_allow" | "client_error" | "recommendation_request" | "recommendation_result" | "card_impression" | "map_open" | "empty_result" | "recommendation_error";
+            event: "landing_view" | "home_first_card" | "result_view" | "share_click" | "place_view" | "save" | "consent_accept" | "gps_allow" | "client_error" | "recommendation_request" | "recommendation_result" | "card_impression" | "map_open" | "empty_result" | "recommendation_error" | "shot_directions" | "shot_alternative" | "shot_completed" | "shot_view";
             /** Route */
             route: string;
             /** Session Id */
@@ -1388,7 +1388,7 @@ export interface components {
             likes_enabled: boolean;
             /**
              * Thumb Url
-             * @description 목록 카드용 320px 썸네일(위키미디어 사진만; 그 외 호스트는 원본 주소)
+             * @description 목록 카드용 330px 썸네일(위키미디어 사진만; 그 외 호스트는 원본 주소)
              */
             thumb_url?: string | null;
             /** Width */
@@ -2000,7 +2000,7 @@ export interface components {
              */
             note: string;
             /** Evidence Status */
-            evidence_status?: ("ready" | "no_photo" | "analysis_pending" | "cover_mismatch" | "review_required" | "insufficient_evidence") | null;
+            evidence_status?: ("ready" | "no_photo" | "analysis_pending" | "cover_mismatch" | "review_required" | "license_restricted" | "insufficient_evidence") | null;
             /** Sources */
             sources?: components["schemas"]["MetricSource"][];
         };

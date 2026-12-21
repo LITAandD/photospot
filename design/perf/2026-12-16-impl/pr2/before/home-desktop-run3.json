@@ -1,0 +1,474 @@
+{
+ "fcp": 1264,
+ "lcp": {
+  "t": 3820,
+  "size": 61166,
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/960px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "node": {
+   "tag": "IMG",
+   "testid": "place-photo-image",
+   "within": "place-photo-image",
+   "label": null,
+   "role": null,
+   "text": ""
+  }
+ },
+ "cls": 0.058569979417324065,
+ "shifts": [
+  {
+   "t": 1113,
+   "v": 0.00625,
+   "sources": [
+    {
+     "node": {
+      "tag": "BODY",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "You need to enable JavaScript to run thi"
+     },
+     "from": {
+      "x": 8,
+      "y": 8,
+      "w": 1264,
+      "h": 792
+     },
+     "to": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800
+     }
+    }
+   ]
+  },
+  {
+   "t": 1625,
+   "v": 0.00011718635559082031,
+   "sources": [
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "축제·행사 공간"
+     },
+     "from": {
+      "x": 605,
+      "y": 216,
+      "w": 122,
+      "h": 44
+     },
+     "to": {
+      "x": 594,
+      "y": 216,
+      "w": 116,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "여행 명소"
+     },
+     "from": {
+      "x": 506,
+      "y": 216,
+      "w": 91,
+      "h": 44
+     },
+     "to": {
+      "x": 501,
+      "y": 216,
+      "w": 85,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "추천 기준 보기"
+     },
+     "from": {
+      "x": 863,
+      "y": 284,
+      "w": 95,
+      "h": 44
+     },
+     "to": {
+      "x": 870,
+      "y": 284,
+      "w": 88,
+      "h": 44
+     }
+    }
+   ]
+  },
+  {
+   "t": 1642,
+   "v": 0.000170906925201416,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "서울 종로·북촌 주변 추천이에요. 지금은 서울·부산·강릉·제주 일부 지역"
+     },
+     "from": {
+      "x": 322,
+      "y": 377,
+      "w": 636,
+      "h": 37
+     },
+     "to": {
+      "x": 322,
+      "y": 376,
+      "w": 636,
+      "h": 37
+     }
+    }
+   ]
+  },
+  {
+   "t": 1657,
+   "v": 7.207653522491455e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "서울 종로·북촌 주변 추천이에요. 지금은 서울·부산·강릉·제주 일부 지역"
+     },
+     "from": {
+      "x": 322,
+      "y": 376,
+      "w": 636,
+      "h": 37
+     },
+     "to": {
+      "x": 322,
+      "y": 376,
+      "w": 639,
+      "h": 37
+     }
+    }
+   ]
+  },
+  {
+   "t": 1773,
+   "v": 0.0002883061408996582,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "서울 종로·북촌 주변 추천이에요. 지금은 서울·부산·강릉·제주 일부 지역"
+     },
+     "from": {
+      "x": 322,
+      "y": 376,
+      "w": 639,
+      "h": 37
+     },
+     "to": {
+      "x": 322,
+      "y": 376,
+      "w": 636,
+      "h": 37
+     }
+    }
+   ]
+  },
+  {
+   "t": 1825,
+   "v": 4.3800175189971925e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "축제·행사 공간"
+     },
+     "from": {
+      "x": 594,
+      "y": 216,
+      "w": 116,
+      "h": 44
+     },
+     "to": {
+      "x": 591,
+      "y": 216,
+      "w": 116,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "카페 및 식당"
+     },
+     "from": {
+      "x": 388,
+      "y": 216,
+      "w": 105,
+      "h": 44
+     },
+     "to": {
+      "x": 385,
+      "y": 216,
+      "w": 105,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "여행 명소"
+     },
+     "from": {
+      "x": 501,
+      "y": 216,
+      "w": 85,
+      "h": 44
+     },
+     "to": {
+      "x": 498,
+      "y": 216,
+      "w": 85,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "H2",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "heading",
+      "text": "전체 추천"
+     },
+     "from": {
+      "x": 322,
+      "y": 294,
+      "w": 71,
+      "h": 25
+     },
+     "to": {
+      "x": 322,
+      "y": 294,
+      "w": 67,
+      "h": 25
+     }
+    }
+   ]
+  },
+  {
+   "t": 1839,
+   "v": 7.692203521728516e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "축제·행사 공간"
+     },
+     "from": {
+      "x": 591,
+      "y": 216,
+      "w": 116,
+      "h": 44
+     },
+     "to": {
+      "x": 583,
+      "y": 216,
+      "w": 115,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "여행 명소"
+     },
+     "from": {
+      "x": 498,
+      "y": 216,
+      "w": 85,
+      "h": 44
+     },
+     "to": {
+      "x": 492,
+      "y": 216,
+      "w": 83,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "추천 기준 보기"
+     },
+     "from": {
+      "x": 870,
+      "y": 284,
+      "w": 88,
+      "h": 44
+     },
+     "to": {
+      "x": 874,
+      "y": 284,
+      "w": 84,
+      "h": 44
+     }
+    }
+   ]
+  },
+  {
+   "t": 1954,
+   "v": 0.05155078125,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "처음으로"
+     },
+     "from": {
+      "x": 322,
+      "y": 429,
+      "w": 636,
+      "h": 44
+     },
+     "to": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "서울 종로·북촌 주변 추천이에요. 지금은 서울·부산·강릉·제주 일부 지역"
+     },
+     "from": {
+      "x": 322,
+      "y": 376,
+      "w": 636,
+      "h": 38
+     },
+     "to": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     }
+    }
+   ]
+  }
+ ],
+ "marks": {
+  "place-card": {
+   "first": 1923,
+   "gone": null
+  },
+  "settings-profile": {
+   "first": null,
+   "gone": null
+  },
+  "place-card-placeholder": {
+   "first": null,
+   "gone": null
+  },
+  "settings-profile-placeholder": {
+   "first": null,
+   "gone": null
+  },
+  "start-over": {
+   "first": null,
+   "gone": null
+  },
+  "browse-customize": {
+   "first": null,
+   "gone": null
+  },
+  "progressbar": {
+   "first": 1250,
+   "gone": 1923
+  }
+ },
+ "longTasks": 3,
+ "api": [
+  {
+   "url": "/preview/evaluate",
+   "start": 1283,
+   "end": 1844
+  }
+ ],
+ "nav": {
+  "ttfb": 8.400000035762787,
+  "domContentLoaded": 1111.7000000476837,
+  "load": 1113.9000000357628
+ },
+ "domNodes": 575,
+ "scrollY": 0,
+ "perfError": null,
+ "label": "home",
+ "form": "desktop",
+ "path": "/home",
+ "run": 3,
+ "ready_wall_ms": 1977,
+ "network_quiet_reached": true,
+ "requests": 54,
+ "errors": [],
+ "cls_windowed": 0.058569979417324065
+}
