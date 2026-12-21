@@ -45,3 +45,21 @@ def test_embed_execution_is_not_allowed_by_hosted_web_policy():
     assert 'instagram.com' not in csp
     assert 'https://www.visitbusan.net' in csp.split('img-src ')[1].split(';')[0]
     assert 'https://archive.visitseoul.net' in csp.split('img-src ')[1].split(';')[0]  # 서울관광아카이브(2026-12-21 요청자 허락)
+
+
+def test_unmodifiable_photos_store_an_image_as_original():
+    # 3유형(변경 금지) 사진은 앱(place-photo.tsx)과 목록 커버(api.catalog_media.cover_thumbnail)가
+    # original_url을 그대로 이미지로 띄운다. 자료 페이지(HTML) 주소가 들어가면 깨진 이미지가 된다(2026-12-21 Codex 지적).
+    import re
+    import sqlite3
+    from pipeline.photo_permissions import allowed
+    db = Path(__file__).resolve().parents[1] / 'catalog/places.sqlite3'
+    with sqlite3.connect(db.as_uri() + '?mode=ro', uri=True) as conn:
+        conn.row_factory = sqlite3.Row
+        rows = [dict(r) for r in conn.execute('SELECT * FROM catalog_photos')]
+    unmodifiable = [p for p in rows if allowed(p) and not allowed(p, modify=True)
+                    and not (p['license_url'] or '').startswith('https://creativecommons.org/licenses/by-nd/')]
+    assert unmodifiable
+    for p in unmodifiable:
+        original = p['original_url'] or p['url']
+        assert re.search(r'\.(jpe?g|png|webp|gif)(\?|$)', original, re.I), (p['file_title'], original)
