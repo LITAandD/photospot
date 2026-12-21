@@ -1,0 +1,867 @@
+{
+ "place-2-top": {
+  "scroll": 0,
+  "crowdCard": {
+   "screenTop": 771,
+   "docTop": 771,
+   "h": 54,
+   "w": 346
+  },
+  "rowButton": {
+   "screenTop": 772,
+   "docTop": 772,
+   "h": 52,
+   "w": 344
+  },
+  "expanded": "false",
+  "texts": [
+   {
+    "text": "주변 혼잡도",
+    "fs": 15,
+    "weight": "600",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 70
+   },
+   {
+    "text": "약간 붐빔 · 13:31 관측",
+    "fs": 13,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 121
+   },
+   {
+    "text": "›",
+    "fs": 20,
+    "weight": "400",
+    "ratio": 3.79,
+    "ariaHidden": true,
+    "truncated": false,
+    "w": 6
+   }
+  ]
+ },
+ "place-2-nudge": {
+  "scroll": 67,
+  "crowdCard": {
+   "screenTop": 704,
+   "docTop": 771,
+   "h": 54,
+   "w": 346
+  },
+  "rowButton": {
+   "screenTop": 705,
+   "docTop": 772,
+   "h": 52,
+   "w": 344
+  },
+  "expanded": "false",
+  "texts": [
+   {
+    "text": "주변 혼잡도",
+    "fs": 15,
+    "weight": "600",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 70
+   },
+   {
+    "text": "약간 붐빔 · 13:31 관측",
+    "fs": 13,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 121
+   },
+   {
+    "text": "›",
+    "fs": 20,
+    "weight": "400",
+    "ratio": 3.79,
+    "ariaHidden": true,
+    "truncated": false,
+    "w": 6
+   }
+  ]
+ },
+ "place-2-open": {
+  "scroll": 419,
+  "crowdCard": {
+   "screenTop": 352,
+   "docTop": 771,
+   "h": 395,
+   "w": 346
+  },
+  "rowButton": {
+   "screenTop": 353,
+   "docTop": 772,
+   "h": 52,
+   "w": 344
+  },
+  "expanded": "true",
+  "texts": [
+   {
+    "text": "주변 혼잡도",
+    "fs": 15,
+    "weight": "600",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 70
+   },
+   {
+    "text": "약간 붐빔 · 13:31 관측",
+    "fs": 13,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 121
+   },
+   {
+    "text": "›",
+    "fs": 20,
+    "weight": "400",
+    "ratio": 3.79,
+    "ariaHidden": true,
+    "truncated": false,
+    "w": 22
+   },
+   {
+    "text": "지금 주변",
+    "fs": 14,
+    "weight": "600",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "광화문·덕수궁 일대 · 약간 붐빔",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "4단계(여유·보통·약간 붐빔·붐빔) 중 3단계예요.",
+    "fs": 13,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "13:31 관측 · 서울시 실시간 인구 · 한국시간 기준",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "구역 전체의 인구 밀집 정도예요. 매장 내부 인원이나 대기 시간은 알 수",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "방문일 전망",
+    "fs": 14,
+    "weight": "600",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "12월 21일(월) · 예상 집중률 지수 32",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "12월 22일(화)와 비교하면 선택일이 덜 붐빌 전망이에요.",
+    "fs": 14,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "한국관광공사 관광지 집중률 · 이 관광지의 가장 붐비는 시기를 100으로",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   }
+  ]
+ },
+ "place-2alt-top": {
+  "scroll": 0,
+  "crowdCard": {
+   "screenTop": 705,
+   "docTop": 705,
+   "h": 54,
+   "w": 346
+  },
+  "rowButton": {
+   "screenTop": 706,
+   "docTop": 706,
+   "h": 52,
+   "w": 344
+  },
+  "expanded": "false",
+  "texts": [
+   {
+    "text": "주변 혼잡도",
+    "fs": 15,
+    "weight": "600",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 70
+   },
+   {
+    "text": "약간 붐빔 · 13:31 관측",
+    "fs": 13,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 121
+   },
+   {
+    "text": "›",
+    "fs": 20,
+    "weight": "400",
+    "ratio": 3.79,
+    "ariaHidden": true,
+    "truncated": false,
+    "w": 6
+   }
+  ]
+ },
+ "place-1-replica": {
+  "scroll": 385,
+  "plan1Cards": [
+   {
+    "screenTop": 320,
+    "docTop": 705,
+    "h": 156,
+    "w": 346
+   },
+   {
+    "screenTop": 488,
+    "docTop": 873,
+    "h": 182,
+    "w": 346
+   }
+  ],
+  "texts": [
+   {
+    "text": "주변 혼잡도 · 13:31 관측",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "광화문·덕수궁 일대 · 약간 붐빔",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "서울시 실시간 인구 · 한국시간 기준",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "구역 전체의 인구 밀집 정도예요. 매장 내부 인원이나 대기 시간은 알 수",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "방문일별 붐빔 전망",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "12월 21일(월) · 예상 집중률 지수 32",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "12월 22일(화)와 비교하면 선택일이 덜 붐빌 전망이에요.",
+    "fs": 14,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   },
+   {
+    "text": "한국관광공사 관광지 집중률 · 이 관광지의 가장 붐비는 시기를 100으로",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 312
+   }
+  ]
+ },
+ "browse-2-top": {
+  "scroll": 0,
+  "crowdCard": {
+   "screenTop": 580,
+   "docTop": 580,
+   "h": 54,
+   "w": 348
+  },
+  "rowButton": {
+   "screenTop": 581,
+   "docTop": 581,
+   "h": 52,
+   "w": 346
+  },
+  "expanded": "false",
+  "texts": [
+   {
+    "text": "주변 혼잡도",
+    "fs": 15,
+    "weight": "600",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 70
+   },
+   {
+    "text": "약간 붐빔 · 13:31 관측",
+    "fs": 13,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 121
+   },
+   {
+    "text": "›",
+    "fs": 20,
+    "weight": "400",
+    "ratio": 3.79,
+    "ariaHidden": true,
+    "truncated": false,
+    "w": 6
+   }
+  ]
+ },
+ "browse-2-open": {
+  "scroll": 221,
+  "crowdCard": {
+   "screenTop": 359,
+   "docTop": 580,
+   "h": 395,
+   "w": 348
+  },
+  "rowButton": {
+   "screenTop": 360,
+   "docTop": 581,
+   "h": 52,
+   "w": 346
+  },
+  "expanded": "true",
+  "texts": [
+   {
+    "text": "주변 혼잡도",
+    "fs": 15,
+    "weight": "600",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 70
+   },
+   {
+    "text": "약간 붐빔 · 13:31 관측",
+    "fs": 13,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 121
+   },
+   {
+    "text": "›",
+    "fs": 20,
+    "weight": "400",
+    "ratio": 3.79,
+    "ariaHidden": true,
+    "truncated": false,
+    "w": 22
+   },
+   {
+    "text": "지금 주변",
+    "fs": 14,
+    "weight": "600",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "광화문·덕수궁 일대 · 약간 붐빔",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "4단계(여유·보통·약간 붐빔·붐빔) 중 3단계예요.",
+    "fs": 13,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "13:31 관측 · 서울시 실시간 인구 · 한국시간 기준",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "구역 전체의 인구 밀집 정도예요. 매장 내부 인원이나 대기 시간은 알 수",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "방문일 전망",
+    "fs": 14,
+    "weight": "600",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "12월 21일(월) · 예상 집중률 지수 32",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "12월 22일(화)와 비교하면 선택일이 덜 붐빌 전망이에요.",
+    "fs": 14,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "한국관광공사 관광지 집중률 · 이 관광지의 가장 붐비는 시기를 100으로",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   }
+  ]
+ },
+ "browse-1-replica": {
+  "scroll": 256,
+  "plan1Cards": [
+   {
+    "screenTop": 324,
+    "docTop": 580,
+    "h": 156,
+    "w": 348
+   },
+   {
+    "screenTop": 492,
+    "docTop": 748,
+    "h": 182,
+    "w": 348
+   }
+  ],
+  "texts": [
+   {
+    "text": "주변 혼잡도 · 13:31 관측",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "광화문·덕수궁 일대 · 약간 붐빔",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "서울시 실시간 인구 · 한국시간 기준",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "구역 전체의 인구 밀집 정도예요. 매장 내부 인원이나 대기 시간은 알 수",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "방문일별 붐빔 전망",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "12월 21일(월) · 예상 집중률 지수 32",
+    "fs": 15,
+    "weight": "400",
+    "ratio": 16,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "12월 22일(화)와 비교하면 선택일이 덜 붐빌 전망이에요.",
+    "fs": 14,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   },
+   {
+    "text": "한국관광공사 관광지 집중률 · 이 관광지의 가장 붐비는 시기를 100으로",
+    "fs": 12,
+    "weight": "400",
+    "ratio": 6.43,
+    "ariaHidden": false,
+    "truncated": false,
+    "w": 314
+   }
+  ]
+ },
+ "widths": {
+  "w320": {
+   "stripW": 320,
+   "cardH": 54,
+   "rowW": 274,
+   "rowH": 52,
+   "detail": "약간 붐빔 · 13:31 관측",
+   "detailTruncated": false,
+   "detailW": 121,
+   "detailNeeded": 121,
+   "texts": [
+    {
+     "text": "주변 혼잡도",
+     "fs": 15,
+     "weight": "600",
+     "ratio": 16,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 70
+    },
+    {
+     "text": "약간 붐빔 · 13:31 관측",
+     "fs": 13,
+     "weight": "400",
+     "ratio": 6.43,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 121
+    },
+    {
+     "text": "›",
+     "fs": 20,
+     "weight": "400",
+     "ratio": 3.79,
+     "ariaHidden": true,
+     "truncated": false,
+     "w": 6
+    }
+   ]
+  },
+  "w320-open": {
+   "stripW": 320,
+   "cardH": 416,
+   "rowW": 274,
+   "rowH": 52,
+   "detail": "약간 붐빔 · 13:31 관측",
+   "detailTruncated": false,
+   "detailW": 121,
+   "detailNeeded": 121,
+   "texts": [
+    {
+     "text": "주변 혼잡도",
+     "fs": 15,
+     "weight": "600",
+     "ratio": 16,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 70
+    },
+    {
+     "text": "약간 붐빔 · 13:31 관측",
+     "fs": 13,
+     "weight": "400",
+     "ratio": 6.43,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 121
+    },
+    {
+     "text": "›",
+     "fs": 20,
+     "weight": "400",
+     "ratio": 3.79,
+     "ariaHidden": true,
+     "truncated": false,
+     "w": 22
+    },
+    {
+     "text": "지금 주변",
+     "fs": 14,
+     "weight": "600",
+     "ratio": 16,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 242
+    },
+    {
+     "text": "광화문·덕수궁 일대 · 약간 붐빔",
+     "fs": 15,
+     "weight": "400",
+     "ratio": 16,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 242
+    },
+    {
+     "text": "4단계(여유·보통·약간 붐빔·붐빔) 중 3단계예요.",
+     "fs": 13,
+     "weight": "400",
+     "ratio": 6.43,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 242
+    },
+    {
+     "text": "13:31 관측 · 서울시 실시간 인구 · 한국시간 기준",
+     "fs": 12,
+     "weight": "400",
+     "ratio": 6.43,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 242
+    },
+    {
+     "text": "구역 전체의 인구 밀집 정도예요. 매장 내부 인원이나 대기 시간은 알 수",
+     "fs": 12,
+     "weight": "400",
+     "ratio": 6.43,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 242
+    },
+    {
+     "text": "방문일 전망",
+     "fs": 14,
+     "weight": "600",
+     "ratio": 16,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 242
+    },
+    {
+     "text": "12월 21일(월) · 예상 집중률 지수 32",
+     "fs": 15,
+     "weight": "400",
+     "ratio": 16,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 242
+    },
+    {
+     "text": "12월 22일(화)와 비교하면 선택일이 덜 붐빌 전망이에요.",
+     "fs": 14,
+     "weight": "400",
+     "ratio": 6.43,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 242
+    },
+    {
+     "text": "한국관광공사 관광지 집중률 · 이 관광지의 가장 붐비는 시기를 100으로",
+     "fs": 12,
+     "weight": "400",
+     "ratio": 6.43,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 242
+    }
+   ]
+  },
+  "w390-forecast": {
+   "stripW": 390,
+   "cardH": 54,
+   "rowW": 344,
+   "rowH": 52,
+   "detail": "지수 32 · 덜 붐빌 전망",
+   "detailTruncated": false,
+   "detailW": 116,
+   "detailNeeded": 116,
+   "texts": [
+    {
+     "text": "방문일 붐빔 전망",
+     "fs": 15,
+     "weight": "600",
+     "ratio": 16,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 101
+    },
+    {
+     "text": "지수 32 · 덜 붐빌 전망",
+     "fs": 13,
+     "weight": "400",
+     "ratio": 6.43,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 116
+    },
+    {
+     "text": "›",
+     "fs": 20,
+     "weight": "400",
+     "ratio": 3.79,
+     "ariaHidden": true,
+     "truncated": false,
+     "w": 6
+    }
+   ]
+  },
+  "w1280": {
+   "stripW": 680,
+   "cardH": 54,
+   "rowW": 634,
+   "rowH": 52,
+   "detail": "약간 붐빔 · 13:31 관측",
+   "detailTruncated": false,
+   "detailW": 121,
+   "detailNeeded": 121,
+   "texts": [
+    {
+     "text": "주변 혼잡도",
+     "fs": 15,
+     "weight": "600",
+     "ratio": 16,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 70
+    },
+    {
+     "text": "약간 붐빔 · 13:31 관측",
+     "fs": 13,
+     "weight": "400",
+     "ratio": 6.43,
+     "ariaHidden": false,
+     "truncated": false,
+     "w": 121
+    },
+    {
+     "text": "›",
+     "fs": 20,
+     "weight": "400",
+     "ratio": 3.79,
+     "ariaHidden": true,
+     "truncated": false,
+     "w": 6
+    }
+   ]
+  }
+ },
+ "fontsLoaded": [
+  "Plex 400",
+  "Plex 600"
+ ],
+ "keyboard": {
+  "cls": "sectionRow",
+  "expanded": "false",
+  "controls": "crowd-body-1",
+  "name": "주변 혼잡도 약간 붐빔 · 13:31 관측 ›",
+  "afterEnter": "true",
+  "afterSecondEnter": "false"
+ }
+}
