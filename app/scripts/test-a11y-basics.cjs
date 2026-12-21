@@ -45,6 +45,19 @@ for (const file of userScreens) {
   assert.ok(!read(file).includes('role="main"'), `${file}: role="main"은 Screen 부품이 붙여요`);
 }
 assert.ok(read('app/_layout.tsx').includes(':focus-visible'), '_layout.tsx가 웹 초점 테두리(:focus-visible)를 넣어야 해요');
+// 화면 이동 뒤 초점은 main 영역 맨 앞으로 간다. 그래서 제목 위 버튼(상단 아이콘·이전·건너뛰기)이 main 안, 제목보다 앞에 있어야
+// 다음 Tab 한 번에 닿는다 (요청자 결정 2026-12-21 "제목 위 버튼 우선").
+const buttonsAboveTitle = {
+  'app/home.tsx': 'label="저장한 장소"',
+  'app/onboarding/basic.tsx': '<StepHeader',
+  'app/onboarding/style.tsx': '<StepHeader',
+  'app/onboarding/traits.tsx': '<StepHeader',
+};
+for (const [file, button] of Object.entries(buttonsAboveTitle)) {
+  const source = read(file);
+  const [screen, first, h1] = [source.indexOf('<Screen'), source.indexOf(button), source.indexOf('headingLevel={1}')];
+  assert.ok(screen >= 0 && screen < first && first < h1, `${file}: ${button}은(는) <Screen> 안, 1단계 제목보다 앞에 있어야 해요`);
+}
 assert.ok(!/#[0-9A-Fa-f]{3,8}/.test(read('app/_layout.tsx').split('useFocusRingStyles')[1].split('export default')[0]), '초점 테두리 색은 theme.ts 값만 써요');
 
 // 2. 공용 부품을 실제로 그려서 확인한다 (브라우저·네비게이터 없이).
@@ -67,8 +80,40 @@ const focusEffects = [];
 const expoRouter = { Link: 'Link', useRouter: () => ({}), useFocusEffect(effect) { focusEffects.push(effect); } };
 const reactNative = { Platform: { OS: 'ios' }, StyleSheet: { create: styles => styles },
   ...Object.fromEntries(['ActivityIndicator', 'Pressable', 'ScrollView', 'Text', 'TextInput', 'View'].map(n => [n, n])) };
+const uiSandbox = {};   // ui.tsx가 보는 전역: 웹 흉내를 낼 때 document·MutationObserver를 넣는다
 const ui = load('src/components/ui.tsx', { 'expo-router': expoRouter, 'react-native': reactNative,
-  'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' }, '@/theme': { colors: {}, fonts: {}, radius: {}, typeScale: { title: 24, body: 15, caption: 13, credit: 12 } } });
+  'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' }, '@/theme': { colors: {}, fonts: {}, radius: {}, typeScale: { title: 24, body: 15, caption: 13, credit: 12 } } }, uiSandbox);
+
+// 브라우저 없이 초점 이동을 확인하는 작은 DOM: 태그·속성·자식, 초점, 문서 순서대로 다음 Tab 대상 찾기.
+class El {
+  constructor(tag, attrs = {}, children = [], text = '') {
+    Object.assign(this, { tag, attrs: { ...attrs }, children, text, style: {}, parent: null });
+    children.forEach(c => { c.parent = this; });
+  }
+  get id() { return this.attrs.id ?? ''; }
+  set id(value) { this.attrs.id = value; }
+  getAttribute(name) { return name in this.attrs ? this.attrs[name] : null; }
+  setAttribute(name, value) { this.attrs[name] = String(value); }
+  hasAttribute(name) { return name in this.attrs; }
+  removeAttribute(name) { delete this.attrs[name]; }
+  append(child) { child.parent = this; this.children.push(child); }
+  *walk() { for (const c of this.children) { yield c; yield* c.walk(); } }
+  querySelector(selector) { return [...this.walk()].find(e => e.tag === selector) ?? null; }
+  focus() { fakeDom.activeElement = this; }
+}
+const fakeDom = { activeElement: null };
+const nextTab = from => {
+  const order = [from, ...from.walk()];
+  return order.slice(1).find(e => e.tag === 'button' || (e.hasAttribute('tabindex') && Number(e.getAttribute('tabindex')) >= 0)) ?? null;
+};
+/** 영역이 읽히는 이름: aria-labelledby가 가리키는 제목 글자, 없으면 aria-label */
+const nameOf = el => el.hasAttribute('aria-labelledby')
+  ? [...el.walk()].find(e => e.id === el.getAttribute('aria-labelledby'))?.text : el.getAttribute('aria-label');
+class FakeObserver {
+  constructor(callback) { this.callback = callback; this.connected = false; FakeObserver.last = this; }
+  observe() { this.connected = true; }
+  disconnect() { this.connected = false; }
+}
 const hooksSandbox = {};   // 훅이 보는 전역: 여기에 document를 넣고 빼서 웹과 앱을 흉내 낸다
 const hooks = load('src/hooks.ts', { 'expo-router': { useFocusEffect(effect) { focusEffects.push(effect); } }, '@photospot/client': { ApiError: class extends Error {} } }, hooksSandbox);
 
@@ -96,6 +141,66 @@ const hooks = load('src/hooks.ts', { 'expo-router': { useFocusEffect(effect) { f
   assert.equal(focusEffects[0](), undefined, 'iOS·Android에서는 아무 일도 하지 않는다');
   await act(() => tree.unmount());
 
+  // Screen (웹): 화면 이동 뒤 초점은 main 영역 맨 앞, 읽히는 이름은 화면 제목, 다음 Tab은 제목 위 첫 버튼.
+  reactNative.Platform.OS = 'web';
+  Object.assign(uiSandbox, { MutationObserver: FakeObserver, document: { title: '' } });
+  const renderWebScreen = async (main, title) => {
+    focusEffects.length = 0;
+    uiSandbox.document.title = title;
+    await act(() => { tree = create(React.createElement(ui.Screen, null, React.createElement('Text', null, '본문')),
+      { createNodeMock: el => (el.props.role === 'main' ? main : null) }); });
+    assert.equal(focusEffects.length, 1);
+    return focusEffects[0]();
+  };
+  const onboardingMain = () => new El('main', {}, [
+    new El('nav', {}, [new El('button', { 'aria-label': '이전' }), new El('button', {}, [], '건너뛰기')]),
+    new El('h1', {}, [], '기본 정보를 알려주세요'),
+    new El('button', {}, [], '다음'),
+  ]);
+  try {
+    // 주소로 처음 연 화면: 초점은 그대로 두고 영역 이름만 붙인다.
+    fakeDom.activeElement = null;
+    let main = onboardingMain();
+    await renderWebScreen(main, '시작하기 · 포토스팟');
+    assert.equal(fakeDom.activeElement, null, '처음 연 화면은 초점을 옮기지 않는다');
+    assert.equal(main.hasAttribute('tabindex'), false);
+    assert.equal(nameOf(main), '기본 정보를 알려주세요', 'main 영역 이름은 1단계 제목');
+    await act(() => tree.unmount());
+
+    // 다른 화면에서 넘어옴: 초점은 h1이 아니라 main 자체(맨 앞), 읽는 이름은 제목, 다음 Tab은 '이전'.
+    main = onboardingMain();
+    const cleanup = await renderWebScreen(main, '기본 정보 · 포토스팟');
+    assert.equal(fakeDom.activeElement, main, '화면 이동 뒤 초점은 main 영역 시작점');
+    assert.equal(main.getAttribute('tabindex'), '-1', 'main은 Tab 순서에 끼지 않고 초점만 받는다');
+    assert.equal(main.style.outline, 'none', '영역 전체에 초점 테두리를 그리지 않는다');
+    assert.equal(nameOf(main), '기본 정보를 알려주세요', '스크린리더는 화면 제목을 읽는다');
+    assert.equal(main.querySelector('h1').hasAttribute('tabindex'), false, '제목에는 초점을 주지 않는다');
+    assert.equal(nextTab(fakeDom.activeElement).getAttribute('aria-label'), '이전', '다음 Tab은 제목 위 첫 버튼');
+    assert.equal(typeof cleanup, 'function');
+    cleanup();
+    await act(() => tree.unmount());
+
+    // 내용이 늦게 그려지는 화면(장소 상세): 바로 main에 초점 + 탭 제목으로 이름, 제목이 그려지면 그 제목으로 바꾼다.
+    main = new El('main', {}, [new El('button', {}, [], '추천 목록으로')]);
+    const stop = await renderWebScreen(main, '장소 정보 · 포토스팟');
+    assert.equal(fakeDom.activeElement, main);
+    assert.equal(nameOf(main), '장소 정보', '제목이 아직 없으면 탭 제목에서 " · 포토스팟"을 뗀 이름');
+    assert.equal(nextTab(main).text, '추천 목록으로');
+    const observer = FakeObserver.last;
+    assert.ok(observer && observer.connected, '제목이 그려지기를 기다린다');
+    main.append(new El('h1', {}, [], '인왕산수성동계곡'));
+    observer.callback([]);
+    assert.equal(nameOf(main), '인왕산수성동계곡', '제목이 그려지면 영역 이름이 그 제목이 된다');
+    assert.equal(main.hasAttribute('aria-label'), false);
+    assert.equal(observer.connected, false, '제목을 찾으면 그만 지켜본다');
+    stop();
+    await act(() => tree.unmount());
+  } finally {
+    reactNative.Platform.OS = 'ios';
+    delete uiSandbox.MutationObserver;
+    delete uiSandbox.document;
+  }
+
   // StepHeader: 단계 이동은 navigation 영역.
   await act(() => { tree = create(React.createElement(ui.StepHeader, { step: 1, total: 3, backHref: '/' })); });
   const navs = tree.root.findAllByType('View').filter(v => v.props.role === 'navigation');
@@ -119,5 +224,5 @@ const hooks = load('src/hooks.ts', { 'expo-router': { useFocusEffect(effect) { f
     assert.equal(fakeDocument.title, '내 정보 · 설정 · 포토스팟');
   } finally { delete hooksSandbox.document; }
   await act(() => tree.unmount());
-  console.log(`A11y basics passed: ${userScreens.length} screens with one tab title and one level-1 heading, main/navigation landmarks, focus ring and document title hook.`);
+  console.log(`A11y basics passed: ${userScreens.length} screens with one tab title and one level-1 heading, main/navigation landmarks, focus to main start after navigation (next Tab = first top button), focus ring and document title hook.`);
 })().catch(error => { console.error(error); process.exitCode = 1; });

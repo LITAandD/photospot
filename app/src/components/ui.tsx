@@ -7,24 +7,52 @@ import { colors, fonts, radius, typeScale } from "@/theme";
 
 /** 처음 열린 화면은 브라우저 기본 초점을 그대로 두고, 화면을 옮긴 뒤부터 새 화면 안으로 초점을 보낸다 */
 let screensShown = 0;
+let headingIds = 0;
+
+/**
+ * 웹: <main> 영역에 화면 이름을 붙인다. 1단계 제목이 그려져 있으면 그 제목을(aria-labelledby),
+ * 아직 없으면(결과·장소 상세처럼 내용이 늦게 그려지는 화면) 탭 제목에서 " · 포토스팟"을 뗀 이름을 쓴다.
+ */
+export function labelScreenMain(node: HTMLElement, documentTitle: string): boolean {
+  const heading = node.querySelector<HTMLElement>("h1");
+  if (heading) {
+    if (!heading.id) heading.id = `screen-title-${++headingIds}`;
+    node.setAttribute("aria-labelledby", heading.id);
+    node.removeAttribute("aria-label");
+    return true;
+  }
+  node.removeAttribute("aria-labelledby");
+  node.setAttribute("aria-label", documentTitle.replace(/ · 포토스팟$/, ""));
+  return false;
+}
 
 /**
  * 화면 본문. 웹에서는 <main> 영역이 되고, 다른 화면에서 넘어오면 키보드·스크린리더 초점을
- * 이 화면의 1단계 제목(없으면 본문 컨테이너)으로 옮긴다. 앱에서는 네비게이터가 화면 전환을 알려 준다.
+ * 본문의 맨 앞(main 영역 자체)으로 옮긴다. 스크린리더는 영역 이름인 화면 제목을 읽고,
+ * 다음 Tab은 제목 위에 있는 첫 버튼(뒤로가기·상단 아이콘)으로 간다. 영역 자체에는 초점 테두리를 그리지 않는다.
+ * 앱에서는 네비게이터가 화면 전환을 알려 준다.
  */
 export function Screen({ children, scroll = true, style, wide = false, footer }: { children: React.ReactNode; scroll?: boolean; style?: ViewStyle; wide?: boolean; footer?: React.ReactNode }) {
   const root = useRef<View>(null);
   useFocusEffect(useCallback(() => {
     if (Platform.OS !== "web") return;
-    if (screensShown++ === 0) return;
+    const moveFocus = screensShown++ > 0;
     const node = root.current as unknown as HTMLElement | null;
     if (!node || typeof node.querySelector !== "function") return;
+    const title = () => (typeof document === "undefined" ? "" : document.title);
+    let observer: MutationObserver | undefined;
     const frame = requestAnimationFrame(() => {
-      const target = node.querySelector<HTMLElement>("h1") ?? node;
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-      target.focus();
+      // 제목이 아직 없으면 그려질 때까지 지켜보다가 영역 이름을 그 제목으로 바꾼다
+      if (!labelScreenMain(node, title()) && typeof MutationObserver === "function") {
+        observer = new MutationObserver(() => { if (labelScreenMain(node, title())) observer?.disconnect(); });
+        observer.observe(node, { childList: true, subtree: true });
+      }
+      if (!moveFocus) return;
+      node.setAttribute("tabindex", "-1");
+      node.style.outline = "none";
+      node.focus();
     });
-    return () => cancelAnimationFrame(frame);
+    return () => { cancelAnimationFrame(frame); observer?.disconnect(); };
   }, []));
   const body = <View ref={root} role="main" style={[s.body, wide && { maxWidth: 1080 }, style]}>{children}</View>;
   return (
