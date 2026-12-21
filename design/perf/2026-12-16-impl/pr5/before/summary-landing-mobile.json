@@ -1,0 +1,124 @@
+{
+ "n": 3,
+ "screen": "landing",
+ "form": "mobile",
+ "path": "/",
+ "fcp_ms": 3584,
+ "lcp_ms": 6476,
+ "cls": 0.0126,
+ "shifts_after_fcp": 0,
+ "transferKB_all": 986.5,
+ "requests_all": 37,
+ "font_css_requests": 1,
+ "font_css_KB": 52.1,
+ "font_css_end_ms": 979,
+ "font_chunks": 31,
+ "font_chunks_ok": 31,
+ "font_chunks_KB": 432.2,
+ "font_first_chunk_start_ms": 3341,
+ "font_last_chunk_end_ms": 6003,
+ "alias_style_at_ms": 3101,
+ "link_rel_switched_at_ms": null,
+ "first_face_loaded_ms": 6026,
+ "hangul_face_loaded_ms": 6026,
+ "image_requests": 2,
+ "image_failed": 0,
+ "image_KB": 144.6,
+ "hero_KB": null,
+ "hero_start_ms": null,
+ "hero_end_ms": null,
+ "render_blocking_font_css": [
+  true,
+  true,
+  true
+ ],
+ "render_blocking": [
+  {
+   "url": "om/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap",
+   "type": "link"
+  }
+ ],
+ "link": {
+  "rel": "stylesheet",
+  "as": null,
+  "media": null,
+  "crossorigin": "anonymous",
+  "hasSheet": true,
+  "href": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
+ },
+ "link_rel_initial": "stylesheet",
+ "alias_rules": 377,
+ "faces_by_family": {
+  "Gowun Batang": 0,
+  "IBM Plex Sans KR": 0,
+  "GowunBatang_700Bold": 0,
+  "IBMPlexSansKR_400Regular": 12,
+  "IBMPlexSansKR_500Medium": 11,
+  "IBMPlexSansKR_600SemiBold": 8
+ },
+ "h1_font": "IBMPlexSansKR_600SemiBold, system-ui, sans-serif",
+ "lcp_tags": [
+  "DIV",
+  "DIV",
+  "DIV"
+ ],
+ "hero": {},
+ "hero_status": [
+  null,
+  null,
+  null
+ ],
+ "hero_priority": [
+  null,
+  null,
+  null
+ ],
+ "failed_urls": [],
+ "per_run": [
+  {
+   "fcp_ms": 3584,
+   "lcp_ms": 6476,
+   "cls": 0.0126,
+   "transferKB_all": 986.5,
+   "font_css_KB": 52.1,
+   "font_chunks_ok": 31,
+   "font_chunks_KB": 432.2,
+   "alias_style_at_ms": 3101,
+   "hangul_face_loaded_ms": 6026,
+   "hero_KB": null,
+   "image_failed": 0,
+   "quiet": true,
+   "errors": []
+  },
+  {
+   "fcp_ms": 3852,
+   "lcp_ms": 6708,
+   "cls": 0.0154,
+   "transferKB_all": 986.5,
+   "font_css_KB": 52.1,
+   "font_chunks_ok": 31,
+   "font_chunks_KB": 432.2,
+   "alias_style_at_ms": 3222,
+   "hangul_face_loaded_ms": 6291,
+   "hero_KB": null,
+   "image_failed": 0,
+   "quiet": true,
+   "errors": []
+  },
+  {
+   "fcp_ms": 3536,
+   "lcp_ms": 6432,
+   "cls": 0.0126,
+   "transferKB_all": 986.5,
+   "font_css_KB": 52.1,
+   "font_chunks_ok": 31,
+   "font_chunks_KB": 432.2,
+   "alias_style_at_ms": 3039,
+   "hangul_face_loaded_ms": 6018,
+   "hero_KB": null,
+   "image_failed": 0,
+   "quiet": true,
+   "errors": []
+  }
+ ]
+}

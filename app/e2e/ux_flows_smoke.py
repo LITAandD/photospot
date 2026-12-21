@@ -86,7 +86,7 @@ with sync_playwright() as p:
     login(page)
     onboard(page, fill=True)
     expect(page).to_have_url(re.compile(f'/place/{PID}'))
-    expect(page.get_by_text('이 장소 공유하기', exact=True)).to_be_visible()
+    expect(page.get_by_role('button', name='이 장소 공유하기', exact=True)).to_be_visible()
     assert page.evaluate("sessionStorage.getItem('photospot.intended-route')") is None
     # 기본 경로: 로그인 뒤 홈 — 기억한 주소가 없을 때는 그대로 홈에 머문다 (DeepLinkKeeper 가 엉뚱하게 되돌리지 않음)
     page.goto(BASE + '/home')
@@ -118,7 +118,7 @@ with sync_playwright() as p:
     page.get_by_role('button', name='추천 받기', exact=True).click()
     expect(page).to_have_url(re.compile('/result'))
     page.goto(BASE + '/settings')
-    expect(page.get_by_text('출생연도', exact=False).first).to_be_visible()            # 프로필 요약이 로드된 뒤 읽는다
+    expect(page.get_by_test_id('settings-profile').first).to_be_visible()             # 프로필 요약이 로드된 뒤 읽는다
     settings = page.locator('body').inner_text()
     for word in ['1993', '162', '여름 쿨', 'ENFP', '여성']:
         assert word in settings, (word, settings[:400])
@@ -142,6 +142,8 @@ with sync_playwright() as p:
     assert f'{PUBLIC}/place/{PID}?utm_medium=place&utm_source=share' in copied, copied
     page.get_by_role('button', name='저장 ♡', exact=True).click()
     expect(page.get_by_role('button', name='저장됨 ♥', exact=True)).to_be_visible()
+    tips = page.get_by_test_id('pose-tips')
+    if tips.count(): tips.click()                                              # 촬영 팁 행을 펼쳐야 스케치 조작부가 나온다
     fit = page.get_by_role('button', name='사진 속 사람 크기에 맞추기', exact=True)
     pose_checked = False
     if fit.count():
@@ -156,7 +158,7 @@ with sync_playwright() as p:
 
     # --- C6. 저장 목록 비우기 (S-11) ------------------------------------------------------------
     page.goto(BASE + '/saved')
-    page.get_by_role('button', name='저장 목록 비우기', exact=True).click()
+    page.get_by_role('button', name='저장 목록 비우기', exact=True).click()          # 제목 오른쪽 '목록 비우기' 링크 (읽어줄 이름은 그대로)
     page.get_by_role('button', name='모두 지우기', exact=True).click()
     expect(page.get_by_text('아직 저장한 장소가 없어요', exact=False)).to_be_visible()
 
@@ -172,7 +174,7 @@ with sync_playwright() as p:
     assert page.evaluate("document.querySelector('meta[name=robots]')") is None
 
     # --- C8. 홈: 달력 과거 금지 + aria 상태, 칩 aria-pressed (S-4·S-3) ------------------------------
-    filters = page.get_by_role('button', name='촬영일·거리·시간', exact=True)       # 달력은 접힌 필터 안에 있다
+    filters = page.get_by_test_id('condition-when')                                   # 달력은 조건 줄 '촬영일 · 반경' 칸 안에 접혀 있다
     if filters.count():
         filters.click()
     toggle = page.get_by_role('button', name='촬영일 달력 열기', exact=True)

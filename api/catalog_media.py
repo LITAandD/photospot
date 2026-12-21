@@ -16,7 +16,7 @@ from pipeline import catalog_photos
 from pipeline.photo_permissions import allowed as license_allows
 from .scoring_cache import store
 
-THUMB_WIDTH = 330                       # 72px 카드·76px 갤러리 썸네일이 DPR 3까지 선명한 크기
+from .media_constants import THUMB_WIDTH
 _THUMB_NAME = re.compile(r'^(\d+)px-(.+)$')
 _RASTER = re.compile(r'\.(?:jpe?g|png|gif)$', re.I)
 
@@ -30,10 +30,18 @@ def reusable(photo: dict) -> bool:
 
 
 WIKIMEDIA_HOSTS = {'upload.wikimedia.org', 'thumb.wikimedia.org'}
+# 위키미디어가 만들어 주는 썸네일 폭(w.wiki/GHai). 그 밖의 폭(예: 800)은 HTTP 400으로 거부된다(2026-12-12 측정).
+# 앱의 app/src/components/place-photo.tsx WIKIMEDIA_THUMB_WIDTHS와 같은 목록.
+WIKIMEDIA_THUMB_WIDTHS = (20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840)
+
+
+def snap_thumb_width(width):
+    """요청 폭을 허용 폭으로 올림한다(800→960, 360→500). 목록 최대값보다 크면 최대값(3840)."""
+    return next((allowed for allowed in WIKIMEDIA_THUMB_WIDTHS if allowed >= width), WIKIMEDIA_THUMB_WIDTHS[-1])
 
 
 def thumb_url(url, width=THUMB_WIDTH, original_width=None):
-    """위키미디어 사진 URL의 width px 썸네일. 다른 호스트, 이미 더 작은 썸네일, 원본보다 큰 요청은 그대로 둔다.
+    """위키미디어 사진 URL의 width px 썸네일. 폭은 허용 폭으로 올림하고, 다른 호스트, 이미 더 작은 썸네일, 원본보다 큰 요청은 그대로 둔다.
 
     .../thumb/a/ab/File.jpg/960px-File.jpg?utm… → .../thumb/a/ab/File.jpg/330px-File.jpg?utm…
     .../commons/a/ab/File.jpg                   → .../commons/thumb/a/ab/File.jpg/330px-File.jpg
@@ -45,6 +53,7 @@ def thumb_url(url, width=THUMB_WIDTH, original_width=None):
         return url
     if parts.scheme != 'https' or parts.hostname not in WIKIMEDIA_HOSTS or parts.fragment:
         return url
+    width = snap_thumb_width(width)
     if original_width and width >= original_width:
         return url
     segments = parts.path.split('/')

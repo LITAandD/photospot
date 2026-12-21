@@ -78,7 +78,7 @@ python -m uvicorn deploy.vercel.index:app --host 127.0.0.1 --port 8082
 
 ### 캐시·압축·보안 헤더
 
-- `Cache-Control: no-store`는 `/preview/*`, `/v1/*`, `/health`, HTML 응답에만 붙습니다. 해시가 붙은 `/_expo/static/*`·`/assets/*`는 `public, max-age=31536000, immutable`로 CDN(`vercel.json` headers)과 로컬 FastAPI(`api.observability.ResponseHeaders`) 모두에서 1년간 캐시됩니다.
+- `Cache-Control: no-store`는 `/preview/*`, `/v1/*`, `/internal/*`, `/health`, HTML 응답에 붙습니다. 예외는 사용자·쿠키와 무관한 공개 GET 세 경로(`/preview/browse`, `/preview/browse/{id}`, `/preview/visitor-photos/policy`)의 200 응답뿐으로, `public, max-age=0, s-maxage=300, stale-while-revalidate=600`을 붙여 CDN이 5분 보관하고 그 뒤 10분은 묵은 사본을 주며 갱신합니다(2026-12-16 성능 F-1, 허용 목록은 `api.observability.PUBLIC_GET_PATHS`, 검사는 `tests/test_response_cache_policy.py`). Vercel은 `s-maxage`를 CDN에서 소비하므로 브라우저에는 `public, max-age=0, must-revalidate`로 내려가고, 배포 뒤 `x-vercel-cache: HIT`로 확인합니다. 429·404·Set-Cookie 응답은 캐시하지 않습니다. 해시가 붙은 `/_expo/static/*`·`/assets/*`는 `public, max-age=31536000, immutable`로 CDN(`vercel.json` headers)과 로컬 FastAPI(`api.observability.ResponseHeaders`) 모두에서 1년간 캐시됩니다.
 - GZip은 가장 안쪽 미들웨어라 1,000바이트 미만 응답(`/health` 등)은 압축하지 않고, 회원 API의 `/v1/auth/*` 토큰 응답은 제외합니다.
 - `vercel.json`은 `Strict-Transport-Security: max-age=63072000; includeSubDomains`를 추가하고 옛 호스트 `photospot-nu.vercel.app`의 모든 경로를 `https://photospot.litaandd.com/$1`로 308 리다이렉트합니다. `www.photospot.litaandd.com`을 추가하면 Vercel Domains에서 리다이렉트 전용으로 둡니다.
 - `/robots.txt`는 `/admin`·`/accounts`·`/oauth/`를 제외하고 `/sitemap.xml`을 가리킵니다. 사이트맵은 공개 페이지와 재사용 가능한 사진이 있는 장소 상세(`/place/{id}`)를 카탈로그에서 생성해 프로세스별로 캐시합니다.

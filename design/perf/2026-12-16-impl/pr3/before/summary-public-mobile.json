@@ -1,0 +1,83 @@
+{
+ "n": 1,
+ "form": "mobile",
+ "path": "/browse/3e425403-dffd-54ed-8d4c-eecb2223c763?city=seoul&date=2026-12-16",
+ "kind": "public",
+ "fcp": 6780,
+ "lcp": 10480,
+ "cls": 0.010925068776064478,
+ "content_ready_ms": 7444,
+ "lcp_elements": [
+  {
+   "run": 1,
+   "t": 10480,
+   "size": 80649,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "testid": "place-photo-image",
+   "text": ""
+  }
+ ],
+ "image_requests": 1,
+ "image_failed": 0,
+ "image_transferKB": 232.0,
+ "hero_rank": 1,
+ "hero_start_ms": 7237,
+ "hero_end_ms": 10470,
+ "hero_kb": 232.0,
+ "hero_priority": [
+  "Low"
+ ],
+ "hero_priority_changes": [
+  [
+   {
+    "t_ms": 7402,
+    "to": "High"
+   }
+  ]
+ ],
+ "thumb_requests": 0,
+ "thumb_ok": 0,
+ "thumb_kb": 0.0,
+ "thumb_first_start_ms": null,
+ "thumb_last_end_ms": null,
+ "thumb_first_minus_hero_start_ms": null,
+ "thumbs_started_before_hero_end": 0,
+ "thumb_priorities": [
+  {}
+ ],
+ "dom_hero_tag": [
+  null
+ ],
+ "dom_hero_load_ms": null,
+ "dom_pending_first_ms": null,
+ "dom_pending_gone_ms": null,
+ "dom_pending_max": 0,
+ "dom_thumb_imgs": 0,
+ "dom_thumb_loaded": 0,
+ "per_run": [
+  {
+   "hero_rank": 1,
+   "hero_start_ms": 7237,
+   "hero_end_ms": 10470,
+   "thumb_first_start_ms": null,
+   "thumb_first_minus_hero_start_ms": null,
+   "thumb_requests": 0,
+   "thumb_ok": 0,
+   "image_requests": 1,
+   "image_failed": 0,
+   "image_transferKB": 232.0,
+   "lcp_ms": 10480,
+   "dom_pending_first_ms": null,
+   "dom_pending_gone_ms": null,
+   "fcp": 6780,
+   "cls": 0.0109,
+   "quiet": true,
+   "errors": []
+  }
+ ],
+ "widths_ok_total": {
+  "960": 1
+ },
+ "failed_urls": []
+}

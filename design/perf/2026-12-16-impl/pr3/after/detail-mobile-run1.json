@@ -1,0 +1,1999 @@
+{
+ "fcp": 6488,
+ "lcp": {
+  "t": 10240,
+  "size": 101400,
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "tag": "IMG",
+  "testid": "pose-place-photo",
+  "text": ""
+ },
+ "cls": 0.06453923028940822,
+ "shifts": [
+  {
+   "t": 5655.699999988079,
+   "v": 0.009478672985781991,
+   "nodes": [
+    "BODY#:\n    \n    \n      You need to e"
+   ]
+  },
+  {
+   "t": 7420.299999952316,
+   "v": 0.04790017017952202,
+   "nodes": [
+    "DIV#:장소 사진171장›+159관람·운영시간영업시간 확인 필"
+   ]
+  },
+  {
+   "t": 10211.699999988079,
+   "v": 0.006557298802812156,
+   "nodes": [
+    "DIV#:장소 사진171장›+159관람·운영시간영업시간 확인 필"
+   ]
+  }
+ ],
+ "longTasks": [
+  {
+   "t": 4782.299999952316,
+   "d": 871
+  },
+  {
+   "t": 5731.599999964237,
+   "d": 231
+  },
+  {
+   "t": 6115.199999988079,
+   "d": 298
+  },
+  {
+   "t": 6430.799999952316,
+   "d": 50
+  },
+  {
+   "t": 6486.099999964237,
+   "d": 85
+  },
+  {
+   "t": 6873.599999964237,
+   "d": 300
+  },
+  {
+   "t": 7980,
+   "d": 65
+  },
+  {
+   "t": 8076.799999952316,
+   "d": 54
+  },
+  {
+   "t": 8809.5,
+   "d": 55
+  },
+  {
+   "t": 10007.099999964237,
+   "d": 192
+  },
+  {
+   "t": 10240.099999964237,
+   "d": 54
+  }
+ ],
+ "tbt": 420,
+ "resources": [
+  {
+   "url": "http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable",
+   "type": "script",
+   "start": 217.0999999642372,
+   "end": 4762.099999964237,
+   "dur": 4545,
+   "transfer": 907489,
+   "encoded": 907189,
+   "decoded": 5155706
+  },
+  {
+   "url": "http://localhost:8081/src/demo/fetch.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable&modulesOnly=true&runModule=false",
+   "type": "fetch",
+   "start": 5807,
+   "end": 6012.299999952316,
+   "dur": 205.29999995231628,
+   "transfer": 6344,
+   "encoded": 6044,
+   "decoded": 18103
+  },
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap",
+   "type": "link",
+   "start": 5821.699999988079,
+   "end": 6365,
+   "dur": 543.3000000119209,
+   "transfer": 53105,
+   "encoded": 52805,
+   "decoded": 238290
+  },
+  {
+   "url": "http://localhost:8001/preview/evaluate",
+   "type": "fetch",
+   "start": 6567.399999976158,
+   "end": 6856.899999976158,
+   "dur": 289.5,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacT7HmqQ.woff2",
+   "type": "css",
+   "start": 6681.299999952316,
+   "end": 8403.599999964237,
+   "dur": 1722.300000011921,
+   "transfer": 16604,
+   "encoded": 16304,
+   "decoded": 16304
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "css",
+   "start": 6682.199999988079,
+   "end": 8115.599999964237,
+   "dur": 1433.3999999761581,
+   "transfer": 14128,
+   "encoded": 13828,
+   "decoded": 13828
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "css",
+   "start": 6683,
+   "end": 7932.599999964237,
+   "dur": 1249.5999999642372,
+   "transfer": 13060,
+   "encoded": 12760,
+   "decoded": 12760
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "css",
+   "start": 6683.5,
+   "end": 8131.099999964237,
+   "dur": 1447.5999999642372,
+   "transfer": 14444,
+   "encoded": 14144,
+   "decoded": 14144
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "css",
+   "start": 6683.799999952316,
+   "end": 8359.099999964237,
+   "dur": 1675.300000011921,
+   "transfer": 15612,
+   "encoded": 15312,
+   "decoded": 15312
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.108.woff2",
+   "type": "css",
+   "start": 6683.899999976158,
+   "end": 8359,
+   "dur": 1675.1000000238419,
+   "transfer": 16076,
+   "encoded": 15776,
+   "decoded": 15776
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNOwtW_Wg.woff2",
+   "type": "css",
+   "start": 6684.599999964237,
+   "end": 8344.299999952316,
+   "dur": 1659.699999988079,
+   "transfer": 15412,
+   "encoded": 15112,
+   "decoded": 15112
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.118.woff2",
+   "type": "css",
+   "start": 6684.699999988079,
+   "end": 7963.699999988079,
+   "dur": 1279,
+   "transfer": 12236,
+   "encoded": 11936,
+   "decoded": 11936
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.117.woff2",
+   "type": "css",
+   "start": 6684.799999952316,
+   "end": 7947.599999964237,
+   "dur": 1262.800000011921,
+   "transfer": 13228,
+   "encoded": 12928,
+   "decoded": 12928
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.119.woff2",
+   "type": "css",
+   "start": 6684.799999952316,
+   "end": 8070.799999952316,
+   "dur": 1386,
+   "transfer": 13056,
+   "encoded": 12756,
+   "decoded": 12756
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.115.woff2",
+   "type": "css",
+   "start": 6684.899999976158,
+   "end": 8222.699999988079,
+   "dur": 1537.800000011921,
+   "transfer": 14568,
+   "encoded": 14268,
+   "decoded": 14268
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.112.woff2",
+   "type": "css",
+   "start": 6685,
+   "end": 8253.099999964237,
+   "dur": 1568.0999999642372,
+   "transfer": 14376,
+   "encoded": 14076,
+   "decoded": 14076
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.116.woff2",
+   "type": "css",
+   "start": 6685.299999952316,
+   "end": 8222.399999976158,
+   "dur": 1537.1000000238419,
+   "transfer": 14648,
+   "encoded": 14348,
+   "decoded": 14348
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 7173.5,
+   "end": 9999.5,
+   "dur": 2826,
+   "transfer": 235668,
+   "encoded": 235368,
+   "decoded": 235368
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "css",
+   "start": 7191.399999976158,
+   "end": 8723,
+   "dur": 1531.6000000238419,
+   "transfer": 14488,
+   "encoded": 14188,
+   "decoded": 14188
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "css",
+   "start": 7192.599999964237,
+   "end": 8677.399999976158,
+   "dur": 1484.800000011921,
+   "transfer": 12988,
+   "encoded": 12688,
+   "decoded": 12688
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "css",
+   "start": 7193.399999976158,
+   "end": 8723.099999964237,
+   "dur": 1529.699999988079,
+   "transfer": 14044,
+   "encoded": 13744,
+   "decoded": 13744
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbT7HmqQ.woff2",
+   "type": "css",
+   "start": 7194.299999952316,
+   "end": 8904.5,
+   "dur": 1710.2000000476837,
+   "transfer": 16892,
+   "encoded": 16592,
+   "decoded": 16592
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "css",
+   "start": 7228.399999976158,
+   "end": 8859.099999964237,
+   "dur": 1630.699999988079,
+   "transfer": 15756,
+   "encoded": 15456,
+   "decoded": 15456
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.114.woff2",
+   "type": "css",
+   "start": 7237.199999988079,
+   "end": 8859.299999952316,
+   "dur": 1622.0999999642372,
+   "transfer": 16352,
+   "encoded": 16052,
+   "decoded": 16052
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.114.woff2",
+   "type": "css",
+   "start": 7239.799999952316,
+   "end": 8798.5,
+   "dur": 1558.7000000476837,
+   "transfer": 14684,
+   "encoded": 14384,
+   "decoded": 14384
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.113.woff2",
+   "type": "css",
+   "start": 7280.699999988079,
+   "end": 8798.699999988079,
+   "dur": 1518,
+   "transfer": 15044,
+   "encoded": 14744,
+   "decoded": 14744
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.114.woff2",
+   "type": "css",
+   "start": 7298,
+   "end": 8889.599999964237,
+   "dur": 1591.5999999642372,
+   "transfer": 16584,
+   "encoded": 16284,
+   "decoded": 16284
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.113.woff2",
+   "type": "css",
+   "start": 7298.599999964237,
+   "end": 8889.799999952316,
+   "dur": 1591.199999988079,
+   "transfer": 16696,
+   "encoded": 16396,
+   "decoded": 16396
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "css",
+   "start": 7353,
+   "end": 8919.5,
+   "dur": 1566.5,
+   "transfer": 15976,
+   "encoded": 15676,
+   "decoded": 15676
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.111.woff2",
+   "type": "css",
+   "start": 7408.699999988079,
+   "end": 8919.699999988079,
+   "dur": 1511,
+   "transfer": 16644,
+   "encoded": 16344,
+   "decoded": 16344
+  },
+  {
+   "url": "http://localhost:8001/preview/visitor-photos/policy",
+   "type": "fetch",
+   "start": 7442.099999964237,
+   "end": 7796.299999952316,
+   "dur": 354.19999998807907,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "css",
+   "start": 7833.599999964237,
+   "end": 8950.5,
+   "dur": 1116.9000000357628,
+   "transfer": 16116,
+   "encoded": 15816,
+   "decoded": 15816
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.112.woff2",
+   "type": "css",
+   "start": 10204.599999964237,
+   "end": 10446.599999964237,
+   "dur": 242,
+   "transfer": 16140,
+   "encoded": 15840,
+   "decoded": 15840
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/330px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 10301.5,
+   "end": 12560.5,
+   "dur": 2259,
+   "transfer": 37630,
+   "encoded": 37330,
+   "decoded": 37330
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg/330px-2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 10301.599999964237,
+   "end": 12529.5,
+   "dur": 2227.900000035763,
+   "transfer": 36179,
+   "encoded": 35879,
+   "decoded": 35879
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2012-05-11_details_in_Gyeongbokgung_01.jpg/330px-2012-05-11_details_in_Gyeongbokgung_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 10301.699999988079,
+   "end": 12392.299999952316,
+   "dur": 2090.599999964237,
+   "transfer": 33543,
+   "encoded": 33243,
+   "decoded": 33243
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg/330px-20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 10301.799999952316,
+   "end": 12803.399999976158,
+   "dur": 2501.600000023842,
+   "transfer": 45021,
+   "encoded": 44721,
+   "decoded": 44721
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_corner_in_Gyeongbokgung_by_Tptwwo.jpg/330px-A_corner_in_Gyeongbokgung_by_Tptwwo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 10302.399999976158,
+   "end": 12758.099999964237,
+   "dur": 2455.699999988079,
+   "transfer": 44242,
+   "encoded": 43942,
+   "decoded": 43942
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Another_Gyeongbokgung_Building_%281509812218%29.jpg/330px-Another_Gyeongbokgung_Building_%281509812218%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 10303,
+   "end": 12331.5,
+   "dur": 2028.5,
+   "transfer": 32016,
+   "encoded": 31716,
+   "decoded": 31716
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Architecture_S%C3%A9oul.jpg/330px-Architecture_S%C3%A9oul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 10304.699999988079,
+   "end": 12346.899999976158,
+   "dur": 2042.199999988079,
+   "transfer": 31944,
+   "encoded": 31644,
+   "decoded": 31644
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Columns_%286867204979%29.jpg/330px-Columns_%286867204979%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "type": "img",
+   "start": 10305.399999976158,
+   "end": 13017.899999976158,
+   "dur": 2712.5,
+   "transfer": 54157,
+   "encoded": 53857,
+   "decoded": 53857
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG/330px-Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "type": "img",
+   "start": 10305.5,
+   "end": 12956.599999964237,
+   "dur": 2651.099999964237,
+   "transfer": 50340,
+   "encoded": 50040,
+   "decoded": 50040
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg/330px-Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "type": "img",
+   "start": 10306,
+   "end": 12529.399999976158,
+   "dur": 2223.399999976158,
+   "transfer": 31563,
+   "encoded": 31263,
+   "decoded": 31263
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Drum_at_Gyeongbokgung_Palace.jpg/330px-Drum_at_Gyeongbokgung_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 10306.599999964237,
+   "end": 12911.199999988079,
+   "dur": 2604.600000023842,
+   "transfer": 50191,
+   "encoded": 49891,
+   "decoded": 49891
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg/330px-Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 10306.599999964237,
+   "end": 13109.5,
+   "dur": 2802.900000035763,
+   "transfer": 75484,
+   "encoded": 75184,
+   "decoded": 75184
+  }
+ ],
+ "imgElements": [
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "w": 390,
+   "h": 293,
+   "nw": 960,
+   "nh": 640,
+   "complete": true,
+   "fetchpriority": "high",
+   "loading": "eager",
+   "testid": "pose-place-photo"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/330px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 220,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg/330px-2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 220,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2012-05-11_details_in_Gyeongbokgung_01.jpg/330px-2012-05-11_details_in_Gyeongbokgung_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 220,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg/330px-20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 247,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_corner_in_Gyeongbokgung_by_Tptwwo.jpg/330px-A_corner_in_Gyeongbokgung_by_Tptwwo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 468,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Another_Gyeongbokgung_Building_%281509812218%29.jpg/330px-Another_Gyeongbokgung_Building_%281509812218%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 247,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Architecture_S%C3%A9oul.jpg/330px-Architecture_S%C3%A9oul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 220,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Columns_%286867204979%29.jpg/330px-Columns_%286867204979%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 440,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG/330px-Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 440,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg/330px-Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 219,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg/330px-Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 495,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Drum_at_Gyeongbokgung_Palace.jpg/330px-Drum_at_Gyeongbokgung_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "w": 72,
+   "h": 60,
+   "nw": 330,
+   "nh": 495,
+   "complete": true,
+   "fetchpriority": "low",
+   "loading": "lazy",
+   "testid": "place-photo-image"
+  }
+ ],
+ "domTimeline": {
+  "heroSeen": 7173.299999952316,
+  "heroTag": "IMG",
+  "heroLoad": 10006.5,
+  "heroError": null,
+  "pendingFirst": 7173.299999952316,
+  "pendingGone": 10292,
+  "pendingMax": 12,
+  "thumbImgFirst": 10292,
+  "thumbImgLoads": [
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/330px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10292,
+    "load": 12563.399999976158
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg/330px-2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10292,
+    "load": 12536.099999964237
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2012-05-11_details_in_Gyeongbokgung_01.jpg/330px-2012-05-11_details_in_Gyeongbokgung_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10292,
+    "load": 12397.599999964237
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg/330px-20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10292,
+    "load": 12806.799999952316
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_corner_in_Gyeongbokgung_by_Tptwwo.jpg/330px-A_corner_in_Gyeongbokgung_by_Tptwwo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10292,
+    "load": 12761.099999964237
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Another_Gyeongbokgung_Building_%281509812218%29.jpg/330px-Another_Gyeongbokgung_Building_%281509812218%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10292,
+    "load": 12336.399999976158
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Architecture_S%C3%A9oul.jpg/330px-Architecture_S%C3%A9oul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10292,
+    "load": 12349
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Columns_%286867204979%29.jpg/330px-Columns_%286867204979%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "seen": 10292,
+    "load": 13020.599999964237
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG/330px-Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "seen": 10292,
+    "load": 12957.899999976158
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg/330px-Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "seen": 10292,
+    "load": 12535.5
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg/330px-Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10292,
+    "load": 13111.599999964237
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Drum_at_Gyeongbokgung_Palace.jpg/330px-Drum_at_Gyeongbokgung_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10292,
+    "load": 12916.5
+   }
+  ]
+ },
+ "nav": {
+  "ttfb": 16.099999964237213,
+  "domContentLoaded": 5650.699999988079,
+  "load": 5662.399999976158,
+  "transfer": 1585,
+  "decoded": 1285
+ },
+ "domNodes": 241,
+ "perfError": null,
+ "title": "경복궁 · 포토스팟",
+ "scrollY": 0,
+ "label": "detail",
+ "form": "mobile",
+ "path": "/place/3e425403-dffd-54ed-8d4c-eecb2223c763?date=2026-12-16",
+ "run": 1,
+ "content_ready_ms": 7476,
+ "errors": [],
+ "console": [],
+ "hero_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+ "images": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 237616,
+   "mime": "image/webp",
+   "failed": null,
+   "width": 960,
+   "start_ms": 7173,
+   "first_byte_ms": 8046,
+   "end_ms": 9999,
+   "priority": "High",
+   "priority_changes": [],
+   "seq_all": 20,
+   "initiator": "other",
+   "kind": "hero"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/330px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 39465,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10301,
+   "first_byte_ms": 10583,
+   "end_ms": 12560,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 36,
+   "initiator": "other",
+   "kind": "thumb"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg/330px-2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 38035,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10301,
+   "first_byte_ms": 10611,
+   "end_ms": 12529,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 37,
+   "initiator": "other",
+   "kind": "thumb"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2012-05-11_details_in_Gyeongbokgung_01.jpg/330px-2012-05-11_details_in_Gyeongbokgung_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 35390,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10302,
+   "first_byte_ms": 10608,
+   "end_ms": 12392,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 38,
+   "initiator": "other",
+   "kind": "thumb"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg/330px-20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 46890,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10302,
+   "first_byte_ms": 10597,
+   "end_ms": 12803,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 39,
+   "initiator": "other",
+   "kind": "thumb"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_corner_in_Gyeongbokgung_by_Tptwwo.jpg/330px-A_corner_in_Gyeongbokgung_by_Tptwwo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 46086,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10302,
+   "first_byte_ms": 10618,
+   "end_ms": 12758,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 40,
+   "initiator": "other",
+   "kind": "thumb"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Another_Gyeongbokgung_Building_%281509812218%29.jpg/330px-Another_Gyeongbokgung_Building_%281509812218%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 33872,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10303,
+   "first_byte_ms": 10625,
+   "end_ms": 12331,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 41,
+   "initiator": "other",
+   "kind": "thumb"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Architecture_S%C3%A9oul.jpg/330px-Architecture_S%C3%A9oul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 33776,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10303,
+   "first_byte_ms": 10631,
+   "end_ms": 12347,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 42,
+   "initiator": "other",
+   "kind": "thumb"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Columns_%286867204979%29.jpg/330px-Columns_%286867204979%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "status": 200,
+   "bytes": 55804,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10305,
+   "first_byte_ms": 10885,
+   "end_ms": 13018,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 43,
+   "initiator": "other",
+   "kind": "thumb"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG/330px-Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "status": 200,
+   "bytes": 52008,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10305,
+   "first_byte_ms": 10870,
+   "end_ms": 12957,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 44,
+   "initiator": "other",
+   "kind": "thumb"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg/330px-Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "status": 200,
+   "bytes": 33255,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10306,
+   "first_byte_ms": 10839,
+   "end_ms": 12529,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 45,
+   "initiator": "other",
+   "kind": "thumb"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg/330px-Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 77361,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10306,
+   "first_byte_ms": 10639,
+   "end_ms": 13109,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 46,
+   "initiator": "other",
+   "kind": "thumb"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Drum_at_Gyeongbokgung_Palace.jpg/330px-Drum_at_Gyeongbokgung_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 52046,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 330,
+   "start_ms": 10307,
+   "first_byte_ms": 10652,
+   "end_ms": 12911,
+   "priority": "Low",
+   "priority_changes": [],
+   "seq_all": 47,
+   "initiator": "other",
+   "kind": "thumb"
+  }
+ ],
+ "requests_all": [
+  {
+   "url": "http://localhost:8081/place/3e425403-dffd-54ed-8d4c-eecb2223c763?date=2026-12-16",
+   "type": "Document",
+   "start_ms": 0,
+   "end_ms": 188,
+   "status": 200,
+   "bytes": 1597,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_",
+   "type": "Script",
+   "start_ms": 216,
+   "end_ms": 4762,
+   "status": 200,
+   "bytes": 908359,
+   "priority": "Low"
+  },
+  {
+   "url": "http://localhost:8081/src/demo/fetch.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile",
+   "type": "Fetch",
+   "start_ms": 5806,
+   "end_ms": 6012,
+   "status": 200,
+   "bytes": 6791,
+   "priority": "High"
+  },
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap",
+   "type": "Stylesheet",
+   "start_ms": 5821,
+   "end_ms": 6365,
+   "status": 200,
+   "bytes": 53341,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "http://localhost:8001/preview/evaluate",
+   "type": "Fetch",
+   "start_ms": 6567,
+   "end_ms": 6857,
+   "status": 200,
+   "bytes": 26276,
+   "priority": "High"
+  },
+  {
+   "url": "http://localhost:8001/preview/evaluate",
+   "type": "Preflight",
+   "start_ms": 6569,
+   "end_ms": 6570,
+   "status": 200,
+   "bytes": 0,
+   "priority": "High"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacT7HmqQ.woff2",
+   "type": "Font",
+   "start_ms": 6681,
+   "end_ms": 8403,
+   "status": 200,
+   "bytes": 16837,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "Font",
+   "start_ms": 6682,
+   "end_ms": 8115,
+   "status": 200,
+   "bytes": 13894,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "Font",
+   "start_ms": 6682,
+   "end_ms": 7933,
+   "status": 200,
+   "bytes": 12878,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "Font",
+   "start_ms": 6683,
+   "end_ms": 8131,
+   "status": 200,
+   "bytes": 14239,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "Font",
+   "start_ms": 6684,
+   "end_ms": 8359,
+   "status": 200,
+   "bytes": 15430,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.108.woff2",
+   "type": "Font",
+   "start_ms": 6684,
+   "end_ms": 8359,
+   "status": 200,
+   "bytes": 15894,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNOwtW_Wg.woff2",
+   "type": "Font",
+   "start_ms": 6684,
+   "end_ms": 8344,
+   "status": 200,
+   "bytes": 15201,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.118.woff2",
+   "type": "Font",
+   "start_ms": 6685,
+   "end_ms": 7964,
+   "status": 200,
+   "bytes": 12054,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.117.woff2",
+   "type": "Font",
+   "start_ms": 6685,
+   "end_ms": 7947,
+   "status": 200,
+   "bytes": 13046,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.119.woff2",
+   "type": "Font",
+   "start_ms": 6685,
+   "end_ms": 8071,
+   "status": 200,
+   "bytes": 12874,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.115.woff2",
+   "type": "Font",
+   "start_ms": 6685,
+   "end_ms": 8223,
+   "status": 200,
+   "bytes": 14386,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.112.woff2",
+   "type": "Font",
+   "start_ms": 6685,
+   "end_ms": 8253,
+   "status": 200,
+   "bytes": 14194,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.116.woff2",
+   "type": "Font",
+   "start_ms": 6685,
+   "end_ms": 8222,
+   "status": 200,
+   "bytes": 14443,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_ca",
+   "type": "Image",
+   "start_ms": 7173,
+   "end_ms": 9999,
+   "status": 200,
+   "bytes": 237616,
+   "priority": "High"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "Font",
+   "start_ms": 7189,
+   "end_ms": 8723,
+   "status": 200,
+   "bytes": 14306,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "Font",
+   "start_ms": 7192,
+   "end_ms": 8677,
+   "status": 200,
+   "bytes": 12815,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "Font",
+   "start_ms": 7193,
+   "end_ms": 8723,
+   "status": 200,
+   "bytes": 13862,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbT7HmqQ.woff2",
+   "type": "Font",
+   "start_ms": 7194,
+   "end_ms": 8904,
+   "status": 200,
+   "bytes": 16720,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "Font",
+   "start_ms": 7228,
+   "end_ms": 8859,
+   "status": 200,
+   "bytes": 15579,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.114.woff2",
+   "type": "Font",
+   "start_ms": 7237,
+   "end_ms": 8859,
+   "status": 200,
+   "bytes": 16129,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.114.woff2",
+   "type": "Font",
+   "start_ms": 7239,
+   "end_ms": 8798,
+   "status": 200,
+   "bytes": 14492,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.113.woff2",
+   "type": "Font",
+   "start_ms": 7280,
+   "end_ms": 8799,
+   "status": 200,
+   "bytes": 14771,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.114.woff2",
+   "type": "Font",
+   "start_ms": 7298,
+   "end_ms": 8889,
+   "status": 200,
+   "bytes": 16311,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.113.woff2",
+   "type": "Font",
+   "start_ms": 7298,
+   "end_ms": 8890,
+   "status": 200,
+   "bytes": 16425,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "Font",
+   "start_ms": 7352,
+   "end_ms": 8919,
+   "status": 200,
+   "bytes": 15703,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.111.woff2",
+   "type": "Font",
+   "start_ms": 7407,
+   "end_ms": 8920,
+   "status": 200,
+   "bytes": 16371,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "http://localhost:8001/preview/visitor-photos/policy",
+   "type": "Fetch",
+   "start_ms": 7439,
+   "end_ms": 7796,
+   "status": 200,
+   "bytes": 479,
+   "priority": "High"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "Font",
+   "start_ms": 7833,
+   "end_ms": 8950,
+   "status": 200,
+   "bytes": 15843,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.112.woff2",
+   "type": "Font",
+   "start_ms": 10204,
+   "end_ms": 10446,
+   "status": 200,
+   "bytes": 15867,
+   "priority": "VeryHigh"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/330px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_ca",
+   "type": "Image",
+   "start_ms": 10301,
+   "end_ms": 12560,
+   "status": 200,
+   "bytes": 39465,
+   "priority": "Low"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg/330px-2012-05-11_Musical_instruments_at_Gyeongbokgu",
+   "type": "Image",
+   "start_ms": 10301,
+   "end_ms": 12529,
+   "status": 200,
+   "bytes": 38035,
+   "priority": "Low"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2012-05-11_details_in_Gyeongbokgung_01.jpg/330px-2012-05-11_details_in_Gyeongbokgung_01.jpg?utm_source=",
+   "type": "Image",
+   "start_ms": 10302,
+   "end_ms": 12392,
+   "status": 200,
+   "bytes": 35390,
+   "priority": "Low"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg/330px-20231005_Replica_of_Gyeongbokgun",
+   "type": "Image",
+   "start_ms": 10302,
+   "end_ms": 12803,
+   "status": 200,
+   "bytes": 46890,
+   "priority": "Low"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_corner_in_Gyeongbokgung_by_Tptwwo.jpg/330px-A_corner_in_Gyeongbokgung_by_Tptwwo.jpg?utm_source=common",
+   "type": "Image",
+   "start_ms": 10302,
+   "end_ms": 12758,
+   "status": 200,
+   "bytes": 46086,
+   "priority": "Low"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Another_Gyeongbokgung_Building_%281509812218%29.jpg/330px-Another_Gyeongbokgung_Building_%281509812218%",
+   "type": "Image",
+   "start_ms": 10303,
+   "end_ms": 12331,
+   "status": 200,
+   "bytes": 33872,
+   "priority": "Low"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Architecture_S%C3%A9oul.jpg/330px-Architecture_S%C3%A9oul.jpg?utm_source=commons.wikimedia.org&utm_camp",
+   "type": "Image",
+   "start_ms": 10303,
+   "end_ms": 12347,
+   "status": 200,
+   "bytes": 33776,
+   "priority": "Low"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Columns_%286867204979%29.jpg/330px-Columns_%286867204979%29.jpg?utm_source=commons.wikimedia.org&utm_c",
+   "type": "Image",
+   "start_ms": 10305,
+   "end_ms": 13018,
+   "status": 200,
+   "bytes": 55804,
+   "priority": "Low"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG/330px-Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.",
+   "type": "Image",
+   "start_ms": 10305,
+   "end_ms": 12957,
+   "status": 200,
+   "bytes": 52008,
+   "priority": "Low"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg/330px-Don_Logan_at_t",
+   "type": "Image",
+   "start_ms": 10306,
+   "end_ms": 12529,
+   "status": 200,
+   "bytes": 33255,
+   "priority": "Low"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg/330px-Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg?utm_s",
+   "type": "Image",
+   "start_ms": 10306,
+   "end_ms": 13109,
+   "status": 200,
+   "bytes": 77361,
+   "priority": "Low"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Drum_at_Gyeongbokgung_Palace.jpg/330px-Drum_at_Gyeongbokgung_Palace.jpg?utm_source=commons.wikimedia.or",
+   "type": "Image",
+   "start_ms": 10307,
+   "end_ms": 12911,
+   "status": 200,
+   "bytes": 52046,
+   "priority": "Low"
+  }
+ ],
+ "network_quiet_reached": true,
+ "summary": {
+  "image_requests": 13,
+  "image_ok": 13,
+  "image_failed": 0,
+  "failed_urls": [],
+  "image_transferKB": 763.3,
+  "image_transferKB_all": 763.3,
+  "widths_ok": {
+   "960": 1,
+   "330": 12
+  },
+  "hero_requests": 1,
+  "hero_rank": 1,
+  "hero_start_ms": 7173,
+  "hero_end_ms": 9999,
+  "hero_kb": 232.0,
+  "hero_priority": "High",
+  "hero_priority_changes": [],
+  "thumb_requests": 12,
+  "thumb_ok": 12,
+  "thumb_kb": 531.2,
+  "thumb_first_start_ms": 10301,
+  "thumb_last_end_ms": 13109,
+  "thumb_priorities": {
+   "Low": 12
+  },
+  "thumb_first_minus_hero_start_ms": 3128,
+  "thumbs_started_before_hero_end": 0,
+  "images_started_before_hero": [],
+  "dom_hero_seen_ms": 7173,
+  "dom_hero_load_ms": 10006,
+  "dom_hero_tag": "IMG",
+  "dom_pending_first_ms": 7173,
+  "dom_pending_gone_ms": 10292,
+  "dom_pending_max": 12,
+  "dom_thumb_img_first_ms": 10292,
+  "dom_thumb_imgs": 12,
+  "dom_thumb_loaded": 12,
+  "lcp_ms": 10240,
+  "lcp_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "lcp_tag": "IMG",
+  "lcp_testid": "pose-place-photo"
+ },
+ "timeline": [
+  "  7173ms →   9999ms  hero  w=960  High     200   232KB  …s.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  " 10301ms →  12560ms  thumb w=330  Low      200    39KB  …s.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  " 10301ms →  12529ms  thumb w=330  Low      200    37KB  …s.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  " 10302ms →  12392ms  thumb w=330  Low      200    35KB  …s.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  " 10302ms →  12803ms  thumb w=330  Low      200    46KB  …s.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  " 10302ms →  12758ms  thumb w=330  Low      200    45KB  …s.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  " 10303ms →  12331ms  thumb w=330  Low      200    33KB  …s.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  " 10303ms →  12347ms  thumb w=330  Low      200    33KB  …s.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  " 10305ms →  13018ms  thumb w=330  Low      200    54KB  …ia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  " 10305ms →  12957ms  thumb w=330  Low      200    51KB  …ia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  " 10306ms →  12529ms  thumb w=330  Low      200    32KB  …ia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  " 10306ms →  13109ms  thumb w=330  Low      200    76KB  …s.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  " 10307ms →  12911ms  thumb w=330  Low      200    51KB  …s.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+ ],
+ "dom": {
+  "kind": "detail",
+  "title": "경복궁 · 포토스팟",
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "h1": [
+   "경복궁"
+  ],
+  "frame": {
+   "rect": {
+    "x": 0,
+    "y": 81,
+    "w": 390,
+    "h": 293
+   },
+   "bg": "rgb(241, 233, 226)",
+   "children": 1,
+   "overlayTexts": []
+  },
+  "hero": {
+   "tag": "IMG",
+   "data-testid": "pose-place-photo",
+   "alt": "경복궁 대표 사진",
+   "fetchpriority": "high",
+   "loading": "eager",
+   "decoding": "async",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "rect": {
+    "x": 0,
+    "y": 81,
+    "w": 390,
+    "h": 293
+   },
+   "backgroundImage": "none",
+   "innerBg": [],
+   "innerImgCount": 0,
+   "img": {
+    "data-testid": "pose-place-photo",
+    "alt": "경복궁 대표 사진",
+    "fetchpriority": "high",
+    "loading": "eager",
+    "decoding": "async",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "tag": "IMG",
+    "rect": {
+     "x": 0,
+     "y": 81,
+     "w": 390,
+     "h": 293
+    },
+    "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "naturalW": 960,
+    "naturalH": 640,
+    "complete": true,
+    "objectFit": "contain"
+   }
+  },
+  "guide": {
+   "rect": {
+    "x": 0,
+    "y": 81,
+    "w": 390,
+    "h": 532
+   },
+   "texts": [
+    "Mario Sánchez Prada · CC BY-SA 2.0",
+    "크롭·스케치가 적용된 사진 표시에도 같은 CC BY-SA 이용 조건이 적용됩니다.",
+    "사진 출처",
+    "사진 이용 조건",
+    "원본 사진",
+    "경복궁",
+    "정합도 26.7점",
+    "서울 종로구 사직로 161 경복궁",
+    "스케치로 보는 촬영 팁",
+    "포즈 12가지",
+    "›"
+   ],
+   "tipsRow": true,
+   "tipsRect": {
+    "x": 23,
+    "y": 560,
+    "w": 344,
+    "h": 52
+   },
+   "chalk": 0
+  },
+  "credit": {
+   "rect": {
+    "x": 22,
+    "y": 382,
+    "w": 346,
+    "h": 104
+   },
+   "text": "Mario Sánchez Prada · CC BY-SA 2.0\n크롭·스케치가 적용된 사진 표시에도 같은 CC BY-SA 이용 조건이 적용됩니다.\n사진 출처\n사진 이용 조건\n원본 사진",
+   "links": [
+    {
+     "text": "사진 출처",
+     "rect": {
+      "x": 22,
+      "y": 442,
+      "w": 46,
+      "h": 44
+     }
+    },
+    {
+     "text": "사진 이용 조건",
+     "rect": {
+      "x": 82,
+      "y": 442,
+      "w": 70,
+      "h": 44
+     }
+    },
+    {
+     "text": "원본 사진",
+     "rect": {
+      "x": 166,
+      "y": 442,
+      "w": 46,
+      "h": 44
+     }
+    }
+   ]
+  },
+  "gallery": {
+   "rect": {
+    "x": 22,
+    "y": 625,
+    "w": 346,
+    "h": 134
+   },
+   "header": "장소 사진171장›",
+   "pending": [],
+   "thumbs": [
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 1",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/330px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tag": "IMG",
+     "rect": {
+      "x": 41,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/330px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "naturalW": 330,
+     "naturalH": 220,
+     "complete": true,
+     "objectFit": "contain"
+    },
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 2",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg/330px-2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tag": "IMG",
+     "rect": {
+      "x": 125,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg/330px-2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "naturalW": 330,
+     "naturalH": 220,
+     "complete": true,
+     "objectFit": "contain"
+    },
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 3",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2012-05-11_details_in_Gyeongbokgung_01.jpg/330px-2012-05-11_details_in_Gyeongbokgung_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tag": "IMG",
+     "rect": {
+      "x": 209,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2012-05-11_details_in_Gyeongbokgung_01.jpg/330px-2012-05-11_details_in_Gyeongbokgung_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "naturalW": 330,
+     "naturalH": 220,
+     "complete": true,
+     "objectFit": "contain"
+    },
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 4",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg/330px-20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tag": "IMG",
+     "rect": {
+      "x": 293,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg/330px-20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "naturalW": 330,
+     "naturalH": 247,
+     "complete": true,
+     "objectFit": "contain"
+    },
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 5",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_corner_in_Gyeongbokgung_by_Tptwwo.jpg/330px-A_corner_in_Gyeongbokgung_by_Tptwwo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tag": "IMG",
+     "rect": {
+      "x": 377,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_corner_in_Gyeongbokgung_by_Tptwwo.jpg/330px-A_corner_in_Gyeongbokgung_by_Tptwwo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "naturalW": 330,
+     "naturalH": 468,
+     "complete": true,
+     "objectFit": "contain"
+    },
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 6",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Another_Gyeongbokgung_Building_%281509812218%29.jpg/330px-Another_Gyeongbokgung_Building_%281509812218%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tag": "IMG",
+     "rect": {
+      "x": 461,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Another_Gyeongbokgung_Building_%281509812218%29.jpg/330px-Another_Gyeongbokgung_Building_%281509812218%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "naturalW": 330,
+     "naturalH": 247,
+     "complete": true,
+     "objectFit": "contain"
+    },
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 7",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Architecture_S%C3%A9oul.jpg/330px-Architecture_S%C3%A9oul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tag": "IMG",
+     "rect": {
+      "x": 545,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Architecture_S%C3%A9oul.jpg/330px-Architecture_S%C3%A9oul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "naturalW": 330,
+     "naturalH": 220,
+     "complete": true,
+     "objectFit": "contain"
+    },
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 8",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Columns_%286867204979%29.jpg/330px-Columns_%286867204979%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tag": "IMG",
+     "rect": {
+      "x": 629,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Columns_%286867204979%29.jpg/330px-Columns_%286867204979%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "naturalW": 330,
+     "naturalH": 440,
+     "complete": true,
+     "objectFit": "contain"
+    },
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 9",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG/330px-Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "tag": "IMG",
+     "rect": {
+      "x": 713,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG/330px-Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "naturalW": 330,
+     "naturalH": 440,
+     "complete": true,
+     "objectFit": "contain"
+    },
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 10",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg/330px-Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thum…",
+     "tag": "IMG",
+     "rect": {
+      "x": 797,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg/330px-Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "naturalW": 330,
+     "naturalH": 219,
+     "complete": true,
+     "objectFit": "contain"
+    },
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 11",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg/330px-Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tag": "IMG",
+     "rect": {
+      "x": 881,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg/330px-Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "naturalW": 330,
+     "naturalH": 495,
+     "complete": true,
+     "objectFit": "contain"
+    },
+    {
+     "data-testid": "place-photo-image",
+     "alt": "사진 12",
+     "loading": "lazy",
+     "decoding": "async",
+     "fetchpriority": "low",
+     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Drum_at_Gyeongbokgung_Palace.jpg/330px-Drum_at_Gyeongbokgung_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "tag": "IMG",
+     "rect": {
+      "x": 965,
+      "y": 680,
+      "w": 72,
+      "h": 60
+     },
+     "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Drum_at_Gyeongbokgung_Palace.jpg/330px-Drum_at_Gyeongbokgung_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "naturalW": 330,
+     "naturalH": 495,
+     "complete": true,
+     "objectFit": "contain"
+    }
+   ],
+   "buttons": [
+    {
+     "label": "장소 사진, 171장",
+     "rect": {
+      "x": 23,
+      "y": 626,
+      "w": 344,
+      "h": 52
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 1 선택, 좋아요 0개",
+     "rect": {
+      "x": 39,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 2 선택, 좋아요 0개",
+     "rect": {
+      "x": 123,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 3 선택, 좋아요 0개",
+     "rect": {
+      "x": 207,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 4 선택, 좋아요 0개",
+     "rect": {
+      "x": 291,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 5 선택, 좋아요 0개",
+     "rect": {
+      "x": 375,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 6 선택, 좋아요 0개",
+     "rect": {
+      "x": 459,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 7 선택, 좋아요 0개",
+     "rect": {
+      "x": 543,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 8 선택, 좋아요 0개",
+     "rect": {
+      "x": 627,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 9 선택, 좋아요 0개",
+     "rect": {
+      "x": 711,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 10 선택, 좋아요 0개",
+     "rect": {
+      "x": 795,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 11 선택, 좋아요 0개",
+     "rect": {
+      "x": 879,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 12 선택, 좋아요 0개",
+     "rect": {
+      "x": 963,
+      "y": 678,
+      "w": 76,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    },
+    {
+     "label": "사진 159장 더 보기",
+     "rect": {
+      "x": 1047,
+      "y": 678,
+      "w": 72,
+      "h": 64
+     },
+     "pressed": null,
+     "selected": null
+    }
+   ]
+  }
+ }
+}
