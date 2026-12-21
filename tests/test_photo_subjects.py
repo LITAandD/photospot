@@ -9,6 +9,7 @@ from starlette.requests import Request
 from fastapi.testclient import TestClient
 
 from api import catalog_bridge, catalog_media
+from pipeline import place_duplicates
 from api.media_constants import GALLERY_PAGE
 from api.preview import PreviewIn, app, evaluate_response
 from pipeline import catalog_photos, catalog_visuals, photo_subjects
@@ -131,14 +132,17 @@ def test_portrait_only_gallery_has_no_cover_fallback_or_photo_count(catalog_db):
 def test_partial_reviews_exclude_portraits_across_every_linked_place(catalog_db):
     reviews = photo_subjects.REVIEWS['photos']
     affected = {p['place_id'] for photo in reviews for p in photo['places']}
-    galleries = catalog_photos.photos_for(affected, catalog_db)
+    # A saved id of a hidden duplicate (place_duplicates.json) shows its representative's cover.
+    shown_as = {pid: place_duplicates.canonical(pid) for pid in affected}
+    galleries = catalog_photos.photos_for(affected | set(shown_as.values()), catalog_db)
     counts = catalog_photos.photo_counts_for(affected, catalog_db)
     bookmarks = catalog_bridge.bookmark_rows(affected)
     assert affected and COEX not in affected
     for pid in affected:
         photos = galleries.get(pid, [])
         assert counts.get(pid, 0) == len(photos)
-        assert photo_metadata(bookmarks[pid]['cover_photo']) == (photos[0] if photos else None)
+        cover = galleries.get(shown_as[pid], [])
+        assert photo_metadata(bookmarks[pid]['cover_photo']) == (cover[0] if cover else None)
         assert all(photo_subjects.source_key(p['source_url']) not in
                    photo_subjects.PEOPLE_SOURCES | photo_subjects.NON_SPACE_SOURCES for p in photos)
     for photo in reviews:

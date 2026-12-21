@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import re
-from . import dining_curation
+from . import dining_curation, place_duplicates
 from .dining_curation import category_override, excluded_starbucks
 
 RULE_VERSION = "2026-10-08.1"
@@ -101,6 +101,9 @@ def exclusion_reason(name, tags, source_url=""):
     if excluded_starbucks(name, tags, source_url): return "starbucks_not_architecture_selection"
     reviewed = REVIEWED_UNAVAILABLE.get(source_url)
     if reviewed and reviewed[0] == name: return reviewed[1]
+    # Reviewed duplicate records (data/place_duplicates.json) stay hidden on every re-import.
+    duplicate = place_duplicates.hidden_reason(name, source_url)
+    if duplicate: return duplicate
     if tags.get("access") in {"private", "no"} or "미개방" in name:
         return "not_publicly_accessible"
     if any(tags.get(k) in {"yes", "true"} for k in ("disused", "abandoned", "demolished")):
@@ -216,5 +219,6 @@ def reconcile(conn, *, apply=True):
                         "previous_category": row["category"], "category": correction or row["category"],
                         "action": "exclude" if reason else "reclassify", "reason": reason or "venue_category",
                         "tags": tags,
-                        "review_source": (REVIEWED_UNAVAILABLE.get(row["source_url"]) or REVIEWED_SPACES.get(row["source_url"], (None, None, None)))[2]})
+                        "review_source": place_duplicates.review_source(row["source_url"]) or
+                            (REVIEWED_UNAVAILABLE.get(row["source_url"]) or REVIEWED_SPACES.get(row["source_url"], (None, None, None)))[2]})
     return changes

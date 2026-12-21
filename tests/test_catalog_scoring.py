@@ -130,7 +130,7 @@ def test_authenticated_http_routes_return_shared_catalog_and_persist_bookmarks(c
         def execute(self,sql,args):
             self.sql=sql
             if sql.startswith('INSERT INTO catalog_bookmarks'): saved.add(str(args[1]))
-            if sql.startswith('DELETE FROM catalog_bookmarks'): saved.discard(str(args[1]))
+            if sql.startswith('DELETE FROM catalog_bookmarks'): saved.difference_update(map(str,args[1]))
         def fetchall(self):
             if 'catalog_bookmarks' not in self.sql: return []
             return [{'place_id':p,'created_at':0,'store':'catalog'} for p in saved]

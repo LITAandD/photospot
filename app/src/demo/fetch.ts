@@ -134,16 +134,22 @@ export const demoFetch: typeof fetch = async (input, init) => {
   }
   if (path === "/v1/me/bookmarks") {
     const places: Record<string, Bookmark> = {};
+    // 같은 장소의 중복 등록을 숨긴 뒤(2026-12-21) 예전에 저장한 ID는 대표 장소로 온다. 서버는 찾은 ID마다
+    // 요청 순서대로 하나씩 돌려주므로, 개수가 같을 때만 자리로 짝지어 저장 목록을 대표 ID로 바꾼다.
+    const moved: Record<string, string> = {};
     // Keep each summary request within the 100-ID limit; do not truncate saved places.
     for (let start = 0; start < state.bookmarks.length; start += 100) {
       init?.signal?.throwIfAborted();
-      const response = await compute('places/summary', {
-        place_ids: state.bookmarks.slice(start, start + 100), visit_date: today(),
-      }, init?.signal);
+      const ids = state.bookmarks.slice(start, start + 100);
+      const response = await compute('places/summary', { place_ids: ids, visit_date: today() }, init?.signal);
       if (!response.ok) return response;
-      for (const place of await response.json() as Bookmark[]) places[place.place_id] = place;
+      const list = await response.json() as Bookmark[];
+      if (list.length === ids.length) ids.forEach((id, i) => { if (list[i].place_id !== id) moved[id] = list[i].place_id; });
+      for (const place of list) places[place.place_id] = place;
     }
-    return json(state.bookmarks.filter((id) => places[id]).map((id) => places[id]));
+    const saved = [...new Set(state.bookmarks.map((id) => moved[id] ?? id))];
+    if (Object.keys(moved).length && version === generation) { state.bookmarks = saved; save({ ...load(), bookmarks: saved }); }
+    return json(saved.filter((id) => places[id]).map((id) => places[id]));
   }
   // 장소 사진의 다음 쪽(2026-12-16 F-2): 상세 응답에는 앞 12장만 오고, 나머지는 같은 순서로 쪽마다 받는다
   const photoPage = path.match(/^\/v1\/places\/([^/]+)\/photos$/);
@@ -153,7 +159,9 @@ export const demoFetch: typeof fetch = async (input, init) => {
     if (!response.ok) return response;
     const result: Evaluation = await response.json();
     if (path === "/v1/recommendations") return json(result.recommendations);
-    const place = result.places[path.split("/")[3]];
+    // 숨긴 중복 장소의 예전 주소는 대표 장소로 열린다: 서버가 대표 ID 하나로 돌려준다
+    const only = Object.values(result.places);
+    const place = result.places[path.split("/")[3]] ?? (only.length === 1 ? only[0] : undefined);
     return place ? json(place) : problem(404, "장소 정보를 찾을 수 없어요");
   }
   if (/^\/v1\/recommendations\/\d+\/feedback$/.test(path)) {

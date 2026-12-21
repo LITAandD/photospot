@@ -152,7 +152,8 @@ def browse(city: Literal['seoul', 'busan', 'gangneung', 'jeju'], visit_date: dat
 def browse_detail(place_id: UUID, city: Literal['seoul', 'busan', 'gangneung', 'jeju'], visit_date: date):
     from .catalog_recommendations import recommend
     from .public_place_info import ORIGINS, BROWSE_RADIUS_M
-    origin, pid = ORIGINS[city], str(place_id)
+    from pipeline.place_duplicates import canonical
+    origin, pid = ORIGINS[city], canonical(place_id)
     body = PreviewIn(visit_date=visit_date, lat=origin['lat'], lng=origin['lng'], radius_m=BROWSE_RADIUS_M, place_ids=[pid], limit=1)
     result = recommend(body, profile_card(body), nearby=False, detail_ids={pid}, public_browse=True)
     items = result['recommendations'].items
@@ -179,7 +180,7 @@ def place_photos(request: Request, place_id: str = PathParam(max_length=64),
     from .catalog_media import photos_for
     from .catalog_recommendations import ranked_photos
     from .scoring_cache import catalog_scope
-    find(place_id)
+    place_id = find(place_id)['id']        # a hidden duplicate's id pages its representative's photos
     with catalog_scope():
         ranked = ranked_photos(place_id, photos_for([place_id]).get(place_id, []), browser_identity(request))
     return {'items': ranked[offset:offset + limit], 'total': len(ranked), 'offset': offset}

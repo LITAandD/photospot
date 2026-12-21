@@ -194,7 +194,7 @@ def decide_triage(triage_id: UUID, body: M.TriageDecision, admin: CurrentUser = 
 
 @router.post('/admin/campaigns', status_code=201)
 def create_campaign(body: M.CampaignIn, admin: CurrentUser = Depends(require_admin), conn=DB):
-    catalog_bridge.find(body.place_id)
+    body = body.model_copy(update={'place_id': UUID(catalog_bridge.find(body.place_id)['id'])})
     if not photos_for([str(body.place_id)]).get(str(body.place_id)): raise HTTPException(409, '실제 장소 사진이 있는 곳만 광고할 수 있어요')
     row = conn.execute('INSERT INTO sponsored_campaigns(place_id,sponsor,headline,placement,starts_at,ends_at,created_by) VALUES (%s,%s,%s,%s,%s,%s,%s) RETURNING id',
                        (body.place_id,body.sponsor,body.headline,body.placement,body.starts_at,body.ends_at,admin.id)).fetchone()
@@ -223,14 +223,15 @@ def sponsorships(request: Request, lat: float = Query(ge=33,le=39), lng: float =
         rows = cur.fetchall()
     release(conn)  # Catalog reads below need no PostgreSQL connection.
     ids = list(dict.fromkeys(str(row['place_id']) for row in rows))
-    places, photos = catalog_bridge.find_many(ids), photos_for(ids)
+    places = catalog_bridge.find_many(ids)
+    photos = photos_for([p['id'] for p in places.values()])
     eligible = []
     for row in rows:
         place = places.get(str(row['place_id']))
         if place is None: continue
         if place_group != 'all' and group_for(place['category']) != place_group: continue
         if distance_m(lat,lng,place) > radius_m: continue
-        photo = next(iter(photos.get(str(row['place_id']), [])), None)
+        photo = next(iter(photos.get(place['id'], [])), None)
         if photo: eligible.append({**{key:row[key] for key in ('id','place_id','sponsor','headline','placement','starts_at','ends_at','approved')},'place_name':display_name(place),'photo':photo})
     # Rotate each day without auctioning away match scores or profiling the user.
     day = datetime.now(timezone.utc).date().isoformat()

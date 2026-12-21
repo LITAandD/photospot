@@ -7,6 +7,7 @@ from . import services as svc, labels as L, schemas as S
 from pipeline import place_catalog as catalog
 from pipeline.place_categories import CATEGORIES, group_for
 from pipeline.place_quality import recommendation_exclusion
+from pipeline.place_duplicates import canonical, canonical_ids
 from .score_display import weight_guide
 from .catalog_scoring import WEIGHTS, explanation
 from pipeline.catalog_visuals import evidence_for
@@ -141,6 +142,11 @@ def recommend(body, card, nearby=True, *, detail_ids=None, gallery_ids=None, vot
     if not info["count"]:
         from fastapi import HTTPException
         raise HTTPException(503, "추천할 장소를 준비하고 있어요. 잠시 후 다시 확인해 주세요.")
+    # Old links and saved ids of a hidden duplicate open its representative (pipeline/place_duplicates).
+    if any(canonical(pid) != pid for pid in body.place_ids):
+        body = body.model_copy(update={'place_ids': canonical_ids(body.place_ids)})
+    detail_ids = None if detail_ids is None else {canonical(pid) for pid in detail_ids}
+    gallery_ids = None if gallery_ids is None else {canonical(pid) for pid in gallery_ids}
     profile = body.profile.model_dump()
     guide = [w for w in weight_guide(WEIGHTS) if not w['optional']]
     daily = svc.daily_context(body.visit_date, body.element, body.use_saju, body.percents)
