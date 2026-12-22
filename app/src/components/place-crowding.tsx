@@ -89,9 +89,13 @@ export function PlaceCrowding(props: { placeId: string; visitDate: string }) {
   return crowdPilotEnabled ? <CrowdRow {...props} /> : null;
 }
 
+// 줄(52px)의 아래 여백 안으로 8px 올려 한 덩어리로 보이게 한다. 누름은 줄로 통과시켜 터치 영역 52px을 지킨다.
+const SOURCE_LINE = { marginTop: -8, paddingHorizontal: 16, paddingBottom: 8, pointerEvents: 'none' } as const;
+
 /**
  * 혼잡도 접힌 한 줄(2026-12-21 시안 안 2). 운영시간 줄과 같은 SectionCard + SectionRow.
  * 접힌 줄: 관측이 있으면 "주변 혼잡도 / 약간 붐빔 · 13:31 관측", 전망만 있으면 "방문일 붐빔 전망 / 지수 32 · 덜 붐빌 전망".
+ * 줄 바로 아래 출처 한 줄은 접혀 있어도 늘 보인다(2026-12-22 요청자 결정). 버튼 밖의 글이라 버튼 이름·펼침 상태는 그대로다.
  * 펼치면 관측·전망 글과 출처·한계 안내를 한 카드 안에 보여 준다. 둘 다 없으면 아무것도 그리지 않는다.
  */
 function CrowdRow({ placeId, visitDate }: { placeId: string; visitDate: string }) {
@@ -106,9 +110,13 @@ function CrowdRow({ placeId, visitDate }: { placeId: string; visitDate: string }
   const detail = observation ? `${observation.level} · ${observation.stamp} 관측`
     : forecast!.trend ? `지수 ${forecast!.index} · ${TREND_SHORT[forecast!.trend]}` : `예상 지수 ${forecast!.index}`;
   const both = !!(observation && forecast);
+  // 화면에 실제로 쓰인 자료의 출처만 적는다. 전망만 있을 때 서울시를 출처로 적지 않는다.
+  // 둘 다면 320px에서도 한 줄이 되게 관광공사 자료 이름을 줄인다(전체 이름은 펼친 글에 그대로).
+  const source = both ? '서울시 실시간 인구 · 한국관광공사 집중률 기준' : observation ? '서울시 실시간 인구 기준' : '한국관광공사 관광지 집중률 기준';
 
   return <SectionCard testID="place-crowding">
     <SectionRow title={title} detail={detail} expanded={expanded} headingLevel={2} testID="crowding-toggle" onPress={() => setExpanded(!expanded)} />
+    <View testID="crowding-source" style={SOURCE_LINE}><Muted size={12}>{source}</Muted></View>
     {expanded ? <View style={SECTION_BODY}>
       {observation ? <View testID="area-observation" style={{ gap: 8 }}>
         {both ? <Label>지금 주변</Label> : null}

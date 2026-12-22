@@ -3,6 +3,8 @@
 // - 접힌 줄 글: 관측이 있으면 "주변 혼잡도 / 약간 붐빔 · 13:31 관측", 전망만 있으면 "방문일 붐빔 전망 / 지수 N · 덜 붐빌 전망"
 //   (비교할 날이 없으면 "예상 지수 N"). 둘 다 없으면 아무것도 그리지 않는다(빈 자리·안내문 없음).
 // - 펼치면 관측·전망 글, "4단계(…) 중 n단계예요.", 출처·한계 안내 문구가 그대로 보인다.
+// - 줄 바로 아래 출처 한 줄은 접혀 있어도 늘 보인다(2026-12-22 요청자 결정). 화면에 쓰인 자료의 출처만 적고,
+//   줄(버튼) 밖의 글이라 버튼 이름·펼침 상태·터치 영역을 바꾸지 않는다. 자료가 없거나 스위치가 꺼지면 출처 줄도 없다.
 // - 펼침 상태는 accessibilityState 와 aria-expanded 둘 다로 알린다(SectionRow).
 // - 시범 스위치(EXPO_PUBLIC_CROWD_PILOT=1)가 없는 빌드는 혼잡도 주소를 부르지 않는다.
 // - 줄 제목은 2단계 제목, 글자는 모두 12px 이상. 계정·위치 없이(credentials: 'omit') 공개 경로만 부른다.
@@ -62,6 +64,19 @@ const lines = node => node.findAll(n => n.type === 'Body' || n.type === 'Muted' 
 const sizes = tree => tree.root.findAll(n => typeof n.type === 'string' && n.props.size !== undefined).map(n => n.props.size);
 const row = tree => tree.root.findByType('SectionRow');
 const rows = tree => tree.root.findAllByType('SectionRow');
+// 출처 줄: 카드의 직계 자식이고 SectionRow 바로 다음이며, 한 문장·12px·읽을 수 있는 글이다
+const SEOUL = '서울시 실시간 인구 기준', KTO = '한국관광공사 관광지 집중률 기준', BOTH = '서울시 실시간 인구 · 한국관광공사 집중률 기준';
+const sourceCheck = (tree, text, label) => {
+  const card = tree.root.findByType('SectionCard'), kids = card.children;
+  assert.equal(kids[0].type, 'SectionRow', `${label}: 줄이 먼저`);
+  const line = kids[1];
+  assert.equal(line.props.testID, 'crowding-source', `${label}: 출처는 줄 바로 다음(버튼 밖)`);
+  assert.deepEqual(lines(line), [text], label);
+  assert.ok(line.findByType('Muted').props.size >= 12, `${label}: 12px 이상`);
+  assert.ok(!line.props['aria-hidden'] && line.props.importantForAccessibility === undefined, `${label}: 화면 낭독기가 읽는다`);
+  assert.equal(line.props.style.pointerEvents, 'none', `${label}: 줄에 겹친 8px도 누름은 줄로 간다`);
+  assert.equal(card.findAllByProps({ testID: 'crowding-source' }).filter(n => n.type === 'View').length, 1, `${label}: 출처는 한 번`);
+};
 const toggle = async tree => { await act(async () => { row(tree).props.onPress(); }); };
 
 (async () => {
@@ -87,10 +102,12 @@ const toggle = async tree => { await act(async () => { row(tree).props.onPress()
   assert.equal(r.expanded, false, '처음에는 접힘');
   assert.equal(tree.root.findAllByProps({ testID: 'area-observation' }).length, 0, '접힌 동안 본문 없음');
   assert.equal(tree.root.findAllByProps({ testID: 'visit-forecast' }).length, 0);
+  sourceCheck(tree, BOTH, '둘 다·접힘');
 
   // 누르면 펼쳐지고 카드 2장의 글이 한 카드 안에 그대로 보인다
   await toggle(tree);
   assert.equal(row(tree).props.expanded, true, '펼침');
+  sourceCheck(tree, BOTH, '둘 다·펼침');
   const obs = tree.root.findByProps({ testID: 'area-observation' });
   const forecast = tree.root.findByProps({ testID: 'visit-forecast' });
   assert.deepEqual(lines(obs), [
@@ -127,6 +144,9 @@ const toggle = async tree => { await act(async () => { row(tree).props.onPress()
   ({ tree } = await render({ [`/places/${pid}`]: { area: 'POI009', forecast: false }, '/areas/POI009': fresh }));
   assert.equal(row(tree).props.title, '주변 혼잡도');
   assert.equal(row(tree).props.detail, `약간 붐빔 · ${hhmm(observedAt)} 관측`);
+  sourceCheck(tree, SEOUL, '관측만·접힘');
+  await toggle(tree);
+  sourceCheck(tree, SEOUL, '관측만·펼침');
   act(() => tree.unmount());
 
   // 전망만 있는 장소: 줄 제목이 "방문일 붐빔 전망", 요약은 지수 + 비교
@@ -138,6 +158,7 @@ const toggle = async tree => { await act(async () => { row(tree).props.onPress()
     const index = visit === today ? 32 : 68;
     assert.equal(row(tree).props.title, '방문일 붐빔 전망');
     assert.equal(row(tree).props.detail, `지수 ${index} · ${trend}`);
+    sourceCheck(tree, KTO, '전망만·접힘 (서울시를 출처로 적지 않음)');
     await toggle(tree);
     assert.equal(tree.root.findAllByProps({ testID: 'area-observation' }).length, 0);
     assert.ok(lines(tree.root).some(l => l.endsWith(long)), lines(tree.root));
@@ -168,6 +189,7 @@ const toggle = async tree => { await act(async () => { row(tree).props.onPress()
     [`/places/${pid}/forecast`]: [{ date: today, index: 32 }, { date: tomorrow, index: 68 }],
   }, kstDay(5)));
   assert.equal(row(tree).props.title, '주변 혼잡도');
+  sourceCheck(tree, SEOUL, '방문일이 전망 밖');
   await toggle(tree);
   assert.equal(tree.root.findAllByProps({ testID: 'visit-forecast' }).length, 0);
   act(() => tree.unmount());
@@ -176,6 +198,16 @@ const toggle = async tree => { await act(async () => { row(tree).props.onPress()
   ({ tree, calls } = await render({ [`/places/${pid}`]: { area: null, forecast: false } }));
   assert.equal(tree.toJSON(), null);
   assert.equal(calls.length, 1);
+  act(() => tree.unmount());
+
+  // 관측이 만료되고 전망만 남으면 출처도 관광공사만
+  ({ tree } = await render({
+    [`/places/${pid}`]: { area: 'POI009', forecast: true },
+    '/areas/POI009': { ...fresh, observed_at: iso(now - 50 * 60_000), expires_at: iso(now - 10 * 60_000) },
+    [`/places/${pid}/forecast`]: [{ date: today, index: 32 }],
+  }));
+  assert.equal(row(tree).props.title, '방문일 붐빔 전망');
+  sourceCheck(tree, KTO, '관측 만료·전망만');
   act(() => tree.unmount());
 
   // 만료된 관측은 보이지 않는다 (전망도 없으면 줄 자체가 없다)
@@ -220,6 +252,9 @@ const toggle = async tree => { await act(async () => { row(tree).props.onPress()
   order(place, ['<PlacePoseGuide', '<PlaceGallery', '<PlaceHours', '<PlaceCrowding'], '장소 상세');
   // 운영시간 줄 바로 다음 (사이에 다른 요소 없음)
   assert.ok(/<PlaceHours place=\{p\} \/>\s*\n\s*<PlaceCrowding /.test(place), '장소 상세: 혼잡도는 운영시간 줄 바로 다음');
+  // 숨긴 중복 장소의 예전 주소(/place/<숨긴 ID>)로 들어와도 응답의 대표 ID로 혼잡도를 찾는다 (서버는 숨긴 ID를 모른다)
+  assert.ok(place.includes('const placeId = p?.place_id ?? id;') && place.includes('<PlaceCrowding key={placeId} placeId={placeId} '), '장소 상세: 혼잡도는 대표 ID로 조회');
+  assert.ok(screen('browse/[id].tsx').includes('<PlaceCrowding key={place.place_id} placeId={place.place_id} '), '둘러보기 상세: 혼잡도는 대표 ID로 조회');
   assert.ok(/footer=\{bar\}/.test(screen('place/[id].tsx')), '장소 상세: 지도·저장은 아래 고정 바');
   console.log('place crowding ok');
 })().catch(e => { console.error(e); process.exit(1); });
