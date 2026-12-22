@@ -144,6 +144,70 @@ def test_run_respects_budget(tmp_path):
     assert progress["stop_reason"] == "budget" and progress["places_this_run"] == 3   # 3 calls used, a 4th place could need 3 more
 
 
+SIX_HITS = [{"contentid": str(100 + i), "title": "채그로", "mapx": "126.98002", "mapy": "37.57001"} for i in range(6)]   # 검색 1 + 상세 6×2 = 13회
+
+
+def saved_ids(out):
+    return [json.loads(line)["place_id"] for line in (out / "results.jsonl").read_text(encoding="utf-8").splitlines()]
+
+
+def test_budget_stops_inside_a_place_with_many_candidates(tmp_path):
+    get, seen = fake_api(SIX_HITS, [])
+    out, logs = tmp_path / "run", []
+    progress = run([PLACE], out, Client(KEY, sleep=0, http_get=get), budget=3, log=logs.append)
+    assert len(seen) <= 3
+    assert saved_ids(out) == []
+    assert progress["stop_reason"] == "budget" and progress["places_this_run"] == 0
+    assert progress["calls_this_run"] == len(seen) and progress["remaining_in_queue"] == 1
+    assert json.loads((out / "progress.json").read_text(encoding="utf-8"))["stop_reason"] == "budget"
+    assert '"stop_reason": "budget"' in logs[-1]
+
+
+def test_retries_count_towards_the_budget(tmp_path, monkeypatch):
+    monkeypatch.setattr("scripts.probe_tourism_queue.time.sleep", lambda *_: None)
+    seen = []
+    def get(url, timeout=30):
+        seen.append(url.split("/")[-1].split("?")[0])
+        if seen[-1] == "searchKeyword2":
+            return ok(SIX_HITS[:1])
+        raise http_error(503)
+    out = tmp_path / "run"
+    progress = run([PLACE], out, Client(KEY, sleep=0, http_get=get), budget=3, log=lambda *_: None)
+    assert seen == ["searchKeyword2", "detailCommon2", "detailCommon2"]   # 세 번째 재시도는 예산 밖
+    assert progress["stop_reason"] == "budget" and saved_ids(out) == []
+
+
+def test_place_cut_off_by_the_budget_is_processed_on_the_next_run(tmp_path):
+    details, seen = fake_api(SIX_HITS, [])
+    def get(url, timeout=30):
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+        if query.get("keyword") == ["먼저"]:
+            seen.append("searchKeyword2")
+            return ok([])
+        return details(url)
+    queue = [{**PLACE, "id": "p0", "name": "먼저"}, PLACE]
+    out = tmp_path / "run"
+    progress = run(queue, out, Client(KEY, sleep=0, http_get=get), budget=5, log=lambda *_: None)
+    assert len(seen) == 5 and progress["stop_reason"] == "budget"
+    assert saved_ids(out) == ["p0"]   # 먼저 끝난 곳은 남는다
+    seen.clear()
+    progress = run(queue, out, Client(KEY, sleep=0, http_get=get), budget=13, log=lambda *_: None)
+    assert len(seen) == 13 and progress["stop_reason"] == "queue_exhausted"   # 예산을 딱 맞게 써도 완료
+    assert saved_ids(out) == ["p0", "p1"]
+    record = json.loads((out / "results.jsonl").read_text(encoding="utf-8").splitlines()[1])
+    assert record["calls"] == 13 and len(record["candidates"]) == 6 and record["error"] is None
+
+
+def test_run_within_budget_records_the_same_as_probe(tmp_path):
+    get, seen = fake_api(SIX_HITS, [])
+    out = tmp_path / "run"
+    progress = run([PLACE], out, Client(KEY, sleep=0, http_get=get), budget=1000, log=lambda *_: None)
+    assert progress["stop_reason"] == "queue_exhausted" and progress["calls_this_run"] == len(seen) == 13
+    record = json.loads((out / "results.jsonl").read_text(encoding="utf-8"))
+    record.pop("ts")
+    assert record == probe(PLACE, Client(KEY, sleep=0, http_get=fake_api(SIX_HITS, [])[0]))   # 예산 없는 직접 조회와 같다
+
+
 def test_load_queue_reads_tsv(tmp_path):
     path = tmp_path / "queue.tsv"
     path.write_text("id\tname\tcity\tcategory\tsample_group\tlegal_region\tlegal_district\tlat\tlng\n"
