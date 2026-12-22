@@ -1,5 +1,5 @@
 {
- "bytes": 13103104,
+ "bytes": 13148160,
  "file": "places.sqlite3",
  "imports": {
   "busan": {
@@ -89,7 +89,7 @@
   "place_descriptions.json": "6eed25096044ed0ce68e548aa382abc1460f41a4bd63c212d7bca4339ea0a35f",
   "place_editorial.json": "c4f1c85f05f9f84fd27beb3875b9fed3f630fc9ab2e38ac3cd267c7f5340d71f",
   "place_hours.json": "4f18c72079a7f1f5bf83e3d37c313f6b5693aa1c02e232ed76c7b2c13bc4b9ff",
-  "place_photo_subject_reviews.json": "9a8f0fdb2d6fa0802f560da61f7678470a3e29d00727fa4dd7c5d7eb3ee77927",
+  "place_photo_subject_reviews.json": "6fcd13413cd2d603b2b8e241d667b1cab27f62f19d7fac334eacea2f83a77a64",
   "pose_reference_reviews.json": "9530958d34d83e98f5586a9f7ceb9a85cb6afda2f4fea9d97561ef2a628a717d",
   "public_place_info.json": "fc346c68658243b9df9449eab4e8118daa51cdd3a3db1fbc96c919b148ec3fc3",
   "shot_guides.json": "7e544b71618f62d61e35d0b6ba96fc40a058f11ea4b61c0990160025a99c8299",
@@ -98,7 +98,7 @@
  },
  "schema_sha256": "90df8a34f22a0ca566ac4102e0cd0f354fe6630d9870be314aa0997bb70ff6e0",
  "schema_version": 1,
- "sha256": "4d94adc233b53c5884e7f28526a6855b31fae7ce6d34dd820fc4ad96b343dfb4",
+ "sha256": "9e51aeb2f9d039b4115f3903cb4c8bb2b27fdb79b3ed74ce1f4871f8c7cc6b32",
  "source_timestamps": {
   "cafe_popularity": {
    "checked_at": "2026-10-06"
@@ -114,7 +114,7 @@
    "checked_at": "2026-10-08"
   },
   "catalog_photos": {
-   "fetched_at": "2026-12-17"
+   "fetched_at": "2026-12-19"
   },
   "catalog_visuals": {
    "checked_at": "2026-11-13T03:25:46.852932+00:00"
@@ -135,7 +135,7 @@
   "catalog_annual_visitors": 36,
   "catalog_descriptions": 14,
   "catalog_instagram": 17,
-  "catalog_photos": 6961,
+  "catalog_photos": 7032,
   "catalog_visitors": 0,
   "catalog_visuals": 219,
   "imports": 13,
