@@ -103,7 +103,10 @@ with sync_playwright() as pw:
         image.evaluate('(i) => i.decode()')
         ratio = image.evaluate('(i) => ({actual:i.width/i.height, original:i.naturalWidth/i.naturalHeight})')
         assert abs(ratio['actual'] - ratio['original']) < .02, ratio
-        assert page.get_by_role('heading', level=1).bounding_box()['y'] < image.bounding_box()['y'] < info.bounding_box()['y']
+        # 2026-12-22: name, photo, photo credit, '방문 전 확인' row, visit info.
+        check = page.get_by_test_id('visit-check')
+        order = [box.bounding_box()['y'] for box in (page.get_by_role('heading', level=1), image, page.get_by_test_id('photo-credit'), check, info)]
+        assert order == sorted(order) and len(set(order)) == len(order), order
         assert page.get_by_text(fixture['address'], exact=True).bounding_box()['y'] < image.bounding_box()['y']
         expect(page.get_by_role('link', name='사진 출처', exact=True)).to_be_visible()
         expect(page.get_by_role('link', name='사진 이용 조건', exact=True)).to_be_visible()
@@ -112,6 +115,8 @@ with sync_playwright() as pw:
             # The date, clock and fee lead are visible without scrolling on both target widths.
             fee = info.get_by_text('일반 관람료 · 대인 개인 3,000원', exact=True).bounding_box()
             assert fee['y'] + fee['height'] <= first_footer['y'], (width, fee, first_footer)
+            row = check.bounding_box()
+            assert row['y'] + row['height'] <= first_footer['y'], (width, row, first_footer)
         page.screenshot(path=str(shots / f'after-{width}.png'))
         info.get_by_role('button', name='요금 조건·출처·확인일 ＋').click()
         expect(info.get_by_text(fixture['facts'][1]['value'], exact=True)).to_be_visible()
@@ -121,8 +126,11 @@ with sync_playwright() as pw:
         expect(page.get_by_role('link', name='원본 사진', exact=True)).to_be_visible()
         page.get_by_role('button', name='사진 안내 접기 −', exact=True).click()
         expect(page.get_by_role('link', name='공식 관람코스 보기 ↗')).to_be_visible()
-        page.get_by_role('button', name='상세 방문 안내', exact=True).click()
-        expect(page.get_by_test_id('place-hours')).to_be_visible()
+        toggle = page.get_by_role('button', name='방문 전 확인, 시간표·휴관일·예약', exact=True)
+        expect(toggle).to_have_attribute('aria-expanded', 'false')
+        toggle.click()
+        expect(toggle).to_have_attribute('aria-expanded', 'true')
+        expect(check.get_by_test_id('place-hours')).to_be_visible()
         page.get_by_role('button', name='이 조건으로 맞춤 추천 설정').scroll_into_view_if_needed()
         end_button = page.get_by_role('button', name='이 조건으로 맞춤 추천 설정').bounding_box()
         bottom = footer()
