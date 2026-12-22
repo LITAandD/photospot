@@ -59,6 +59,15 @@ async function main() {
     assert.equal(paths.isIgnoredPathWithMatchObjects('app/.hidden.ts', matches), true);
     assert.equal(paths.buildDirMatchObjects(matches).some(m => m.match('app')), false);
 
+    // plist 5 is ESM-only: Expo's xcode -> simple-plist chain must still load and round-trip it (GHSA-rwwr-mcmf-whxp).
+    const configPlugins = createRequire(expo.resolve('@expo/config-plugins/package.json'));
+    const xcode = createRequire(configPlugins.resolve('xcode/package.json'));
+    const plist = xcode('simple-plist');
+    const plistFile = path.join(dir, 'version.plist');
+    const plistValue = { _XCCurrentVersionName: 'Model 2.xcdatamodel', list: ['한국어', '1 & 2'], on: true };
+    plist.writeFileSync(plistFile, plistValue);
+    assert.deepEqual({ ...plist.readFileSync(plistFile) }, plistValue);
+
     const spawn = req('cross-spawn');
     const probe = path.join(dir, 'args.cjs');
     fs.writeFileSync(probe, 'process.stdout.write(JSON.stringify(process.argv.slice(2)));');
