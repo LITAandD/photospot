@@ -41,6 +41,10 @@ class DailyLimit(RuntimeError):
     """The provider refused the call because the key's daily quota is used up."""
 
 
+class BudgetReached(RuntimeError):
+    """The next HTTP attempt would go over this run's --budget."""
+
+
 def normalized(value):
     return "".join(c for c in (value or "").casefold() if c.isalnum())
 
@@ -74,6 +78,7 @@ class Client:
         self.key = unquote(key)
         self.sleep = sleep
         self.calls = 0
+        self.budget = None  # set by run(); None = no limit
         self.http_get = http_get or self._get
         self._secrets = {self.key, quote(self.key, safe=""), quote_plus(self.key)}
 
@@ -115,6 +120,8 @@ class Client:
         url = build_url(op, self.key, **params)
         last = None
         for attempt in range(3):
+            if self.budget is not None and self.calls >= self.budget:
+                raise BudgetReached(op)
             self.calls += 1
             try:
                 data = decode_response(self.http_get(url), op)
@@ -171,7 +178,7 @@ def probe(place, client):
             candidate["images_total"] = count
             candidate["licenses"] = dict(Counter((image.get("cpyrhtDivCd") or "-").strip() for image in candidate["images"]))
             out["candidates"].append(candidate)
-    except DailyLimit:
+    except (DailyLimit, BudgetReached):
         raise
     except TourApiError as error:
         out["error"] = {"kind": "TourApiError", "code": error.code, "msg": client.scrub(error.msg)[:120]}
@@ -198,6 +205,7 @@ def run(queue, output, client, budget, limit_places=0, only=None, exclude=None, 
     if limit_places:
         pending = pending[:limit_places]
     log(f"queue {len(pending)} places (already done {len(done)}), budget {budget}")
+    client.budget = budget
     stop, consecutive, started, count = "queue_exhausted", 0, time.time(), 0
     with results.open("a", encoding="utf-8") as handle:
         for place in pending:
@@ -206,6 +214,9 @@ def run(queue, output, client, budget, limit_places=0, only=None, exclude=None, 
                 break
             try:
                 record = probe(place, client)
+            except BudgetReached:
+                stop = "budget"  # not recorded: the place is retried on the next run
+                break
             except DailyLimit:
                 stop = "daily_limit"
                 log("daily quota reached (resultCode 22); resume tomorrow with the same --output")
