@@ -8,7 +8,7 @@ import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from "@/components
 import { ShootPlan } from "@/components/shoot-plan";
 import { RecommendationRow } from "@/components/recommendation-row";
 import { StartOver } from "@/components/start-over";
-import { errorMessage, useAsync, useRefocus } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { colors, fonts } from "@/theme";
 import { PLACE_GROUPS, placeGroupLabel } from "@/place-groups";
 
@@ -19,6 +19,7 @@ function coordinate(value: string | undefined, fallback: number, low: number, hi
 
 export default function SajuRecommendations() {
   const router = useRouter();
+  useDocumentTitle("나의 오행과 촬영일에 맞는 장소 · 포토스팟");
   const params = useLocalSearchParams<{ date?: string; lat?: string; lng?: string; radius?: string; label?: string; time?: string; group?: string }>();
   const [date, setDate] = useState(params.date ?? today());
   const [applied, setApplied] = useState(false);

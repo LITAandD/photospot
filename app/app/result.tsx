@@ -5,13 +5,14 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { api } from "@/api";
 import { track } from "@/analytics";
 import { Body, Button, ErrorBox, Label, Muted, Screen, Title, Toast } from "@/components/ui";
-import { errorMessage, useAsync, useToast } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle, useToast } from "@/hooks";
 import { SHARE_NOTICE, shareLine, shareText, shareUrl } from "@/share";
 import { colors, fonts } from "@/theme";
 import { ProfileSummary } from "@/components/profile-summary";
 
 export default function Result() {
   const router = useRouter();
+  useDocumentTitle("나의 포토 타입 · 포토스팟");
   const card = useAsync(() => api.getTypeCard(), []);
   const profile = useAsync(() => api.getProfile(), []);
   const [notice, showNotice] = useToast();

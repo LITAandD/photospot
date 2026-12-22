@@ -9,16 +9,29 @@ import { Button, Muted, Title } from "@/components/ui";
 import { clearIntendedRoute, hrefFromUrl, onSessionChange, peekIntendedRoute, rememberIntendedRoute } from '@/state/auth-session';
 import { readDraft, sameProfile, touchedFields, writeDraft } from "@/state/draft-store";
 import { useAppFonts } from "@/fonts";
-import { Text, View } from "react-native";
+import { Platform, Text, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { initialDraft, OnboardingProvider, useOnboarding } from "@/state/onboarding";
 import { takeSignOutRoute } from "@/state/sign-out";
-import { colors, fonts } from "@/theme";
+import { colors, focusRing, fonts } from "@/theme";
 import type { Profile, ProfileOut } from "@photospot/client";
+
+/** 웹에서 키보드 Tab으로 옮겨 간 초점에 테두리를 그린다 (:focus-visible — 마우스 클릭에는 나타나지 않는다) */
+function useFocusRingStyles() {
+  useEffect(() => {
+    if (Platform.OS !== "web" || typeof document === "undefined") return;
+    const style = document.createElement("style");
+    style.setAttribute("data-photospot", "focus-ring");
+    style.textContent = `:focus-visible{outline:${focusRing.width}px solid ${focusRing.color};outline-offset:${focusRing.offset}px;}`;
+    document.head.appendChild(style);
+    return () => { style.remove(); };
+  }, []);
+}
 
 export default function RootLayout() {
   const loaded = useAppFonts();
+  useFocusRingStyles();
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const session = useRef<boolean | null>(null);
   session.current = signedIn;

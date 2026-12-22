@@ -139,7 +139,7 @@ const { default: Saju } = load('../app/saju.tsx', {
   '@/components/place-recommendation': { PlaceRecommendation: 'PlaceRecommendation' },
   '@/components/recommendation-row': { RecommendationRow },
   '@/components/start-over': { StartOver: 'StartOver' },
-  '@/hooks': { useRefocus() {}, useAsync: () => ({ data: { analytics_request_id: 'saju_request', daily: { deficient_labels: [] }, items: [item] } }) },
+  '@/hooks': { useRefocus() {}, useDocumentTitle() {}, useAsync: () => ({ data: { analytics_request_id: 'saju_request', daily: { deficient_labels: [] }, items: [item] } }) },
   '@/theme': { colors: {}, fonts: {} },
   '@/place-groups': { PLACE_GROUPS: [], placeGroupLabel: () => '전체' },
 });

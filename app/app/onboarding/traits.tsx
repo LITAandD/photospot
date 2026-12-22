@@ -7,7 +7,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { api, DEMO } from "@/api";
 import { Button, ErrorBox, Label, Muted, Screen, StepHeader, Title } from "@/components/ui";
-import { errorMessage } from "@/hooks";
+import { errorMessage, useDocumentTitle } from "@/hooks";
 import { takeIntendedRoute } from "@/state/auth-session";
 import { toOnboarding, useOnboarding } from "@/state/onboarding";
 import { colors, fonts } from "@/theme";
@@ -28,6 +28,7 @@ const CRITERIA = [
 
 export default function Traits() {
   const router = useRouter();
+  useDocumentTitle("성향을 더해볼까요 · 포토스팟");
   const { draft, dispatch } = useOnboarding();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
