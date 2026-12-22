@@ -102,7 +102,8 @@ def read_photo(url, *, use_cache=True):
     import os
     import tempfile
     hosts = {'upload.wikimedia.org','thumb.wikimedia.org','cafe24.poxo.com','image.istarbucks.co.kr',
-             'postfiles.pstatic.net', 'blogfiles.pstatic.net', 'www.visitbusan.net', 'tong.visitkorea.or.kr'}
+             'postfiles.pstatic.net', 'blogfiles.pstatic.net', 'www.visitbusan.net', 'tong.visitkorea.or.kr',
+             'archive.visitseoul.net'}
     parsed = urlsplit(url)
     if parsed.scheme != 'https' or parsed.hostname not in hosts or parsed.port not in (None, 443) or parsed.username:
         raise ValueError('Unsupported image host')

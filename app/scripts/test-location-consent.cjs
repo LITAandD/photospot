@@ -167,7 +167,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
     'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) }, Linking: { openURL: async (url) => { opened.push(url); } } },
     '@/api': { DEMO: false, DEV_LOGIN: true, api: { authProviders: async () => ({ providers: ['google'] }) } },
     '@/components/brand-mark': { BrandMark: 'BrandMark' }, '@/components/photo-showcase': { PhotoShowcase: 'PhotoShowcase' }, '@/components/ui': tags(UI), '@/state/onboarding': { useOnboarding: () => ({ dispatch() {} }) },
-    '@/hooks': { errorMessage: (e) => e.message, useAsync: () => ({ data: { providers: ['google'] }, error: null, reload() {} }) },
+    '@/hooks': { errorMessage: (e) => e.message, useAsync: () => ({ data: { providers: ['google'] }, error: null, reload() {} }), useDocumentTitle() {} },
     '@/auth/providers': { devLogin: async (id) => { logins.push(id); return { profile_exists: true }; }, isAppleAvailable: async () => false, isExpoGo: false,
       LoginCancelled: class extends Error {}, PROVIDERS: [{ id: 'google', label: 'Google', bg: '#fff', fg: '#000', run: async () => { logins.push('google'); return { profile_exists: true }; } }] },
     '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },

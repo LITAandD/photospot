@@ -1,4 +1,5 @@
 from collections import Counter
+import json
 from pathlib import Path
 import shutil
 
@@ -9,6 +10,7 @@ from starlette.requests import Request
 from fastapi.testclient import TestClient
 
 from api import catalog_bridge, catalog_media
+from pipeline import place_duplicates
 from api.media_constants import GALLERY_PAGE
 from api.preview import PreviewIn, app, evaluate_response
 from pipeline import catalog_photos, catalog_visuals, photo_subjects
@@ -64,6 +66,10 @@ def test_reviewed_venue_requires_exact_approved_photo_but_allows_incidental_visi
     assert photo_subjects.recommended_photo(AQUARIUM, 'unreviewed-photo', 'source')
 
 
+REVIEWED_MANIFEST_SOURCES = {photo['source'] for path in Path(__file__).resolve().parents[1].glob('deploy/photo-round*/approved.json')
+                             for photo in json.loads(path.read_text(encoding='utf-8'))}
+
+
 def test_checked_subject_reviews_have_unique_assets_and_provenance():
     for place in photo_subjects.REVIEWS['places']:
         assert place['policy'] == 'reviewed_spaces_only'
@@ -73,7 +79,10 @@ def test_checked_subject_reviews_have_unique_assets_and_provenance():
         for photo in place['photos']:
             assert photo['subject'] in {'space', 'person', 'performance', 'other', 'unverified'}
             assert photo['notes'] and photo['photo_url'].startswith('https://')
-            assert photo['source_url'].startswith('https://commons.wikimedia.org/wiki/File:')
+            # Commons files, or a photo whose source is a reviewed manifest entry (moved with a
+            # duplicate place, 2026-12-21: 덕수궁 미술관 → 국립현대미술관 덕수궁관).
+            assert (photo['source_url'].startswith('https://commons.wikimedia.org/wiki/File:')
+                    or photo['source_url'] in REVIEWED_MANIFEST_SOURCES)
     coex = next(p for p in photo_subjects.REVIEWS['places'] if p['place_id'] == COEX)
     assert Counter(p['subject'] for p in coex['photos']) == {
         'space': 18, 'person': 13, 'performance': 53, 'other': 10, 'unverified': 4}
@@ -131,14 +140,17 @@ def test_portrait_only_gallery_has_no_cover_fallback_or_photo_count(catalog_db):
 def test_partial_reviews_exclude_portraits_across_every_linked_place(catalog_db):
     reviews = photo_subjects.REVIEWS['photos']
     affected = {p['place_id'] for photo in reviews for p in photo['places']}
-    galleries = catalog_photos.photos_for(affected, catalog_db)
+    # A saved id of a hidden duplicate (place_duplicates.json) shows its representative's cover.
+    shown_as = {pid: place_duplicates.canonical(pid) for pid in affected}
+    galleries = catalog_photos.photos_for(affected | set(shown_as.values()), catalog_db)
     counts = catalog_photos.photo_counts_for(affected, catalog_db)
     bookmarks = catalog_bridge.bookmark_rows(affected)
     assert affected and COEX not in affected
     for pid in affected:
         photos = galleries.get(pid, [])
         assert counts.get(pid, 0) == len(photos)
-        assert photo_metadata(bookmarks[pid]['cover_photo']) == (photos[0] if photos else None)
+        cover = galleries.get(shown_as[pid], [])
+        assert photo_metadata(bookmarks[pid]['cover_photo']) == (cover[0] if cover else None)
         assert all(photo_subjects.source_key(p['source_url']) not in
                    photo_subjects.PEOPLE_SOURCES | photo_subjects.NON_SPACE_SOURCES for p in photos)
     for photo in reviews:
@@ -282,3 +294,24 @@ def test_non_space_assets_cannot_return_as_liked_cover_gallery_summary_or_analys
     assert photo_metadata(catalog_bridge.preview_summaries([pid], date(2026, 11, 30))[0]['cover_photo']) == expected[0]
     catalog_visuals.store(pid, artwork, {'color_temp': 'warm'}, 'test-photo-color', catalog_db)
     assert pid not in catalog_visuals.evidence_for([pid], catalog_db)
+
+
+MMCA_DEOKSUGUNG = 'bfcbd539-f1c5-5dff-97ad-a2fd0d8d8bec'
+MMCA_SEOUL = '28254c57-0812-5663-8078-d7dbbfc738e2'
+
+
+def test_mmca_seoul_gallery_does_not_show_on_deoksugung_branch(catalog_db):
+    # 덕수궁관의 지도 태그가 서울관 위키데이터(Q27207690)를 가리켜 서울관 갤러리 18장이 붙어 있었다(2026-12-21 검수).
+    review = next(p for p in photo_subjects.REVIEWS['places'] if p['place_id'] == MMCA_DEOKSUGUNG)
+    seoul = [p for p in review['photos'] if p['subject'] == 'unverified']
+    assert len(seoul) == 18
+    # 중복 정리(2026-12-21)로 덕수궁관이 대표가 되어 덕수궁 미술관의 7차 사진 한 장만 공간 사진으로 옮겨 왔다.
+    assert [p['file_title'] for p in review['photos'] if p['subject'] != 'unverified'] == ['ARP0066f1']
+    shown = catalog_media.photos_for([MMCA_DEOKSUGUNG]).get(MMCA_DEOKSUGUNG, [])
+    assert [p['source_url'] for p in shown] == ['https://archive.visitseoul.net/ko/contents/ARP0066f1']
+    assert not {p['photo_url'] for p in seoul} & {p['url'] for p in shown}
+    assert catalog_photos.photo_counts_for([MMCA_DEOKSUGUNG])[MMCA_DEOKSUGUNG] == 1
+    # 'unverified'는 그 장소에만 적용된다: 서울관 자체의 사진은 그대로 보인다.
+    assert catalog_media.photos_for([MMCA_SEOUL])[MMCA_SEOUL]
+    seoul_file = next(p for p in review['photos'] if p['file_title'] == 'File:MMCA Seoul 2016.jpg')
+    assert photo_subjects.recommended_photo(MMCA_SEOUL, seoul_file['photo_url'], seoul_file['source_url'])

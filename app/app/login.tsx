@@ -8,7 +8,7 @@ import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, View
 import { DEMO, DEV_LOGIN } from "@/api";
 import { Button, Muted, Screen, Title } from "@/components/ui";
 import { useOnboarding } from "@/state/onboarding";
-import { errorMessage, useAsync } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle } from "@/hooks";
 import { api } from '@/api';
 import { devLogin, isAppleAvailable, isExpoGo, LoginCancelled, PROVIDERS, type ProviderId } from "@/auth/providers";
 import { POLICY_URLS } from "@/policy-links";
@@ -49,6 +49,7 @@ function ConsentRow({ checked, title, detail, onToggle, onOpen }: { checked: boo
 
 export default function Login() {
   const router = useRouter();
+  useDocumentTitle(DEMO ? "웹에서 나의 포토 타입을 만들어요 · 포토스팟" : "로그인하고 나의 포토 타입을 만들어요 · 포토스팟");
   const wide = useWindowDimensions().width >= 840;
   const { dispatch } = useOnboarding();
   const [busy, setBusy] = useState<ProviderId | "dev" | null>(null);

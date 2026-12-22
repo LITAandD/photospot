@@ -4,11 +4,12 @@ import { useRouter } from 'expo-router';
 import { api, DEMO } from '@/api';
 import { PROVIDERS, linkWithProvider, unlinkWithProvider, LoginCancelled, type ProviderId } from '@/auth/providers';
 import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from '@/components/ui';
-import { useAsync, useRefocus, errorMessage, settled } from '@/hooks';
+import { useAsync, useDocumentTitle, useRefocus, errorMessage, settled } from '@/hooks';
 
 const labels: Record<ProviderId,string> = { google:'Google', apple:'Apple', naver:'네이버', kakao:'카카오' };
 export default function Accounts() {
   const router = useRouter();
+  useDocumentTitle('연결된 계정 · 포토스팟');
   const data = useAsync(() => settled({ session: api.session(), identities: api.identities(), providers: api.authProviders(), instagram: api.instagram() }), []);
   useRefocus(data.reload);
   const [busy,setBusy] = useState(false), [error,setError] = useState<string|null>(null);

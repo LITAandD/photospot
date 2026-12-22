@@ -15,3 +15,5 @@ export const fonts = { display: family("IBMPlexSansKR_600SemiBold"), body: famil
 export const radius = { control: 12, card: 16, button: 12 };
 /** 글자 단계: 제목 24 / 본문 15 / 보조 13 / 출처 12 — 12px 미만 글자는 쓰지 않는다 */
 export const typeScale = { title: 24, body: 15, caption: 13, credit: 12 } as const;
+/** 키보드 Tab 초점 테두리 (웹 :focus-visible). 아이보리·흰 배경 모두에서 3:1 이상 대비 */
+export const focusRing = { color: colors.accentInk, width: 3, offset: 2 };

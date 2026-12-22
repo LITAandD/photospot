@@ -91,7 +91,8 @@ def test_summaries_match_existing_saved_display_without_scoring(tmp_path, monkey
     wanted = [ids[3], ids[2], 'missing', ids[1]]
     body = PreviewIn(visit_date=D, place_ids=wanted)
     old = rec.recommend(body, {}, nearby=False, detail_ids=set(wanted), gallery_ids=set())['places']
-    expected = [schemas.Bookmark(place_id=pid, name=old[pid].name, address=old[pid].address,
+    # requested_id (2026-12-21) names the asked id; it differs only for a hidden duplicate.
+    expected = [schemas.PlaceSummary(place_id=pid, requested_id=pid, name=old[pid].name, address=old[pid].address,
                                 cover_photo=old[pid].photos[0] if old[pid].photos else None).model_dump(mode='json')
                 for pid in wanted if pid in old]
     def forbidden(*a, **kw):

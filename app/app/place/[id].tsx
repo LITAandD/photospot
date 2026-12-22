@@ -60,14 +60,16 @@ export default function Place() {
   // API에 장소별 저장 여부가 없어 목록으로 확인한다. 상세 표시와 병렬로 불러오고, 저장·해제 후에는 목록을 다시 받지 않는다
   const saved = useAsync(() => api.getBookmarks(), [id]);
   const [savedLocal, setSavedLocal] = useState<boolean | null>(null);
-  const isSaved = savedLocal ?? !!saved.data?.some((b) => b.place_id === id);
+  // 숨긴 중복 장소의 예전 주소로 들어와도 대표 장소의 ID로 저장 여부를 확인하고 저장·해제한다
+  const placeId = p?.place_id ?? id;
+  const isSaved = savedLocal ?? !!saved.data?.some((b) => b.place_id === placeId);
   const [saving, setSaving] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [reasonsOpen, setReasonsOpen] = useState(false);
   const toggleSaved = async () => {
     if (saving) return;
     setSaving(true); setActionError(null);
-    try { if (isSaved) await api.removeBookmark(id); else await api.saveBookmark(id); setSavedLocal(!isSaved); if (!isSaved && DEMO) showNotice("이 브라우저에 저장했어요. 다른 기기와 자동 동기화되지 않아요."); void track("save", { saved: !isSaved, place_id: id, request_id: request ?? null }); }
+    try { if (isSaved) await api.removeBookmark(placeId); else await api.saveBookmark(placeId); setSavedLocal(!isSaved); if (!isSaved && DEMO) showNotice("이 브라우저에 저장했어요. 다른 기기와 자동 동기화되지 않아요."); void track("save", { saved: !isSaved, place_id: placeId, request_id: request ?? null }); }
     catch (e) { setActionError(errorMessage(e)); void track("client_error", { operation: "save", name: "request_failed" }); }
     finally { setSaving(false); }
   };

@@ -513,6 +513,12 @@ class Bookmark(BaseModel):
     cover_photo: Photo | None = None
 
 
+class PlaceSummary(Bookmark):
+    """웹 체험 저장 목록 한 줄(/preview/places/summary). 숨긴 중복 장소의 ID를 요청하면 place_id는 대표 장소이고,
+    requested_id가 요청한 ID를 알려 준다. 브라우저는 이 짝으로 저장 목록을 대표 ID로 바꾼다."""
+    requested_id: str | None = None
+
+
 class PhotoPage(BaseModel):
     """장소 사진 한 쪽(GET /preview/places/{id}/photos). 상세의 photos 와 같은 순서이며 offset 번째부터 잇는다."""
     items: list[Photo]

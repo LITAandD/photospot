@@ -113,7 +113,7 @@ export default function Home() {
     <Screen style={{ paddingTop: 4, gap: 14 }}>
       <View style={s.topBar}>
         <BrandMark compact />
-        <View style={s.topIcons}>
+        <View role="navigation" accessibilityLabel="화면 이동" style={s.topIcons}>
           {/* href 대신 onPress: expo-router Link asChild 가 Pressable 의 함수형 style 을 잃어 44px 크기가 사라진다 (ui.tsx 수정은 팀장 확인 뒤) */}
           <IconButton label="저장한 장소" onPress={() => router.push("/saved")}><HeartIcon /></IconButton>
           <IconButton label="내 정보 · 설정" onPress={() => router.push("/settings")}><PersonIcon /></IconButton>
