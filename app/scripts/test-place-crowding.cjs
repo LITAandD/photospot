@@ -8,7 +8,7 @@
 // - 펼침 상태는 accessibilityState 와 aria-expanded 둘 다로 알린다(SectionRow).
 // - 시범 스위치(EXPO_PUBLIC_CROWD_PILOT=1)가 없는 빌드는 혼잡도 주소를 부르지 않는다.
 // - 줄 제목은 2단계 제목, 글자는 모두 12px 이상. 계정·위치 없이(credentials: 'omit') 공개 경로만 부른다.
-// - 화면 배치: 둘러보기 상세는 날짜·거리 줄 다음·'방문 전 확인' 앞, 장소 상세는 운영시간 줄 바로 다음.
+// - 화면 배치: 둘러보기 상세는 날짜·거리 줄 다음·이용자 촬영 예시 앞('방문 전 확인'은 2026-12-22부터 사진 바로 아래), 장소 상세는 운영시간 줄 바로 다음.
 //   장소 이름·대표 사진·공유/지도/저장 버튼보다 앞에 오지 않는다.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -247,7 +247,7 @@ const toggle = async tree => { await act(async () => { row(tree).props.onPress()
     const at = names.map(n => { const i = src.indexOf(n); assert.ok(i >= 0, `${label}: ${n} 없음`); return i; });
     at.reduce((a, b, i) => { assert.ok(a < b, `${label}: ${names[i - 1]} → ${names[i]} 순서`); return b; });
   };
-  order(screen('browse/[id].tsx'), ['<Title headingLevel={1}', '<PlacePhoto', '{!mobile ? actions : null}', '<PlaceCrowding', '방문 전 확인'], '둘러보기 상세');
+  order(screen('browse/[id].tsx'), ['<Title headingLevel={1}', '<PlacePhoto', '<PublicVisitInfo', '{!mobile ? actions : null}', '기준 {(place.distance_m', '<PlaceCrowding', '<VisitorExamples'], '둘러보기 상세');
   const place = screen('place/[id].tsx');
   order(place, ['<PlacePoseGuide', '<PlaceGallery', '<PlaceHours', '<PlaceCrowding'], '장소 상세');
   // 운영시간 줄 바로 다음 (사이에 다른 요소 없음)
