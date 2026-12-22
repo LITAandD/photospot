@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>혼잡도 시범 전·후 비교 · 2026-12-21 · 포토스팟</title>
+<style>
+body{font-family:"IBM Plex Sans KR",system-ui,sans-serif;margin:0;padding:24px;background:#FCF5EF;color:#24211F;line-height:1.6}
+h1{font-size:22px;margin:0 0 6px}
+h2{font-size:17px;margin:36px 0 8px}
+p{margin:0 0 10px;color:#665D56;font-size:14px;max-width:900px}
+img{max-width:100%;height:auto;border:1px solid #E4DAD2;border-radius:8px;background:#fff}
+</style>
+</head>
+<body>
+<h1>혼잡도 시범(PR #26) 전·후 비교 · 2026-12-21</h1>
+<p>390px 폭 휴대폰 화면입니다. "지금"과 "안 1"은 실제 화면 캡처(혼잡도 값은 모킹), "안 2"는 실제 캡처 위에 혼잡도 줄만 HTML로 그린 시안입니다. 자세한 숫자와 결정할 것은 README.md에 있습니다.</p>
+<p><b>권장: 안 2</b> — 혼잡도를 운영시간 줄과 같은 모양의 접힌 한 줄로 두면, 장소 상세의 운영시간은 그대로 첫 화면에 남고(밀림 0px) 둘러보기의 '방문 전 확인'도 첫 화면 안에 남습니다.</p>
+
+<h2>장소 상세 · 첫 화면</h2>
+<img src="compare-place.png" alt="장소 상세 첫 화면 비교: 지금, 안 1, 안 2, 안 2′">
+<h2>장소 상세 · 내린 화면 (안 1 카드 2장 / 안 2 펼친 모습)</h2>
+<img src="compare-place-scroll.png" alt="장소 상세 내린 화면 비교: 안 1 카드 2장, 안 2 펼친 카드">
+<h2>둘러보기 상세 · 첫 화면</h2>
+<img src="compare-browse.png" alt="둘러보기 상세 첫 화면 비교: 지금, 안 1, 안 2">
+<h2>둘러보기 상세 · 내린 화면</h2>
+<img src="compare-browse-scroll.png" alt="둘러보기 상세 내린 화면 비교: 안 1 카드 2장, 안 2 펼친 카드">
+<h2>폭별 접힌 줄 (320 · 390 · 1280px)</h2>
+<img src="after-widths.png" alt="폭별 혼잡도 줄: 320px 접힘과 펼침, 전망만 있을 때, 1280px">
+</body>
+</html>

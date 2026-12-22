@@ -10,6 +10,7 @@ import { BrowseError, fetchBrowse, type PublicPlace } from '@/public-browse';
 import { errorMessage, useAsync, useNoIndex, useDocumentTitle } from '@/hooks';
 import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from '@/components/ui';
 import { PlacePhoto, PhotoCredit } from '@/components/place-photo';
+import { PlaceCrowding } from '@/components/place-crowding';
 import { PlaceHours } from '@/components/place-hours';
 import { BrowseCustomize } from '@/components/browse-customization';
 import { shareText, shareUrl, SHARE_NOTICE } from '@/share';
@@ -69,6 +70,7 @@ export default function PublicPlacePage() {
       </Card> : null}
       {!mobile ? actions : null}
       <Muted size={12}>{formatVisitDate(context.date)} · {place.browse_origin.label} 기준 {(place.distance_m / 1000).toFixed(1)}km (직선거리)</Muted>
+      <PlaceCrowding key={place.place_id} placeId={place.place_id} visitDate={context.date} />
       <Card style={{ gap: 8, paddingVertical: 10, borderRadius: 18 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="상세 방문 안내" aria-expanded={details} accessibilityState={{ expanded: details }} style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => setDetails(!details)}><Body headingLevel={2}>방문 전 확인 {details ? '−' : '＋'}</Body></Pressable>
         <Muted size={12}>전체 시간표·휴관일·예약 안내</Muted>

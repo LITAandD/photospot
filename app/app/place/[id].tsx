@@ -4,7 +4,7 @@ import { ApiError } from '@photospot/client';
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Linking, StyleSheet, View } from "react-native";
 
-import { api, DEMO } from "@/api";
+import { api, DEMO, today } from "@/api";
 import { track } from "@/analytics";
 import { PhotoCredit } from "@/components/place-photo";
 import { PlacePoseGuide } from "@/components/place-pose-guide";
@@ -13,6 +13,7 @@ import { VisitorExamples } from '@/components/visitor-examples';
 import { InstagramPosts } from "@/components/instagram-posts";
 import { PlaceElements } from "@/components/place-elements";
 import { DiscoveryDetails } from "@/components/place-discovery";
+import { PlaceCrowding } from '@/components/place-crowding';
 import { PlaceHours } from "@/components/place-hours";
 import { BackIcon, ShareIcon } from "@/components/icons";
 import { SECTION_BODY, SectionCard } from "@/components/section-card";
@@ -59,7 +60,7 @@ export default function Place() {
   // API에 장소별 저장 여부가 없어 목록으로 확인한다. 상세 표시와 병렬로 불러오고, 저장·해제 후에는 목록을 다시 받지 않는다
   const saved = useAsync(() => api.getBookmarks(), [id]);
   const [savedLocal, setSavedLocal] = useState<boolean | null>(null);
-  // 숨긴 중복 장소의 예전 주소로 들어와도 대표 장소의 ID로 저장 여부를 확인하고 저장·해제한다
+  // 숨긴 중복 장소의 예전 주소로 들어와도 대표 장소의 ID로 저장 여부를 확인하고 저장·해제하며, 혼잡도도 대표 ID로 찾는다
   const placeId = p?.place_id ?? id;
   const isSaved = savedLocal ?? !!saved.data?.some((b) => b.place_id === placeId);
   const [saving, setSaving] = useState(false);
@@ -119,6 +120,7 @@ export default function Place() {
             <PlaceGallery key={`gallery:${id}`} placeId={id} photos={p.photos} total={p.discovery?.photo_count} onLiked={place.reload} deferThumbnails={!!cover && !heroSettled} />
             {!p.photos.length ? <InstagramPosts key={`sources:${id}`} posts={p.instagram_posts ?? []} /> : null}
             <PlaceHours place={p} />
+            <PlaceCrowding key={placeId} placeId={placeId} visitDate={date ?? today()} />
             {DEMO ? <VisitorExamples placeId={id} placeName={p.name} /> : null}
             <ScoreDetails key={`score:${id}`} scoring={best?.scoring ?? p.scoring} />
             {saju === "1" && p.saju_match ? <Card style={{ gap: 8 }}>
