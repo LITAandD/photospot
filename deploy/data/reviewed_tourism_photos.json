@@ -1127,12 +1127,12 @@
    "mapy": "37.5816745310"
   },
   "place": {
-   "id": "5be7ac6c-a35d-52a7-beee-5db236cf289a",
+   "id": "e3d89b0b-eac1-5664-80f6-b753789fdb92",
    "name": "국립민속박물관",
-   "source_url": "https://www.openstreetmap.org/relation/5501521",
+   "source_url": "https://www.openstreetmap.org/relation/5501518",
    "address": null,
-   "lat": 37.5815879,
-   "lng": 126.9790583
+   "lat": 37.5809312,
+   "lng": 126.9789832
   },
   "photo": {
    "operation": "detailImage2",
@@ -1170,6 +1170,20 @@
     "color_analysis": true,
     "form_analysis": true
    }
+  },
+  "place_repinned": {
+   "from": {
+    "id": "5be7ac6c-a35d-52a7-beee-5db236cf289a",
+    "name": "국립민속박물관",
+    "source_url": "https://www.openstreetmap.org/relation/5501521",
+    "address": null,
+    "lat": 37.5815879,
+    "lng": 126.9790583
+   },
+   "reason": "duplicate_of_reviewed_place",
+   "checked_at": "2026-12-21",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261221.md",
+   "note": "같은 장소의 중복 등록(relation/5501521)을 숨기고 대표(relation/5501518)로 사진을 옮김. 사진·라이선스·출처·검수 내용은 그대로. 공통정보 좌표와 대표 좌표 거리 83m."
   }
  },
  {
@@ -2191,12 +2205,12 @@
    "mapy": "35.1787280000"
   },
   "place": {
-   "id": "56772f35-922a-5c38-b6aa-246919d4e69e",
+   "id": "eb3d0021-97a6-50b5-8cee-0b22da77b30d",
    "name": "송정해수욕장",
-   "source_url": "https://www.openstreetmap.org/node/368950789",
+   "source_url": "https://www.openstreetmap.org/relation/21218076",
    "address": null,
-   "lat": 35.1804605,
-   "lng": 129.203347
+   "lat": 35.1776883,
+   "lng": 129.2010924
   },
   "photo": {
    "operation": "detailImage2",
@@ -2234,6 +2248,20 @@
     "color_analysis": true,
     "form_analysis": true
    }
+  },
+  "place_repinned": {
+   "from": {
+    "id": "56772f35-922a-5c38-b6aa-246919d4e69e",
+    "name": "송정해수욕장",
+    "source_url": "https://www.openstreetmap.org/node/368950789",
+    "address": null,
+    "lat": 35.1804605,
+    "lng": 129.203347
+   },
+   "reason": "duplicate_of_reviewed_place",
+   "checked_at": "2026-12-21",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261221.md",
+   "note": "같은 장소의 중복 등록(node/368950789)을 숨기고 대표(relation/21218076)로 사진을 옮김. 사진·라이선스·출처·검수 내용은 그대로. 공통정보 좌표와 대표 좌표 거리 170m."
   }
  }
 ]
