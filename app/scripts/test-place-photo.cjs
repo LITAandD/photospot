@@ -174,6 +174,13 @@ assert.equal(publicHero.props.fetchPriority, 'high');
 assert.equal(publicHero.props.style.height, 'auto', 'naturalRatio 배치는 그대로');
 assert.equal(publicHero.props.width, 3888, 'width·height 속성(비율 예약)은 원본 크기 그대로');
 assert.equal(publicHero.props.height, 2592);
+// 2026-12-22: 휴대폰 폭에서는 maxThumbWidth 500 → srcset 없이 500px 한 장. 배치(비율 예약)는 같다.
+const phoneHero = find(PlacePhoto({ photo: gyeongbok, naturalRatio: true, fit: 'contain', fetchPriority: 'high', thumbWidth: 500, maxThumbWidth: 500, sizes: HERO_SIZES, style: { width: '100%', minHeight: 60, borderRadius: 14 }, label: '경복궁' }), 'img');
+assert.equal(phoneHero.props.src, publicHero.props.src, '휴대폰 공개 상세 대표 사진은 500px');
+assert.equal(phoneHero.props.srcSet, undefined, '휴대폰에서는 960w 후보 없음');
+assert.deepEqual([phoneHero.props.width, phoneHero.props.height, phoneHero.props.fetchPriority], [3888, 2592, 'high']);
+const koglPhoneHero = find(PlacePhoto({ photo: { ...kogl, height: 2000 }, naturalRatio: true, fit: 'contain', thumbWidth: 500, maxThumbWidth: 500, sizes: HERO_SIZES, style: { width: '100%', minHeight: 60 } }), 'img');
+assert.equal(koglPhoneHero.props.src, kogl.original_url, '공공누리 3유형은 휴대폰에서도 원본 URL');
 const koglHero = find(PlacePhoto({ photo: { ...kogl, height: 2000 }, naturalRatio: true, fit: 'contain', fetchPriority: 'high', thumbWidth: 500, sizes: HERO_SIZES, style: { width: '100%', minHeight: 60 } }), 'img');
 assert.equal(koglHero.props.src, kogl.original_url, '공공누리 3유형 커버는 thumbWidth 를 줘도 원본 URL');
 assert.equal(koglHero.props.srcSet, undefined, '가공 금지 커버에는 srcset 없음');
@@ -187,6 +194,7 @@ platform.OS = nativePlatform;
 // 공개 상세 화면이 실제로 그 값을 넘긴다 (웹만 500, 네이티브는 undefined)
 const browseDetail = fs.readFileSync(path.join(root, 'app/browse/[id].tsx'), 'utf8');
 assert.ok(browseDetail.includes("thumbWidth={Platform.OS === 'web' ? 500 : undefined}"), '공개 상세 PlacePhoto 에 웹 전용 thumbWidth 500');
+assert.ok(browseDetail.includes('maxThumbWidth={mobile && width < 480 ? 500 : undefined}') && browseDetail.includes("const mobile = Platform.OS === 'web' && width < 680;"), '휴대폰 폭의 웹만 500px 고정');
 assert.ok(browseDetail.includes(`sizes="${HERO_SIZES}"`), '공개 상세 PlacePhoto 의 sizes');
 
 // 2026-12-11 A안 1단계: 글자 12px 이상, 빈 자리는 카메라 선 아이콘 + "사진 준비 중", 출처는 사진 위에 겹치지 않는다.
