@@ -68,6 +68,24 @@ async function main() {
     plist.writeFileSync(plistFile, plistValue);
     assert.deepEqual({ ...plist.readFileSync(plistFile) }, plistValue);
 
+    // domutils 4 is ESM-only (GHSA-42h4-gpjh-8xhf and five more). Its one consumer, react-native-svg's CSS inliner, must still load
+    // css-select and match nodes. It passes its own adapter: css-select 5's default adapter does not work with domutils 4.
+    const svg = createRequire(req.resolve('react-native-svg/package.json'));
+    const loadSvg = (file, stubs) => {
+      const mod = { exports: {} };
+      const source = fs.readFileSync(path.join(path.dirname(svg.resolve('./package.json')), 'lib/commonjs', file), 'utf8');
+      new Function('require', 'module', 'exports', source)(name => stubs[name] ?? svg(name), mod, mod.exports);
+      return mod.exports;
+    };
+    const xml = loadSvg('xml.js', { './utils/fetchData': {}, './xmlTags': { tags: new Proxy({}, { get: (_, name) => name }) } });
+    const { inlineStyles } = loadSvg('css/css.js', { 'react-native-svg': xml });
+    const parsed = xml.parse('<svg><style>.on{fill:#FE7235} g > path{stroke:red} #t{opacity:.5} [id="dot"]{fill:blue}</style>'
+      + '<g><path class="on"/><circle id="dot"/></g><path/><text id="t">한국어</text></svg>', inlineStyles);
+    const styles = {};
+    (function walk(children) { for (const { type, props } of children) if (type) { (styles[type] ??= []).push(props.style); walk([].concat(props.children ?? [])); } })(parsed.children);
+    assert.deepEqual({ path: styles.path, circle: styles.circle, text: styles.text },
+      { path: [{ fill: '#FE7235', stroke: 'red' }, undefined], circle: [{ fill: 'blue' }], text: [{ opacity: '.5' }] });
+
     const spawn = req('cross-spawn');
     const probe = path.join(dir, 'args.cjs');
     fs.writeFileSync(probe, 'process.stdout.write(JSON.stringify(process.argv.slice(2)));');
