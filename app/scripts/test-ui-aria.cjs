@@ -156,6 +156,29 @@ assert.equal(heading.props['aria-level'], 2);
 assert.equal(heading.findByType('Pressable').props['aria-expanded'], false);
 assert.equal(render(React.createElement(SectionRow, { title: '정합도', expanded: false, onPress() {} })).root.findAllByType('View').filter((n) => n.props.accessibilityRole === 'header').length, 0);
 
+// SectionRow 초점 테두리: SectionCard 가 넘치는 부분을 자르므로 네 변 모두 카드 안쪽에 그린다 (2026-12-23)
+for (const expanded of [true, false]) {
+  t = render(React.createElement(SectionRow, { title: '운영시간', expanded, onPress() {} }));
+  for (const isPressed of [true, false]) {
+    const parts = [].concat(pressable(t).props.style({ pressed: isPressed })).filter(Boolean);
+    const ring = parts.filter((part) => 'outlineOffset' in part);
+    assert.equal(ring.length, 1);
+    // 자기 값만 가진 인라인 객체여야 한다. StyleSheet 클래스가 되면 _layout 의 :focus-visible{outline-offset} 에 진다
+    assert.equal(JSON.stringify(ring[0]), JSON.stringify({ outlineOffset: theme.focusRing.insetOffset }));
+    // 선·색은 넣지 않는다. 넣으면 마우스·터치에도 테두리가 보인다
+    assert.ok(parts.every((part) => !['outlineStyle', 'outlineWidth', 'outlineColor', 'outline'].some((key) => key in part)));
+  }
+}
+const ringEdge = -(theme.focusRing.insetOffset + theme.focusRing.width);   // 줄 끝에서 테두리 바깥 변까지
+const innerRadius = theme.radius.card - 1;                                 // 카드 테두리 1px 안쪽의 둥글기
+assert.ok(ringEdge >= 0, '테두리 바깥 변이 줄 안에 있다');
+assert.ok(Math.hypot(innerRadius - ringEdge, innerRadius - ringEdge) <= innerRadius, '카드의 둥근 모서리가 테두리 귀퉁이를 자르지 않는다');
+assert.equal(theme.focusRing.width, 3);
+assert.match(fs.readFileSync(path.resolve(__dirname, '../src/components/section-card.tsx'), 'utf8'), /card: \{[^}]*overflow: "hidden"/, 'SectionCard 는 넘치는 내용을 계속 자른다');
+// 카드 밖 줄(ListRow)은 기본 바깥 테두리 그대로
+t = render(React.createElement(ListRow, { title: '설정', onPress() {} }));
+assert.equal(flatStyle(pressable(t).props.style).outlineOffset, undefined);
+
 // IconButton: 읽어줄 이름 = label, 44×44, href 면 link
 t = render(React.createElement(IconButton, { label: '저장한 장소', onPress() {} }, React.createElement('Text', null, '♡')));
 assert.equal(pressable(t).props.accessibilityLabel, '저장한 장소');
@@ -182,4 +205,4 @@ assert.equal(typeof pressable(render(React.createElement(ListRow, { title: 'x', 
 const tooSmall = [...source.matchAll(/fontSize:\s*(\d+)/g)].map((m) => Number(m[1])).filter((n) => n < 12);
 assert.equal(tooSmall.length, 0, `ui.tsx 에 12px 미만 fontSize: ${tooSmall.join(', ')}`);
 assert.ok(source.match(/fontSize:\s*\d+/g).length >= 3, 'fontSize 숫자 리터럴 검사가 실제로 동작하는지');
-console.log('UI sizes: Button 48, Chip 44/999 minWidth 44, Card 16, Title 24, Muted >=12, ListRow 52, SectionRow aria-expanded, IconButton 44x44, href 정적 style(ListRow 52·IconButton 44), <12px fontSize 0.');
+console.log('UI sizes: Button 48, Chip 44/999 minWidth 44, Card 16, Title 24, Muted >=12, ListRow 52, SectionRow aria-expanded·초점 테두리 안쪽, IconButton 44x44, href 정적 style(ListRow 52·IconButton 44), <12px fontSize 0.');

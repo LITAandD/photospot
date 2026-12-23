@@ -69,7 +69,7 @@ for (const width of [320, 390, 1280]) {
   assert.ok(photoBlock.findByType('PhotoCredit'), '출처·이용 조건은 사진과 같은 묶음');
   const siblings = photoBlock.parent.children;
   assert.equal(siblings[siblings.indexOf(photoBlock) + 1].props.testID, 'visit-check', '사진 묶음과 방문 전 확인 사이에 다른 요소 없음');
-  assert.equal(tree.root.findByProps({ testID: 'visit-check' }).props.style.overflow, 'visible', '키보드 초점 테두리가 카드에 잘리지 않는다');
+  assert.equal(tree.root.findByProps({ testID: 'visit-check' }).props.style, undefined, '카드 모양은 공용 SectionCard 그대로(초점 테두리는 SectionRow 가 안쪽에 그린다)');
   // 사진 크기는 그대로: 원래 비율, 높이 제한 없음
   const photo = tree.root.findByType('PlacePhoto').props;
   assert.equal(photo.naturalRatio, true);
