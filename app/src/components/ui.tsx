@@ -3,7 +3,7 @@ import React, { useCallback, useRef } from "react";
 import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { colors, fonts, radius, typeScale } from "@/theme";
+import { colors, focusRing, fonts, radius, typeScale } from "@/theme";
 
 /** 처음 열린 화면은 브라우저 기본 초점을 그대로 두고, 화면을 옮긴 뒤부터 새 화면 안으로 초점을 보낸다 */
 let screensShown = 0;
@@ -204,6 +204,9 @@ export function ListRow({ title, detail, onPress, href, accessibilityLabel, dang
   return href ? <Link href={href as never} asChild>{row}</Link> : row;
 }
 
+/** SectionCard 는 넘치는 부분을 자르므로 초점 테두리를 줄 안쪽에 그린다. StyleSheet 에 넣으면 클래스가 되어 _layout 의 :focus-visible 규칙에 지므로 인라인으로 둔다 */
+const INSET_RING = { outlineOffset: focusRing.insetOffset };
+
 /** 접힘 행 헤더 (운영시간·정합도 등). 눌러서 펼치고 접으며, 상태는 aria-expanded 와 accessibilityState 둘 다로 알린다 */
 export function SectionRow({ title, detail, expanded, onPress, testID, headingLevel }:
   { title: string; detail?: string; expanded: boolean; onPress: () => void; testID?: string; headingLevel?: 1 | 2 | 3 }) {
@@ -211,7 +214,7 @@ export function SectionRow({ title, detail, expanded, onPress, testID, headingLe
   const control = (
     <Pressable onPress={onPress} testID={testID} accessibilityRole="button" accessibilityLabel={label}
       aria-expanded={expanded} accessibilityState={{ expanded }}
-      style={({ pressed }) => [s.listRow, pressed && { opacity: 0.8 }]}>
+      style={({ pressed }) => [s.listRow, INSET_RING, pressed && { opacity: 0.8 }]}>
       <Text style={s.sectionRowTitle}>{title}</Text>
       <View style={s.listRowSide}>
         {detail ? <Text style={s.listRowDetail} numberOfLines={1}>{detail}</Text> : null}
