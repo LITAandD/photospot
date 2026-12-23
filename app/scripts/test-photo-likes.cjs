@@ -16,7 +16,7 @@ const output = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
 }).outputText;
 vm.runInNewContext(output, { module: mod, exports: mod.exports, require(name) {
   if (name === 'react' || name === 'react/jsx-runtime') return require(name);
-  if (name === 'react-native') return { Pressable: 'Pressable', ScrollView: 'ScrollView', View: 'View' };
+  if (name === 'react-native') return { Platform: { OS: 'web' }, Pressable: 'Pressable', ScrollView: 'ScrollView', View: 'View' };
   if (name === '@/components/ui') return Object.fromEntries(['Body', 'Button', 'ErrorBox', 'Label', 'Muted', 'SectionRow'].map(n => [n,n]));
   if (name === '@/components/section-card') return { SectionCard: 'SectionCard', SECTION_BODY: {} };
   if (name === '@/components/place-photo') return { PlacePhoto: 'PlacePhoto', PhotoCredit: 'PhotoCredit' };

@@ -31,6 +31,17 @@ const revealKeyboardFocus = (e: { currentTarget: unknown }) => {
   node.scrollIntoView({ block: "nearest", inline: "nearest" });
   return true;
 };
+/**
+ * 지금 이 버튼에 키보드 초점이 있는가(웹). 초점이 있던 버튼이 비활성되거나 화면에서 빠지면 브라우저는 blur 이벤트 없이 초점을 버리므로,
+ * 이벤트로 기억한 값 대신 실제 초점을 본다.
+ */
+const hasKeyboardFocus = (node: HTMLElement | null) =>
+  !!node && Platform.OS === "web" && node.ownerDocument.activeElement === node && !(node as HTMLButtonElement).disabled && node.matches(":focus-visible");
+/** Enter 를 누른 채 있으면 '+N' 에서 옮겨 간 첫 새 사진까지 이어서 눌린다. 처음 누른 한 번만 받는다(웹). */
+const ignoreHeldEnter = Platform.OS === "web"
+  ? { onKeyDown: (e: React.KeyboardEvent) => { if (e.repeat && e.key === "Enter") e.preventDefault(); } } : {};
+/** 웹에서 ref 가 가리키는 것은 DOM 요소다. */
+const dom = (view: View | null | undefined) => (view ?? null) as unknown as HTMLElement | null;
 
 /**
  * 장소 사진 섹션(2026-12-11 A안): 머리 '장소 사진 · N장'과 썸네일 한 줄만 보이고,
@@ -67,7 +78,35 @@ export function PlaceGallery({ photos, placeId, onLiked, deferThumbnails = false
   const [change, setChange] = useState<{ photo_id: string; like_count: number; liked: boolean } | null>(null);
   const [saving, setSaving] = useState(false);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
-  const ringEvents = { onFocus: (e: { currentTarget: unknown }) => setKeyboardFocus(revealKeyboardFocus(e)), onBlur: () => setKeyboardFocus(false) };
+  const focused = useRef<HTMLElement | null>(null);
+  const ringEvents = {
+    onFocus: (e: { currentTarget: unknown }) => { focused.current = e.currentTarget as HTMLElement; setKeyboardFocus(revealKeyboardFocus(e)); },
+    onBlur: () => setKeyboardFocus(false),
+  };
+  // blur 없이 초점이 사라져도(초점이 있던 사진이 목록에서 빠질 때 등) 줄 모양을 되돌린다.
+  useEffect(() => { if (keyboardFocus && !hasKeyboardFocus(focused.current)) setKeyboardFocus(false); });
+  /**
+   * 기다리는 동안(저장·사진 받기) 버튼을 비활성하면 그 버튼에 있던 키보드 초점이 사라진다. 기다림을 시작할 때 줄 안에 키보드 초점이 있으면
+   * held 로 두어 비활성하지 않고, 눌러도 무시하면서 상태만 알린다. 마우스·터치·앱에서는 held 가 false 라 전처럼 비활성한다.
+   */
+  const [held, setHeld] = useState(false);
+  const hold = () => setHeld(hasKeyboardFocus(focused.current));
+  const thumbs = useRef<(View | null)[]>([]);
+  const moreTile = useRef<View>(null);
+  // react-native-web 은 버튼의 aria-disabled 를 비활성(disabled)으로 바꿔 초점을 없애므로, held 일 때는 속성을 직접 단다.
+  useEffect(() => {
+    if (!held) return;
+    const waiting = [...(saving ? thumbs.current : []), loadingMore ? moreTile.current : null].map(dom);
+    waiting.forEach(node => node?.setAttribute("aria-disabled", "true"));
+    return () => waiting.forEach(node => node?.removeAttribute("aria-disabled"));
+  }, [held, saving, loadingMore]);
+  // '+N' 을 키보드로 눌러 사진이 늘면 '+N' 은 뒤로 밀리거나 사라진다. 초점은 그 자리에 온 첫 새 사진으로 옮긴다(스크롤은 onFocus 가 한다).
+  const [landing, setLanding] = useState<number | null>(null);
+  useEffect(() => {
+    if (landing === null) return;
+    setLanding(null);
+    dom(thumbs.current[landing])?.focus({ preventScroll: true });
+  }, [landing]);
   const busy = useRef(false);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { setChange(null); setShown(v => Math.max(v, index + 1)); }, [all, index]);
@@ -75,7 +114,7 @@ export function PlaceGallery({ photos, placeId, onLiked, deferThumbnails = false
   const selected = original && change?.photo_id === original.photo_id ? { ...original, ...change } : original;
   const toggle = async () => {
     if (busy.current || !selected?.photo_id || !selected.likes_enabled) return;
-    busy.current = true; setSaving(true); setError(null);
+    busy.current = true; hold(); setSaving(true); setError(null);
     try {
       const result = await api.setPhotoLike(placeId, selected.photo_id, !selected.liked);
       setChange(result); onLiked();
@@ -96,16 +135,21 @@ export function PlaceGallery({ photos, placeId, onLiked, deferThumbnails = false
   const more = async () => {
     if (loadingMore || saving) return;
     const target = Math.min(shown + GALLERY_PAGE, count);
-    setLoadingMore(true); setError(null);
-    try { await fetchUpTo(target); setShown(target); setExpanded(true); }
+    const firstNew = visible;
+    hold(); setLoadingMore(true); setError(null);
+    try {
+      await fetchUpTo(target);
+      if (hasKeyboardFocus(dom(moreTile.current))) setLanding(firstNew);   // 기다리는 동안 다른 곳으로 옮겨 갔으면 건드리지 않는다
+      setShown(target); setExpanded(true);
+    }
     catch (e) { setError(errorMessage(e)); }
     finally { setLoadingMore(false); }
   };
-  const select = (i: number) => { setSelectedUrl(all[i].url); setShown(v => Math.max(v, i + 1)); setError(null); setExpanded(true); };
+  const select = (i: number) => { if (saving) return; setSelectedUrl(all[i].url); setShown(v => Math.max(v, i + 1)); setError(null); setExpanded(true); };
   const step = async (i: number) => {
     if (i < all.length) { select(i); return; }
     if (loadingMore) return;
-    setLoadingMore(true); setError(null);
+    hold(); setLoadingMore(true); setError(null);
     try {
       const loaded = await fetchUpTo(i + 1);
       if (loaded[i]) { setSelectedUrl(loaded[i].url); setShown(v => Math.max(v, i + 1)); setExpanded(true); }
@@ -145,16 +189,16 @@ export function PlaceGallery({ photos, placeId, onLiked, deferThumbnails = false
       </View> : null}
     </View> : null}
     {count > 1 ? <ScrollView horizontal showsHorizontalScrollIndicator style={keyboardFocus ? STRIP_RING_ROOM : null} contentContainerStyle={{ gap: 8, paddingTop: keyboardFocus ? RING_ROOM : 0, paddingHorizontal: 16, paddingBottom: expanded ? 12 : 16 }}>
-      {all.slice(0, visible).map((photo, i) => <Pressable key={photo.url} accessibilityRole="button"
-        accessibilityLabel={`사진 ${i + 1} 선택, 좋아요 ${photo.like_count ?? 0}개`} accessibilityState={{ selected: index === i, disabled: saving }} disabled={saving} onPress={() => select(i)} {...ringEvents}
+      {all.slice(0, visible).map((photo, i) => <Pressable key={photo.url} ref={node => { thumbs.current[i] = node; }} accessibilityRole="button"
+        accessibilityLabel={`사진 ${i + 1} 선택, 좋아요 ${photo.like_count ?? 0}개`} accessibilityState={{ selected: index === i, disabled: saving }} disabled={saving && !held} onPress={() => select(i)} {...ringEvents} {...ignoreHeldEnter}
         style={{ borderWidth: 2, borderColor: index === i ? colors.accentBorder : colors.line, borderRadius: radius.control, overflow: "hidden", minHeight: 44 }}>
         {thumbnailsReleased
           ? <PlacePhoto photo={photo} label={`사진 ${i + 1}`} style={{ width: 72, height: 60 }} thumbWidth={THUMB_WIDTH} fetchPriority="low" />
           : <View testID="gallery-thumbnail-pending" style={{ width: 72, height: 60, backgroundColor: colors.divider }} />}
         {photo.likes_enabled ? <Muted size={12}>♥ {photo.like_count ?? 0}</Muted> : null}
       </Pressable>)}
-      {remaining > 0 ? <Pressable accessibilityRole="button" accessibilityLabel={loadingMore ? '사진 불러오는 중' : `사진 ${remaining}장 더 보기`}
-        accessibilityState={{ busy: loadingMore }} disabled={loadingMore} onPress={() => void more()} {...ringEvents}
+      {remaining > 0 ? <Pressable ref={moreTile} accessibilityRole="button" accessibilityLabel={loadingMore ? '사진 불러오는 중' : `사진 ${remaining}장 더 보기`}
+        aria-busy={loadingMore} accessibilityState={{ busy: loadingMore, disabled: loadingMore }} disabled={loadingMore && !held} onPress={() => void more()} {...ringEvents} {...ignoreHeldEnter}
         style={{ width: 72, minHeight: 60, borderRadius: radius.control, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}>
         <Muted size={13}>{loadingMore ? '…' : `+${remaining}`}</Muted>
       </Pressable> : null}
