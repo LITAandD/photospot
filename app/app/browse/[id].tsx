@@ -60,8 +60,8 @@ export default function PublicPlacePage() {
       {/* 2026-12-17 E안: 웹 대표 사진은 500px 썸네일 + srcset(500w·960w)으로 칸 폭(모바일 348px·데스크톱 최대 636px)에 맞춰 받는다. 가공 금지 사진은 PlacePhoto가 원본 그대로. 네이티브는 그대로. */}
       {place.cover_photo ? <View style={{ gap: 3 }}><PlacePhoto photo={place.cover_photo} naturalRatio={Platform.OS === 'web'} fit="contain" fetchPriority="high" thumbWidth={Platform.OS === 'web' ? 500 : undefined} sizes="(max-width: 680px) calc(100vw - 42px), 636px" style={{ width: '100%', minHeight: 60, borderRadius: 14, ...(Platform.OS !== 'web' ? { aspectRatio: 1 } : {}) }} label={place.name} />
         <PhotoCredit photo={place.cover_photo} compact /></View> : <Muted>사진 준비 중</Muted>}
-      {/* 2026-12-22 요청자 결정: '방문 전 확인'은 사진(출처·이용 조건 포함) 바로 아래 접힌 한 줄. 출처 줄은 사진에 붙여 둔다. overflow visible: 키보드 초점 테두리가 카드에 잘리지 않게. */}
-      <SectionCard testID="visit-check" style={{ overflow: 'visible' }}>
+      {/* 2026-12-22 요청자 결정: '방문 전 확인'은 사진(출처·이용 조건 포함) 바로 아래 접힌 한 줄. 출처 줄은 사진에 붙여 둔다. */}
+      <SectionCard testID="visit-check">
         <SectionRow title="방문 전 확인" detail="시간표·휴관일·예약" expanded={details} headingLevel={2} testID="visit-check-toggle" onPress={() => setDetails(!details)} />
         {details ? <View style={SECTION_BODY}>
           <PlaceHours key={`${place.place_id}:${context.date}`} place={{ name: place.name, hours: place.hours, place_group: place.place_group }} />

@@ -82,7 +82,7 @@ const reactNative = { Platform: { OS: 'ios' }, StyleSheet: { create: styles => s
   ...Object.fromEntries(['ActivityIndicator', 'Pressable', 'ScrollView', 'Text', 'TextInput', 'View'].map(n => [n, n])) };
 const uiSandbox = {};   // ui.tsx가 보는 전역: 웹 흉내를 낼 때 document·MutationObserver를 넣는다
 const ui = load('src/components/ui.tsx', { 'expo-router': expoRouter, 'react-native': reactNative,
-  'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' }, '@/theme': { colors: {}, fonts: {}, radius: {}, typeScale: { title: 24, body: 15, caption: 13, credit: 12 } } }, uiSandbox);
+  'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' }, '@/theme': { colors: {}, fonts: {}, radius: {}, focusRing: {}, typeScale: { title: 24, body: 15, caption: 13, credit: 12 } } }, uiSandbox);
 
 // 브라우저 없이 초점 이동을 확인하는 작은 DOM: 태그·속성·자식, 초점, 문서 순서대로 다음 Tab 대상 찾기.
 class El {
