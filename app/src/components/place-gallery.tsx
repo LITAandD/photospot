@@ -1,6 +1,6 @@
 import type { PlaceDetail } from "@photospot/client";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { Platform, Pressable, ScrollView, View } from "react-native";
 import { Body, Button, ErrorBox, Muted, SectionRow } from "@/components/ui";
 import { SECTION_BODY, SectionCard } from "@/components/section-card";
 import { api } from '@/api';
@@ -14,6 +14,23 @@ export const THUMBNAIL_DEFER_MS = 4000;
 export const GALLERY_PAGE = 12;
 
 type Photo = PlaceDetail["photos"][number];
+
+/**
+ * 웹 키보드 초점 테두리 자리(2026-12-23). 썸네일 줄은 넘치는 부분을 자르므로, 키보드로 썸네일에 와 있는 동안만 줄을 위로 넓혀
+ * 사진 바깥에 그리는 테두리(간격 2 + 굵기 3)가 다 보이게 한다. 넓힌 만큼 위로 당겨 사진 위치는 그대로이고,
+ * zIndex -1 이라 겹친 자리는 계속 '장소 사진' 머리가 눌린다. 초점이 없을 때와 앱에서는 아무것도 달라지지 않는다.
+ */
+const RING_ROOM = 8;
+const STRIP_RING_ROOM = { marginTop: -RING_ROOM, zIndex: -1 };
+/** 키보드 초점일 때만 true. 줄 끝이나 화면 끝에 걸친 썸네일은 테두리까지 보일 만큼 스크롤한다. 마우스·터치 초점에는 움직이지 않는다. */
+const revealKeyboardFocus = (e: { currentTarget: unknown }) => {
+  if (Platform.OS !== "web") return false;
+  const node = e.currentTarget as HTMLElement;
+  if (!node.matches(":focus-visible")) return false;
+  node.style.scrollMargin = `${RING_ROOM}px`;
+  node.scrollIntoView({ block: "nearest", inline: "nearest" });
+  return true;
+};
 
 /**
  * 장소 사진 섹션(2026-12-11 A안): 머리 '장소 사진 · N장'과 썸네일 한 줄만 보이고,
@@ -49,6 +66,8 @@ export function PlaceGallery({ photos, placeId, onLiked, deferThumbnails = false
   const [expanded, setExpanded] = useState(false);
   const [change, setChange] = useState<{ photo_id: string; like_count: number; liked: boolean } | null>(null);
   const [saving, setSaving] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
+  const ringEvents = { onFocus: (e: { currentTarget: unknown }) => setKeyboardFocus(revealKeyboardFocus(e)), onBlur: () => setKeyboardFocus(false) };
   const busy = useRef(false);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { setChange(null); setShown(v => Math.max(v, index + 1)); }, [all, index]);
@@ -125,9 +144,9 @@ export function PlaceGallery({ photos, placeId, onLiked, deferThumbnails = false
         <View style={{ flex: 1 }}><Button title="다음 사진" variant="outline" disabled={index >= count - 1 || saving || loadingMore} onPress={() => void step(index + 1)} /></View>
       </View> : null}
     </View> : null}
-    {count > 1 ? <ScrollView horizontal showsHorizontalScrollIndicator contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingBottom: expanded ? 12 : 16 }}>
+    {count > 1 ? <ScrollView horizontal showsHorizontalScrollIndicator style={keyboardFocus ? STRIP_RING_ROOM : null} contentContainerStyle={{ gap: 8, paddingTop: keyboardFocus ? RING_ROOM : 0, paddingHorizontal: 16, paddingBottom: expanded ? 12 : 16 }}>
       {all.slice(0, visible).map((photo, i) => <Pressable key={photo.url} accessibilityRole="button"
-        accessibilityLabel={`사진 ${i + 1} 선택, 좋아요 ${photo.like_count ?? 0}개`} accessibilityState={{ selected: index === i, disabled: saving }} disabled={saving} onPress={() => select(i)}
+        accessibilityLabel={`사진 ${i + 1} 선택, 좋아요 ${photo.like_count ?? 0}개`} accessibilityState={{ selected: index === i, disabled: saving }} disabled={saving} onPress={() => select(i)} {...ringEvents}
         style={{ borderWidth: 2, borderColor: index === i ? colors.accentBorder : colors.line, borderRadius: radius.control, overflow: "hidden", minHeight: 44 }}>
         {thumbnailsReleased
           ? <PlacePhoto photo={photo} label={`사진 ${i + 1}`} style={{ width: 72, height: 60 }} thumbWidth={THUMB_WIDTH} fetchPriority="low" />
@@ -135,7 +154,7 @@ export function PlaceGallery({ photos, placeId, onLiked, deferThumbnails = false
         {photo.likes_enabled ? <Muted size={12}>♥ {photo.like_count ?? 0}</Muted> : null}
       </Pressable>)}
       {remaining > 0 ? <Pressable accessibilityRole="button" accessibilityLabel={loadingMore ? '사진 불러오는 중' : `사진 ${remaining}장 더 보기`}
-        accessibilityState={{ busy: loadingMore }} disabled={loadingMore} onPress={() => void more()}
+        accessibilityState={{ busy: loadingMore }} disabled={loadingMore} onPress={() => void more()} {...ringEvents}
         style={{ width: 72, minHeight: 60, borderRadius: radius.control, borderWidth: 1, borderColor: colors.line, alignItems: "center", justifyContent: "center" }}>
         <Muted size={13}>{loadingMore ? '…' : `+${remaining}`}</Muted>
       </Pressable> : null}
