@@ -109,6 +109,16 @@ PR 단계가 실패하면 로그에서 prepare 충돌, 파일 검사, push, PR �
 
 `pip_audit`/`npm audit`에 상류 CVE가 새로 뜨면 게이트가 빨개집니다. 수정 버전이 있으면 `constraints.txt`+`pyproject.toml`(둘 다, `python -m scripts.check_dependencies`) 또는 `app/package-lock.json`을 올립니다. 없으면 `security/python-audit-exceptions.json` / `security/app-audit-exceptions.json`에 근거·완화책과 `review_after`(Python 최대 45일, npm 30일 권장)를 적어 시간 제한 예외로 등록합니다. 예외를 개수로 통과시키지 않습니다.
 
+### 매일 보안 권고 점검 (`security-watch` 이슈)
+
+`security-watch`가 매일 새벽 `main`에서 CI `security` 작업과 같은 명령을 돌리고, 확인할 것이 있으면 `보안 권고: 확인이 필요한 항목 (자동 점검)` 이슈 하나를 만들거나 본문을 갱신합니다. 통과·실패 기준은 CI와 같으며 이 작업이 PR을 막지는 않습니다.
+
+- **이슈가 열리는 경우**: CI를 막을 권고가 있음, 검토 예외(`security/*.json`)의 `review_after`가 7일 안에 끝나거나 지남, 점검을 끝내지 못함(`확인하지 못함`). 이 이슈만으로 사이트가 위험하다는 뜻은 아닙니다.
+- **할 일**: 보안 담당에게 처리를 요청합니다. 처리 방법은 위 'CI `security` 작업 실패'와 같습니다. `확인하지 못함`만 있으면 다음 날 자동으로 다시 확인하고, 이틀 이상 이어질 때 실행 기록을 봅니다.
+- **알림**: 본문은 매일 조용히 갱신하고, 댓글은 전에 없던 항목이 생긴 날과 이슈를 닫을 때만 답니다. 모든 점검이 끝났고 남은 항목이 없으면 자동으로 닫습니다.
+- **수동 실행**: `gh workflow run security-watch.yml` (`main`에서만 동작). 로컬에서 이슈 글만 보려면 `pip install -r requirements-quality.txt` 뒤 `python -m scripts.security_watch check` (GitHub에 쓰지 않음).
+- `ci.yml` `security` 작업의 명령을 바꾸면 `scripts/security_watch.py`의 `COMMANDS`도 같이 바꿉니다. 다르면 `tests/test_security_watch.py`가 실패합니다.
+
 ## 5. 백업·롤백
 
 | 대상 | 백업 | 복구/롤백 |
@@ -141,10 +151,11 @@ JSON
 
 | 주기 | 작업 | 위치 |
 | --- | --- | --- |
+| 매일 05:17 KST (전날 20:17 UTC) | `main`의 보안 권고와 검토 예외 기한 점검 → 이슈 생성/갱신/닫기 | `.github/workflows/security-watch.yml` |
 | 매일 07:00 KST (전날 22:00 UTC) | 스타벅스 3곳의 날짜별 운영시간 확인 → 변경 시 검토용 PR | `.github/workflows/data-refresh.yml` |
 | 매일 07:41 KST | 자료 만료 점검 → 이슈 생성/갱신/닫기 | `.github/workflows/data-freshness.yml` |
 | PR·push마다 | 7일 내 만료 경고(비차단), pip-audit·npm audit 게이트 | `.github/workflows/ci.yml` |
-| 주 1회 | `pip_audit`·`npm audit` 결과와 `security/*.json`의 `review_after` 확인 (현재 npm 예외 4건 2026-12-09 만료) | 3절 9번 |
+| 주 1회 | `security-watch`가 매일 실행됐는지와 열린 보안 권고 이슈 확인 | 4절 '매일 보안 권고 점검' |
 | 분기 | 검수 영업시간 재확인, Neon/Vercel 복구 연습, PAT 만료일 | 4·5절 |
 
 예약은 기본 브랜치에 병합된 워크플로에서 실행됩니다. GitHub Actions는 정각에 요청이 몰리면 실행이 지연되거나 누락될 수 있습니다. 누락 시 위 수동 실행을 사용합니다. [GitHub 예약 실행 안내](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
