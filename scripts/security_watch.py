@@ -56,7 +56,10 @@ MARKER = re.compile(r'<!-- security-watch: (\[.*\]) -->')
 
 
 class Unable(Exception):
-    """검사를 끝내지 못함."""
+    """검사를 끝내지 못함. 일부만 확인했다면 그때까지 찾은 항목을 found에 함께 담는다."""
+    def __init__(self, reason, found=()):
+        super().__init__(reason)
+        self.found = list(found)
 
 
 def clean(text, limit=160):
@@ -145,7 +148,7 @@ def read_python(rc, _out, err, root):
              for d in dependencies for v in d.get('vulns', [])]
     if rc == 1 and not found: raise Unable(last_line(err))
     skipped = [d['name'] for d in dependencies if 'skip_reason' in d]
-    if skipped and not found: raise Unable('점검하지 못하고 건너뛴 부품: ' + ', '.join(skipped))
+    if skipped: raise Unable('점검하지 못하고 건너뛴 부품: ' + ', '.join(skipped), found)
     return found
 
 
@@ -183,7 +186,8 @@ READERS = {'policy': read_policy, 'python': read_python, 'client': read_client, 
 
 
 def run_audit(name, root, runner, attempts, wait):
-    """(항목, 실패 이유, 표준출력). 실행하지 못했으면 잠시 뒤 다시 해 보고, 끝내 안 되면 이유를 돌려준다."""
+    """(항목, 실패 이유, 표준출력). 실행하지 못했으면 잠시 뒤 다시 해 보고, 끝내 안 되면 이유를 돌려준다.
+    일부만 확인했으면 찾은 항목과 이유를 함께 돌려준다."""
     reason = ''
     for attempt in range(attempts):
         if attempt: time.sleep(wait)
@@ -194,6 +198,7 @@ def run_audit(name, root, runner, attempts, wait):
             return READERS[name](rc, out, err, root), '', out
         except Unable as error:
             reason = clean(error) or '이유를 알 수 없음'
+            if error.found: return error.found, reason, out
         except (KeyError, TypeError, AttributeError) as error:
             reason = f'결과 형식을 읽지 못함 ({type(error).__name__})'
     return [], reason, ''

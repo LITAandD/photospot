@@ -180,6 +180,22 @@ def test_audit_that_could_not_run_is_neither_clean_nor_a_vulnerability(project, 
     assert watch.needs_issue(report) and f'| {watch.SOURCES[source]} | 확인하지 못함 |' in body and '### 확인할 보안 권고' not in body
 
 
+@pytest.mark.parametrize('incomplete', [
+    {'python': (1, '', 'Found 1', {'dependencies': pip(('certifi', 'PYSEC-2026-9999', []))['dependencies'] + [{'name': 'pillow', 'skip_reason': 'not found'}]})},
+    {'python': (1, '', 'Found 1', pip(('certifi', 'PYSEC-2026-9999', []))), 'policy': (1, '', 'Traceback\nModuleNotFoundError: x', None)},
+    {'python': (1, '', 'No module named pip_audit', None), 'policy': (1, '', 'Unreviewed advisory: certifi:PYSEC-2026-9999', None)},
+], ids=['skipped-package', 'policy-failed', 'pip-audit-failed'])
+def test_partly_checked_source_shows_findings_and_keeps_earlier_ones(project, incomplete):
+    before = watch.render(project.run(python=(1, '', '', pip(('pillow', PILLOW, [])))))
+    report = project.run(**incomplete)
+    github = GitHub(issue(before))
+    watch.publish(report, REPO, github)
+    body = github.writes[-1][2]['body']
+    assert [f['package'] for f in report['findings']] == ['certifi'] and list(report['unable']) == ['python']
+    assert '| 서버 (Python) | 확인할 항목 1건 · 확인하지 못함 |' in body
+    assert f'- `pillow:{PILLOW}`' in body and f'python:pillow:{PILLOW}' in watch.previous_keys(body)
+
+
 def test_unreadable_exception_file_is_reported(project):
     (project.root / 'security/app-audit-exceptions.json').write_text('{', encoding='utf-8')
     assert 'app-audit-exceptions.json' in watch.render(project.run())
