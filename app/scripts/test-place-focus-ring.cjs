@@ -214,16 +214,11 @@ for (const total of [30, 15]) {
   act(() => g.tree.unmount());
 }
 
-// 상단바: 버튼 두 개 모두 같은 안쪽 테두리. StyleSheet 에 넣으면 클래스가 되어 _layout 의 :focus-visible{outline-offset} 에 진다
+// 상단바: 버튼 두 개 모두 같은 안쪽 테두리. 값 자체는 test-screen-focus-rings.cjs 가 확인한다
 const place = fs.readFileSync(path.resolve(__dirname, '../app/place/[id].tsx'), 'utf8');
 const topBar = place.slice(place.indexOf('<View style={s.topBar}>'), place.indexOf('{notFound ? null'));
 const buttons = topBar.match(/<IconButton [^]*?<\/IconButton>/g) ?? [];
 assert.deepEqual(buttons.map(b => b.match(/label="([^"]+)"/)[1]), ['추천 목록으로', '이 장소 공유하기']);
-for (const button of buttons) assert.match(button, /style=\{\{[^}]*\.\.\.TOP_BAR_RING \}\}/, '상단바 버튼은 안쪽 테두리를 인라인으로 받는다');
-const inset = place.match(/^const TOP_BAR_RING = (\{[^\n]*\});$/m);
-assert.ok(inset, 'TOP_BAR_RING 은 StyleSheet 밖의 객체');
-const ring = vm.runInNewContext(`(${inset[1]})`, { focusRing: theme.focusRing });
-assert.deepEqual(Object.keys(ring), ['outlineOffset'], '선·색은 넣지 않는다. 넣으면 마우스·터치에도 보인다');
-assert.ok(ring.outlineOffset + theme.focusRing.width <= 0, '테두리 바깥 변이 버튼 밖으로 나가지 않는다');
+for (const button of buttons) assert.match(button, /style=\{\{[^}]*\.\.\.EDGE_RING \}\}/, '상단바 버튼은 안쪽 테두리(ui.tsx 의 EDGE_RING)를 인라인으로 받는다');
 console.log("Place focus ring: room only on keyboard focus, photos do not move, '+N' keeps focus while loading and hands it to the first new photo, top bar rings stay inside.");
 })().catch(e => { console.error(e); process.exit(1); });

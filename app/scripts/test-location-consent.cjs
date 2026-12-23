@@ -65,7 +65,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
   const analytics = { track: async (event, props = {}) => { events.push([event, props]); return true; } };
   const picker = load('src/components/starting-place-picker.tsx', {
     'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) }, Linking: { openURL: async (url) => { opened.push(url); } } },
-    './ui': tags(UI), '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
+    './ui': tags(UI), '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 }, focusRing: { room: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
     '@/components/card-exposure': { CardExposure: 'CardExposure' },
     'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Path: 'Path', Rect: 'Rect', Circle: 'Circle' },  // place-photo.tsx 의 빈 자리 카메라 아이콘
   }, { env: { EXPO_PUBLIC_LOCATION_TERMS_URL: '/policies/location-terms.html' } });
@@ -117,7 +117,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
     '@/components/brand-mark': { BrandMark: 'BrandMark' }, '@/components/icons': { HeartIcon: 'HeartIcon', PersonIcon: 'PersonIcon' },
     // 조건 줄 스텁: 접힌 칸의 내용(시작 장소 선택 등)까지 모두 그려서 아래 검사가 StartingPlacePicker 를 찾을 수 있게 한다
     '@/components/condition-sheet': { ConditionSheet: ({ items }) => React.createElement('View', { testID: 'condition-sheet' }, items.map((item) => React.createElement('View', { key: item.key, testID: `condition-${item.key}`, 'data-value': item.value }, item.content))) },
-    '@/hooks': { errorMessage: (e) => e.message, useAsync, useRefocus() {}, useDocumentTitle() {} }, '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 } },
+    '@/hooks': { errorMessage: (e) => e.message, useAsync, useRefocus() {}, useDocumentTitle() {} }, '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 }, focusRing: { room: 12 } },
     '@/place-groups': { PLACE_GROUPS: [{ value: 'all', label: '전체' }], placeGroupLabel: () => '전체' },
     '@/current-location': { getCurrentLocation: async () => { gps.push(position); return position; } }, '@/local-flags': stubFlags,
     '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
@@ -170,7 +170,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
     '@/hooks': { errorMessage: (e) => e.message, useAsync: () => ({ data: { providers: ['google'] }, error: null, reload() {} }), useDocumentTitle() {} },
     '@/auth/providers': { devLogin: async (id) => { logins.push(id); return { profile_exists: true }; }, isAppleAvailable: async () => false, isExpoGo: false,
       LoginCancelled: class extends Error {}, PROVIDERS: [{ id: 'google', label: 'Google', bg: '#fff', fg: '#000', run: async () => { logins.push('google'); return { profile_exists: true }; } }] },
-    '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
+    '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 }, focusRing: { room: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
     '@/components/card-exposure': { CardExposure: 'CardExposure' }, '@/state/auth-session': { takeIntendedRoute: () => null },
   }, { env: { EXPO_PUBLIC_TERMS_URL: 'https://photospot.app/policies/terms.html' } });
   let loginTree;

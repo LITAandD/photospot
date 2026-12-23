@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useRouter } from "expo-router";
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { api, today } from "@/api";
-import { Body, Button, Card, ErrorBox, IconButton, Muted, Screen, Title } from "@/components/ui";
+import { Body, Button, Card, EDGE_RING, ErrorBox, IconButton, Muted, RING_ROOM, Screen, Title } from "@/components/ui";
 import { BackIcon } from "@/components/icons";
 import { PlacePhoto } from "@/components/place-photo";
 import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
@@ -45,11 +45,11 @@ export default function Saved() {
     </View>
   </Pressable>;
   return <Screen scroll={false} style={s.screen}>
-    <FlatList data={saved.data ?? []} keyExtractor={(p) => p.place_id} renderItem={item} style={{ flex: 1 }} numColumns={2} columnWrapperStyle={s.row}
+    <FlatList {...RING_ROOM} data={saved.data ?? []} keyExtractor={(p) => p.place_id} renderItem={item} style={{ flex: 1 }} numColumns={2} columnWrapperStyle={s.row}
       contentContainerStyle={s.list} keyboardShouldPersistTaps="handled" initialNumToRender={8} windowSize={7}
       ListHeaderComponent={<View style={s.header}>
         <View style={s.topBar}>
-          <IconButton label="추천 목록으로" onPress={() => router.replace("/home")} style={{ marginLeft: -10 }}><BackIcon /></IconButton>
+          <IconButton label="추천 목록으로" onPress={() => router.replace("/home")} style={{ marginLeft: -10, ...EDGE_RING }}><BackIcon /></IconButton>
           <Muted size={13}>추천 목록</Muted>
           <View style={{ width: 34 }} />
         </View>

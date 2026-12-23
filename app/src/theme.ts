@@ -16,5 +16,7 @@ export const radius = { control: 12, card: 16, button: 12 };
 /** 글자 단계: 제목 24 / 본문 15 / 보조 13 / 출처 12 — 12px 미만 글자는 쓰지 않는다 */
 export const typeScale = { title: 24, body: 15, caption: 13, credit: 12 } as const;
 /** 키보드 Tab 초점 테두리 (웹 :focus-visible). 아이보리·흰 배경 모두에서 3:1 이상 대비.
- *  insetOffset: 넘치는 부분을 자르는 카드 안의 줄은 테두리를 안쪽에 그린다. 카드 끝에서 5px 안쪽이라 둥근 모서리(16)에도 잘리지 않는다 */
-export const focusRing = { color: colors.accentInk, width: 3, offset: 2, insetOffset: -8 };
+ *  insetOffset: 넘치는 부분을 자르는 카드 안의 줄은 테두리를 안쪽에 그린다. 카드 끝에서 5px 안쪽이라 둥근 모서리(16)에도 잘리지 않는다
+ *  edgeOffset: 화면 맨 위에 붙은 버튼은 바깥 테두리의 윗변이 잘리므로 버튼 가장자리에 맞춰 안쪽에 그린다
+ *  room: 키보드 초점이 화면·목록 끝에 걸리면 이만큼 더 보이게 한다. 바깥 테두리(5)와, 목록 왼쪽으로 10 나온 뒤로가기 버튼까지 들어가는 값 */
+export const focusRing = { color: colors.accentInk, width: 3, offset: 2, insetOffset: -8, edgeOffset: -3, room: 12 };

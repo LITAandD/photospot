@@ -17,13 +17,21 @@ import { takeSignOutRoute } from "@/state/sign-out";
 import { colors, focusRing, fonts } from "@/theme";
 import type { Profile, ProfileOut } from "@photospot/client";
 
-/** 웹에서 키보드 Tab으로 옮겨 간 초점에 테두리를 그린다 (:focus-visible — 마우스 클릭에는 나타나지 않는다) */
+/**
+ * 웹에서 키보드 Tab으로 옮겨 간 초점에 테두리를 그린다 (:focus-visible — 마우스 클릭에는 나타나지 않는다).
+ * - scroll-margin: 화면 끝에 걸친 버튼·카드로 Tab 하면 테두리까지 보일 만큼 더 스크롤한다. 마우스로 눌러도 :focus-visible 이 되는
+ *   입력칸과, 화면 이동·결과 안내로 코드가 초점을 보내는 영역(tabindex=-1)은 스크롤 위치가 달라지지 않게 뺀다.
+ * - data-ring-room(ui.tsx 의 RING_ROOM): 좌우를 자르는 스크롤 영역을 키보드 초점이 안에 있는 동안만 넓힌다.
+ */
 function useFocusRingStyles() {
   useEffect(() => {
     if (Platform.OS !== "web" || typeof document === "undefined") return;
     const style = document.createElement("style");
     style.setAttribute("data-photospot", "focus-ring");
-    style.textContent = `:focus-visible{outline:${focusRing.width}px solid ${focusRing.color};outline-offset:${focusRing.offset}px;}`;
+    style.textContent = `:focus-visible{outline:${focusRing.width}px solid ${focusRing.color};outline-offset:${focusRing.offset}px;}
+:focus-visible:not(input,textarea,[tabindex="-1"]){scroll-margin:${focusRing.room}px;}
+[data-ring-room]:has(:focus-visible){margin-left:-${focusRing.room}px;margin-right:-${focusRing.room}px;}
+[data-ring-room]:has(:focus-visible)>*{padding-left:${focusRing.room}px;padding-right:${focusRing.room}px;}`;
     document.head.appendChild(style);
     return () => { style.remove(); };
   }, []);
