@@ -6,7 +6,7 @@ import { analyticsAllowed, shotAnalyticsAllowed } from "@/analytics";
 import { api, DEMO } from "@/api";
 import { deleteAccountWithProvider, LoginCancelled } from "@/auth/providers";
 import { BackIcon } from "@/components/icons";
-import { Body, Button, Card, ErrorBox, IconButton, ListRow, Muted, Screen, Title } from "@/components/ui";
+import { Body, Button, Card, EDGE_RING, ErrorBox, IconButton, ListRow, Muted, Screen, Title } from "@/components/ui";
 import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { useOnboarding } from "@/state/onboarding";
 import { signOutTo, takeSignOutRoute } from "@/state/sign-out";
@@ -47,7 +47,7 @@ export default function Settings() {
   };
   return <Screen style={s.screen}>
     <View style={s.topBar}>
-      <IconButton label="추천 목록으로" onPress={() => router.replace("/home")} style={{ marginLeft: -10 }}><BackIcon /></IconButton>
+      <IconButton label="추천 목록으로" onPress={() => router.replace("/home")} style={{ marginLeft: -10, ...EDGE_RING }}><BackIcon /></IconButton>
       <Muted size={13}>추천 목록</Muted>
       <View style={{ width: 34 }} />
     </View>

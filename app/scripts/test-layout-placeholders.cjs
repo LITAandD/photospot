@@ -14,7 +14,7 @@ const UI = ['Body', 'Button', 'Card', 'Chip', 'ErrorBox', 'Muted', 'Screen', 'Ti
 const tags = (names) => Object.fromEntries(names.map((n) => [n, n]));
 const flatten = (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean));
 const reactNative = (width) => ({ ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width }), StyleSheet: { create: (s) => s, flatten }, Linking: { openURL: async () => {} } });
-const theme = { colors: { card: '#FFFFFF', line: '#E4DAD2', divider: '#F1E9E2', accentInk: '#006580' }, fonts: {}, radius: { control: 12, card: 16, button: 12 } };
+const theme = { colors: { card: '#FFFFFF', line: '#E4DAD2', divider: '#F1E9E2', accentInk: '#006580' }, fonts: {}, radius: { control: 12, card: 16, button: 12 }, focusRing: { room: 12 } };
 const PHOTO_HEIGHT = { single: 220, grid: 200, empty: 96 };
 const transpile = (file) => ts.transpileModule(fs.readFileSync(file, 'utf8'), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022, esModuleInterop: true },

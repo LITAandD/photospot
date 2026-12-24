@@ -23,7 +23,7 @@ function load(file, modules = {}) {
 const theme = load('theme.ts', { 'react-native': { Platform: { OS: 'web' } } });
 const { ConditionSheet } = load('components/condition-sheet.tsx', {
   'react-native': { Pressable: 'Pressable', Text: 'Text', View: 'View', StyleSheet: { create: (s) => s }, useWindowDimensions: () => ({ width }) },
-  './icons': { ChevronIcon: 'Chevron' }, '@/theme': theme,
+  './icons': { ChevronIcon: 'Chevron' }, '@/theme': theme, '@/components/ui': { INSET_RING: { outlineOffset: theme.focusRing.insetOffset } },
 });
 const flat = (style) => [].concat(style).flat(Infinity).filter(Boolean).reduce((a, b) => ({ ...a, ...b }), {});
 let open = null;

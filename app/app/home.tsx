@@ -5,7 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 
 import { api, today } from "@/api";
-import { Body, Button, Chip, ErrorBox, IconButton, Muted, Screen, Title } from "@/components/ui";
+import { Body, Button, Chip, ErrorBox, IconButton, Muted, RING_ROOM, revealKeyboardFocus, Screen, Title } from "@/components/ui";
 import { BrandMark } from "@/components/brand-mark";
 import { CalendarField } from "@/components/calendar-field";
 import { ConditionSheet } from "@/components/condition-sheet";
@@ -14,7 +14,7 @@ import { RecommendationRow } from "@/components/recommendation-row";
 import { PlaceCardPlaceholder } from "@/components/place-card-placeholder";
 import { ScoringGuide } from "@/components/score-explanation";
 import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
-import { colors, fonts } from "@/theme";
+import { colors, focusRing, fonts } from "@/theme";
 import { PLACE_GROUPS, placeGroupLabel } from "@/place-groups";
 import { SponsoredPlaces } from '@/components/sponsored-places';
 import { StartingPlacePicker } from '@/components/starting-place-picker';
@@ -155,7 +155,8 @@ export default function Home() {
         </> },
       ]} />
       <View style={{ gap: 8 }}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 2 }}>
+        {/* 위아래로 넘치는 부분도 잘리므로 칩의 초점 테두리 자리를 안쪽 여백으로 두고, 같은 만큼 당겨 간격은 전과 같다 */}
+        <ScrollView {...RING_ROOM} onFocus={revealKeyboardFocus} horizontal showsHorizontalScrollIndicator={false} style={{ marginVertical: 2 - focusRing.room }} contentContainerStyle={{ gap: 8, paddingVertical: focusRing.room }}>
           {PLACE_GROUPS.map((group) => <Chip key={group.value} label={group.label} selected={placeGroup === group.value} onPress={() => setPlaceGroup(group.value)} />)}
         </ScrollView>
         {placeGroup === "cafe" ? <Muted size={13}>카페·베이커리·식당을 함께 찾아요. 사진 명소로 선정한 곳은 상세에서 선정 이유와 사진 출처를 볼 수 있어요.</Muted> : null}

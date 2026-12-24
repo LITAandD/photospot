@@ -9,6 +9,24 @@ import { colors, focusRing, fonts, radius, typeScale } from "@/theme";
 let screensShown = 0;
 let headingIds = 0;
 
+/*
+ * 키보드 초점 테두리가 잘리는 자리에 쓰는 값. 선·색은 _layout 의 :focus-visible 이 그리므로 마우스·터치에는 보이지 않는다.
+ * StyleSheet 에 넣으면 클래스가 되어 :focus-visible 의 outline-offset 에 지므로 인라인으로 둔다.
+ */
+/** 넘치는 부분을 자르는 카드(SectionCard·설정 묶음·홈 조건 줄) 안의 줄: 테두리를 줄 안쪽에 그린다 */
+export const INSET_RING = { outlineOffset: focusRing.insetOffset };
+/** 화면 맨 위에 붙은 상단바 버튼: 버튼 가장자리 안쪽에 그린다 */
+export const EDGE_RING = { outlineOffset: focusRing.edgeOffset };
+/** 넘치는 부분을 자르는 스크롤 영역(ScrollView·FlatList)에 펼쳐 넣는다. 안쪽에 키보드 초점이 있는 동안만 _layout 의 규칙이
+ *  좌우로 넓히고 같은 만큼 안쪽 여백을 둬, 내용은 움직이지 않고 바깥 테두리만 보인다. 앱에서는 쓰이지 않는 값이다 */
+export const RING_ROOM: object = { dataSet: { ringRoom: "" } };
+/** 가로로 넘기는 줄의 onFocus: 브라우저는 일부만 보이는 버튼으로 Tab 해도 옆으로 넘기지 않으므로, 키보드 초점일 때만 다 보이게 넘긴다 */
+export const revealKeyboardFocus = (e: { target: unknown }) => {
+  if (Platform.OS !== "web") return;
+  const node = e.target as HTMLElement;
+  if (node.matches(":focus-visible")) node.scrollIntoView({ block: "nearest", inline: "nearest" });
+};
+
 /**
  * 웹: <main> 영역에 화면 이름을 붙인다. 1단계 제목이 그려져 있으면 그 제목을(aria-labelledby),
  * 아직 없으면(결과·장소 상세처럼 내용이 늦게 그려지는 화면) 탭 제목에서 " · 포토스팟"을 뗀 이름을 쓴다.
@@ -187,7 +205,7 @@ export function ListRow({ title, detail, onPress, href, accessibilityLabel, dang
   const label = accessibilityLabel ?? (detail ? `${title}, ${detail}` : title);
   // Link asChild 는 자식 style 을 {...style} 로 펼쳐 합치므로 함수형 style 이 사라진다 — href 면 정적 style 을 넘긴다.
   // 배열이면 expo-router 가 'array of styles to a child of <Slot>' 오류를 던지므로(설정 화면에서 실측) 평탄한 객체로 넘긴다
-  const rowStyle = [s.listRow];
+  const rowStyle = [s.listRow, INSET_RING];
   const flatRow = StyleSheet.flatten(rowStyle);
   const row = (
     <Pressable onPress={onPress} testID={testID} accessibilityRole={href ? "link" : "button"} accessibilityLabel={label}
@@ -203,9 +221,6 @@ export function ListRow({ title, detail, onPress, href, accessibilityLabel, dang
   );
   return href ? <Link href={href as never} asChild>{row}</Link> : row;
 }
-
-/** SectionCard 는 넘치는 부분을 자르므로 초점 테두리를 줄 안쪽에 그린다. StyleSheet 에 넣으면 클래스가 되어 _layout 의 :focus-visible 규칙에 지므로 인라인으로 둔다 */
-const INSET_RING = { outlineOffset: focusRing.insetOffset };
 
 /** 접힘 행 헤더 (운영시간·정합도 등). 눌러서 펼치고 접으며, 상태는 aria-expanded 와 accessibilityState 둘 다로 알린다 */
 export function SectionRow({ title, detail, expanded, onPress, testID, headingLevel }:

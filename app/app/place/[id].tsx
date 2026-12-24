@@ -17,10 +17,10 @@ import { PlaceCrowding } from '@/components/place-crowding';
 import { PlaceHours } from "@/components/place-hours";
 import { BackIcon, ShareIcon } from "@/components/icons";
 import { SECTION_BODY, SectionCard } from "@/components/section-card";
-import { Body, Button, Card, ErrorBox, IconButton, Label, Muted, Screen, ScoreBar, SectionRow, Title, Toast } from "@/components/ui";
+import { Body, Button, Card, EDGE_RING, ErrorBox, IconButton, Label, Muted, Screen, ScoreBar, SectionRow, Title, Toast } from "@/components/ui";
 import { errorMessage, useAsync, useDocumentTitle, useNoIndex, useToast } from "@/hooks";
 import { SHARE_NOTICE, shareText, shareUrl } from "@/share";
-import { colors, focusRing } from "@/theme";
+import { colors } from "@/theme";
 import { RecommendationBadge } from "@/components/recommendation-badge";
 import { ScoreDetails, ScoringGuide } from "@/components/score-explanation";
 
@@ -102,9 +102,9 @@ export default function Place() {
   return (
     <Screen style={s.screen} footer={bar}>
       <View style={s.topBar}>
-        <IconButton label="추천 목록으로" onPress={back} style={{ marginLeft: -10, ...TOP_BAR_RING }}><BackIcon /></IconButton>
+        <IconButton label="추천 목록으로" onPress={back} style={{ marginLeft: -10, ...EDGE_RING }}><BackIcon /></IconButton>
         <Muted size={13}>추천 목록</Muted>
-        {p ? <IconButton label="이 장소 공유하기" onPress={() => { void share(); }} style={{ marginRight: -10, ...TOP_BAR_RING }}><ShareIcon /></IconButton> : <View style={{ width: 34 }} />}
+        {p ? <IconButton label="이 장소 공유하기" onPress={() => { void share(); }} style={{ marginRight: -10, ...EDGE_RING }}><ShareIcon /></IconButton> : <View style={{ width: 34 }} />}
       </View>
       {notFound ? null : !cover && p?.instagram_posts?.length ? identity
         : <PlacePoseGuide key={cover?.url ?? id} photo={cover} name={p?.name} between={identity} onPhotoSettled={() => setSettledCoverUrl(cover?.url ?? null)} />}
@@ -170,9 +170,6 @@ export default function Place() {
 }
 
 const SLOT: Record<string, string> = { morning: "아침", midday: "낮", golden_hour: "골든아워", night: "밤" };
-
-/** 상단바는 화면 맨 위에 붙어 바깥 초점 테두리의 윗변이 잘린다. 버튼 가장자리 안쪽에 그린다. _layout 의 :focus-visible 규칙을 이기려면 인라인이어야 한다(StyleSheet 에 넣지 않는다) */
-const TOP_BAR_RING = { outlineOffset: -focusRing.width };
 
 const s = StyleSheet.create({
   screen: { paddingHorizontal: 0, paddingTop: 0, gap: 12 },
