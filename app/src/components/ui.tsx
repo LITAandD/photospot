@@ -198,8 +198,10 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 }
 
 /** 목록 행 (설정 등). 왼쪽 제목, 오른쪽 보조 글자와 › 표시. 행 사이 구분선은 상위에서 그린다 */
-export function ListRow({ title, detail, onPress, href, accessibilityLabel, danger, testID, expanded }:
+export function ListRow({ ref, title, detail, onPress, href, accessibilityLabel, danger, testID, expanded }:
   { title: string; detail?: string; onPress?: () => void; href?: string; accessibilityLabel?: string; danger?: boolean; testID?: string;
+    /** 확인 상자를 닫은 뒤 초점을 돌려받는 행(설정 '이 브라우저의 데이터 삭제') */
+    ref?: React.Ref<View>;
     /** 아래로 펼쳐지는 행(설정 '이용 통계 공유'): aria-expanded 와 화살표 방향으로 상태를 알린다 */
     expanded?: boolean }) {
   const label = accessibilityLabel ?? (detail ? `${title}, ${detail}` : title);
@@ -208,7 +210,7 @@ export function ListRow({ title, detail, onPress, href, accessibilityLabel, dang
   const rowStyle = [s.listRow, INSET_RING];
   const flatRow = StyleSheet.flatten(rowStyle);
   const row = (
-    <Pressable onPress={onPress} testID={testID} accessibilityRole={href ? "link" : "button"} accessibilityLabel={label}
+    <Pressable ref={ref} onPress={onPress} testID={testID} accessibilityRole={href ? "link" : "button"} accessibilityLabel={label}
       aria-expanded={expanded} accessibilityState={expanded === undefined ? undefined : { expanded }}
       style={href ? flatRow : ({ pressed }) => [...rowStyle, pressed && { opacity: 0.8 }]}>
       <Text style={[s.listRowTitle, danger && { color: colors.terracotta }]}>{title}</Text>

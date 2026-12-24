@@ -5,6 +5,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { analyticsAllowed, shotAnalyticsAllowed } from "@/analytics";
 import { api, DEMO } from "@/api";
 import { deleteAccountWithProvider, LoginCancelled } from "@/auth/providers";
+import { ConfirmBox, useConfirmFocus } from "@/components/confirm-box";
 import { BackIcon } from "@/components/icons";
 import { Body, Button, Card, EDGE_RING, ErrorBox, IconButton, ListRow, Muted, Screen, Title } from "@/components/ui";
 import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
@@ -28,6 +29,8 @@ export default function Settings() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  // 삭제가 끝나면 첫 화면으로 옮겨 가고, 초점은 그 화면의 Screen 이 맡는다
+  const focus = useConfirmFocus(confirmDelete, busy === "delete");
   // '이용 통계 공유' 행: 현재 상태를 보조 글자로 보이고, 누르면 기존 AnalyticsChoice(문구·버튼 그대로)가 펼쳐진다
   const [statsOpen, setStatsOpen] = useState(false);
   const [stats, setStats] = useState<{ allowed: boolean; shots: boolean } | null>(null);
@@ -92,14 +95,14 @@ export default function Settings() {
     <View style={s.group} testID="settings-group-exit">
       <ListRow title={DEMO ? "맞춤 추천 종료" : "로그아웃"} testID="logout" onPress={() => action("logout", () => api.auth.logout())} />
       <View style={s.divider} />
-      {confirmDelete ? <View style={s.groupBody}><Card testID="delete-confirm" style={{ gap: 12 }}>
-        <Body>{DEMO ? "이 브라우저의 데이터를 삭제할까요?" : "계정을 삭제할까요?"}</Body>
-        <Muted>{DEMO ? "이 브라우저에 보관한 프로필, 오행, 저장한 장소, 후기와 의견 메모를 삭제해요. 되돌릴 수 없어요." : "프로필, 오행, 저장한 장소, 후기와 업로드한 사진이 삭제돼요. 되돌릴 수 없어요."}</Muted>
-        {!DEMO ? <Muted>유료 구독은 탈퇴로 취소되지 않아요. 먼저 후원·Plus 화면에서 스토어 구독을 관리해 주세요.</Muted> : null}
+      {confirmDelete ? <View style={s.groupBody}><ConfirmBox ref={focus.box} testID="delete-confirm"
+        question={DEMO ? "이 브라우저의 데이터를 삭제할까요?" : "계정을 삭제할까요?"}
+        details={DEMO ? ["이 브라우저에 보관한 프로필, 오행, 저장한 장소, 후기와 의견 메모를 삭제해요. 되돌릴 수 없어요."]
+          : ["프로필, 오행, 저장한 장소, 후기와 업로드한 사진이 삭제돼요. 되돌릴 수 없어요.", "유료 구독은 탈퇴로 취소되지 않아요. 먼저 후원·Plus 화면에서 스토어 구독을 관리해 주세요."]}>
         <Button title={DEMO ? "브라우저 데이터 삭제 확인" : "계정과 개인정보 영구 삭제"} loading={busy === "delete"} disabled={!!busy} onPress={() => action("delete", async () => { signOutTo("/"); try { await deleteAccountWithProvider(); } finally { takeSignOutRoute(); } })} />
         <Button title="취소" variant="outline" disabled={!!busy} onPress={() => setConfirmDelete(false)} />
-      </Card></View>
-      : <ListRow title={DEMO ? "이 브라우저의 데이터 삭제" : "회원 탈퇴"} danger testID="delete-account" onPress={() => { if (!busy) setConfirmDelete(true); }} />}
+      </ConfirmBox></View>
+      : <ListRow ref={focus.opener} title={DEMO ? "이 브라우저의 데이터 삭제" : "회원 탈퇴"} danger testID="delete-account" onPress={() => { if (!busy) setConfirmDelete(true); }} />}
     </View>
   </Screen>;
 }
