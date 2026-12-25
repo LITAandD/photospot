@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { api, today } from "@/api";
 import { Body, Button, Card, EDGE_RING, ErrorBox, IconButton, Muted, RING_ROOM, Screen, Title } from "@/components/ui";
+import { ConfirmBox, FocusArea, useConfirmFocus } from "@/components/confirm-box";
 import { BackIcon } from "@/components/icons";
 import { PlacePhoto } from "@/components/place-photo";
 import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
@@ -34,6 +35,8 @@ export default function Saved() {
     } catch (e) { setClearError(errorMessage(e)); setClearing("confirm"); saved.reload(); }
   };
   const count = saved.data?.length ?? 0;
+  const confirming = count > 0 && clearing !== "idle";
+  const focus = useConfirmFocus(confirming, clearing === "busy");
   // 읽어줄 이름을 따로 주지 않는다: 타일 안 글(이름·주소·사진 출처·라이선스)을 그대로 읽어야 출처 표시가 보조기기에서도 유지된다
   const item = ({ item: p }: { item: Bookmark }) => <Pressable testID="saved-tile" accessibilityRole="button"
     style={s.tile} onPress={() => router.push({ pathname: "/place/[id]", params: { id: p.place_id, date: today() } })}>
@@ -58,21 +61,20 @@ export default function Saved() {
             <Title headingLevel={1}>저장한 장소</Title>
             {saved.data ? <Text style={s.count}>{count}곳</Text> : null}
           </View>
-          {count && clearing === "idle" ? <Pressable accessibilityRole="button" accessibilityLabel="저장 목록 비우기" testID="saved-clear" style={s.textLink} onPress={() => setClearing("confirm")}>
+          {count && clearing === "idle" ? <Pressable ref={focus.opener} accessibilityRole="button" accessibilityLabel="저장 목록 비우기" testID="saved-clear" style={s.textLink} onPress={() => setClearing("confirm")}>
             <Text style={s.textLinkLabel}>목록 비우기</Text>
           </Pressable> : null}
         </View>
         <Muted>다음 촬영을 위해 모아둔 나만의 장소예요.</Muted>
         {saved.loading && !saved.data ? <ActivityIndicator /> : null}
         {saved.error ? <ErrorBox message={errorMessage(saved.error)} onRetry={saved.reload} /> : null}
-        {count && clearing !== "idle" ? <Card testID="saved-clear-confirm" style={{ gap: 12 }}>
-          <Body>저장한 장소 {count}곳을 모두 지울까요? 되돌릴 수 없어요.</Body>
+        {confirming ? <ConfirmBox ref={focus.box} testID="saved-clear-confirm" question={<>저장한 장소 {count}곳을 모두 지울까요? 되돌릴 수 없어요.</>}>
           {clearError ? <ErrorBox message={clearError} /> : null}
           <Button title="모두 지우기" onPress={() => { void clearAll(); }} loading={clearing === "busy"} />
           <Button title="취소" variant="outline" disabled={clearing === "busy"} onPress={() => { setClearing("idle"); setClearError(null); }} />
-        </Card> : null}
+        </ConfirmBox> : null}
       </View>}
-      ListEmptyComponent={saved.data?.length === 0 ? <Card><Body>아직 저장한 장소가 없어요. 장소 상세에서 저장을 눌러보세요.</Body></Card> : null} />
+      ListEmptyComponent={saved.data?.length === 0 ? <FocusArea ref={focus.result}><Card><Body>아직 저장한 장소가 없어요. 장소 상세에서 저장을 눌러보세요.</Body></Card></FocusArea> : null} />
   </Screen>;
 }
 
