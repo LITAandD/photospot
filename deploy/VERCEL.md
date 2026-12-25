@@ -13,6 +13,16 @@
 - 클라이언트 경로를 직접 열거나 새로고침해도 `index.html`로 연결됩니다.
 - 함수 리전은 `vercel.json`의 `"regions": ["icn1"]`(서울)입니다. Hobby 플랜은 리전 하나만 허용하며, 대시보드 Function Region 설정보다 이 파일이 우선합니다.
 
+### 함수 묶음 용량 (Functions Storage)
+
+Vercel의 Python 함수는 저장소에서 `excludeFiles`로 빼지 않은 파일을 모두 묶음에 넣고, 배포마다 그 묶음을 보존 기간(Hobby 기본 30일) 동안 보관합니다. Hobby 플랜의 보관 한도는 10GB이고, 넘으면 새 배포가 막힐 수 있습니다.
+
+- 실행에 쓰지 않는 큰 폴더는 `vercel.json`의 `excludeFiles`에 넣습니다. 지금은 `app`·`client`·`tests`·`.github`·`artifacts`·`storage`·`.venv`·`__pycache__`에 더해 `design/**`(시안·측정 캡처)와 `deploy/**/*.png`(검토 캡처)를 뺍니다.
+- 실행에 필요한 것은 빼지 않습니다: `api/`, `saju/`, `pipeline/`(`pipeline/data/*.json` 포함), `catalog/places.sqlite3`, `deploy/vercel/`, `deploy/data/`.
+- `tests/test_vercel_bundle.py`가 이 규칙과 묶음에 들어가는 저장소 파일의 합계(30MB 이하)를 검사합니다. 검사가 실패하면 새로 생긴 큰 폴더를 `excludeFiles`에 넣거나, 실행에 필요한 파일이면 한도를 근거와 함께 올립니다.
+- Python 패키지는 `pyproject.toml`에 적은 것만 설치됩니다. `requirements.txt`의 scikit-learn·scipy·anthropic 등은 Vercel 묶음에 들어가지 않습니다.
+- 바꾼 뒤에는 미리보기 배포의 **Resources → Functions**에서 함수 크기를 전·후로 비교합니다.
+
 ## GitHub에서 가져오기
 
 1. Vercel에서 `LITAandD/photospot` 저장소를 가져옵니다.
