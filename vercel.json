@@ -8,7 +8,7 @@
     "deploy/vercel/index.py": {
       "maxDuration": 60,
       "includeFiles": "deploy/vercel/web-entry.html",
-      "excludeFiles": "{app/**,client/**,tests/**,.github/**,artifacts/**,storage/**,.venv/**,**/__pycache__/**}"
+      "excludeFiles": "{app/**,client/**,tests/**,.github/**,artifacts/**,storage/**,.venv/**,**/__pycache__/**,design/**,deploy/**/*.png}"
     }
   },
   "redirects": [
