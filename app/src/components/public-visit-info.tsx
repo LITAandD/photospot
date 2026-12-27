@@ -16,7 +16,7 @@ export function PublicVisitInfo({ place, date, openSource }: { place: PublicPlac
       <Text style={{ color: view.status === 'closed' ? colors.terracotta : colors.ink, fontFamily: fonts.semibold, fontSize: view.status === 'hours' ? 24 : 19, lineHeight: 34 }}>{view.title}</Text>
       {view.cutoff ? <Body size={13}>입장 마감 {view.cutoff}</Body> : null}
     </View>
-    {hours?.stale ? <Muted size={12}>재확인 필요 · 공식 안내를 확인해 주세요.</Muted> : null}
+    {hours?.stale ? <Muted size={12}>{hours.checked_at} 기준 정보예요. 공식 안내를 확인해 주세요.</Muted> : null}
     <View style={{ borderTopWidth: 1, borderTopColor: colors.line, marginTop: 3, paddingTop: 7, gap: 3 }}>
       {fees.length ? fees.map((fact, index) => <Body key={index} size={14}>{fact.label} · {admissionLead(fact.value)}</Body>) : <Body size={14}>관람료 · 확인 필요</Body>}
     </View>
@@ -25,7 +25,7 @@ export function PublicVisitInfo({ place, date, openSource }: { place: PublicPlac
     </Pressable>
     {expanded ? <View style={{ gap: 6 }}>
       {hours ? <>
-        <Muted size={12}>{hours.summary}</Muted>
+        <Muted size={12}>운영시간 · {hours.summary}</Muted>
         {hours.notes.map((note, index) => <Muted size={12} key={index}>{note}</Muted>)}
         <Pressable accessibilityRole="link" onPress={() => openSource(hours.source_url)} style={{ minHeight: 44, justifyContent: 'center' }}><Muted size={12}>{hours.source_label} · {hours.checked_at} {hours.provider === 'openstreetmap' ? '수집' : '확인'} ↗</Muted></Pressable>
       </> : <Muted size={12}>확인된 시간표가 없어요. 방문 전 공식 안내나 지도를 확인해 주세요.</Muted>}

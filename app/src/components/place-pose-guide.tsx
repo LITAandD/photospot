@@ -35,14 +35,16 @@ function ChalkPerson({ pose, mirrored = false }: { pose: Pose; mirrored?: boolea
  * 부모가 썸네일 줄을 그때부터 내려받게 한다.
  * 2026-12-17 E안: 웹 <img>는 칸(모바일 390px·데스크톱 최대 587px)에 맞춰 500px 위키미디어 썸네일 + srcset(500w·960w)을 받는다.
  * 가공 금지 사진(공공누리 3유형 등)은 photo.url 하나(srcset 없음). 썸네일이 실패하면 PlacePhoto처럼 한 번 photo.url로 다시 시도한다.
+ * 2026-12-27: 로드·실패는 사진 URL로 기억한다. 목록 카드에서 이미 받은 사진은 브라우저가 마운트 직후(아래 초기화 이펙트보다 먼저) load 를 보내는데,
+ * 전에는 이펙트가 그 뒤에 '아직 안 받음'으로 되돌려 사진이 다 뜬 뒤에도 "사진을 불러오는 중…"이 남고 촬영 팁 행이 나오지 않았다.
  */
 export function PlacePoseGuide({ photo, name, between, onPhotoSettled }: { photo?: Photo; name?: string; between?: React.ReactNode; onPhotoSettled?: () => void }) {
   const [poseIndex, setPoseIndex] = useState(0);
   const [mirrored, setMirrored] = useState(false);
   const [position, setPosition] = useState(1);
   const [visible, setVisible] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);        // 로드가 끝난 사진의 URL. 사진이 바뀌면 저절로 '아직'이 된다
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const [fullSizeFor, setFullSizeFor] = useState<string | null>(null);    // 썸네일을 못 받은 사진은 원래 URL로 한 번 더 (웹)
   const [frame, setFrame] = useState({ width: 0, height: 0 });
   const [size, setSize] = useState({ width: photo?.width ?? 0, height: photo?.height ?? 0 });
@@ -56,22 +58,26 @@ export function PlacePoseGuide({ photo, name, between, onPhotoSettled }: { photo
   const fitToggle = useRef<React.ComponentRef<typeof Pressable>>(null);
   const settled = useRef(onPhotoSettled);
   settled.current = onPhotoSettled;
+  const loaded = !!photo && loadedUrl === photo.url;
+  const failed = !!photo && failedUrl === photo.url;
   const allowGuide = photoAllowsModifications(photo);
   // 웹 <img>의 src·srcset (2026-12-17 E안). 가공 금지 사진과 원본으로 떨어진 뒤(fullSizeFor)는 photo.url 하나. 네이티브 Image는 photo.url 그대로.
   const useThumb = !!photo && allowGuide && fullSizeFor !== photo.url;
   const webSrc = photo ? (useThumb ? thumbnailUrl(photo.url, 500, photo.width) : photo.url) : undefined;
   const webSrcSet = photo && useThumb ? thumbnailSrcSet(photo.url, 500, photo.width) || undefined : undefined;
-  const onLoad = () => { setLoaded(true); settled.current?.(); };
+  const onLoad = () => { if (photo) setLoadedUrl(photo.url); settled.current?.(); };
   const onError = () => {
     // 썸네일(또는 srcset 후보)을 못 받았으면 원래 URL로 한 번 더 시도하고(아직 settled 아님), 그래도 실패하면 실패 처리
     if (Platform.OS === "web" && photo && webSrc !== photo.url) { setFullSizeFor(photo.url); return; }
-    setFailed(true); settled.current?.();
+    if (photo) setFailedUrl(photo.url); settled.current?.();
   };
   // 사진이 없으면 기다릴 것이 없으니 바로 알린다 (URL이 바뀌어 다시 로드하면 onLoad/onError가 다시 부른다)
   useEffect(() => { if (!photo) settled.current?.(); }, [photo?.url]);
   useEffect(() => {
     let active = true;
-    setLoaded(false); setFailed(false); setFullSizeFor(null);
+    // 로드·실패·원본 재시도는 URL로 기억한다. 지금 사진의 기록은 그대로 두고(이 이펙트보다 먼저 온 load·error 를 덮어쓰지 않게)
+    // 다른 사진의 실패 기록만 지워, 그 사진으로 돌아오면 전처럼 썸네일부터 다시 받는다
+    setFailedUrl(url => (url === photo?.url ? url : null)); setFullSizeFor(url => (url === photo?.url ? url : null));
     setSize({ width: photo?.width ?? 0, height: photo?.height ?? 0 });
     setMultiplier(1); setManualReference(null); setMeasuring(false); setHead(null);
     setMeasurementError(false);
