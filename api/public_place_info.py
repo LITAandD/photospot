@@ -56,6 +56,15 @@ def covering_origin(place):
     return min(within, key=lambda entry: entry[:2])[2] if within else None
 
 
+def detail_origin(city, area, place):
+    """상세의 기준점(응답과 공개 페이지가 같이 쓴다): 주소의 구역이 이 장소를 담으면 그 구역, 아니면 covering_origin. 그 도시에서 볼 수 없는 장소면 None."""
+    from pipeline.place_catalog import distance_m
+    chosen = origin_for(city, area) if area else None
+    if chosen and distance_m(chosen['lat'], chosen['lng'], place) <= BROWSE_RADIUS_M: return chosen
+    origin = covering_origin(place)
+    return origin if origin and origin['city'] == city else None
+
+
 def browse_city(place):
     origin = covering_origin(place)
     return origin['city'] if origin else None

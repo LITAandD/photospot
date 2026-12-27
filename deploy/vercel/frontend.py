@@ -100,25 +100,26 @@ def register_spa_routes(app, entry_file: Path):
 
     app.add_api_route('/today-shot', shot_page, methods=['GET', 'HEAD'], include_in_schema=False)
 
-    def public_detail(place_id: str, city: str = '', date_param: str = Query('', alias='date')):
+    def public_detail(place_id: str, city: str = '', date_param: str = Query('', alias='date'), area: str = ''):
         from api.catalog_bridge import find_many
-        from api.public_place_info import covering_origin
+        from api.public_place_info import browse_city, detail_origin, origin_for
         if not entry_file.is_file():
             raise HTTPException(503, '웹 화면을 준비하고 있어요.')
         place = find_many([place_id]).get(place_id)
         html = entry_file.read_text(encoding='utf-8')
-        origin = covering_origin(place) if place else None
-        actual_city = origin['city'] if origin else None
+        actual_city = browse_city(place) if place else None
         if place and not city and actual_city:
             relative = f'/browse/{place_id}?city={actual_city}'
             return RedirectResponse(dated_url(relative, date_param), status_code=302)
-        if not place or not origin or not city or actual_city != city:
+        origin = detail_origin(city, area, place) if place and city else None
+        if not place or not origin:
             html = re.sub(r'<link rel="canonical" href="[^"]*">', '<meta name="robots" content="noindex">', html)
             return Response(html, status_code=404, media_type='text/html')
         canonical = f'{public_base_url()}/browse/{place_id}?city={city}'
         title = f"{place['name']} · {origin['label']} · 포토스팟"
         description = place.get('address') or f"{place['name']}의 공간 사진과 확인된 방문 정보를 살펴보세요."
-        html = page_meta(html, canonical, dated_url(canonical, date_param), title, description)
+        share = canonical + (f'&area={area}' if origin is origin_for(city, area) else '')
+        html = page_meta(html, canonical, dated_url(share, date_param), title, description)
         return Response(html, media_type='text/html')
 
     app.add_api_route('/browse/{place_id}', public_detail, methods=['GET', 'HEAD'], include_in_schema=False)

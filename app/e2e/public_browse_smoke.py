@@ -154,8 +154,16 @@ with sync_playwright() as pw:
         more = visible(page.get_by_test_id('browse-more'))
         expect(more.get_by_role('status')).to_have_text('사진이 준비된 14곳 중 12곳을 보고 있어요.')
         more.get_by_role('button', name='2곳 더 보기', exact=True).focus()
-        page.keyboard.press('Enter')
+        # Holding Enter loads once and must not go on to open the card that receives focus.
+        page.keyboard.down('Enter')
         expect(cards()).to_have_count(14)
+        expect(cards().nth(12)).to_be_focused()
+        for _ in range(8):
+            page.keyboard.down('Enter')
+            page.wait_for_timeout(33)
+        page.keyboard.up('Enter')
+        page.wait_for_timeout(300)
+        assert '/browse?' in page.url, page.url
         expect(cards().nth(12)).to_be_focused()
         expect(more.get_by_role('status')).to_have_text('사진이 준비된 14곳을 모두 봤어요.')
         expect(more.get_by_role('button')).to_have_count(0)

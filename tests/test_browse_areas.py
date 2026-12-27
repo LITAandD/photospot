@@ -41,7 +41,6 @@ def test_every_offered_area_has_a_page_of_photographed_places(tmp_path, monkeypa
     path = tmp_path / 'places.sqlite3'
     shutil.copy2(ROOT / 'catalog/places.sqlite3', path)
     monkeypatch.setenv('PLACE_CATALOG_DB', str(path))
-    monkeypatch.setenv('RATE_LIMIT_PREVIEW_PER_MIN', '0')
     with TestClient(app) as client:
         for area, origin in info.AREAS.items():
             first = client.get(f"/preview/browse?city={origin['city']}&visit_date={DAY}&area={area}").json()
@@ -58,12 +57,56 @@ def test_every_offered_area_has_a_page_of_photographed_places(tmp_path, monkeypa
         assert order == sorted(order), '쪽을 넘겨도 휴무 아닌 곳 → 가까운 순이 이어진다'
 
 
+def test_every_listed_place_opens_from_its_card_and_from_plain_or_shared_links(tmp_path, monkeypatch):
+    """배포되는 자료의 모든 구역·모든 쪽: 목록에 나온 장소는 카드 주소, 정식 주소(구역 없음), 공유 주소로 모두 열린다.
+
+    도시 기준점 5km 만 보던 때에는 민주공원(해운대에서 13.2km)처럼 다른 구역의 장소가 404 였다. 구역 밖의 장소는 여전히 열지 않는다.
+    """
+    from deploy.vercel.frontend import register_seo_routes, register_spa_routes
+    path, entry = tmp_path / 'places.sqlite3', tmp_path / 'index.html'
+    shutil.copy2(ROOT / 'catalog/places.sqlite3', path)
+    entry.write_text('<html><head><title>포토스팟</title></head></html>', encoding='utf-8')
+    monkeypatch.setenv('PLACE_CATALOG_DB', str(path))
+    site = FastAPI()
+    register_spa_routes(site, entry)
+    register_seo_routes(site)
+    minju, lg_arts = '03b205cd-a9f6-5e38-a015-5c565d87ca33', 'bcc55f34-10a6-5365-b38b-02a24cad6179'
+    listed, to_open = {}, {}
+    with TestClient(app) as client, TestClient(site) as web:
+        for area, origin in info.AREAS.items():
+            offset, total, cards = 0, 1, []
+            while offset < total:
+                page = client.get(f"/preview/browse?city={origin['city']}&visit_date={DAY}&area={area}&offset={offset}").json()
+                total, offset = page['photo_total'], offset + BROWSE_PAGE
+                cards += page['items']
+            listed.update({card['place_id']: (origin['city'], card['place_name']) for card in cards})
+            # 요청은 구역마다 가장 먼 곳(경계에 가장 가까운 곳)과 처음 신고된 민주공원에만 보낸다
+            farthest = max(cards, key=lambda card: card['distance_m'])
+            to_open.update({(card['place_id'], area): card for card in cards if card is farthest or card['place_id'] == minju})
+        # 정식 주소: 목록에 나온 모든 곳이 사이트맵에 있다. 사이트맵·공개 페이지·구역 없는 상세는 같은 규칙(covering_origin)을 쓴다
+        sitemap = web.get('/sitemap.xml').text
+        assert [name for pid, (city, name) in listed.items() if f'/browse/{pid}?city={city}<' not in sitemap] == []
+        assert (minju, 'busan-nampo') in to_open
+        for (pid, area), card in to_open.items():
+            city = info.AREAS[area]['city']
+            api, link = f'/preview/browse/{pid}?city={city}&visit_date={DAY}', f'/browse/{pid}?city={city}'
+            chosen = client.get(f'{api}&area={area}')
+            assert chosen.status_code == 200, (card['place_name'], area)
+            assert chosen.json()['distance_m'] == card['distance_m'], '카드와 상세의 거리 기준이 같다'
+            assert client.get(api).status_code == 200, card['place_name']
+            for url in (link, f'{link}&date={DAY}&area={area}&utm_source=share'):
+                assert web.get(url).status_code == 200, (card['place_name'], url)
+        # LG아트센터 서울: 종로·북촌에서 13.8km, 어느 구역에도 들지 않는다
+        assert lg_arts not in listed and lg_arts not in sitemap
+        assert client.get(f'/preview/browse/{lg_arts}?city=seoul&visit_date={DAY}').status_code == 404
+        assert web.get(f'/browse/{lg_arts}?city=seoul').status_code == 404
+
+
 @pytest.fixture
 def museums(tmp_path, monkeypatch):
     """종로 기준점 둘레의 장소 30곳(그중 사진 14곳)과 홍대 구역에만 드는 한 곳."""
     path = tmp_path / 'browse.sqlite3'
     monkeypatch.setenv('PLACE_CATALOG_DB', str(path))
-    monkeypatch.setenv('RATE_LIMIT_PREVIEW_PER_MIN', '0')
     catalog.import_response('seoul', {'elements': [
         {'type': 'node', 'id': n, 'lat': 37.5796 + n * .001, 'lon': 126.977,
          'tags': {'name': f'Museum {n}', 'tourism': 'museum'}} for n in range(1, 31)] + [
@@ -119,7 +162,8 @@ def test_area_moves_only_the_origin_and_must_belong_to_the_city(museums):
         # 구역 없는 링크(사이트맵·예전 공유)는 그 장소가 드는 구역을 기준으로 연다
         assert client.get(detail).json()['browse_origin'] == HONGDAE
         assert client.get(detail).json()['distance_m'] == listing.json()['items'][0]['distance_m']
-        assert client.get(detail + '&area=seoul-jamsil').status_code == 404
+        # 장소와 맞지 않는 구역이 붙은 주소도 같은 기준으로 연다(공개 페이지와 같다)
+        assert client.get(detail + '&area=seoul-jamsil').json()['browse_origin'] == HONGDAE
         assert client.get(detail + '&area=busan-nampo').status_code == 422
         # 기본 구역에도 드는 장소는 전처럼 기본 기준점
         near = f"/preview/browse/{museums['rows'][0]}?city=seoul&visit_date={DAY}"
@@ -138,6 +182,15 @@ def test_area_places_have_public_pages_and_area_titles(museums, tmp_path):
         page = web.get(f'/browse/{west}?city=seoul')
         assert page.status_code == 200 and '<title>West Museum · 서울 홍대·연남 · 포토스팟</title>' in page.text
         assert f'{base}/browse/{west}?city=seoul' in web.get('/sitemap.xml').text
+        # 공유 미리보기의 제목·주소도 화면과 같은 구역. 두 구역에 드는 장소는 주소의 구역을 따르고, 검색용 주소는 하나다
+        both = museums['rows'][0]
+        shared = web.get(f'/browse/{both}?city=seoul&date={DAY}&area=seoul-namsan').text
+        assert ' · 서울 남산·이태원 · 포토스팟</title>' in shared and f'content="{base}/browse/{both}?city=seoul&amp;area=seoul-namsan&amp;date={DAY}"' in shared
+        assert f'rel="canonical" href="{base}/browse/{both}?city=seoul"' in shared
+        for area in ('seoul-jamsil', 'busan-nampo', '<script>'):
+            other = web.get(f'/browse/{west}', params={'city': 'seoul', 'area': area})
+            assert other.status_code == 200 and '<title>West Museum · 서울 홍대·연남 · 포토스팟</title>' in other.text and area not in other.text
+        assert web.get(f'/browse/{west}?city=busan&area=seoul-hongdae').status_code == 404
         listed = web.get(f'/browse?city=seoul&date={DAY}&area=seoul-hongdae').text
         assert '<title>서울 홍대·연남 둘러보기 · 포토스팟</title>' in listed
         assert f'rel="canonical" href="{base}/browse?city=seoul"' in listed, '검색에는 도시 주소 하나만'

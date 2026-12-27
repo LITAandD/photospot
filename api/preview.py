@@ -163,14 +163,12 @@ def browse(city: Literal['seoul', 'busan', 'gangneung', 'jeju'], visit_date: dat
 def browse_detail(place_id: UUID, city: Literal['seoul', 'busan', 'gangneung', 'jeju'], visit_date: date, area: str | None = None):
     from .catalog_bridge import find_many
     from .catalog_recommendations import recommend
-    from .public_place_info import BROWSE_RADIUS_M, covering_origin, intro_for, origin_for
+    from .public_place_info import BROWSE_RADIUS_M, detail_origin, intro_for, origin_for
     from pipeline.place_duplicates import canonical
     pid, origin = canonical(place_id), origin_for(city, area)
     if not origin: raise HTTPException(422, UNKNOWN_AREA)
-    if area is None:
-        # 구역이 없는 링크(사이트맵·예전 공유)로도 다른 구역의 장소가 열린다.
-        covering = covering_origin(place) if (place := find_many([pid]).get(pid)) else None
-        if covering and covering['city'] == city: origin = covering
+    # 구역이 없거나 맞지 않는 링크(사이트맵·예전 공유)로도 구역 안의 장소는 열린다. 구역 밖이면 아래에서 404.
+    if found := find_many([pid]).get(pid): origin = detail_origin(city, area, found) or origin
     body = PreviewIn(visit_date=visit_date, lat=origin['lat'], lng=origin['lng'], radius_m=BROWSE_RADIUS_M, place_ids=[pid], limit=1)
     result = recommend(body, profile_card(body), nearby=False, detail_ids={pid}, public_browse=True)
     items = result['recommendations'].items

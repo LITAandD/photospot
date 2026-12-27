@@ -23,9 +23,12 @@ import { colors, fonts } from '@/theme';
 /** 폭 600px 이상에서는 사진 카드를 2열 격자로 (홈과 같은 기준) */
 const GRID_MIN_WIDTH = 600;
 
-/** 웹: Enter 를 누른 채 있으면 '더 보기'에서 옮겨 간 새 카드까지 이어서 눌린다. 처음 누른 한 번만 받는다 (사진 더 보기와 같은 규칙) */
+/**
+ * 웹: Enter 를 누른 채 있으면 '더 보기'에서 옮겨 간 새 카드까지 이어서 눌린다. 처음 누른 한 번만 받는다 (사진 더 보기와 같은 규칙).
+ * 카드(Pressable)는 키 입력을 위로 올리지 않으므로, 목록에서는 내려가는 단계(capture)에서 받아야 막힌다.
+ */
 const ignoreHeldEnter: object = Platform.OS === 'web'
-  ? { onKeyDown: (e: React.KeyboardEvent) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); } } : {};
+  ? { onKeyDownCapture: (e: React.KeyboardEvent) => { if (e.repeat && e.key === 'Enter') e.preventDefault(); } } : {};
 const dom = (view: View | null) => Platform.OS === 'web' ? view as unknown as HTMLElement | null : null;
 
 /** Public URL contains only city/area/date. No profile, GPS request or implicit consent. */
