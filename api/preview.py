@@ -8,7 +8,7 @@ from pipeline.catalog_visitors import today as kst_today
 from datetime import date
 from pathlib import Path
 import re
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import FastAPI, HTTPException, Path as PathParam, Query, Request
@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse, JSONResponse
 
 from . import schemas as S, labels as L, observability
 from .catalog_models import PreviewQuery as PreviewIn, PlaceSummaryQuery
-from .media_constants import GALLERY_PAGE
+from .media_constants import BROWSE_PAGE, GALLERY_PAGE
 from .rate_limit import per_minute, retry_after
 from .crowding import router as crowd_router
 from .validation import validation_detail
@@ -139,23 +139,36 @@ def get_type_card(body: S.StoredProfile):
     return profile_card(PreviewIn(profile=body, visit_date=kst_today()))
 
 
+UNKNOWN_AREA = '선택한 도시에 없는 구역이에요. 구역을 다시 골라 주세요.'
+
+
 @app.get('/preview/browse', response_model=S.PublicBrowseList)
-def browse(city: Literal['seoul', 'busan', 'gangneung', 'jeju'], visit_date: date):
-    """Public city catalog. No profile, GPS, voter cookie, login or consent writes."""
+def browse(city: Literal['seoul', 'busan', 'gangneung', 'jeju'], visit_date: date, area: str | None = None,
+           offset: Annotated[int, Query(ge=0, le=1200, multiple_of=BROWSE_PAGE)] = 0):
+    """Public city catalog. No profile, GPS, voter cookie, login or consent writes.
+
+    area 는 거리의 기준점만 바꾸고, offset 은 같은 순서를 이어서 보여 준다(사진이 준비된 곳까지만).
+    """
     from .catalog_recommendations import recommend
-    from .public_place_info import ORIGINS, BROWSE_RADIUS_M
-    origin = ORIGINS[city]
-    body = PreviewIn(visit_date=visit_date, lat=origin['lat'], lng=origin['lng'], radius_m=BROWSE_RADIUS_M, limit=12)
-    result = recommend(body, profile_card(body), nearby=True, detail_ids=set(), public_browse=True)['recommendations']
-    return {'items': S.RecommendationList.model_validate(result).items, 'browse_origin': origin}
+    from .public_place_info import BROWSE_RADIUS_M, origin_for
+    origin = origin_for(city, area)
+    if not origin: raise HTTPException(422, UNKNOWN_AREA)
+    body = PreviewIn(visit_date=visit_date, lat=origin['lat'], lng=origin['lng'], radius_m=BROWSE_RADIUS_M, limit=BROWSE_PAGE)
+    result = recommend(body, profile_card(body), nearby=True, detail_ids=set(), public_browse=True, offset=offset)
+    return {'items': S.RecommendationList.model_validate(result['recommendations']).items, 'browse_origin': origin,
+            'photo_total': result['photo_total']}
 
 
 @app.get('/preview/browse/{place_id}', response_model=S.PublicPlaceDetail)
-def browse_detail(place_id: UUID, city: Literal['seoul', 'busan', 'gangneung', 'jeju'], visit_date: date):
+def browse_detail(place_id: UUID, city: Literal['seoul', 'busan', 'gangneung', 'jeju'], visit_date: date, area: str | None = None):
+    from .catalog_bridge import find_many
     from .catalog_recommendations import recommend
-    from .public_place_info import ORIGINS, BROWSE_RADIUS_M
+    from .public_place_info import BROWSE_RADIUS_M, detail_origin, intro_for, origin_for
     from pipeline.place_duplicates import canonical
-    origin, pid = ORIGINS[city], canonical(place_id)
+    pid, origin = canonical(place_id), origin_for(city, area)
+    if not origin: raise HTTPException(422, UNKNOWN_AREA)
+    # 구역이 없거나 맞지 않는 링크(사이트맵·예전 공유)로도 구역 안의 장소는 열린다. 구역 밖이면 아래에서 404.
+    if found := find_many([pid]).get(pid): origin = detail_origin(city, area, found) or origin
     body = PreviewIn(visit_date=visit_date, lat=origin['lat'], lng=origin['lng'], radius_m=BROWSE_RADIUS_M, place_ids=[pid], limit=1)
     result = recommend(body, profile_card(body), nearby=False, detail_ids={pid}, public_browse=True)
     items = result['recommendations'].items
@@ -164,7 +177,7 @@ def browse_detail(place_id: UUID, city: Literal['seoul', 'busan', 'gangneung', '
     item, place = items[0], result['places'][pid]
     return S.PublicPlaceDetail(place_id=pid, name=place.name, place_group=place.place_group, address=place.address,
                               cover_photo=item.cover_photo, distance_m=item.distance_m, browse_origin=origin,
-                              hours=place.hours, facts=item.public_facts)
+                              hours=place.hours, facts=item.public_facts, intro=intro_for(pid))
 
 
 @app.post('/preview/places/summary', response_model=list[S.PlaceSummary])

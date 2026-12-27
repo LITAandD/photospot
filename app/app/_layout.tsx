@@ -127,18 +127,18 @@ function SessionListener() {
  */
 function RouteListener() {
   const pathname = usePathname();
-  const { city, date } = useGlobalSearchParams();
+  const { city, date, area } = useGlobalSearchParams();
   useEffect(() => {
     setAnalyticsRoute(pathname);
     if (pathname === "/") void track("landing_view");
   }, [pathname]);
   useEffect(() => {
     if (typeof document !== "undefined") {
-      const { canonical, share } = buildPublicUrls(pathname, { city, date });
+      const { canonical, share } = buildPublicUrls(pathname, { city, date, area });
       document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical);
       document.querySelector('meta[property="og:url"]')?.setAttribute("content", share);
     }
-  }, [pathname, city, date]);
+  }, [pathname, city, date, area]);
   return null;
 }
 
