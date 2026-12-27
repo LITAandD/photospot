@@ -1,5 +1,5 @@
 {
- "bytes": 13246464,
+ "bytes": 14680064,
  "file": "places.sqlite3",
  "imports": {
   "busan": {
@@ -99,7 +99,7 @@
  },
  "schema_sha256": "90df8a34f22a0ca566ac4102e0cd0f354fe6630d9870be314aa0997bb70ff6e0",
  "schema_version": 1,
- "sha256": "2f18fea2d7f538c0f8d527249941c9227bf705bad1e32d3b942fe0ffd7f442b6",
+ "sha256": "f10c899eac74fbde99facb81710d9e1892442cdb3830de9f00bb1f46421b3d6d",
  "source_timestamps": {
   "cafe_popularity": {
    "checked_at": "2026-10-06"
@@ -136,7 +136,7 @@
   "catalog_annual_visitors": 36,
   "catalog_descriptions": 14,
   "catalog_instagram": 17,
-  "catalog_photos": 7100,
+  "catalog_photos": 7419,
   "catalog_visitors": 0,
   "catalog_visuals": 219,
   "imports": 13,
