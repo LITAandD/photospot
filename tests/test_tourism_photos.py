@@ -364,3 +364,70 @@ def test_one_timed_out_download_no_longer_discards_the_whole_run(kto_catalog):
         conn.execute("DELETE FROM catalog_photos WHERE place_id=?", (pid,))
     with pytest.raises(ValueError, match="changed since review"):
         tourism_photos.apply(source, records, tourism_photos.retrying(lambda _: raw + b"x", sleep=lambda _: None))
+
+
+def test_recredit_rewrites_only_the_credit_line_and_keeps_the_photo_published(kto_catalog):
+    source, manifest, records, _, _ = kto_catalog
+    place_id = records[0]["place"]["id"]
+    with sqlite3.connect(source) as conn:
+        conn.row_factory = sqlite3.Row
+        place = conn.execute("SELECT * FROM places WHERE id=?", (place_id,)).fetchone()
+        before_rows = [tuple(r) for r in conn.execute("SELECT * FROM catalog_photos ORDER BY rowid")]
+    title = tourism_photos.public_row(records[0], place)["file_title"]
+    fixed = copy.deepcopy(records)
+    fixed[0]["photo"]["credit"] = "Fixture provider · © Fixture City Hall"
+    change = dict(place_id=place_id, file_title=title, before="Fixture provider", after=fixed[0]["photo"]["credit"])
+    published = [change]
+
+    # The working catalog itself is refused, like apply(): only a copy is edited.
+    from pipeline.place_catalog import DEFAULT_DB
+    with pytest.raises(ValueError, match="catalog copy"):
+        tourism_photos.recredit(DEFAULT_DB, fixed, published)
+    # A wrong "before" or "after", a second changed field, a photo missing from the manifest,
+    # or a photo listed twice writes nothing.
+    with pytest.raises(ValueError, match="more than its credit"):
+        tourism_photos.recredit(source, fixed, [{**change, "before": "Someone else"}])
+    with pytest.raises(ValueError, match="differs from the credit list"):
+        tourism_photos.recredit(source, fixed, [{**change, "after": "Fixture provider · © Another office"}])
+    with pytest.raises(ValueError, match="differs from the credit list"):
+        tourism_photos.recredit(source, records, published)
+    wider = copy.deepcopy(fixed)
+    wider[0]["photo"]["title"] = "Another title"
+    with pytest.raises(ValueError, match="more than its credit"):
+        tourism_photos.recredit(source, wider, published)
+    with pytest.raises(ValueError, match="not in the review manifest"):
+        tourism_photos.recredit(source, fixed, [change, {**change, "file_title": "KTO:kor:0:0"}])
+    with pytest.raises(ValueError, match="twice"):
+        tourism_photos.recredit(source, fixed, [change, change])
+    # A later bad entry undoes the earlier good one: the list is applied whole or not at all.
+    other_id = records[1]["place"]["id"]
+    with sqlite3.connect(source) as conn:
+        conn.row_factory = sqlite3.Row
+        other = conn.execute("SELECT * FROM places WHERE id=?", (other_id,)).fetchone()
+    both = copy.deepcopy(fixed)
+    both[1]["photo"]["credit"] = "Fixture provider · © Fixture County"
+    second = dict(place_id=other_id, file_title=tourism_photos.public_row(records[1], other)["file_title"],
+                  before="Not what is published", after=both[1]["photo"]["credit"])
+    with pytest.raises(ValueError, match="more than its credit"):
+        tourism_photos.recredit(source, both, [change, second])
+    with sqlite3.connect(source) as conn:
+        assert [tuple(r) for r in conn.execute("SELECT * FROM catalog_photos ORDER BY rowid")] == before_rows
+
+    assert tourism_photos.recredit(source, fixed, published) == {"recredited": 1, "unchanged": 0}
+    assert tourism_photos.recredit(source, fixed, published) == {"recredited": 0, "unchanged": 1}
+    with sqlite3.connect(source) as conn:
+        conn.row_factory = sqlite3.Row
+        after_rows = [dict(r) for r in conn.execute("SELECT * FROM catalog_photos ORDER BY rowid")]
+    changed = [(dict(zip(after_rows[0], old)), new) for old, new in zip(before_rows, after_rows) if tuple(new.values()) != old]
+    assert len(changed) == 1 and len(after_rows) == len(before_rows)
+    old, new = changed[0]
+    assert {k for k in new if new[k] != old[k]} == {"attribution", "match_ref"}
+    assert new["attribution"] == "Fixture provider · © Fixture City Hall"
+
+    # The photo stays public only while the manifest and the row agree.
+    row = next(r for r in after_rows if r["place_id"] == place_id and r["file_title"] == title)
+    assert not tourism_photos.verified(row, place)
+    manifest.write_text(json.dumps(fixed), encoding="utf-8")
+    tourism_photos.reviewed_records.cache_clear()
+    assert tourism_photos.verified(row, place)
+    assert tourism_photos.apply(source, fixed, lambda url: pytest.fail("no download expected"))["added"] == 0
