@@ -66,6 +66,13 @@ assert.equal(tree.root.findAll(n => n.props.testID === 'compact-photo-placeholde
 const spoken = tree.root.findByType('Pressable').props.accessibilityLabel;
 assert.equal(spoken.split('테스트 장소').length - 1, 1);
 assert.ok(spoken.includes('선택일 휴무') && spoken.includes('목 정기휴무') && spoken.includes('서울 종로·북촌'));
+// 읽어 주는 이름의 운영시간 문구는 화면에 보이는 줄과 같은 말이다
+const shownHours = () => [].concat(tree.root.find(n => n.props.testID === 'hours-summary').props.children).join('');
+assert.ok(spoken.includes(shownHours()), `${spoken} ⊇ ${shownHours()}`);
+act(() => tree.update(React.createElement(PlaceRecommendation, { item: { ...item, hours: { summary: '방문 전 확인 · 2026-11-12 기준', closed: false } }, publicView: true, distanceOrigin: '서울 종로·북촌', onPress() {} })));
+assert.equal(shownHours(), '운영시간 · 방문 전 확인 · 2026-11-12 기준', "요약 앞에 '운영시간'을 한 번만 붙인다");
+assert.ok(tree.root.findByType('Pressable').props.accessibilityLabel.includes('운영시간 · 방문 전 확인 · 2026-11-12 기준'), '만료 안내도 보이는 줄과 같은 말로 읽는다');
+act(() => tree.update(React.createElement(PlaceRecommendation, { item, publicView: true, distanceOrigin: '서울 종로·북촌', onPress() {} })));
 
 assert.ok(!publicCard.includes('추천해') && !publicCard.includes('평가 2/3'));
 assert.equal(tree.root.findAllByType('Badge').length, 0);
@@ -90,11 +97,13 @@ const { PlaceHours } = load('components/place-hours.tsx', {
   '@/components/section-card': { SectionCard: 'SectionCard', SECTION_BODY: {} },
 });
 act(() => { tree = create(React.createElement(PlaceHours, { compact: true, place: { name: 'Cafe', hours: {
-  summary: '영업시간 확인 필요', stale: true, weekly_hours: ['월–금 10:00–20:00'], notes: ['임시휴무 확인'],
+  summary: '방문 전 확인 · 2026-10-06 기준', stale: true, weekly_hours: ['월–금 10:00–20:00'], notes: ['임시휴무 확인'],
   checked_at: '2026-10-06', source_label: '공식 안내', source_url: 'https://example.com'
 } } })); });
-assert.ok(JSON.stringify(tree.toJSON()).includes('다시 확인'));
-assert.ok(!JSON.stringify(tree.toJSON()).includes('2026-10-06'));
+// 만료된 시간표: 요약('방문 전 확인 · 날짜 기준')과 이유 한 줄만 보이고, 시간표·출처는 펼쳐야 나온다
+assert.ok(JSON.stringify(tree.toJSON()).includes('방문 전 확인 · 2026-10-06 기준'));
+assert.ok(JSON.stringify(tree.toJSON()).includes('등록된 시간표는 바뀌었을 수 있어요.'));
+assert.ok(!JSON.stringify(tree.toJSON()).includes('10:00–20:00') && !JSON.stringify(tree.toJSON()).includes('2026-10-06 확인'));
 act(() => tree.root.findByType('Pressable').props.onPress());
 assert.ok(JSON.stringify(tree.toJSON()).includes('2026-10-06'));
 assert.ok(JSON.stringify(tree.toJSON()).includes('임시휴무 확인'));

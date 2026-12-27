@@ -120,4 +120,4 @@ def test_hakrim_current_official_hours_and_future_coverage(monkeypatch):
     assert not current['stale'] and '10:00' in current['summary']
     assert current['source_url'].startswith('https://korean.visitseoul.net/')
     expired = place_hours.hours_for(place, '2026-12-14', date(2026, 12, 14))
-    assert expired['stale'] and '확인 필요' in expired['summary']
+    assert expired['stale'] and expired['summary'] == '방문 전 확인 · 2026-11-12 기준'

@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from . import place_catalog as catalog, official_cafe_photos as official
+from .hours_copy import SEE_OFFICIAL_FOR_VISIT_DATE, check_before_visit
 
 DATA = Path(__file__).with_name('data') / 'official_place_hours.json'
 DAYS = ['월', '화', '수', '목', '금', '토', '일']
@@ -68,7 +69,7 @@ def hours_for(place, visit_date, today):
     stale = today > last
     selected = entry.date_hours.get(visit_date)
     summary = (f'{DAYS[visit_date.weekday()]} {selected} (공식 날짜별)' if selected and not stale
-               else '촬영일 운영시간 · 공식 안내 확인')
+               else check_before_visit(entry.checked_at.isoformat()) if stale else SEE_OFFICIAL_FOR_VISIT_DATE)
     return {'provider': 'official', 'schedule_kind': 'dated', 'source_label': '스타벅스 공식 매장 안내',
             'source_url': official.SITE + '/store/store_map.do?in_biz_cd=' + entry.store_id,
             'checked_at': entry.checked_at.isoformat(), 'stale': stale, 'summary': summary,

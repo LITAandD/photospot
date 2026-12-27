@@ -1,0 +1,499 @@
+{
+ "label": "before",
+ "base": "http://127.0.0.1:8084",
+ "date": "2026-12-27",
+ "notFound": {
+  "390": {
+   "title": "페이지를 찾을 수 없어요 · 포토스팟",
+   "bodyBg": "rgb(246, 243, 238)",
+   "bodyFont": "system-ui, sans-serif",
+   "h1": "페이지를 찾을 수 없어요",
+   "h1Color": "rgb(41, 39, 33)",
+   "h1Font": "system-ui, sans-serif",
+   "h1Px": "28px",
+   "h1Weight": "700",
+   "p": "주소가 잘못되었거나 더 이상 제공되지 않는 페이지예요.",
+   "pColor": "rgb(41, 39, 33)",
+   "pPx": "16px",
+   "link": "처음으로 돌아가기",
+   "linkHref": "/",
+   "linkBg": "rgb(66, 101, 87)",
+   "linkColor": "rgb(255, 255, 255)",
+   "linkBorder": "0px rgb(255, 255, 255)",
+   "linkRadius": "12px",
+   "linkPx": "16px",
+   "linkWeight": "400",
+   "linkBox": [
+    174,
+    51
+   ],
+   "linkTop": 281,
+   "h1Top": 144,
+   "plexLoaded": true,
+   "hScroll": false,
+   "httpStatus": 404,
+   "tabFocus": {
+    "tag": "A",
+    "text": "처음으로 돌아가기",
+    "outline": "auto 1px rgb(16, 16, 16)",
+    "offset": "1px"
+   }
+  },
+  "320": {
+   "title": "페이지를 찾을 수 없어요 · 포토스팟",
+   "bodyBg": "rgb(246, 243, 238)",
+   "bodyFont": "system-ui, sans-serif",
+   "h1": "페이지를 찾을 수 없어요",
+   "h1Color": "rgb(41, 39, 33)",
+   "h1Font": "system-ui, sans-serif",
+   "h1Px": "28px",
+   "h1Weight": "700",
+   "p": "주소가 잘못되었거나 더 이상 제공되지 않는 페이지예요.",
+   "pColor": "rgb(41, 39, 33)",
+   "pPx": "16px",
+   "link": "처음으로 돌아가기",
+   "linkHref": "/",
+   "linkBg": "rgb(66, 101, 87)",
+   "linkColor": "rgb(255, 255, 255)",
+   "linkBorder": "0px rgb(255, 255, 255)",
+   "linkRadius": "12px",
+   "linkPx": "16px",
+   "linkWeight": "400",
+   "linkBox": [
+    174,
+    51
+   ],
+   "linkTop": 304,
+   "h1Top": 120,
+   "plexLoaded": true,
+   "hScroll": false,
+   "httpStatus": 404
+  },
+  "1280": {
+   "title": "페이지를 찾을 수 없어요 · 포토스팟",
+   "bodyBg": "rgb(246, 243, 238)",
+   "bodyFont": "system-ui, sans-serif",
+   "h1": "페이지를 찾을 수 없어요",
+   "h1Color": "rgb(41, 39, 33)",
+   "h1Font": "system-ui, sans-serif",
+   "h1Px": "28px",
+   "h1Weight": "700",
+   "p": "주소가 잘못되었거나 더 이상 제공되지 않는 페이지예요.",
+   "pColor": "rgb(41, 39, 33)",
+   "pPx": "16px",
+   "link": "처음으로 돌아가기",
+   "linkHref": "/",
+   "linkBg": "rgb(66, 101, 87)",
+   "linkColor": "rgb(255, 255, 255)",
+   "linkBorder": "0px rgb(255, 255, 255)",
+   "linkRadius": "12px",
+   "linkPx": "16px",
+   "linkWeight": "400",
+   "linkBox": [
+    174,
+    51
+   ],
+   "linkTop": 248,
+   "h1Top": 139,
+   "plexLoaded": true,
+   "hScroll": false,
+   "httpStatus": 404
+  }
+ },
+ "browseCards": [
+  {
+   "name": "경복궁",
+   "hours": "운영시간 · 영업시간 확인 필요 (2026-11-12 확인)",
+   "ariaLabel": "경복궁, 운영시간 · 영업시간 확인 필요 (2026-11-12 확인), 대표사진 배경 · 곡선이 있는 구조, 서울 종로·북촌 기준 · 0.0km (직선)",
+   "cardHeight": 340,
+   "hoursHeight": 19,
+   "hoursLines": 1,
+   "hoursFontPx": 13,
+   "hoursClipped": false
+  },
+  {
+   "name": "국립현대미술관 서울관",
+   "hours": "운영시간 · 등록 운영시간 · 재확인 필요",
+   "ariaLabel": "국립현대미술관 서울관, 운영시간 · 등록 운영시간 · 재확인 필요, 대표사진 배경 · 직선적인 구조, 서울 종로·북촌 기준 · 0.3km (직선)",
+   "cardHeight": 340,
+   "hoursHeight": 19,
+   "hoursLines": 1,
+   "hoursFontPx": 13,
+   "hoursClipped": false
+  },
+  {
+   "name": "금호미술관",
+   "hours": "운영시간 · 등록 운영시간 · 재확인 필요",
+   "ariaLabel": "금호미술관, 운영시간 · 등록 운영시간 · 재확인 필요, 대표사진 배경 · 입체적인 구조, 서울 종로·북촌 기준 · 0.3km (직선)",
+   "cardHeight": 340,
+   "hoursHeight": 19,
+   "hoursLines": 1,
+   "hoursFontPx": 13,
+   "hoursClipped": false
+  },
+  {
+   "name": "국립고궁박물관",
+   "hours": "운영시간 · 영업시간 확인 필요 (2026-11-12 확인)",
+   "ariaLabel": "국립고궁박물관, 운영시간 · 영업시간 확인 필요 (2026-11-12 확인), 대표사진 배경 · 곡선이 있는 구조, 서울 종로·북촌 기준 · 0.4km (직선)",
+   "cardHeight": 340,
+   "hoursHeight": 19,
+   "hoursLines": 1,
+   "hoursFontPx": 13,
+   "hoursClipped": false
+  },
+  {
+   "name": "아트선재센터",
+   "hours": "운영시간 · 등록 운영시간 · 재확인 필요",
+   "ariaLabel": "아트선재센터, 운영시간 · 등록 운영시간 · 재확인 필요, 대표사진 배경 · 곡선이 있는 구조, 서울 종로·북촌 기준 · 0.4km (직선)",
+   "cardHeight": 340,
+   "hoursHeight": 19,
+   "hoursLines": 1,
+   "hoursFontPx": 13,
+   "hoursClipped": false
+  }
+ ],
+ "browseTitle": "서울 종로·북촌 둘러보기 · 포토스팟",
+ "browseAria": {
+  "경복궁": "- button \"경복궁, 운영시간 · 영업시간 확인 필요 (2026-11-12 확인), 대표사진 배경 · 곡선이 있는 구조, 서울 종로·북촌 기준 · 0.0km (직선)\": 경복궁 대표사진 배경 · 곡선이 있는 구조 운영시간 · 영업시간 확인 필요 (2026-11-12 확인) 서울 종로·북촌 기준 · 0.0km (직선)",
+  "국립현대미술관 서울관": "- button \"국립현대미술관 서울관, 운영시간 · 등록 운영시간 · 재확인 필요, 대표사진 배경 · 직선적인 구조, 서울 종로·북촌 기준 · 0.3km (직선)\": 국립현대미술관 서울관 대표사진 배경 · 직선적인 구조 운영시간 · 등록 운영시간 · 재확인 필요 서울 종로·북촌 기준 · 0.3km (직선)"
+ },
+ "browseDetail": {
+  "url": "http://127.0.0.1:8084/browse/3e425403-dffd-54ed-8d4c-eecb2223c763?city=seoul&date=2026-12-27&request=2da32c32b89b4bf48437f116a3a191fd",
+  "title": "경복궁 · 서울 종로·북촌 · 포토스팟",
+  "visitInfo": [
+   "촬영일 기준 방문 정보",
+   "선택한 날짜 · 2026-12-27",
+   "운영시간 확인 필요",
+   "재확인 필요 · 공식 안내를 확인해 주세요.",
+   "관람료 · 확인 필요",
+   "요금 조건·출처·확인일 ＋"
+  ],
+  "visitInfoOpen": [
+   "촬영일 기준 방문 정보",
+   "선택한 날짜 · 2026-12-27",
+   "운영시간 확인 필요",
+   "재확인 필요 · 공식 안내를 확인해 주세요.",
+   "관람료 · 확인 필요",
+   "방문 정보 접기 −",
+   "영업시간 확인 필요 (2026-11-12 확인)",
+   "2026-11-12에 확인한 시간표예요. 30일이 지나 바뀌었을 수 있으니 출처에서 다시 확인해 주세요.",
+   "촬영월 12월 기준 관람시간",
+   "입장 마감은 관람 종료 1시간 전",
+   "화요일 휴궁. 휴궁일이 공휴일이면 다음 날 휴궁",
+   "야간 관람·특별 개방 일정은 별도 확인",
+   "궁능유적본부 공식 관람 안내 · 2026-11-12 확인 ↗",
+   "등록된 안내이며 임시 휴무·특별 개방에 따라 달라질 수 있어요. 할인·면제 대상과 특별 관람 요금은 공식 안내를 확인해 주세요."
+  ],
+  "hoursRowLabel": "관람·운영시간, 영업시간 확인 필요 (2026-11-12 확인)",
+  "hoursOpen": [
+   "관람·운영시간",
+   "영업시간 확인 필요 (2026-11-12 확인)",
+   "›",
+   "궁능유적본부 공식 관람 안내 · 경복궁",
+   "촬영일 · 영업시간 확인 필요 (2026-11-12 확인)",
+   "등록된 시간표를 다시 확인해 주세요.",
+   "월·수·목·금·토·일 09:00–17:00",
+   "화 정기휴궁",
+   "2026-11-12에 확인한 시간표예요. 30일이 지나 바뀌었을 수 있으니 출처에서 다시 확인해 주세요.",
+   "촬영월 12월 기준 관람시간",
+   "입장 마감은 관람 종료 1시간 전",
+   "화요일 휴궁. 휴궁일이 공휴일이면 다음 날 휴궁",
+   "야간 관람·특별 개방 일정은 별도 확인",
+   "2026-11-12 확인 · 운영시간 출처 보기 ↗",
+   "등록된 운영시간이에요. 공휴일·임시휴무에 따라 달라질 수 있어요.",
+   "네이버지도 운영시간 확인",
+   "구글지도 운영시간 확인"
+  ]
+ },
+ "homeCards": [
+  {
+   "name": "국립고궁박물관",
+   "hours": "운영시간 · 영업시간 확인 필요 (2026-11-12 확인)",
+   "ariaLabel": null,
+   "cardHeight": 360,
+   "hoursHeight": 38,
+   "hoursLines": 2,
+   "hoursFontPx": 13,
+   "hoursClipped": false
+  },
+  {
+   "name": "아트선재센터",
+   "hours": "운영시간 · 등록 운영시간 · 재확인 필요",
+   "ariaLabel": null,
+   "cardHeight": 341,
+   "hoursHeight": 19,
+   "hoursLines": 1,
+   "hoursFontPx": 13,
+   "hoursClipped": false
+  },
+  {
+   "name": "국립현대미술관 서울관",
+   "hours": "운영시간 · 등록 운영시간 · 재확인 필요",
+   "ariaLabel": null,
+   "cardHeight": 341,
+   "hoursHeight": 19,
+   "hoursLines": 1,
+   "hoursFontPx": 13,
+   "hoursClipped": false
+  },
+  {
+   "name": "서대문형무소역사관",
+   "hours": "운영시간 · 등록 운영시간 · 재확인 필요",
+   "ariaLabel": null,
+   "cardHeight": 341,
+   "hoursHeight": 19,
+   "hoursLines": 1,
+   "hoursFontPx": 13,
+   "hoursClipped": false
+  },
+  {
+   "name": "남산서울타워",
+   "hours": "운영시간 · 등록 운영시간 · 재확인 필요",
+   "ariaLabel": null,
+   "cardHeight": 341,
+   "hoursHeight": 19,
+   "hoursLines": 1,
+   "hoursFontPx": 13,
+   "hoursClipped": false
+  }
+ ],
+ "homeTitle": "오늘의 추천 · 포토스팟",
+ "homeAria": {
+  "국립고궁박물관": "- button \"국립고궁박물관 정합도 72.5점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 4/7항목 · 사진 분석 반영 운영시간 · 영업시간 확인 필요 (2026-11-12 확인) 0.4km\"",
+  "아트선재센터": "- button \"아트선재센터 정합도 72.5점 체형 · 형태 · 입력한 취향과 잘 맞아요 평가 4/7항목 · 사진 분석 반영 운영시간 · 등록 운영시간 · 재확인 필요 0.4km\""
+ },
+ "placeLoading": {
+  "dpr2-visit1": [
+   {
+    "secondsAfterHeroLoaded": 0,
+    "heroLoaded": true,
+    "loadingText": false,
+    "tipsRow": true,
+    "galleryThumbsLoaded": 13
+   },
+   {
+    "secondsAfterHeroLoaded": 1,
+    "heroLoaded": true,
+    "loadingText": false,
+    "tipsRow": true,
+    "galleryThumbsLoaded": 25
+   },
+   {
+    "secondsAfterHeroLoaded": 2,
+    "heroLoaded": true,
+    "loadingText": false,
+    "tipsRow": true,
+    "galleryThumbsLoaded": 25
+   },
+   {
+    "secondsAfterHeroLoaded": 3,
+    "heroLoaded": true,
+    "loadingText": false,
+    "tipsRow": true,
+    "galleryThumbsLoaded": 25
+   },
+   {
+    "secondsAfterHeroLoaded": 4,
+    "heroLoaded": true,
+    "loadingText": false,
+    "tipsRow": true,
+    "galleryThumbsLoaded": 25
+   },
+   {
+    "secondsAfterHeroLoaded": 5,
+    "heroLoaded": true,
+    "loadingText": false,
+    "tipsRow": true,
+    "galleryThumbsLoaded": 25
+   },
+   {
+    "secondsAfterHeroLoaded": 6,
+    "heroLoaded": true,
+    "loadingText": false,
+    "tipsRow": true,
+    "galleryThumbsLoaded": 25
+   }
+  ],
+  "dpr2-visit2": [
+   {
+    "secondsAfterHeroLoaded": 0,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 25
+   },
+   {
+    "secondsAfterHeroLoaded": 1,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 25
+   },
+   {
+    "secondsAfterHeroLoaded": 2,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 25
+   },
+   {
+    "secondsAfterHeroLoaded": 3,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 25
+   },
+   {
+    "secondsAfterHeroLoaded": 4,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 25
+   },
+   {
+    "secondsAfterHeroLoaded": 5,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 25
+   },
+   {
+    "secondsAfterHeroLoaded": 6,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 25
+   }
+  ],
+  "dpr1-first-open-청계천공원": [
+   {
+    "secondsAfterHeroLoaded": 0,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 18
+   },
+   {
+    "secondsAfterHeroLoaded": 1,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   },
+   {
+    "secondsAfterHeroLoaded": 2,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   },
+   {
+    "secondsAfterHeroLoaded": 3,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   },
+   {
+    "secondsAfterHeroLoaded": 4,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   },
+   {
+    "secondsAfterHeroLoaded": 5,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   },
+   {
+    "secondsAfterHeroLoaded": 6,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   }
+  ],
+  "dpr1-first-open-국립고궁박물관": [
+   {
+    "secondsAfterHeroLoaded": 0,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 18
+   },
+   {
+    "secondsAfterHeroLoaded": 1,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   },
+   {
+    "secondsAfterHeroLoaded": 2,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   },
+   {
+    "secondsAfterHeroLoaded": 3,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   },
+   {
+    "secondsAfterHeroLoaded": 4,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   },
+   {
+    "secondsAfterHeroLoaded": 5,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   },
+   {
+    "secondsAfterHeroLoaded": 6,
+    "heroLoaded": true,
+    "loadingText": true,
+    "tipsRow": false,
+    "galleryThumbsLoaded": 30
+   }
+  ]
+ },
+ "placeTitle": "국립고궁박물관 · 포토스팟",
+ "placeHoursRowLabel": "관람·운영시간, 영업시간 확인 필요 (2026-11-12 확인)",
+ "placeHoursRowText": [
+  "관람·운영시간",
+  "영업시간 확인 필요 (2026-11-12 확인)",
+  "›"
+ ],
+ "placeHoursRowDetailClipped": true,
+ "placeHoursOpen": [
+  "관람·운영시간",
+  "영업시간 확인 필요 (2026-11-12 확인)",
+  "›",
+  "국립고궁박물관 공식 안내 · 국립고궁박물관",
+  "촬영일 · 영업시간 확인 필요 (2026-11-12 확인)",
+  "등록된 시간표를 다시 확인해 주세요.",
+  "월·화·수·목·금·일 09:30–17:30",
+  "토 09:30–21:00",
+  "2026-11-12에 확인한 시간표예요. 30일이 지나 바뀌었을 수 있으니 출처에서 다시 확인해 주세요.",
+  "매월 마지막 월요일 휴관. 공휴일이면 공휴일이 끝난 다음 날 휴관",
+  "토요일 및 매월 마지막 수요일 21:00까지 관람 (입장 마감 20:30)",
+  "그 외 관람일 입장 마감 17:00",
+  "1월 1일·설날·추석 당일 휴관. 공휴일·연도별 특별 일정은 공식 안내 확인",
+  "2026-11-12 확인 · 운영시간 출처 보기 ↗",
+  "등록된 운영시간이에요. 공휴일·임시휴무에 따라 달라질 수 있어요.",
+  "네이버지도 운영시간 확인",
+  "구글지도 운영시간 확인"
+ ],
+ "pageErrors": []
+}
