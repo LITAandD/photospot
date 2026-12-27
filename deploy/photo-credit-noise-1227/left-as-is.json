@@ -1,6 +1,7 @@
 [
  {
   "group": "자리 표시 \"(Photographer name)\"",
+  "pattern": "\\(Photographer name\\)",
   "why_kept": "커먼즈의 Korea.net 표시 틀이 정한 문구 전체다. 저작자가 요구한 표시 문구일 수 있다.",
   "rows": 399,
   "distinct": 1,
@@ -13,6 +14,7 @@
  },
  {
   "group": "\"No machine-readable author provided … assumed\"",
+  "pattern": "No machine-readable author provided",
   "why_kept": "커먼즈가 \"저작자를 추정했다\"고 밝힌 문장이다. 지우면 추정이 확정처럼 보인다.",
   "rows": 10,
   "distinct": 7,
@@ -49,6 +51,7 @@
  },
  {
   "group": "\"User:\" 머리말",
+  "pattern": "[Uu]ser:",
   "why_kept": "위키 계정 표시다. 이름의 일부로 쓰였다.",
   "rows": 395,
   "distinct": 26,
@@ -161,6 +164,7 @@
  },
  {
   "group": "\"from 도시\" (계정 소재지)",
+  "pattern": " from [A-Z가-힣]",
   "why_kept": "플리커 계정 이름 뒤에 붙는 소재지다. 계정 표시의 일부일 수 있다.",
   "rows": 1075,
   "distinct": 62,
@@ -417,6 +421,7 @@
  },
  {
   "group": "\"via …\"",
+  "pattern": "\\bvia\\b",
   "why_kept": "원저작자와 전달 계정을 함께 적은 문구다.",
   "rows": 23,
   "distinct": 2,
@@ -433,6 +438,7 @@
  },
  {
   "group": "올린 사람 안내",
+  "pattern": "[Uu]ploader was|Uploaded by",
   "why_kept": "저작자 대신 올린 사람을 밝힌 문구다. 하나뿐인 출처 정보일 수 있다.",
   "rows": 13,
   "distinct": 9,
@@ -477,6 +483,7 @@
  },
  {
   "group": "파일 이름 + \"derivative work\"",
+  "pattern": "derivative work",
   "why_kept": "원본 파일과 2차 저작자를 밝힌 문구다. \"( talk )\" 꼬리만 지우고 나머지는 그대로 두었다.",
   "rows": 7,
   "distinct": 7,
@@ -513,6 +520,7 @@
  },
  {
   "group": "주소·메일",
+  "pattern": "https?://|www\\.|@",
   "why_kept": "저작자가 넣은 연락처·출처 주소일 수 있다.",
   "rows": 34,
   "distinct": 14,
@@ -577,6 +585,7 @@
  },
  {
   "group": "저작권 기호",
+  "pattern": "©|\\(c\\)|ⓒ",
   "why_kept": "저작자가 요구한 표시 문구일 수 있다.",
   "rows": 7,
   "distinct": 3,
@@ -597,6 +606,7 @@
  },
  {
   "group": "\"Unknown\"·\"Anonymous\" 꼴",
+  "pattern": "[Uu]nknown|[Aa]nonymous|Onbekend",
   "why_kept": "글자까지 똑같이 두 번인 것만 한 번으로 줄였다. 줄인 뒤의 \"Unknown author\"와, \"Anonymous Unknown author\"처럼 앞뒤가 다른 것은 그대로다.",
   "rows": 57,
   "distinct": 7,
@@ -633,6 +643,7 @@
  },
  {
   "group": "\"own work\"·\"자작\"·\"myself\"",
+  "pattern": "own work|자작|^myself",
   "why_kept": "저작자 표시를 대신하는 말이다.",
   "rows": 34,
   "distinct": 3,
@@ -653,6 +664,7 @@
  },
  {
   "group": "출처 사이트 꼬리 (\"at English Wikipedia\", \"(a flickr user)\", \"at Picasa\")",
+  "pattern": "[Ww]ikipedia|Wikivoyage|Wikimedia Commons|[Ff]lickr|Picasa",
   "why_kept": "어느 사이트의 계정인지 밝힌 문구다. 계정 표시의 일부다.",
   "rows": 203,
   "distinct": 64,
@@ -917,6 +929,7 @@
  },
  {
   "group": "\"by …\"·\"Photo by\"·\"Source:\"·\"Photographer:\" 머리말",
+  "pattern": "^(?:by |Photo by |Photograph by |photo taken by |Source: |Photographer: |Original ?: )|\\bphoto by\\b|\\bPhotograph: ",
   "why_kept": "이름 앞의 머리말이다. 떼어도 뜻은 같지만 저작자가 적은 문구 그대로일 수 있다.",
   "rows": 122,
   "distinct": 42,
@@ -1093,6 +1106,7 @@
  },
  {
   "group": "이름이 아닌 설명 문장",
+  "pattern": "published to illustrate|has been donated|took this picture|author not listed|Mainly based on|^March 16, 2015$|^Photo and Share CC$|PD book by|restored by|see also",
   "why_kept": "저작자 칸에 이름 대신 설명이 들어 있다. 무엇이 표시 문구인지 가릴 수 없다.",
   "rows": 21,
   "distinct": 11,
