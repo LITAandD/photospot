@@ -5,12 +5,16 @@ from contextlib import closing
 from datetime import date
 from functools import lru_cache
 import hashlib
+from http.client import HTTPException
 from io import BytesIO
 import json
 import logging
 from pathlib import Path
 import re
 import sqlite3
+import ssl
+import time
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
 from .photo_permissions import TYPE1, TYPE3
@@ -181,6 +185,38 @@ def verified(row, place):
         return False
 
 
+def transient(error):
+    """Network trouble worth another try. A changed hash, a host off the allowlist or a 404 is not."""
+    if isinstance(error, HTTPError):
+        return error.code in (408, 425, 429) or error.code >= 500
+    if isinstance(getattr(error, "reason", error), ssl.SSLCertVerificationError):
+        return False  # a certificate that does not verify will not verify in eight seconds either
+    # TimeoutError, URLError, ConnectionError and TLS read errors are all OSError.
+    return isinstance(error, (OSError, HTTPException))
+
+
+def retrying(read_image, attempts=4, pause=2.0, sleep=time.sleep):
+    """Wrap read_image(url): retry transient failures, waiting pause, 2*pause, 4*pause ... seconds.
+
+    apply() runs in one transaction, so a single timed-out download used to discard a whole
+    run (2026-12-19: 403 records, read timeout). The last failure is re-raised unchanged.
+    """
+    if attempts < 1 or pause < 0:
+        raise ValueError("attempts must be at least 1 and pause must not be negative")
+
+    def read(url):
+        for attempt in range(attempts):
+            try:
+                return read_image(url)
+            except Exception as error:  # noqa: BLE001 - re-raised unless transient
+                if attempt + 1 == attempts or not transient(error):
+                    raise
+                log.warning("KTO image download failed (%s); retry %s/%s", type(error).__name__, attempt + 1, attempts - 1)
+                sleep(pause * 2 ** attempt)
+
+    return read
+
+
 def apply(database, records, read_image):
     from PIL import Image
     from .place_catalog import DEFAULT_DB
@@ -250,11 +286,19 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", required=True)
+    parser.add_argument("--attempts", type=int, default=4, help="Download tries per image (waits 2s, 4s, 8s ... between tries)")
+    parser.add_argument("--pause", type=float, default=2.0, help="Seconds before the first retry")
+    parser.add_argument(
+        "--reuse-downloads",
+        action="store_true",
+        help="Resumable run: keep downloaded images under storage/analysis-photos and reuse them next time "
+        "(each is still checked against the reviewed SHA-256) instead of downloading them again",
+    )
     args = parser.parse_args()
     print(
         apply(
             args.database,
             json.loads(MANIFEST.read_text(encoding="utf8")),
-            lambda url: read_photo(url, use_cache=False),
+            retrying(lambda url: read_photo(url, use_cache=args.reuse_downloads), args.attempts, args.pause),
         )
     )
