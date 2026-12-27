@@ -75,5 +75,11 @@
       "source_url": "https://commons.wikimedia.org/wiki/File:2012-05-11_Gyeongbokgung.jpg",
       "checked_at": "2026-10-07"
     }
-  ]
+  ],
+  "intro": {
+    "excerpt": "화면 검사용 소개 글이에요.",
+    "source_label": "화면 검사용 기관",
+    "source_url": "https://example.test/intro",
+    "checked_at": "2026-11-13"
+  }
 }

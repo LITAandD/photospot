@@ -28,7 +28,7 @@ def test_public_photos_rank_before_limit_and_detail_is_public(tmp_path, monkeypa
         listing = client.get('/preview/browse?city=seoul&visit_date=2026-11-12')
         assert listing.status_code == 200 and len(listing.json()['items']) == 12
         assert listing.json()['items'][0]['place_id'] == far
-        assert set(listing.json()) == {'items', 'browse_origin'}
+        assert set(listing.json()) == {'items', 'browse_origin', 'photo_total'} and listing.json()['photo_total'] == 1
         assert set(listing.json()['items'][0]) == {'place_id', 'place_name', 'distance_m', 'cover_photo', 'hours', 'public_facts'}
         assert 'likes_enabled' not in listing.json()['items'][0]['cover_photo']
         detail = client.get(f'/preview/browse/{far}?city=seoul&visit_date=2026-11-19')

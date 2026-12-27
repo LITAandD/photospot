@@ -79,6 +79,10 @@ for (const pathname of ['/browse', '/browse/fixture']) {
 }
 assert.equal(buildPublicUrls('/home', { city: 'seoul', date: '2026-11-22' }).canonical, 'https://photospot.litaandd.com/home');
 assert.equal(buildPublicUrls('/browse', { city: 'invalid', date: '2026-11-22' }).share, 'https://photospot.litaandd.com/browse');
+// 구역(2026-12-27): 검색용 주소는 도시 하나로 두고 공유 주소에만 담는다. 기본 구역·없는 구역은 담지 않는다
+assert.equal(buildPublicUrls('/browse', { city: 'seoul', date: '2026-11-22', area: 'seoul-hongdae' }).canonical, 'https://photospot.litaandd.com/browse?city=seoul');
+assert.equal(buildPublicUrls('/browse', { city: 'seoul', date: '2026-11-22', area: 'seoul-hongdae' }).share, 'https://photospot.litaandd.com/browse?city=seoul&area=seoul-hongdae&date=2026-11-22');
+for (const area of ['seoul-jongno', 'busan-nampo', 'x']) assert.equal(buildPublicUrls('/browse', { city: 'seoul', area }).share, 'https://photospot.litaandd.com/browse?city=seoul', area);
 console.log('Public metadata: city canonical, dated shares, invalid context and private routes.');
 
 }

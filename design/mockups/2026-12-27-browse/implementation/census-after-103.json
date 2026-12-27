@@ -1,0 +1,1306 @@
+{
+ "date": "2026-12-27",
+ "radius_m": 5000,
+ "areas": [
+  {
+   "id": "seoul-jongno",
+   "name": "종로·북촌",
+   "label": "서울 종로·북촌",
+   "lat": 37.5796,
+   "lng": 126.977,
+   "city": "seoul",
+   "listed": 1935,
+   "photo": 201,
+   "type3": 48,
+   "current_origin": true,
+   "first12": [
+    "경복궁",
+    "경회지",
+    "십장생굴뚝",
+    "국립민속박물관",
+    "학고재",
+    "향원지",
+    "국립현대미술관 서울관",
+    "국제갤러리",
+    "금호미술관",
+    "아트스페이스3",
+    "갤러리시몬",
+    "갤러리조선"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "seoul-seongsu",
+   "name": "성수·서울숲",
+   "label": "서울 성수·서울숲",
+   "lat": 37.5446,
+   "lng": 127.0438,
+   "city": "seoul",
+   "listed": 1149,
+   "photo": 83,
+   "type3": 30,
+   "current_origin": false,
+   "first12": [
+    "디뮤지엄",
+    "언더스탠드에비뉴",
+    "코사이어티",
+    "성수아트홀",
+    "뚝섬미술관",
+    "나비정원",
+    "서울숲",
+    "따우전드",
+    "수도박물관",
+    "Looop",
+    "비아트 성수",
+    "살곶이다리 전곡교"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "seoul-hongdae",
+   "name": "홍대·연남",
+   "label": "서울 홍대·연남",
+   "lat": 37.5587,
+   "lng": 126.9245,
+   "city": "seoul",
+   "listed": 1169,
+   "photo": 107,
+   "type3": 22,
+   "current_origin": false,
+   "first12": [
+    "우물집 홍대",
+    "웨스트브릿지 라이브홀",
+    "구름아래소극장",
+    "포스트극장",
+    "홍대벽화거리",
+    "더블유오앤",
+    "KT&G 상상마당 빌딩",
+    "시도 플레이스",
+    "이한열기념관",
+    "롤링홀",
+    "탈영역우정국",
+    "신촌문화발전소"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "seoul-yeouido",
+   "name": "여의도·한강",
+   "label": "서울 여의도·한강",
+   "lat": 37.5281,
+   "lng": 126.9328,
+   "city": "seoul",
+   "listed": 936,
+   "photo": 67,
+   "type3": 19,
+   "current_origin": false,
+   "first12": [
+    "서울색공원",
+    "런던베이글뮤지엄 더현대서울점",
+    "여의도샛강생태공원",
+    "여의도공원",
+    "앙카라공원",
+    "국회박물관",
+    "채그로",
+    "KBS홀",
+    "윌로우하우스",
+    "사육신공원",
+    "탈영역우정국",
+    "영등포공원"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "seoul-jamsil",
+   "name": "잠실·석촌호수",
+   "label": "서울 잠실·석촌호수",
+   "lat": 37.5101,
+   "lng": 127.1026,
+   "city": "seoul",
+   "listed": 505,
+   "photo": 50,
+   "type3": 9,
+   "current_origin": false,
+   "first12": [
+    "석촌호수",
+    "송파나루공원",
+    "매직아일랜드",
+    "서울스카이",
+    "롯데월드타워",
+    "송파나루공원 서울놀이마당",
+    "롯데월드",
+    "석촌동 고분군",
+    "송파책박물관",
+    "올림픽공원 세계평화의문",
+    "소마미술관",
+    "서울올림픽기념관"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "seoul-namsan",
+   "name": "남산·이태원",
+   "label": "서울 남산·이태원",
+   "lat": 37.5513,
+   "lng": 126.9882,
+   "city": "seoul",
+   "listed": 1978,
+   "photo": 221,
+   "type3": 56,
+   "current_origin": false,
+   "first12": [
+    "남산서울타워",
+    "남산",
+    "서울천년타임캡슐광장",
+    "초전섬유 퀼트박물관",
+    "남산골한옥마을",
+    "국립극장",
+    "한국의집",
+    "우물집 명동",
+    "남대문시장",
+    "한국은행 화폐박물관",
+    "문화역서울284",
+    "장충단공원"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "seoul-gangnam",
+   "name": "강남·코엑스",
+   "label": "서울 강남·코엑스",
+   "lat": 37.5118,
+   "lng": 127.0592,
+   "city": "seoul",
+   "listed": 834,
+   "photo": 72,
+   "type3": 24,
+   "current_origin": false,
+   "first12": [
+    "코엑스",
+    "코엑스 아쿠아리움",
+    "봉은사",
+    "한국문화의집 KOUS",
+    "포스코미술관",
+    "KT&G 상상마당 대치아트홀",
+    "슈피겐홀",
+    "삼릉공원",
+    "삼성해맞이공원",
+    "올림픽전시관",
+    "아시아공원",
+    "송파문화원"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "busan-haeundae",
+   "name": "해운대·미포",
+   "label": "부산 해운대·미포",
+   "lat": 35.1587,
+   "lng": 129.1604,
+   "city": "busan",
+   "listed": 163,
+   "photo": 23,
+   "type3": 2,
+   "current_origin": true,
+   "first12": [
+    "씨라이프 부산 아쿠아리움",
+    "해운대 해수욕장",
+    "오설록",
+    "Busan X the SKY",
+    "해운대 영화의 거리",
+    "달맞이 벚꽃길",
+    "조현화랑",
+    "해운대문화회관",
+    "해월전망대",
+    "추리문학관",
+    "부산시립미술관",
+    "벡스코 제1전시장"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "busan-gwangalli",
+   "name": "광안리",
+   "label": "부산 광안리",
+   "lat": 35.1509,
+   "lng": 129.1191,
+   "city": "busan",
+   "listed": 221,
+   "photo": 26,
+   "type3": 4,
+   "current_origin": false,
+   "first12": [
+    "광안리해수욕장",
+    "광안대교",
+    "금련산 청소년수련원",
+    "용호별빛공원",
+    "경성대 문화골목",
+    "동생말 전망대",
+    "해운대 영화의 거리",
+    "좌수영성지 곰솔",
+    "수영성남문",
+    "수영사적공원",
+    "부산시립미술관",
+    "벡스코 제1전시장"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "busan-nampo",
+   "name": "남포·감천",
+   "label": "부산 남포·감천",
+   "lat": 35.0975,
+   "lng": 129.023,
+   "city": "busan",
+   "listed": 159,
+   "photo": 29,
+   "type3": 1,
+   "current_origin": false,
+   "first12": [
+    "자갈치시장",
+    "임시수도기념관",
+    "동아대학교 석당박물관",
+    "부산타워",
+    "용두산공원",
+    "부산근대역사관",
+    "백산기념관",
+    "40계단문화관광 테마거리",
+    "감천문화마을",
+    "민주공원",
+    "모모스 로스터리&커피바 영도",
+    "중앙공원"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "busan-yeongdo",
+   "name": "영도·흰여울",
+   "label": "부산 영도·흰여울",
+   "lat": 35.0774,
+   "lng": 129.0457,
+   "city": "busan",
+   "listed": 142,
+   "photo": 29,
+   "type3": 1,
+   "current_origin": false,
+   "first12": [
+    "흰여울문화마을",
+    "봉래산",
+    "75광장",
+    "모모스 로스터리&커피바 영도",
+    "거북섬",
+    "영도해녀문화전시관",
+    "송도해수욕장",
+    "자갈치시장",
+    "송도용궁구름다리",
+    "용두산공원",
+    "백산기념관",
+    "부산타워"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "busan-songjeong",
+   "name": "송정·기장 해안",
+   "label": "부산 송정·기장 해안",
+   "lat": 35.1805,
+   "lng": 129.2033,
+   "city": "busan",
+   "listed": 90,
+   "photo": 16,
+   "type3": 4,
+   "current_origin": false,
+   "first12": [
+    "송정해수욕장",
+    "코랄라니",
+    "카페윤",
+    "청사포다릿돌전망대",
+    "해마루",
+    "추리문학관",
+    "국립부산과학관",
+    "해운대문화회관",
+    "해월전망대",
+    "조현화랑",
+    "달맞이 벚꽃길",
+    "Busan X the SKY"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "gangneung-gyeongpo",
+   "name": "경포·초당",
+   "label": "강릉 경포·초당",
+   "lat": 37.7953,
+   "lng": 128.909,
+   "city": "gangneung",
+   "listed": 94,
+   "photo": 21,
+   "type3": 3,
+   "current_origin": true,
+   "first12": [
+    "경포호",
+    "허난설헌생가터",
+    "동화가든 본점",
+    "강문해변",
+    "가시연습지",
+    "346커피스토리",
+    "경포해수욕장",
+    "경포대",
+    "경포가시연습지",
+    "사근진해수욕장",
+    "사근진해변",
+    "강릉 올림픽 공원"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "gangneung-anmok",
+   "name": "안목·남항진",
+   "label": "강릉 안목·남항진",
+   "lat": 37.7727,
+   "lng": 128.9482,
+   "city": "gangneung",
+   "listed": 46,
+   "photo": 14,
+   "type3": 3,
+   "current_origin": false,
+   "first12": [
+    "강릉커피거리",
+    "환희컵박물관",
+    "남항진해변",
+    "체크이스트",
+    "346커피스토리",
+    "동화가든 본점",
+    "강문해변",
+    "엄지네포장마차 본점",
+    "허난설헌생가터",
+    "강릉 올림픽 공원",
+    "가시연습지",
+    "경포호"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "gangneung-jumunjin",
+   "name": "주문진",
+   "label": "강릉 주문진",
+   "lat": 37.8799,
+   "lng": 128.8342,
+   "city": "gangneung",
+   "listed": 6,
+   "photo": 0,
+   "type3": 0,
+   "current_origin": false,
+   "first12": [
+    "주문진 방사제 도깨비 촬영지",
+    "학생식당",
+    "바우카페",
+    "무진정",
+    "천마봉",
+    "사화산"
+   ],
+   "first12_photo": 0
+  },
+  {
+   "id": "jeju-city",
+   "name": "제주시",
+   "label": "제주 제주시",
+   "lat": 33.4996,
+   "lng": 126.5312,
+   "city": "jeju",
+   "listed": 243,
+   "photo": 28,
+   "type3": 10,
+   "current_origin": true,
+   "first12": [
+    "삼성혈",
+    "신산공원",
+    "제주교육박물관",
+    "제주성지",
+    "향사당",
+    "우진해장국",
+    "순아커피",
+    "카페단단",
+    "음파",
+    "산지천갤러리",
+    "카페허그",
+    "헬로효주"
+   ],
+   "first12_photo": 12
+  },
+  {
+   "id": "jeju-aewol",
+   "name": "애월",
+   "label": "제주 애월",
+   "lat": 33.4631,
+   "lng": 126.31,
+   "city": "jeju",
+   "listed": 9,
+   "photo": 2,
+   "type3": 2,
+   "current_origin": false,
+   "first12": [
+    "살롱드라방",
+    "금산공원",
+    "말젯오름",
+    "샛오름",
+    "과오름",
+    "사장못",
+    "고내봉",
+    "서호못",
+    "모모공방"
+   ],
+   "first12_photo": 2
+  },
+  {
+   "id": "jeju-seogwipo",
+   "name": "서귀포",
+   "label": "제주 서귀포",
+   "lat": 33.2541,
+   "lng": 126.5601,
+   "city": "jeju",
+   "listed": 0,
+   "photo": 0,
+   "type3": 0,
+   "current_origin": false,
+   "first12": [],
+   "first12_photo": 0
+  },
+  {
+   "id": "jeju-seongsan",
+   "name": "성산",
+   "label": "제주 성산",
+   "lat": 33.4587,
+   "lng": 126.9424,
+   "city": "jeju",
+   "listed": 0,
+   "photo": 0,
+   "type3": 0,
+   "current_origin": false,
+   "first12": [],
+   "first12_photo": 0
+  }
+ ],
+ "cities": {
+  "seoul": {
+   "name": "서울",
+   "radius_km": 18,
+   "listed": 5567,
+   "photo": 470,
+   "now_12": 12,
+   "more_only": 201,
+   "areas_first12": 83,
+   "areas_and_more": 368,
+   "outside_all_areas": [
+    {
+     "km_to_nearest_area": 5.0,
+     "name": "은평문화예술회관"
+    },
+    {
+     "km_to_nearest_area": 5.1,
+     "name": "김희수아트센터"
+    },
+    {
+     "km_to_nearest_area": 5.1,
+     "name": "시립목동청소년센터"
+    },
+    {
+     "km_to_nearest_area": 5.1,
+     "name": "아차산성"
+    },
+    {
+     "km_to_nearest_area": 5.1,
+     "name": "양재시민의숲"
+    },
+    {
+     "km_to_nearest_area": 5.1,
+     "name": "한원미술관"
+    },
+    {
+     "km_to_nearest_area": 5.2,
+     "name": "구로아트밸리 예술극장"
+    },
+    {
+     "km_to_nearest_area": 5.2,
+     "name": "오목공원"
+    },
+    {
+     "km_to_nearest_area": 5.2,
+     "name": "용마폭포공원"
+    },
+    {
+     "km_to_nearest_area": 5.3,
+     "name": "서울 헌릉과 인릉"
+    },
+    {
+     "km_to_nearest_area": 5.3,
+     "name": "한가람미술관"
+    },
+    {
+     "km_to_nearest_area": 5.4,
+     "name": "생명과학박물관"
+    },
+    {
+     "km_to_nearest_area": 5.4,
+     "name": "서초문화예술공원"
+    },
+    {
+     "km_to_nearest_area": 5.4,
+     "name": "예술의 전당"
+    },
+    {
+     "km_to_nearest_area": 5.4,
+     "name": "용마산"
+    },
+    {
+     "km_to_nearest_area": 5.4,
+     "name": "코바코홀"
+    },
+    {
+     "km_to_nearest_area": 5.4,
+     "name": "호림박물관"
+    },
+    {
+     "km_to_nearest_area": 5.6,
+     "name": "모차르트 콘서트홀"
+    },
+    {
+     "km_to_nearest_area": 5.8,
+     "name": "경희대학교 중앙박물관"
+    },
+    {
+     "km_to_nearest_area": 5.8,
+     "name": "국립국악원"
+    },
+    {
+     "km_to_nearest_area": 5.8,
+     "name": "국악박물관"
+    },
+    {
+     "km_to_nearest_area": 5.8,
+     "name": "길동생태공원"
+    },
+    {
+     "km_to_nearest_area": 5.8,
+     "name": "서리풀공원"
+    },
+    {
+     "km_to_nearest_area": 5.8,
+     "name": "아차산"
+    },
+    {
+     "km_to_nearest_area": 5.8,
+     "name": "양천공원"
+    },
+    {
+     "km_to_nearest_area": 5.9,
+     "name": "샤로수길"
+    },
+    {
+     "km_to_nearest_area": 5.9,
+     "name": "소망탑"
+    },
+    {
+     "km_to_nearest_area": 6.0,
+     "name": "홍릉시험림"
+    },
+    {
+     "km_to_nearest_area": 6.2,
+     "name": "서울 암사동 유적"
+    },
+    {
+     "km_to_nearest_area": 6.3,
+     "name": "넷마블게임박물관"
+    },
+    {
+     "km_to_nearest_area": 6.3,
+     "name": "암사동선사유적박물관"
+    },
+    {
+     "km_to_nearest_area": 6.3,
+     "name": "효령대군 이보 묘역"
+    },
+    {
+     "km_to_nearest_area": 6.4,
+     "name": "우면산"
+    },
+    {
+     "km_to_nearest_area": 6.5,
+     "name": "카페252"
+    },
+    {
+     "km_to_nearest_area": 6.6,
+     "name": "강동아트센터"
+    },
+    {
+     "km_to_nearest_area": 6.6,
+     "name": "허준박물관"
+    },
+    {
+     "km_to_nearest_area": 6.7,
+     "name": "낙성대공원"
+    },
+    {
+     "km_to_nearest_area": 6.9,
+     "name": "서울 의릉역사문화관"
+    },
+    {
+     "km_to_nearest_area": 6.9,
+     "name": "신트리공원"
+    },
+    {
+     "km_to_nearest_area": 7.0,
+     "name": "사비나미술관"
+    },
+    {
+     "km_to_nearest_area": 7.0,
+     "name": "서울대학교 미술관"
+    },
+    {
+     "km_to_nearest_area": 7.1,
+     "name": "꿈의숲 아트센터"
+    },
+    {
+     "km_to_nearest_area": 7.3,
+     "name": "북서울 꿈의 숲"
+    },
+    {
+     "km_to_nearest_area": 7.3,
+     "name": "생태공원"
+    },
+    {
+     "km_to_nearest_area": 7.3,
+     "name": "중랑아트센터"
+    },
+    {
+     "km_to_nearest_area": 7.4,
+     "name": "장수공원"
+    },
+    {
+     "km_to_nearest_area": 7.5,
+     "name": "근현대사기념관"
+    },
+    {
+     "km_to_nearest_area": 7.5,
+     "name": "산기슭공원"
+    },
+    {
+     "km_to_nearest_area": 7.6,
+     "name": "양천향교"
+    },
+    {
+     "km_to_nearest_area": 7.6,
+     "name": "은평역사한옥박물관"
+    },
+    {
+     "km_to_nearest_area": 7.7,
+     "name": "겸재정선미술관"
+    },
+    {
+     "km_to_nearest_area": 7.8,
+     "name": "서오릉"
+    },
+    {
+     "km_to_nearest_area": 7.8,
+     "name": "용마랜드"
+    },
+    {
+     "km_to_nearest_area": 8.0,
+     "name": "순흥안씨양도공파묘군"
+    },
+    {
+     "km_to_nearest_area": 8.0,
+     "name": "윤극영 가옥"
+    },
+    {
+     "km_to_nearest_area": 8.1,
+     "name": "봉수대"
+    },
+    {
+     "km_to_nearest_area": 8.1,
+     "name": "봉화산"
+    },
+    {
+     "km_to_nearest_area": 8.2,
+     "name": "망우산"
+    },
+    {
+     "km_to_nearest_area": 8.2,
+     "name": "서울식물원"
+    },
+    {
+     "km_to_nearest_area": 8.4,
+     "name": "LG아트센터 서울"
+    },
+    {
+     "km_to_nearest_area": 8.5,
+     "name": "13도창의군탑"
+    },
+    {
+     "km_to_nearest_area": 8.5,
+     "name": "만경대"
+    },
+    {
+     "km_to_nearest_area": 8.6,
+     "name": "금나래아트홀"
+    },
+    {
+     "km_to_nearest_area": 8.6,
+     "name": "오류동역 광장공원"
+    },
+    {
+     "km_to_nearest_area": 8.7,
+     "name": "금빛공원"
+    },
+    {
+     "km_to_nearest_area": 8.7,
+     "name": "망우역사문화공원"
+    },
+    {
+     "km_to_nearest_area": 8.7,
+     "name": "박을복자수박물관"
+    },
+    {
+     "km_to_nearest_area": 8.7,
+     "name": "영축산"
+    },
+    {
+     "km_to_nearest_area": 8.7,
+     "name": "원효봉"
+    },
+    {
+     "km_to_nearest_area": 8.7,
+     "name": "잣절공원"
+    },
+    {
+     "km_to_nearest_area": 8.9,
+     "name": "서울생활사박물관"
+    },
+    {
+     "km_to_nearest_area": 8.9,
+     "name": "서울시립망우청소년센터"
+    },
+    {
+     "km_to_nearest_area": 8.9,
+     "name": "청계폭포"
+    },
+    {
+     "km_to_nearest_area": 9.0,
+     "name": "서서울호수공원"
+    },
+    {
+     "km_to_nearest_area": 9.0,
+     "name": "인수봉"
+    },
+    {
+     "km_to_nearest_area": 9.0,
+     "name": "초안산"
+    },
+    {
+     "km_to_nearest_area": 9.1,
+     "name": "한우물"
+    },
+    {
+     "km_to_nearest_area": 9.2,
+     "name": "둘리뮤지엄"
+    },
+    {
+     "km_to_nearest_area": 9.3,
+     "name": "서울랜드"
+    },
+    {
+     "km_to_nearest_area": 9.4,
+     "name": "국립과천과학관"
+    },
+    {
+     "km_to_nearest_area": 9.4,
+     "name": "금천문화원"
+    },
+    {
+     "km_to_nearest_area": 9.4,
+     "name": "금천폭포공원"
+    },
+    {
+     "km_to_nearest_area": 9.6,
+     "name": "관악산"
+    },
+    {
+     "km_to_nearest_area": 9.6,
+     "name": "궁동저수지 생태공원"
+    },
+    {
+     "km_to_nearest_area": 9.7,
+     "name": "연주대"
+    },
+    {
+     "km_to_nearest_area": 9.9,
+     "name": "카페브릭"
+    },
+    {
+     "km_to_nearest_area": 9.9,
+     "name": "화랑대철도공원"
+    },
+    {
+     "km_to_nearest_area": 10.0,
+     "name": "육군박물관"
+    },
+    {
+     "km_to_nearest_area": 10.1,
+     "name": "더카페"
+    },
+    {
+     "km_to_nearest_area": 10.6,
+     "name": "서울로봇인공지능과학관"
+    },
+    {
+     "km_to_nearest_area": 10.7,
+     "name": "9로평상"
+    },
+    {
+     "km_to_nearest_area": 11.1,
+     "name": "중랑천"
+    },
+    {
+     "km_to_nearest_area": 11.3,
+     "name": "구리 동구릉"
+    },
+    {
+     "km_to_nearest_area": 12.0,
+     "name": "노원문화예술회관"
+    },
+    {
+     "km_to_nearest_area": 12.1,
+     "name": "노원수학문화관"
+    },
+    {
+     "km_to_nearest_area": 12.8,
+     "name": "하늘공원"
+    },
+    {
+     "km_to_nearest_area": 12.9,
+     "name": "서삼릉"
+    },
+    {
+     "km_to_nearest_area": 13.3,
+     "name": "수락산당고개지구공원"
+    },
+    {
+     "km_to_nearest_area": 13.6,
+     "name": "선인봉"
+    },
+    {
+     "km_to_nearest_area": 13.7,
+     "name": "서울창포원"
+    },
+    {
+     "km_to_nearest_area": 13.8,
+     "name": "평화문화진지"
+    },
+    {
+     "km_to_nearest_area": 14.0,
+     "name": "불암산"
+    },
+    {
+     "km_to_nearest_area": 15.4,
+     "name": "벽제관지"
+    },
+    {
+     "km_to_nearest_area": 16.2,
+     "name": "수락산"
+    }
+   ]
+  },
+  "busan": {
+   "name": "부산",
+   "radius_km": 18,
+   "listed": 895,
+   "photo": 119,
+   "now_12": 12,
+   "more_only": 23,
+   "areas_first12": 46,
+   "areas_and_more": 74,
+   "outside_all_areas": [
+    {
+     "km_to_nearest_area": 5.1,
+     "name": "송상현광장"
+    },
+    {
+     "km_to_nearest_area": 5.1,
+     "name": "증산공원"
+    },
+    {
+     "km_to_nearest_area": 5.4,
+     "name": "기장척화비"
+    },
+    {
+     "km_to_nearest_area": 5.4,
+     "name": "초록공원"
+    },
+    {
+     "km_to_nearest_area": 5.5,
+     "name": "부산진성공원"
+    },
+    {
+     "km_to_nearest_area": 5.5,
+     "name": "오륙도 해맞이공원"
+    },
+    {
+     "km_to_nearest_area": 5.5,
+     "name": "이기대해안산책로"
+    },
+    {
+     "km_to_nearest_area": 5.5,
+     "name": "조선통신사역사관"
+    },
+    {
+     "km_to_nearest_area": 5.6,
+     "name": "KT&G 상상마당"
+    },
+    {
+     "km_to_nearest_area": 5.6,
+     "name": "신선대"
+    },
+    {
+     "km_to_nearest_area": 5.6,
+     "name": "오륙도 스카이워크"
+    },
+    {
+     "km_to_nearest_area": 5.8,
+     "name": "반송공원"
+    },
+    {
+     "km_to_nearest_area": 5.9,
+     "name": "부산시민공원"
+    },
+    {
+     "km_to_nearest_area": 5.9,
+     "name": "충렬사"
+    },
+    {
+     "km_to_nearest_area": 6.3,
+     "name": "국립부산국악원"
+    },
+    {
+     "km_to_nearest_area": 6.4,
+     "name": "화지산"
+    },
+    {
+     "km_to_nearest_area": 6.7,
+     "name": "복천동 고분군"
+    },
+    {
+     "km_to_nearest_area": 6.8,
+     "name": "카페 오프오"
+    },
+    {
+     "km_to_nearest_area": 6.9,
+     "name": "기장산성"
+    },
+    {
+     "km_to_nearest_area": 6.9,
+     "name": "복천박물관"
+    },
+    {
+     "km_to_nearest_area": 7.3,
+     "name": "동래문화회관"
+    },
+    {
+     "km_to_nearest_area": 7.6,
+     "name": "기장 죽성리왜성"
+    },
+    {
+     "km_to_nearest_area": 8.0,
+     "name": "부산어린이대공원"
+    },
+    {
+     "km_to_nearest_area": 8.2,
+     "name": "모모스커피 온천장 본점"
+    },
+    {
+     "km_to_nearest_area": 8.2,
+     "name": "성지곡수원지"
+    },
+    {
+     "km_to_nearest_area": 8.2,
+     "name": "우장춘기념관"
+    },
+    {
+     "km_to_nearest_area": 8.6,
+     "name": "기장향교"
+    },
+    {
+     "km_to_nearest_area": 8.7,
+     "name": "금강공원"
+    },
+    {
+     "km_to_nearest_area": 8.8,
+     "name": "부산해양자연사박물관"
+    },
+    {
+     "km_to_nearest_area": 9.2,
+     "name": "애진봉"
+    },
+    {
+     "km_to_nearest_area": 9.4,
+     "name": "일광해수욕장"
+    },
+    {
+     "km_to_nearest_area": 9.5,
+     "name": "백양산"
+    },
+    {
+     "km_to_nearest_area": 9.9,
+     "name": "일광산"
+    },
+    {
+     "km_to_nearest_area": 10.2,
+     "name": "덕천천"
+    },
+    {
+     "km_to_nearest_area": 10.5,
+     "name": "땅뫼산"
+    },
+    {
+     "km_to_nearest_area": 10.8,
+     "name": "금정문화회관"
+    },
+    {
+     "km_to_nearest_area": 11.7,
+     "name": "구포어린이교통공원"
+    },
+    {
+     "km_to_nearest_area": 11.7,
+     "name": "아홉산"
+    },
+    {
+     "km_to_nearest_area": 13.4,
+     "name": "화명수목원"
+    },
+    {
+     "km_to_nearest_area": 13.5,
+     "name": "국립달음산자연휴양림"
+    },
+    {
+     "km_to_nearest_area": 13.5,
+     "name": "장미원"
+    },
+    {
+     "km_to_nearest_area": 13.6,
+     "name": "부산어촌민속관"
+    },
+    {
+     "km_to_nearest_area": 14.7,
+     "name": "성보박물관"
+    },
+    {
+     "km_to_nearest_area": 15.5,
+     "name": "범어사"
+    },
+    {
+     "km_to_nearest_area": 15.6,
+     "name": "금샘"
+    }
+   ]
+  },
+  "jeju": {
+   "name": "제주",
+   "radius_km": 20,
+   "listed": 539,
+   "photo": 65,
+   "now_12": 12,
+   "more_only": 28,
+   "areas_first12": 14,
+   "areas_and_more": 30,
+   "outside_all_areas": [
+    {
+     "km_to_nearest_area": 5.3,
+     "name": "넥슨컴퓨터박물관"
+    },
+    {
+     "km_to_nearest_area": 5.6,
+     "name": "카페나모나모"
+    },
+    {
+     "km_to_nearest_area": 5.9,
+     "name": "도두봉"
+    },
+    {
+     "km_to_nearest_area": 5.9,
+     "name": "삼양검은모래 해변"
+    },
+    {
+     "km_to_nearest_area": 5.9,
+     "name": "에오마르"
+    },
+    {
+     "km_to_nearest_area": 6.3,
+     "name": "제주별빛누리공원"
+    },
+    {
+     "km_to_nearest_area": 6.5,
+     "name": "제주러브랜드"
+    },
+    {
+     "km_to_nearest_area": 6.7,
+     "name": "제주 도깨비도로 신비의 도로"
+    },
+    {
+     "km_to_nearest_area": 7.0,
+     "name": "수산봉"
+    },
+    {
+     "km_to_nearest_area": 7.4,
+     "name": "이호테우해변"
+    },
+    {
+     "km_to_nearest_area": 7.5,
+     "name": "열안지오름"
+    },
+    {
+     "km_to_nearest_area": 8.2,
+     "name": "제주 화조원"
+    },
+    {
+     "km_to_nearest_area": 8.8,
+     "name": "무수천"
+    },
+    {
+     "km_to_nearest_area": 9.0,
+     "name": "그럼외도"
+    },
+    {
+     "km_to_nearest_area": 9.1,
+     "name": "제주몹시"
+    },
+    {
+     "km_to_nearest_area": 9.3,
+     "name": "외도339"
+    },
+    {
+     "km_to_nearest_area": 9.7,
+     "name": "제주 4 3 평화공원"
+    },
+    {
+     "km_to_nearest_area": 9.7,
+     "name": "제주안전체험관"
+    },
+    {
+     "km_to_nearest_area": 10.0,
+     "name": "한라생태숲"
+    },
+    {
+     "km_to_nearest_area": 10.1,
+     "name": "슬로보트"
+    },
+    {
+     "km_to_nearest_area": 10.6,
+     "name": "노루생태관찰원"
+    },
+    {
+     "km_to_nearest_area": 11.2,
+     "name": "조천만세동산"
+    },
+    {
+     "km_to_nearest_area": 12.0,
+     "name": "큰바리메오름"
+    },
+    {
+     "km_to_nearest_area": 12.3,
+     "name": "백록담"
+    },
+    {
+     "km_to_nearest_area": 12.3,
+     "name": "어리목탐방안내소"
+    },
+    {
+     "km_to_nearest_area": 12.4,
+     "name": "윗세오름"
+    },
+    {
+     "km_to_nearest_area": 13.1,
+     "name": "제주돌문화공원"
+    },
+    {
+     "km_to_nearest_area": 13.7,
+     "name": "델문도"
+    },
+    {
+     "km_to_nearest_area": 13.7,
+     "name": "함덕해수욕장"
+    },
+    {
+     "km_to_nearest_area": 14.3,
+     "name": "에코랜드 테마파크"
+    },
+    {
+     "km_to_nearest_area": 14.7,
+     "name": "갓전시관"
+    },
+    {
+     "km_to_nearest_area": 17.6,
+     "name": "구두리오름"
+    },
+    {
+     "km_to_nearest_area": 17.7,
+     "name": "제주세계자연유산센터"
+    },
+    {
+     "km_to_nearest_area": 18.0,
+     "name": "거문오름"
+    },
+    {
+     "km_to_nearest_area": 18.2,
+     "name": "가문이오름"
+    }
+   ]
+  },
+  "gangneung": {
+   "name": "강릉",
+   "radius_km": 15,
+   "listed": 205,
+   "photo": 29,
+   "now_12": 12,
+   "more_only": 21,
+   "areas_first12": 17,
+   "areas_and_more": 22,
+   "outside_all_areas": [
+    {
+     "km_to_nearest_area": 5.6,
+     "name": "남산공원"
+    },
+    {
+     "km_to_nearest_area": 7.4,
+     "name": "임해자연휴양림"
+    },
+    {
+     "km_to_nearest_area": 9.8,
+     "name": "테라로사 커피공장 강릉본점"
+    },
+    {
+     "km_to_nearest_area": 10.6,
+     "name": "사기막저수지"
+    },
+    {
+     "km_to_nearest_area": 11.6,
+     "name": "강릉솔향수목원"
+    },
+    {
+     "km_to_nearest_area": 13.7,
+     "name": "국립대관령치유의숲"
+    },
+    {
+     "km_to_nearest_area": 19.3,
+     "name": "커피박물관"
+    }
+   ]
+  }
+ },
+ "total": {
+  "photo": 683,
+  "now_12": 48,
+  "more_only": 273,
+  "areas_first12": 160,
+  "areas_and_more": 494
+ },
+ "active_places_with_visible_photo": 715
+}
