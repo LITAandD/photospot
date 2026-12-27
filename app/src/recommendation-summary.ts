@@ -1,5 +1,5 @@
 import type { RecommendationItem } from '@photospot/client';
-import { coverageLabel, isUnrated } from '@/score-status';
+import { coverageLabel, isUnrated, photoScored } from '@/score-status';
 
 type Metric = NonNullable<RecommendationItem['scoring']>['metrics'][number];
 
@@ -33,6 +33,6 @@ export function recommendationSummary(item: RecommendationItem) {
     ?? (scoring && !isUnrated(scoring) ? '확인된 조건을 비교했어요. 상세 근거를 살펴보세요'
     : '선택한 지역에서 둘러볼 수 있는 장소예요');
   const photo = scoring?.photo_analysis_pending ? '사진 분석 대기'
-    : scoring?.basis === 'photo' ? (evaluated.length ? '사진 분석 반영' : '사진 분석 자료 있음') : '사진 분석 미반영';
+    : scoring?.basis === 'photo' ? (photoScored(metrics) ? '사진 분석 반영' : '사진 분석 자료 있음') : '사진 분석 미반영';
   return { reason, evidence: `${coverageLabel({ score: scoring?.score ?? null, metrics })} · ${photo}` };
 }

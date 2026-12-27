@@ -38,6 +38,12 @@ assert.equal(reasonFor({ 'pc_season.color_temp': 14 }), '사진 색조가 입력
 assert.equal(reasonFor({ 'mbti_ei.crowd_level': 1.1429 }), '방문객 수가 입력한 취향과 일부 맞아요');
 for (const none of [{}, { 'mbti_tf.space_nature': 0 }, { 'pc_season.color_temp': 0, 'pc_tone.brightness': -6 }]) assert.doesNotMatch(reasonFor(none), /맞아요/, '얻은 항목이 없으면 맞는다고 하지 않는다');
 assert.equal(summary.recommendationSummary(item).evidence, '평가 2/3항목 · 사진 분석 반영');
+// 사진 분석이 있어도 퍼스널컬러·체형을 입력하지 않아 점수에 쓰지 않았으면 '반영'이라고 하지 않는다 ('평가 전'과 '사진 분석 반영'이 나란히 보이던 문제)
+const evidenceFor = (points, value) => summary.recommendationSummary({ ...item, scoring: { basis: 'photo', score: value, metrics: Object.entries(LABELS).map(([key, [label, weight]]) =>
+  ({ key, label, weight, status: key in points ? 'scored' : 'missing_input', points: points[key] ?? null, maximum: key in points ? weight : null })) } }).evidence;
+assert.equal(evidenceFor({ 'mbti_tf.space_nature': 0 }, 0), '공간 분류 1/7항목 · 사진 분석 자료 있음');
+assert.equal(evidenceFor({ 'mbti_tf.space_nature': 10 }, 12.5), '평가 1/7항목 · 사진 분석 자료 있음');
+assert.equal(evidenceFor({ 'body_type.form': 0 }, 0), '평가 1/7항목 · 사진 분석 반영');
 assert.match(summary.recommendationSummary({ ...item, scoring: null }).reason, /둘러볼/);
 const { PlaceRecommendation } = load('components/place-recommendation.tsx', {
   'react-native': { Pressable: 'Pressable', Text: 'Text', View: 'View', StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) } },
