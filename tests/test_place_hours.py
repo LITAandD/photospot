@@ -133,6 +133,15 @@ def test_untrusted_urls_incomplete_weeks_and_duplicate_branch_data_are_rejected(
         hours.reviewed_hours.cache_clear()
 
 
+def test_official_brand_page_is_an_accepted_source_but_lookalike_hosts_are_not():
+    record = next(iter(hours.reviewed_hours().values())).model_dump(mode='json')
+    official = hours.ReviewedHours.model_validate({**record, 'source_url': 'https://baekmidang.co.kr/home/branch'})
+    assert official.source_url == 'https://baekmidang.co.kr/home/branch'
+    for url in ['https://baekmidang.co.kr.evil.test/home/branch', 'http://baekmidang.co.kr/home/branch',
+                'https://user@baekmidang.co.kr/home/branch', 'https://baekmidang.co.kr:8443/home/branch']:
+        with pytest.raises(ValidationError): hours.ReviewedHours.model_validate({**record, 'source_url': url})
+
+
 def test_seasonal_hours_reject_invalid_or_overlapping_months_and_missing_days():
     record = next(iter(hours.reviewed_hours().values())).model_dump(mode='json')
     week = ['09:00–18:00'] * 7
