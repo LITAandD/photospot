@@ -142,24 +142,28 @@ def plain(value):
     return ' '.join(' '.join(parser.parts).split())
 
 
-CAMERA_NOTE = re.compile(r'\s*This (?:photo|image|file|picture) was taken with [^.;|]*$')
+# Only a note that is nothing but a maker and a model may go: these makers, these series words
+# and at most one model code. A name, permission or funding after "taken with" is kept.
+CAMERA_NOTE = re.compile(
+    r' This photo was taken with (?:Canon|DJI|Fujifilm|LG|Nikon|Samsung|Sharp|Sony)'
+    r'(?:(?: (?:Aquos|EOS|G|Galaxy|Grand|Note|Optimus|Pro|Willcom))+(?: [0-9]{1,2})?'
+    r'|(?: (?:Aquos|EOS|Galaxy))? (?:[A-Z]+-)?[A-Z]+[0-9]+[A-Z]*\+?(?: \((?:19|20)[0-9]{2}\))?)$')
 WIKI_LINKS = re.compile(r'\(\s*(?:talk|Uploads)\s*\)')
+TWICE = 'Unknown author Unknown author'
 
 
 def credit_text(value):
-    """Author text from Commons without three kinds of template residue.
+    """The Commons Artist text without three kinds of template residue.
 
-    Removed: a trailing camera note ("This photo was taken with <model>"), the "( talk )" and
-    "( Uploads )" stubs of a user signature, and a phrase of two or more words repeated word
-    for word ("Unknown author Unknown author"). Names, places, links, a one-word name said
-    twice, and anything that only resembles these stay exactly as given.
+    Removed: a camera note that ends the text and holds only a known maker and model ("This
+    photo was taken with Samsung Galaxy A30"), the "( talk )" and "( Uploads )" stubs of a user
+    signature, and "Unknown author" given twice. Everything else stays exactly as given: cutting
+    a contributor's name would break the attribution the license asks for, so a camera this does
+    not recognise is left in rather than guessed at.
     """
     given = ' '.join(str(value or '').split())
     text = ' '.join(WIKI_LINKS.sub(' ', CAMERA_NOTE.sub('', given)).split())
-    words = text.split(' ')
-    half = len(words) // 2
-    if half >= 2 and len(words) % 2 == 0 and words[:half] == words[half:]:
-        text = ' '.join(words[:half])
+    if text == TWICE: text = 'Unknown author'
     return text or given
 
 
@@ -213,7 +217,8 @@ def reusable_image(page):
     elif license_name.startswith('GFDL') and license_url and license_url.startswith('https://www.gnu.org/licenses/'):
         pass
     else: return None
-    artist = credit_text(meta.get('Attribution') or meta.get('Artist'))
+    # Attribution is wording the author asked for; only the Artist field is tidied.
+    artist = meta.get('Attribution') or credit_text(meta.get('Artist'))
     if not artist or not license_name: return None
     url = https_url(info.get('thumburl') or info.get('url'), {'upload.wikimedia.org', 'thumb.wikimedia.org'})
     original = https_url(info.get('url'), {'upload.wikimedia.org'})
@@ -390,9 +395,11 @@ def prune_completed_links(place_ids, accepted, path=None):
 def clean_credits(database):
     """Apply credit_text to the Commons photos already in a catalog copy; only attribution changes.
 
-    Covers the rows the Commons link import writes (wikidata:*, osm:*, curated:commons) and
-    returns the changed ones as {place_id, file_title, before, after}. Reviewed, licensed and
-    official photos are left alone: their text is checked against their own review records.
+    Covers the rows built from Commons file metadata (wikidata:*, osm:*, curated:commons,
+    reviewed:branch) and returns the changed ones as {place_id, file_title, before, after}.
+    Other reviewed, licensed and official photos are left alone: their text comes from their own
+    records. The catalog does not say which Commons field a credit came from, so check on Commons
+    that a changed file has no Attribution text before using the result.
     """
     from .tourism_photos import catalog_copy
 
@@ -400,7 +407,8 @@ def clean_credits(database):
     with closing(sqlite3.connect(database.as_uri() + '?mode=rw', uri=True)) as conn, conn:
         conn.execute('BEGIN IMMEDIATE')
         rows = conn.execute("""SELECT place_id, file_title, attribution FROM catalog_photos
-            WHERE match_method LIKE 'wikidata:%' OR match_method LIKE 'osm:%' OR match_method='curated:commons'
+            WHERE match_method LIKE 'wikidata:%' OR match_method LIKE 'osm:%'
+               OR match_method IN ('curated:commons', 'reviewed:branch')
             ORDER BY rowid""").fetchall()
         changed = [dict(place_id=pid, file_title=title, before=before, after=credit_text(before))
                    for pid, title, before in rows if credit_text(before) != before]

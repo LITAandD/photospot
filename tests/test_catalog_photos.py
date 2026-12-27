@@ -1,5 +1,9 @@
 import copy
 import json
+import shutil
+import sqlite3
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -219,6 +223,7 @@ def test_commons_kogl_requires_exact_type_and_official_license_url(url, name, ac
     ('Jpbarrass ( talk ) ( Uploads )', 'Jpbarrass'),
     ('Joachim Dirauf ( Michael Dirauf ( talk ) )', 'Joachim Dirauf ( Michael Dirauf )'),
     ('Place.jpg : Vmenkov derivative work: Vmenkov ( talk )', 'Place.jpg : Vmenkov derivative work: Vmenkov'),
+    ('Sakaori (talk)', 'Sakaori'),
     ('Unknown author Unknown author', 'Unknown author'),
 ])
 def test_credit_text_strips_only_template_residue(given, expected):
@@ -226,7 +231,27 @@ def test_credit_text_strips_only_template_residue(given, expected):
     assert photos.credit_text(expected) == expected
 
 
+@pytest.mark.parametrize('camera', [
+    'Canon EOS R3', 'DJI FC7203', 'Fujifilm X-T30', 'LG G3', 'LG Optimus G Pro', 'Nikon D5000', 'Samsung Galaxy A30',
+    'Samsung Galaxy Grand', 'Samsung Galaxy J5 (2015)', 'Samsung Galaxy Note 5', 'Samsung Galaxy S6', 'Samsung Galaxy S8+',
+    'Sharp Aquos R3', 'Sharp Willcom 03', 'Sony DSC-HX5V',
+])
+def test_camera_note_goes_only_when_nothing_but_the_model_follows(camera):
+    note = f'Jane Roe This photo was taken with {camera}'
+    assert photos.credit_text(note) == 'Jane Roe'
+    for more in (' John Smith', ' and edited by John Smith', ' by John Smith', ', John Smith', ' JS2', ' / Seoul Foundation',
+                 ' courtesy of the National Museum of Korea', '. Credit B on reuse', ' 존 스미스'):
+        assert photos.credit_text(note + more) == note + more
+
+
 @pytest.mark.parametrize('kept', [
+    'Jane Roe This photo was taken with Canon EOS 5D Mark IV and edited by John Smith',
+    'Jane Roe This photo was taken with permission of the National Museum of Korea',
+    'Jane Roe. This picture was taken with funding from the Seoul Foundation for Arts and Culture',
+    'Jane Roe This photo was taken with Canon EOS 5D Mark IV',        # a model the rule does not know
+    'Jane Roe This photo was taken with Samsung',                     # a maker alone may be a sponsor
+    'Jane Roe This photo was taken with Nikon 2015',
+    'New York New York', 'Kim Lee Kim Lee',                           # only "Unknown author" is ever halved
     'Photographer',
     'Lang Lang',                                    # a one-word name said twice is a name
     'Anonymous Unknown author',                     # not the same words twice
@@ -253,6 +278,18 @@ def test_collected_commons_credit_drops_the_camera_note():
     assert photos.reusable_image(page)['attribution'] == 'kallerna'
 
 
+@pytest.mark.parametrize('asked', [
+    'Jane Roe This photo was taken with Canon EOS R3', 'Jane Roe ( talk )', 'Unknown author Unknown author'])
+def test_attribution_the_author_asked_for_is_collected_word_for_word(asked):
+    page = image_page()
+    meta = page['imageinfo'][0]['extmetadata']
+    meta['Artist']['value'] = 'Someone ( talk )'
+    meta['Attribution'] = {'value': f'<span>{asked}</span>'}
+    assert photos.reusable_image(page)['attribution'] == asked
+    meta['Attribution']['value'] = ''
+    assert photos.reusable_image(page)['attribution'] == 'Someone'
+
+
 def test_clean_credits_rewrites_only_commons_attribution_in_a_copy(db):
     place = catalog.search(37.5796, 126.977, 1000, path=db)[0]
     base = photos.reusable_image(image_page())
@@ -264,10 +301,12 @@ def test_clean_credits_rewrites_only_commons_attribution_in_a_copy(db):
         record('File:Camera.jpg', 'kallerna This photo was taken with Fujifilm X-T30', 'wikidata:P373'),
         record('File:Twice.jpg', 'Unknown author Unknown author', 'wikidata:P18'),
         record('File:Talk.jpg', 'Sakaori ( talk )', 'osm:wikimedia_commons'),
+        record('File:Image.jpg', 'Osm ( talk )', 'osm:image'),
+        record('File:Curated.jpg', 'Curated ( talk )', 'curated:commons'),
+        record('File:Branch.jpg', 'Branch ( talk )', 'reviewed:branch'),
         record('File:Kept.jpg', 'Korea.net / Korean Culture and Information Service (Photographer name)', 'wikidata:P373'),
         record('File:Reviewed.jpg', 'Reviewed This photo was taken with Canon EOS R3', 'reviewed:manifest'),
     ], db)
-    import sqlite3
     with sqlite3.connect(db) as conn:
         before = conn.execute('SELECT * FROM catalog_photos ORDER BY rowid').fetchall()
     with pytest.raises(ValueError, match='catalog copy'):
@@ -276,7 +315,10 @@ def test_clean_credits_rewrites_only_commons_attribution_in_a_copy(db):
     assert [(c['file_title'], c['before'], c['after']) for c in changed] == [
         ('File:Camera.jpg', 'kallerna This photo was taken with Fujifilm X-T30', 'kallerna'),
         ('File:Twice.jpg', 'Unknown author Unknown author', 'Unknown author'),
-        ('File:Talk.jpg', 'Sakaori ( talk )', 'Sakaori')]
+        ('File:Talk.jpg', 'Sakaori ( talk )', 'Sakaori'),
+        ('File:Image.jpg', 'Osm ( talk )', 'Osm'),
+        ('File:Curated.jpg', 'Curated ( talk )', 'Curated'),
+        ('File:Branch.jpg', 'Branch ( talk )', 'Branch')]
     with sqlite3.connect(db) as conn:
         conn.row_factory = sqlite3.Row
         after = conn.execute('SELECT * FROM catalog_photos ORDER BY rowid').fetchall()
@@ -284,3 +326,23 @@ def test_clean_credits_rewrites_only_commons_attribution_in_a_copy(db):
     assert fields == {'attribution'} and len(after) == len(before)
     assert {row['file_title']: row['attribution'] for row in after}['File:Reviewed.jpg'].endswith('Canon EOS R3')
     assert photos.clean_credits(db) == []
+
+
+def test_clean_credits_command_prints_the_changed_rows_without_network(db, monkeypatch, capsys):
+    place = catalog.search(37.5796, 126.977, 1000, path=db)[0]
+    photos.store_photos([{**photos.reusable_image(image_page()), 'attribution': 'Sakaori ( talk )', 'place_id': place['id'],
+                          'match_method': 'wikidata:P373', 'match_ref': 'Q1', 'priority': 10}], db)
+    monkeypatch.setattr(photos, 'PublicClient', lambda: pytest.fail('no network client for --clean-credits'))
+    monkeypatch.setattr(sys, 'argv', ['catalog_photos', '--clean-credits', str(db)])
+    photos.main()
+    assert json.loads(capsys.readouterr().out) == [
+        {'place_id': place['id'], 'file_title': 'File:Place.jpg', 'before': 'Sakaori ( talk )', 'after': 'Sakaori'}]
+    photos.main()
+    assert json.loads(capsys.readouterr().out) == []
+
+
+def test_committed_catalog_has_no_template_residue_left(tmp_path):
+    # A hit is new residue to clean, or an Attribution text that must stay: look at the file on Commons.
+    path = tmp_path / 'catalog.sqlite3'
+    shutil.copyfile(Path(__file__).resolve().parents[1] / 'catalog/places.sqlite3', path)
+    assert photos.clean_credits(path) == []
