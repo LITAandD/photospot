@@ -8,7 +8,7 @@ from api import catalog_recommendations as recommendations
 from api.catalog_recommendations import closed_on_visit, public_name
 from api.catalog_scoring import catalog_card
 from api.preview import PreviewIn, evaluate
-from pipeline import catalog_photos as photos, place_catalog as catalog, place_quality as quality
+from pipeline import catalog_photos as photos, hours_copy, place_catalog as catalog, place_quality as quality
 
 VISIT = date(2026, 11, 10)
 BASE = (37.5796, 126.977)
@@ -148,7 +148,12 @@ def test_closed_flag_only_for_confirmed_closing_days():
     assert closed_on_visit(hours('화 휴점 (공식 날짜별)', provider='official', schedule_kind='dated'))
     assert not closed_on_visit(hours('화 09:00–18:00 (정규)'))
     assert not closed_on_visit(hours('월 휴무 (지도 등록)', stale=True))
-    assert not closed_on_visit(hours('등록 운영시간 · 상세 안내 확인', schedule_kind='source_text'))
+    assert not closed_on_visit(hours(hours_copy.SEE_SCHEDULE_FOR_CONDITIONS, schedule_kind='source_text'))
+    # 시간을 보여 주지 못하는 상태의 안내 문구는 어느 것도 휴무로 읽히지 않는다 (문구를 바꿔도 휴무 표시·정렬 입력이 달라지지 않게)
+    for summary in [hours_copy.check_before_visit('2026-11-01'), hours_copy.SEE_OFFICIAL_FOR_VISIT_DATE,
+                    hours_copy.SEE_SCHEDULE_FOR_CONDITIONS, hours_copy.SEE_SCHEDULE_FOR_VISIT_DATE]:
+        assert not closed_on_visit(hours(summary)), summary
+        assert '운영시간' not in summary and '영업시간' not in summary     # 화면이 앞에 '운영시간'을 붙인다
     assert not closed_on_visit(None)
 
 

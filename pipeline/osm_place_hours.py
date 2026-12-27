@@ -7,6 +7,8 @@ from datetime import date
 import re
 from urllib.parse import urlsplit
 
+from .hours_copy import SEE_SCHEDULE_FOR_CONDITIONS, SEE_SCHEDULE_FOR_VISIT_DATE, check_before_visit
+
 DAYS = ['월', '화', '수', '목', '금', '토', '일']
 EN_DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
 DAY = r'(?:Mo|Tu|We|Th|Fr|Sa|Su)'
@@ -68,7 +70,7 @@ def hours_for(place, visit_date, today):
              '표시된 날짜는 지도 자료 수집일이며, 장소의 최종 시간표 수정일은 아니에요.']
     if week is None:
         lines = [readable_source(raw)]
-        summary = '등록 운영시간 · 상세 안내 확인'
+        summary = SEE_SCHEDULE_FOR_CONDITIONS
         kind = 'source_text'
         notes.append('조건이 포함된 원문을 보존했어요. 촬영일의 운영 여부는 단정하지 않아요.')
     else:
@@ -78,11 +80,11 @@ def hours_for(place, visit_date, today):
         lines = [(('매일' if len(days) == 7 else '·'.join(DAYS[d] for d in days)) + ' ' + value)
                  for value, days in groups.items()]
         current = week[visit_date.weekday()]
-        summary = f'{DAYS[visit_date.weekday()]} {current} (지도 등록)' if current else '촬영일 시간 미등록 · 상세 안내 확인'
+        summary = f'{DAYS[visit_date.weekday()]} {current} (지도 등록)' if current else SEE_SCHEDULE_FOR_VISIT_DATE
         kind = 'regular'
         if any(value is None for value in week): notes.append('시간이 등록되지 않은 요일의 운영 여부는 출처에서 확인해 주세요.')
     stale = (today - collected).days > 30
-    if stale: summary = '등록 운영시간 · 재확인 필요'
+    if stale: summary = check_before_visit(collected.isoformat())
     return {'provider': 'openstreetmap', 'schedule_kind': kind, 'source_label': 'OpenStreetMap 등록시간',
             'source_url': place['source_url'], 'checked_at': collected.isoformat(), 'stale': stale,
             'summary': summary, 'weekly_hours': lines, 'notes': notes,

@@ -25,7 +25,7 @@ export function PlaceHours({ place, compact = false }: { place: Pick<PlaceDetail
       {hours ? <>
         <Muted size={12}>{hours.source_label} · {hours.branch_name}</Muted>
         <Body size={14}>{hours.schedule_kind === "source_text" ? "등록 안내" : "촬영일"} · {hours.summary}</Body>
-        {hours.stale ? <Body size={14}>등록된 시간표를 다시 확인해 주세요.</Body> : null}
+        {hours.stale ? <Body size={14}>등록된 시간표는 바뀌었을 수 있어요.</Body> : null}
         {hours.weekly_hours.map((line) => <Body key={line} size={14}>{line}</Body>)}
         {hours.notes.map((line) => <Muted key={line} size={12}>{line}</Muted>)}
         <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => open(hours.source_url, "source")}>
@@ -46,7 +46,7 @@ export function PlaceHours({ place, compact = false }: { place: Pick<PlaceDetail
     {hours ? <>
       {!compact ? <Body size={14}>{hours.branch_name}</Body> : null}
       <Body size={14}>{hours.schedule_kind === "source_text" ? "등록 안내" : "촬영일"} · {hours.summary}</Body>
-      {hours.stale ? <Body size={14}>등록된 시간표를 다시 확인해 주세요.</Body> : null}
+      {hours.stale ? <Body size={14}>등록된 시간표는 바뀌었을 수 있어요.</Body> : null}
       {compact ? <Pressable accessibilityRole="button" accessibilityState={{ expanded }} aria-expanded={expanded} style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => setExpanded(!expanded)}><Body size={13}>{expanded ? '시간표·출처 접기 −' : '시간표·출처·확인일 보기 ＋'}</Body></Pressable> : null}
       {expanded ? <>
       {compact ? <Muted size={12}>{hours.source_label} · {hours.branch_name}</Muted> : null}

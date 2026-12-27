@@ -172,7 +172,7 @@ with sync_playwright() as pw:
             elif variant == 'unknown':
                 current.update(hours=None, cover_photo=None, facts=[])
             else:
-                current['hours'].update(stale=True, summary='공식 안내 확인 (게시 기간 만료)')
+                current['hours'].update(stale=True, summary='방문 전 확인 · 2026-11-12 기준')
             open_detail('2026-11-24' if variant == 'closed' else '2026-11-23')
             footer()
             if current['cover_photo']:
@@ -184,7 +184,7 @@ with sync_playwright() as pw:
             if variant == 'closed':
                 expect(info.get_by_text('선택일 휴관·휴무', exact=True)).to_be_visible()
             if variant in {'unknown', 'stale'}:
-                expect(info.get_by_text('운영시간 확인 필요', exact=True)).to_be_visible()
+                expect(info.get_by_text('운영시간은 방문 전 확인해 주세요', exact=True)).to_be_visible()
             if variant == 'unknown':
                 expect(info.get_by_text('관람료 · 확인 필요', exact=True)).to_be_visible()
             if variant in {'closed', 'unknown', 'stale'}:

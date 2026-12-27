@@ -94,10 +94,10 @@ Dockerfile의 uvicorn은 `--proxy-headers`로 뜨지만 기본으로는 `127.0.0
 
 ### 만료된 운영시간 (official_place_hours / place_hours)
 
-앱 동작: 공식 날짜별 시간(스타벅스 3곳)은 게시된 마지막 날짜가 지나면, 검수 영업시간(`pipeline/data/place_hours.json`)은 확인 후 30일이 지나면 **사실처럼 보여 주지 않습니다** — 지도 등록시간이 30일 이내면 그쪽을, 아니면 `영업시간 확인 필요 (YYYY-MM-DD 확인)`/`촬영일 운영시간 · 공식 안내 확인`을 표시합니다. 그래서 만료는 장애가 아니라 데이터 품질 저하이며, `data-freshness` 워크플로가 매일 같은 제목의 이슈를 만들거나 갱신합니다.
+앱 동작: 공식 날짜별 시간(스타벅스 3곳)은 게시된 마지막 날짜가 지나면, 검수 영업시간(`pipeline/data/place_hours.json`)은 확인 후 30일이 지나면 **사실처럼 보여 주지 않습니다** — 지도 등록시간이 30일 이내면 그쪽을, 아니면 시간 대신 `방문 전 확인 · YYYY-MM-DD 기준`을 표시합니다(문구는 `pipeline/hours_copy.py`). 그래서 만료는 장애가 아니라 데이터 품질 저하이며, `data-freshness` 워크플로가 매일 같은 제목의 이슈를 만들거나 갱신합니다.
 
 1. 현황: `python -m scripts.check_data_freshness` (로컬, 네트워크 없음). CI `test` 작업의 'Data freshness (warning only)' 주석과 같은 내용입니다.
-2. 공식 날짜별 시간은 더북한산(4091)·파미에파크R(9990)·서울웨이브아트센터(3956)의 게시 일정만 수집합니다. 수동 실행은 `gh workflow run data-refresh.yml --ref main -R LITAandD/photospot`입니다. 일부 실패하면 해당 지점의 기존 일정·확인일을 유지하고, 전체 실패하면 작업이 실패하고 PR 단계는 건너뜁니다. 403/429이면 남은 호출을 멈춥니다. 실행의 `data-refresh-reports`에서 지점별 실패를 볼 수 있습니다. 게시 기간 밖은 ‘공식 안내 확인’입니다.
+2. 공식 날짜별 시간은 더북한산(4091)·파미에파크R(9990)·서울웨이브아트센터(3956)의 게시 일정만 수집합니다. 수동 실행은 `gh workflow run data-refresh.yml --ref main -R LITAandD/photospot`입니다. 일부 실패하면 해당 지점의 기존 일정·확인일을 유지하고, 전체 실패하면 작업이 실패하고 PR 단계는 건너뜁니다. 403/429이면 남은 호출을 멈춥니다. 실행의 `data-refresh-reports`에서 지점별 실패를 볼 수 있습니다. 게시 기간 안에서 촬영일만 범위 밖이면 ‘촬영일 시간은 공식 안내 확인’, 게시 기간이 끝났으면 위의 ‘방문 전 확인 · (확인일) 기준’입니다.
 3. 검수 영업시간: `pipeline/data/place_hours.json`의 각 항목을 `source_url`(네이버지도)에서 다시 확인하고, 바뀐 시간은 `week`/`seasonal_hours`/`monthly_closures`에 반영한 뒤 `checked_at`을 **실제로 확인한 날짜**로 갱신해 PR. 확인하지 않은 항목의 날짜만 올리지 않습니다. 궁·박물관처럼 계절표가 있는 곳은 분기마다 묶어서 확인하면 됩니다.
 4. 이슈는 다음 날 점검에서 자료가 모두 유효하면 자동으로 닫힙니다.
 
