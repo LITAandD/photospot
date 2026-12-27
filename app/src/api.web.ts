@@ -4,6 +4,9 @@ import { createWebTokenStore } from "./web-token-store";
 import { observableTokens } from './state/auth-session';
 
 export const DEMO = process.env.EXPO_PUBLIC_DEMO === "1";
+/** 일반 이용자에게 배포한 웹. 운영 사이트도 체험 빌드(DEMO)라서 DEMO 만으로는 구분되지 않는다: 배포 빌드(scripts/build-web-preview.cjs)는
+ *  EXPO_PUBLIC_DEV_LOGIN=0, PC의 `npm run demo`(scripts/start-demo.cjs)는 1. 값이 없으면 배포한 웹으로 본다 */
+export const PUBLIC_WEB = DEMO && process.env.EXPO_PUBLIC_DEV_LOGIN !== "1";
 export const DEV_LOGIN = DEMO || (__DEV__ && process.env.EXPO_PUBLIC_DEV_LOGIN === "1");
 
 export const tokenStore = observableTokens(createWebTokenStore(DEMO));

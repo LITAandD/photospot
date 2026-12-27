@@ -143,7 +143,7 @@ with sync_playwright() as playwright:
             expect(page.get_by_test_id('place-card').locator('visible=true').get_by_test_id('place-name')).to_have_text([item['place_name'] for item in items])
         choose_group('카페 및 식당', 'cafe')
         cafe = page.get_by_test_id('place-card').locator('visible=true').first
-        expect(cafe.get_by_test_id('recommendation-badge')).to_have_text('정합도 0점')
+        expect(cafe.get_by_test_id('recommendation-badge')).to_have_text('평가 전')   # 공간 분류(건축·자연)만 비교해 0점인 곳 (2026-12-27)
         cafe.click()
         # 2026-12-11 A안 상세: 장소 이름이 첫 화면 안(≤500px), 네이버 지도·저장은 화면 아래 고정 바, 사진 위 겹침 없음
         expect(visible(page.get_by_role('heading', level=1))).to_be_visible()
@@ -168,8 +168,9 @@ with sync_playwright() as playwright:
             row = page.get_by_test_id(label).locator('visible=true')
             if row.count(): expect(row.first).to_have_attribute('aria-expanded', 'false')
         expect(visible(page.get_by_test_id('score-toggle'))).to_have_attribute('aria-expanded', 'true')
-        expect(visible(page.get_by_test_id('score-total'))).to_have_text('0')
-        expect(visible(page.get_by_test_id('score-pie'))).to_have_attribute('aria-label', re.compile('전체 정합도 0점'))
+        expect(visible(page.get_by_test_id('recommendation-badge'))).to_have_text('평가 전')
+        expect(visible(page.get_by_test_id('score-total'))).to_have_text('평가 전')
+        expect(visible(page.get_by_test_id('score-pie'))).to_have_attribute('aria-label', re.compile('정합도 평가 전'))
         metric = visible(page.get_by_test_id('score-metric-mbti_tf.space_nature'))
         expect(metric).to_contain_text('0 / 10점')
         expect(metric.get_by_role('button')).to_have_attribute('aria-expanded', 'false')

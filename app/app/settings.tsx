@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "expo-router";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { analyticsAllowed, shotAnalyticsAllowed } from "@/analytics";
-import { api, DEMO } from "@/api";
+import { api, DEMO, PUBLIC_WEB } from "@/api";
 import { deleteAccountWithProvider, LoginCancelled } from "@/auth/providers";
 import { BackIcon } from "@/components/icons";
 import { Body, Button, Card, EDGE_RING, ErrorBox, IconButton, ListRow, Muted, Screen, Title } from "@/components/ui";
@@ -69,10 +69,12 @@ export default function Settings() {
 
     <View style={s.group} testID="settings-group-account">
       <Text style={s.groupTitle} accessibilityRole="header" aria-level={2}>{DEMO ? "브라우저 데이터 · 포토스팟과 함께하기" : "계정 · 포토스팟과 함께하기"}</Text>
-      <ListRow title="SNS 계정 연결" href="/accounts" />
-      <View style={s.divider} /><ListRow title="개발자 후원 · 포토스팟 Plus" href="/support" />
-      <View style={s.divider} /><ListRow title={DEMO ? "의견 메모 · 브라우저에 저장" : "의견 보내기 · 내 피드백"} href="/feedback" />
-      {session.data?.is_admin ? <><View style={s.divider} /><ListRow title={DEMO ? "운영 관리 미리보기" : "운영 관리"} href="/admin" /></> : null}
+      {/* 배포한 웹에서는 동작하지 않는 메뉴를 숨긴다 (2026-12-27 결정 39). 설치형 앱과 PC 체험에는 그대로 보인다 */}
+      {!PUBLIC_WEB ? <><ListRow title="SNS 계정 연결" href="/accounts" />
+        <View style={s.divider} /><ListRow title="개발자 후원 · 포토스팟 Plus" href="/support" />
+        <View style={s.divider} /></> : null}
+      <ListRow title={DEMO ? "의견 메모 · 브라우저에 저장" : "의견 보내기 · 내 피드백"} href="/feedback" />
+      {session.data?.is_admin && !PUBLIC_WEB ? <><View style={s.divider} /><ListRow title={DEMO ? "운영 관리 미리보기" : "운영 관리"} href="/admin" /></> : null}
     </View>
 
     {profile.data?.saju_enabled ? <Card style={{ gap: 12 }}>
