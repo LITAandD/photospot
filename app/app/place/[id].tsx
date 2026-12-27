@@ -21,6 +21,7 @@ import { Body, Button, Card, EDGE_RING, ErrorBox, IconButton, Label, Muted, Scre
 import { errorMessage, useAsync, useDocumentTitle, useNoIndex, useToast } from "@/hooks";
 import { SHARE_NOTICE, shareText, shareUrl } from "@/share";
 import { colors } from "@/theme";
+import { shownScore } from "@/score-status";
 import { RecommendationBadge } from "@/components/recommendation-badge";
 import { ScoreDetails, ScoringGuide } from "@/components/score-explanation";
 
@@ -79,7 +80,7 @@ export default function Place() {
     {cover ? <PhotoCredit photo={cover} /> : null}
     <View style={s.nameRow}>
       <View style={{ flex: 1 }}><Title headingLevel={1}>{p.name}</Title></View>
-      <RecommendationBadge score={best?.scoring ? best.scoring.score : p.scoring ? p.scoring.score : best?.reasons.length ? best.score : p.fit_score} saju={saju === "1"} elements={best?.recommended_elements ?? p.recommended_elements} />
+      <RecommendationBadge score={best?.scoring ? shownScore(best.scoring) : p.scoring ? shownScore(p.scoring) : best?.reasons.length ? best.score : p.fit_score} saju={saju === "1"} elements={best?.recommended_elements ?? p.recommended_elements} />
     </View>
     <Muted size={13}>{p.address ?? p.category}{best ? ` · 추천 장면: ${SLOT[best.time_slot] ?? best.time_slot}, ${best.spot_name}` : ""}</Muted>
     {best ? <Muted size={12}>{best.evidence === "human" ? "검수 확정 태그" : `사진 ${best.photo_count ?? 0}장 분석 · 신뢰도 ${Math.round((best.confidence ?? 0) * 100)}%`}</Muted> : null}

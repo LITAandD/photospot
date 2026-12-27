@@ -172,7 +172,7 @@ export default function Home() {
       </View>
       {guideOpen ? <View style={{ gap: 10 }}>
         <Muted size={13}>현재 적용: 기본 프로필 · 사주·일진 미반영 · {radiusM / 1000}km · {date}</Muted>
-        <View testID="discovery-order"><Muted size={13}>전체 정합도가 높은 순으로 추천해요. 동점이면 평가 항목이 많은 장소를 먼저 보여드려요. 산정 전인 장소는 마지막에 표시해요.</Muted></View>
+        <View testID="discovery-order"><Muted size={13}>전체 정합도가 높은 순으로 추천해요. 동점이면 평가 항목이 많은 장소를 먼저 보여드려요. 평가 전인 장소는 마지막에 표시해요.</Muted></View>
         <ScoringGuide weights={home.data?.score_weights} compact />
       </View> : null}
       {firstLoad ? <ActivityIndicator color={colors.accentInk} /> : null}
