@@ -1,4 +1,4 @@
-// 설정 메뉴 노출 (2026-12-27 결정 39): 배포한 웹에서는 SNS 계정 연결·후원/Plus·운영 관리를 숨기고, 설치형 앱과 PC 체험에는 그대로 둔다.
+// 설정 메뉴와 홈 Plus 안내 노출 (2026-12-27 결정 39): 배포한 웹에서는 SNS 계정 연결·후원/Plus·운영 관리로 가는 입구를 숨기고, 설치형 앱과 PC 체험에는 그대로 둔다.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -52,6 +52,31 @@ async function rows(flags) {
   await act(async () => tree.unmount());
   return result;
 }
+
+// 3. 홈 '촬영일 · 반경' 칸의 Plus 안내. 조건 칸의 내용만 꺼내 그린다
+async function plusBlock(flags, premium = false, count = 3) {
+  const data = { items: Array.from({ length: count }, (_, i) => ({ place_id: `p${i}` })), missing_inputs: [], catalog: null, score_weights: [] };
+  let call = 0;   // useAsync 순서: 구매 상태 → 추천 → 광고
+  const results = [{ premium }, data, null];
+  const { default: Home } = load('app/app/home.tsx', {
+    'expo-router': { useLocalSearchParams: () => ({}), useRouter: () => ({ push() {}, replace() {} }) }, '@photospot/client': {},
+    'react-native': { ...tags('ActivityIndicator', 'Pressable', 'ScrollView', 'Text', 'View'), Linking: {}, StyleSheet: { create: (s) => s }, useWindowDimensions: () => ({ width: 390 }) },
+    '@/api': { api: {}, today: () => '2026-12-27', ...flags }, '@/theme': { colors: {}, fonts: {}, focusRing: { room: 5 } },
+    '@/hooks': { errorMessage: (e) => e.message, useAsync: () => ({ data: results[call++ % 3], loading: false, error: null, reload() {} }), useDocumentTitle() {}, useRefocus() {} },
+    '@/place-groups': { PLACE_GROUPS: [], placeGroupLabel: () => '전체' }, '@/local-flags': { readFlag: async () => false, writeFlag: async () => {} },
+    '@/browse-context': { browseArea: () => null, browseContext: () => null, browseHref: () => '/browse' }, '@/current-location': {}, '@/analytics': {},
+    '@/recommendation-regions': { DEFAULT_PHOTO_READY_AREA: {}, nearestSupportedPreset: () => null, SUPPORTED_REGIONS: '' },
+    '@/starting-place': { INITIAL_STARTING_PLACE: { place: { lat: 1, lng: 1, label: '서울' } }, createStartingPlace: () => ({ dispose() {}, locate() {}, select() {} }) },
+  }, {}, anyComponent);
+  let tree, sheet;
+  await act(async () => { tree = create(React.createElement(Home)); });
+  const content = tree.root.findByType('ConditionSheet').props.items.find((item) => item.key === 'when').content;
+  await act(async () => { sheet = create(content); });
+  const text = JSON.stringify(sheet.toJSON());
+  const result = { title: text.includes('Plus · 더 세밀하게 찾기'), pitch: text.includes('광고 없는 추천'), button: sheet.root.findAllByType('Button').some((n) => n.props.title === 'Plus 살펴보기'), filter: text.includes('사진 있는 장소만'), radius: text.includes('검색 반경') };
+  await act(async () => { sheet.unmount(); tree.unmount(); });
+  return result;
+}
 (async () => {
   const deployed = await rows({ DEMO: true, PUBLIC_WEB: true });
   assert.deepEqual(deployed.titles, ['의견 메모 · 브라우저에 저장']);
@@ -62,6 +87,14 @@ async function rows(flags) {
   assert.equal(demo.dividers, 3);
   const app = await rows({ DEMO: false, PUBLIC_WEB: false });
   assert.deepEqual(app.titles, ['SNS 계정 연결', '개발자 후원 · 포토스팟 Plus', '의견 보내기 · 내 피드백', '운영 관리']);
+  const pitch = { title: true, pitch: true, button: true, filter: false, radius: true };
+  assert.deepEqual(await plusBlock({ PUBLIC_WEB: true }), { title: false, pitch: false, button: false, filter: false, radius: true }, '배포한 웹: 버튼과 함께 제목·설명도 남기지 않는다');
+  assert.deepEqual(await plusBlock({ PUBLIC_WEB: false }), pitch, '설치형 앱·PC 체험은 그대로');
+  assert.equal((await plusBlock({ PUBLIC_WEB: false }, false, 2)).button, false, '추천이 셋보다 적으면 안내하지 않는 것도 그대로');
+  assert.deepEqual(await plusBlock({ PUBLIC_WEB: true }, true), { title: true, pitch: false, button: false, filter: true, radius: true }, 'Plus 이용자의 필터는 어디서나 그대로');
+  // 숨긴 세 화면으로 가는 입구는 위에서 확인한 두 화면뿐이다. 새로 만들면 배포한 웹에서도 보일지 정하고 여기에 더한다
+  const sources = (dir) => fs.readdirSync(path.resolve(__dirname, '..', dir), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? sources(`${dir}/${e.name}`) : /\.tsx?$/.test(e.name) ? [`${dir}/${e.name}`] : []);
+  assert.deepEqual([...sources('app'), ...sources('src')].filter((file) => /['"`]\/(support|accounts|admin)\b/.test(source(`app/${file}`))).sort(), ['app/home.tsx', 'app/settings.tsx']);
   for (const file of ['accounts', 'support', 'admin']) assert.ok(fs.existsSync(path.resolve(__dirname, `../app/${file}.tsx`)), `${file} 화면 파일은 남긴다`);
-  console.log('Settings menus: hidden on the deployed web (and when the flag is missing), unchanged in the installed app and local demo.');
+  console.log('Settings menus and home Plus pitch: hidden on the deployed web (and when the flag is missing), unchanged in the installed app and local demo.');
 })().catch((e) => { console.error(e); process.exit(1); });
