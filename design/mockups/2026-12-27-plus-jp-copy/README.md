@@ -29,7 +29,13 @@
 
 ## 배포한 웹에서 숨긴 세 화면으로 가는 다른 입구
 
-`/support`, `/accounts`, `/admin`으로 가는 버튼·링크는 설정과 홈에만 있었고 이제 배포한 웹에서는 둘 다 숨깁니다. 다른 화면에 새로 생기면 `app/scripts/test-settings-menus.cjs`가 알립니다.
+`/support`, `/accounts`, `/admin`으로 가는 **버튼·링크**는 설정과 홈에만 있었고 이제 배포한 웹에서는 둘 다 숨깁니다. 코드에 `'/support'`처럼 주소를 적은 버튼이 다른 화면에 새로 생기면 `app/scripts/test-settings-menus.cjs`가 알립니다(주소를 조합해 만드는 이동은 잡지 못합니다).
+
+버튼이 아닌 길은 남아 있고, 이번에 고치지 않았습니다.
+
+- 프로필이 없는 사람이 `/support`나 `/accounts` 주소를 직접 열면 로그인으로 가고, 온보딩을 마치면 처음 연 그 화면으로 갑니다 (`app/src/state/auth-session.ts`). `/admin`은 해당하지 않습니다.
+- 프로필이 있으면 세 주소 모두 직접 열립니다.
+- `robots.txt`는 `/admin`과 `/accounts`를 막지만 `/support`는 막지 않습니다. 사이트맵에는 셋 다 없습니다.
 
 ## 다시 재는 방법
 
