@@ -2,6 +2,7 @@ import type { RecommendationItem } from "@photospot/client";
 import { photoAllowsModifications } from "@photospot/client";
 import React from "react";
 import { recommendationSummary } from "@/recommendation-summary";
+import { shownScore } from "@/score-status";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { PlacePhoto } from "@/components/place-photo";
 import { colors, fonts, radius } from "@/theme";
@@ -46,7 +47,7 @@ export function PlaceRecommendation({ item, onPress, publicView, distanceOrigin,
     <View style={s.body}>
       <View style={s.row}>
         <Text testID="place-name" numberOfLines={2} style={s.name}>{item.place_name}</Text>
-        {!publicView ? <RecommendationBadge score={item.scoring ? item.scoring.score : item.match_basis === "photo" && item.reasons.length ? item.score : item.fit_score} /> : null}
+        {!publicView ? <RecommendationBadge score={item.scoring ? shownScore(item.scoring) : item.match_basis === "photo" && item.reasons.length ? item.score : item.fit_score} /> : null}
       </View>
       {closed ? <View testID="hours-closed" style={s.closed}><Text style={s.closedText}>선택일 휴무</Text></View> : null}
       {publicView ? publicFeatures.map((f, i) =>

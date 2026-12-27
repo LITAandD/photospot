@@ -17,20 +17,32 @@ function load(file, modules = {}, globals = {}) {
   }});
   return mod.exports;
 }
-const summary = load('recommendation-summary.ts');
+const scoreStatus = load('score-status.ts');
+const summary = load('recommendation-summary.ts', { '@/score-status': scoreStatus });
 const item = { place_id: 'x', place_name: '테스트 장소', distance_m: 1000, reasons: [], hours: { closed: true, summary: '목 정기휴무' },
   scoring: { basis: 'photo', score: 60, metrics: [
-    { key: 'color', label: '사진 색조', status: 'scored', points: 15 },
-    { key: 'body', label: '체형', status: 'pending', points: null },
-    { key: 'mbti', label: '공간 분위기', status: 'scored', points: -2 },
+    { key: 'pc_season.color_temp', label: '퍼스널컬러 · 사진 색조', status: 'scored', points: 28, maximum: 28, weight: 28 },
+    { key: 'body_type.form', label: '체형 · 형태', status: 'pending', points: null, maximum: null, weight: 30 },
+    { key: 'pc_tone.brightness', label: '퍼스널컬러 · 명도', status: 'scored', points: -6, maximum: 6, weight: 6 },
   ] } };
-assert.equal(summary.recommendationSummary(item).reason, '사진 색조 · 입력한 취향과 잘 맞아요');
+// 추천 이유는 실제로 점수를 얻은 항목만 말한다 (2026-12-27): 85점에도 17.5점에도 '잘 맞아요'였던 문구를 항목 근거로 바꿨다
+const LABELS = { 'body_type.form': ['체형 · 형태', 30], 'pc_season.color_temp': ['퍼스널컬러 · 사진 색조', 28], 'pc_tone.brightness': ['퍼스널컬러 · 명도', 6], 'pc_tone.saturation': ['퍼스널컬러 · 채도', 6],
+  'mbti_ei.crowd_level': ['MBTI · E/I · 2025 방문객', 10], 'mbti_sn.place_character': ['MBTI · S/N · 공간 설명', 10], 'mbti_tf.space_nature': ['MBTI · T/F · 건축·자연', 10] };
+const reasonFor = (points) => summary.recommendationSummary({ ...item, scoring: { basis: 'photo', score: 1, metrics: Object.entries(LABELS).map(([key, [label, weight]]) =>
+  ({ key, label, weight, status: key in points ? 'scored' : 'pending', points: points[key] ?? null, maximum: key in points ? weight : null })) } }).reason;
+assert.equal(summary.recommendationSummary(item).reason, '사진 색조가 입력한 취향과 맞아요');
+assert.equal(reasonFor({ 'body_type.form': 30, 'pc_season.color_temp': 28, 'mbti_tf.space_nature': 10, 'pc_tone.saturation': 6 }), '형태, 사진 색조 등 4개 항목이 입력한 취향과 맞아요');
+assert.equal(reasonFor({ 'pc_season.color_temp': 28, 'mbti_tf.space_nature': 10 }), '사진 색조, 건축·자연이 입력한 취향과 맞아요');
+assert.equal(reasonFor({ 'pc_season.color_temp': 14, 'pc_tone.saturation': 6 }), '채도가 입력한 취향과 맞아요', '배점을 다 받은 항목이 있으면 그 항목만 말한다');
+assert.equal(reasonFor({ 'pc_season.color_temp': 14 }), '사진 색조가 입력한 취향과 일부 맞아요', '일부만 받은 항목뿐이면 일부 맞는다고 한다');
+assert.equal(reasonFor({ 'mbti_ei.crowd_level': 1.1429 }), '방문객 수가 입력한 취향과 일부 맞아요');
+for (const none of [{}, { 'mbti_tf.space_nature': 0 }, { 'pc_season.color_temp': 0, 'pc_tone.brightness': -6 }]) assert.doesNotMatch(reasonFor(none), /맞아요/, '얻은 항목이 없으면 맞는다고 하지 않는다');
 assert.equal(summary.recommendationSummary(item).evidence, '평가 2/3항목 · 사진 분석 반영');
 assert.match(summary.recommendationSummary({ ...item, scoring: null }).reason, /둘러볼/);
 const { PlaceRecommendation } = load('components/place-recommendation.tsx', {
   'react-native': { Pressable: 'Pressable', Text: 'Text', View: 'View', StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) } },
   '@photospot/client': { photoAllowsModifications: (photo) => !/공공누리.*3|by-nd/i.test(`${photo?.license ?? ''} ${photo?.license_url ?? ''}`) },
-  '@/theme': { colors: {}, fonts: {}, radius: { card: 16, control: 12 } }, '@/recommendation-summary': summary,
+  '@/theme': { colors: {}, fonts: {}, radius: { card: 16, control: 12 } }, '@/recommendation-summary': summary, '@/score-status': scoreStatus,
   '@/components/place-photo': { PlacePhoto: 'PlacePhoto' }, '@/components/recommendation-badge': { RecommendationBadge: 'Badge' },
 });
 let tree;

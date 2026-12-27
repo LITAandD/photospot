@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { Linking, Pressable, Text, View } from "react-native";
 import { Body, Card, Muted, SectionRow } from "@/components/ui";
 import { SECTION_BODY, SectionCard } from "@/components/section-card";
+import { coverageLabel, isUnrated, shownScore, UNRATED } from "@/score-status";
 import { colors } from "@/theme";
 import { ScorePie } from "@/components/score-pie";
 import { ScoreDisclosure } from "@/components/score-disclosure";
@@ -19,11 +20,13 @@ export function ScoreDetails({ scoring }: { scoring?: ScoreExplanation | null })
   if (!scoring) return null;
   const earned = scoring.metrics.reduce((sum, metric) => sum + (metric.points ?? 0), 0);
   const evaluated = scoring.metrics.filter((metric) => metric.status === "scored").length;
+  const score = shownScore(scoring);
   return <SectionCard testID="score-details">
-    <SectionRow title={scoring.score == null ? "정합도" : `정합도 ${number(scoring.score)}`} detail={`평가 ${evaluated}/${scoring.metrics.length}항목`}
+    <SectionRow title={`정합도 ${score == null ? UNRATED : number(score)}`} detail={coverageLabel(scoring)}
       expanded={expanded} headingLevel={2} testID="score-toggle" onPress={() => setExpanded(!expanded)} />
     {expanded ? <View style={{ ...SECTION_BODY, gap: 12 }}>
-      <ScorePie score={scoring.score} />
+      <ScorePie score={score} />
+      {evaluated && isUnrated(scoring) ? <View testID="score-unrated-note"><Muted size={12}>사진·공간 설명·방문객 항목은 아직 점수에 반영하지 못했어요. 아래 건축·자연 항목은 공간 분류만 비교한 결과예요.</Muted></View> : null}
       {scoring.evidence_ready_count != null ? <View testID="score-evidence-coverage"><Muted size={12}>근거 확보 {scoring.evidence_ready_count}/7항목 · 프로필 입력 여부와 별개이며, 지도 분류 추정을 포함해요.</Muted></View> : null}
       <View>
       {scoring.metrics.map((metric) => <View key={metric.key} style={{ borderTopWidth: 1, borderTopColor: colors.divider }}>

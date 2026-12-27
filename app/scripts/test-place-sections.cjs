@@ -78,7 +78,8 @@ assert.equal(header(tree, 'discovery-toggle').props.detail, '사진 명소 선�
 act(() => tree.unmount());
 
 // 정합도: 기본 펼침, 지표 줄은 보이고 설명문은 '점수 계산과 평가 범위' 안으로
-const { ScoreDetails } = loadTs('components/score-explanation.tsx', { ...common,
+const scoreStatus = loadTs('score-status.ts', {});
+const { ScoreDetails } = loadTs('components/score-explanation.tsx', { ...common, '@/score-status': scoreStatus,
   '@/components/score-pie': { ScorePie: 'ScorePie' }, '@/components/score-disclosure': { ScoreDisclosure: 'ScoreDisclosure' } });
 const scoring = { score: 77.5, basis: 'photo', note: '참고', total_weight: 100, evaluated_weight: 80, evidence_ready_count: 6, evidence_photo_id: 'p1', photo_selection: 'likes',
   metrics: [{ key: 'pc', label: '퍼스널컬러 · 사진 색조', status: 'scored', points: 28, maximum: 28, weight: 28 }, { key: 'ei', label: 'MBTI · E/I', status: 'pending', points: null, weight: 10 }] };
@@ -94,6 +95,27 @@ assert.ok(methodJson.includes('미평가는 부적합 판정이 아니에요') &
 assert.ok(!JSON.stringify(findJson(tree.toJSON(), 'score-evidence-coverage')).includes('미평가는'), '근거 확보 줄은 설명문과 분리');
 act(() => header(tree, 'score-toggle').props.onPress());
 assert.equal(tree.root.findAllByProps({ testID: 'score-metric-pc' }).length, 0, '접으면 지표 줄도 숨는다');
+act(() => tree.unmount());
+// 평가 전(2026-12-27): 공간 분류만 비교해 0점인 곳은 숫자 대신 '평가 전', 건축·자연 0/10점 줄은 사실이므로 그대로 두고 까닭을 한 줄로 알린다
+const nature = { key: 'mbti_tf.space_nature', label: 'MBTI · T/F · 건축·자연', status: 'scored', points: 0, maximum: 10, weight: 10 };
+const color = { key: 'pc_season.color_temp', label: '퍼스널컬러 · 사진 색조', status: 'pending', points: null, maximum: null, weight: 28 };
+const details = (value) => { act(() => { tree = create(React.createElement(ScoreDetails, { scoring: { ...scoring, ...value } })); }); };
+details({ score: 0, metrics: [color, nature] });
+assert.equal(header(tree, 'score-toggle').props.title, '정합도 평가 전');
+assert.equal(header(tree, 'score-toggle').props.detail, '공간 분류 1/2항목', "'평가 전' 옆에 '평가 1/2항목'을 나란히 두지 않는다");
+assert.equal(tree.root.findByType('ScorePie').props.score, null);
+assert.equal(tree.root.findByProps({ testID: 'score-metric-mbti_tf.space_nature' }).props.summary, '0 / 10점');
+assert.equal(tree.root.findAllByProps({ testID: 'score-unrated-note' }).length, 1);
+act(() => tree.unmount());
+details({ score: null, metrics: [color] });
+assert.equal(header(tree, 'score-toggle').props.title, '정합도 평가 전');
+assert.equal(header(tree, 'score-toggle').props.detail, '평가 0/1항목');
+assert.equal(tree.root.findAllByProps({ testID: 'score-unrated-note' }).length, 0);
+act(() => tree.unmount());
+details({ score: 0, metrics: [{ ...color, status: 'scored', points: 0, maximum: 28 }, nature] });
+assert.equal(header(tree, 'score-toggle').props.title, '정합도 0', '사진을 평가해서 0점인 곳은 0점 그대로');
+assert.equal(header(tree, 'score-toggle').props.detail, '평가 2/2항목');
+assert.equal(tree.root.findByType('ScorePie').props.score, 0);
 act(() => tree.unmount());
 
 // 촬영 팁: 사진 위 겹침 없음, 스케치는 행을 펼쳤을 때만

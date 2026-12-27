@@ -51,7 +51,7 @@ with sync_playwright() as pw:
         wait_cards()
         for forbidden in ['recommendation-reason', 'recommendation-evidence']:
             expect(cards().get_by_test_id(forbidden)).to_have_count(0)
-        assert '산정 전' not in cards().first.inner_text()
+        assert not any(word in cards().first.inner_text() for word in ['산정 전', '평가 전'])
         assert '서울 종로·북촌 기준' in cards().first.inner_text()
         # A date chosen from the actual calendar persists in route and public detail.
         button('촬영일 달력 열기').click()
