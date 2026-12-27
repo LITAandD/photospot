@@ -1,0 +1,3061 @@
+{
+ "date": "2026-12-27",
+ "base": "https://photospot.litaandd.com",
+ "screens": {
+  "list-before-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 22,
+     "w": 134,
+     "h": 24
+    },
+    "headingText": "서울 종로·북촌 · 12곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 121,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 4400,
+     "left": 22,
+     "w": 346,
+     "h": 4009
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 731,
+     "left": 22,
+     "w": 346,
+     "h": 340
+    },
+    "firstName": {
+     "top": 624,
+     "bottom": 647,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": null,
+    "moreButton": null,
+    "chip": null,
+    "protectedFrames": 0
+   },
+   "full": {
+    "viewport": [
+     390,
+     4672
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 22,
+     "w": 134,
+     "h": 24
+    },
+    "headingText": "서울 종로·북촌 · 12곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 121,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 4400,
+     "left": 22,
+     "w": 346,
+     "h": 4009
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 731,
+     "left": 22,
+     "w": 346,
+     "h": 340
+    },
+    "firstName": {
+     "top": 624,
+     "bottom": 647,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": null,
+    "moreButton": null,
+    "chip": null,
+    "protectedFrames": 0
+   },
+   "missingPhotos": [],
+   "origin": "서울 종로·북촌"
+  },
+  "list-before-1280": {
+   "first": {
+    "viewport": [
+     1280,
+     900
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 322,
+     "w": 636,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 322,
+     "w": 134,
+     "h": 24
+    },
+    "headingText": "서울 종로·북촌 · 12곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 421,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 2343,
+     "left": 322,
+     "w": 636,
+     "h": 1952
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 711,
+     "left": 322,
+     "w": 308,
+     "h": 320
+    },
+    "firstName": {
+     "top": 604,
+     "bottom": 627,
+     "left": 339,
+     "w": 274,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": null,
+    "moreButton": null,
+    "chip": null,
+    "protectedFrames": 0
+   },
+   "full": {
+    "viewport": [
+     1280,
+     2596
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 322,
+     "w": 636,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 322,
+     "w": 134,
+     "h": 24
+    },
+    "headingText": "서울 종로·북촌 · 12곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 421,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 2343,
+     "left": 322,
+     "w": 636,
+     "h": 1952
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 711,
+     "left": 322,
+     "w": 308,
+     "h": 320
+    },
+    "firstName": {
+     "top": 604,
+     "bottom": 627,
+     "left": 339,
+     "w": 274,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": null,
+    "moreButton": null,
+    "chip": null,
+    "protectedFrames": 0
+   },
+   "missingPhotos": [],
+   "origin": "서울 종로·북촌"
+  },
+  "list-ga-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": {
+     "top": 222,
+     "bottom": 266,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "heading": {
+     "top": 395,
+     "bottom": 419,
+     "left": 22,
+     "w": 134,
+     "h": 24
+    },
+    "headingText": "서울 홍대·연남 · 12곳",
+    "count": {
+     "top": 398,
+     "bottom": 417,
+     "left": 121,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 443,
+     "bottom": 4257,
+     "left": 22,
+     "w": 346,
+     "h": 3814
+    },
+    "firstCard": {
+     "top": 443,
+     "bottom": 741,
+     "left": 22,
+     "w": 346,
+     "h": 298
+    },
+    "firstName": {
+     "top": 676,
+     "bottom": 699,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": null,
+    "moreButton": null,
+    "chip": {
+     "top": 222,
+     "bottom": 266,
+     "left": 22,
+     "w": 85,
+     "h": 44
+    },
+    "protectedFrames": 3
+   },
+   "full": {
+    "viewport": [
+     390,
+     4529
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": {
+     "top": 222,
+     "bottom": 266,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "heading": {
+     "top": 395,
+     "bottom": 419,
+     "left": 22,
+     "w": 134,
+     "h": 24
+    },
+    "headingText": "서울 홍대·연남 · 12곳",
+    "count": {
+     "top": 398,
+     "bottom": 417,
+     "left": 121,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 443,
+     "bottom": 4257,
+     "left": 22,
+     "w": 346,
+     "h": 3814
+    },
+    "firstCard": {
+     "top": 443,
+     "bottom": 741,
+     "left": 22,
+     "w": 346,
+     "h": 298
+    },
+    "firstName": {
+     "top": 676,
+     "bottom": 699,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": null,
+    "moreButton": null,
+    "chip": {
+     "top": 222,
+     "bottom": 266,
+     "left": 22,
+     "w": 85,
+     "h": 44
+    },
+    "protectedFrames": 3
+   },
+   "missingPhotos": [],
+   "origin": "서울 홍대·연남"
+  },
+  "list-ga-1280": {
+   "first": {
+    "viewport": [
+     1280,
+     900
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 322,
+     "w": 636,
+     "h": 44
+    },
+    "areas": {
+     "top": 222,
+     "bottom": 318,
+     "left": 322,
+     "w": 636,
+     "h": 96
+    },
+    "heading": {
+     "top": 447,
+     "bottom": 471,
+     "left": 322,
+     "w": 134,
+     "h": 24
+    },
+    "headingText": "서울 홍대·연남 · 12곳",
+    "count": {
+     "top": 450,
+     "bottom": 469,
+     "left": 421,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 495,
+     "bottom": 2298,
+     "left": 322,
+     "w": 636,
+     "h": 1803
+    },
+    "firstCard": {
+     "top": 495,
+     "bottom": 773,
+     "left": 322,
+     "w": 308,
+     "h": 278
+    },
+    "firstName": {
+     "top": 708,
+     "bottom": 731,
+     "left": 339,
+     "w": 274,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": null,
+    "moreButton": null,
+    "chip": {
+     "top": 222,
+     "bottom": 266,
+     "left": 322,
+     "w": 85,
+     "h": 44
+    },
+    "protectedFrames": 3
+   },
+   "full": {
+    "viewport": [
+     1280,
+     2551
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 322,
+     "w": 636,
+     "h": 44
+    },
+    "areas": {
+     "top": 222,
+     "bottom": 318,
+     "left": 322,
+     "w": 636,
+     "h": 96
+    },
+    "heading": {
+     "top": 447,
+     "bottom": 471,
+     "left": 322,
+     "w": 134,
+     "h": 24
+    },
+    "headingText": "서울 홍대·연남 · 12곳",
+    "count": {
+     "top": 450,
+     "bottom": 469,
+     "left": 421,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 495,
+     "bottom": 2298,
+     "left": 322,
+     "w": 636,
+     "h": 1803
+    },
+    "firstCard": {
+     "top": 495,
+     "bottom": 773,
+     "left": 322,
+     "w": 308,
+     "h": 278
+    },
+    "firstName": {
+     "top": 708,
+     "bottom": 731,
+     "left": 339,
+     "w": 274,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": null,
+    "moreButton": null,
+    "chip": {
+     "top": 222,
+     "bottom": 266,
+     "left": 322,
+     "w": 85,
+     "h": 44
+    },
+    "protectedFrames": 3
+   },
+   "missingPhotos": [],
+   "origin": "서울 홍대·연남"
+  },
+  "list-ga-wrap-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": {
+     "top": 222,
+     "bottom": 370,
+     "left": 22,
+     "w": 346,
+     "h": 148
+    },
+    "heading": {
+     "top": 499,
+     "bottom": 523,
+     "left": 22,
+     "w": 134,
+     "h": 24
+    },
+    "headingText": "서울 홍대·연남 · 12곳",
+    "count": {
+     "top": 502,
+     "bottom": 521,
+     "left": 121,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 547,
+     "bottom": 4361,
+     "left": 22,
+     "w": 346,
+     "h": 3814
+    },
+    "firstCard": {
+     "top": 547,
+     "bottom": 845,
+     "left": 22,
+     "w": 346,
+     "h": 298
+    },
+    "firstName": {
+     "top": 780,
+     "bottom": 803,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": null,
+    "moreButton": null,
+    "chip": {
+     "top": 222,
+     "bottom": 266,
+     "left": 22,
+     "w": 85,
+     "h": 44
+    },
+    "protectedFrames": 3
+   },
+   "full": {
+    "viewport": [
+     390,
+     4633
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": {
+     "top": 222,
+     "bottom": 370,
+     "left": 22,
+     "w": 346,
+     "h": 148
+    },
+    "heading": {
+     "top": 499,
+     "bottom": 523,
+     "left": 22,
+     "w": 134,
+     "h": 24
+    },
+    "headingText": "서울 홍대·연남 · 12곳",
+    "count": {
+     "top": 502,
+     "bottom": 521,
+     "left": 121,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 547,
+     "bottom": 4361,
+     "left": 22,
+     "w": 346,
+     "h": 3814
+    },
+    "firstCard": {
+     "top": 547,
+     "bottom": 845,
+     "left": 22,
+     "w": 346,
+     "h": 298
+    },
+    "firstName": {
+     "top": 780,
+     "bottom": 803,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": null,
+    "moreButton": null,
+    "chip": {
+     "top": 222,
+     "bottom": 266,
+     "left": 22,
+     "w": 85,
+     "h": 44
+    },
+    "protectedFrames": 3
+   },
+   "missingPhotos": [],
+   "origin": "서울 홍대·연남"
+  },
+  "list-na-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 22,
+     "w": 185,
+     "h": 24
+    },
+    "headingText": "서울 종로·북촌 · 112곳 중 12곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 121,
+     "w": 86,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 4400,
+     "left": 22,
+     "w": 346,
+     "h": 4009
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 731,
+     "left": 22,
+     "w": 346,
+     "h": 340
+    },
+    "firstName": {
+     "top": 624,
+     "bottom": 647,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": {
+     "top": 4414,
+     "bottom": 4493,
+     "left": 22,
+     "w": 346,
+     "h": 79
+    },
+    "moreButton": {
+     "top": 4445,
+     "bottom": 4493,
+     "left": 22,
+     "w": 346,
+     "h": 48
+    },
+    "chip": null,
+    "protectedFrames": 0
+   },
+   "full": {
+    "viewport": [
+     390,
+     4765
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 22,
+     "w": 185,
+     "h": 24
+    },
+    "headingText": "서울 종로·북촌 · 112곳 중 12곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 121,
+     "w": 86,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 4400,
+     "left": 22,
+     "w": 346,
+     "h": 4009
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 731,
+     "left": 22,
+     "w": 346,
+     "h": 340
+    },
+    "firstName": {
+     "top": 624,
+     "bottom": 647,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": {
+     "top": 4414,
+     "bottom": 4493,
+     "left": 22,
+     "w": 346,
+     "h": 79
+    },
+    "moreButton": {
+     "top": 4445,
+     "bottom": 4493,
+     "left": 22,
+     "w": 346,
+     "h": 48
+    },
+    "chip": null,
+    "protectedFrames": 0
+   },
+   "missingPhotos": [],
+   "origin": "서울 종로·북촌"
+  },
+  "list-na-1280": {
+   "first": {
+    "viewport": [
+     1280,
+     900
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 322,
+     "w": 636,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 322,
+     "w": 185,
+     "h": 24
+    },
+    "headingText": "서울 종로·북촌 · 112곳 중 12곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 421,
+     "w": 86,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 2343,
+     "left": 322,
+     "w": 636,
+     "h": 1952
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 711,
+     "left": 322,
+     "w": 308,
+     "h": 320
+    },
+    "firstName": {
+     "top": 604,
+     "bottom": 627,
+     "left": 339,
+     "w": 274,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": {
+     "top": 2357,
+     "bottom": 2436,
+     "left": 322,
+     "w": 636,
+     "h": 79
+    },
+    "moreButton": {
+     "top": 2388,
+     "bottom": 2436,
+     "left": 322,
+     "w": 636,
+     "h": 48
+    },
+    "chip": null,
+    "protectedFrames": 0
+   },
+   "full": {
+    "viewport": [
+     1280,
+     2688
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 322,
+     "w": 636,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 322,
+     "w": 185,
+     "h": 24
+    },
+    "headingText": "서울 종로·북촌 · 112곳 중 12곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 421,
+     "w": 86,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 2343,
+     "left": 322,
+     "w": 636,
+     "h": 1952
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 711,
+     "left": 322,
+     "w": 308,
+     "h": 320
+    },
+    "firstName": {
+     "top": 604,
+     "bottom": 627,
+     "left": 339,
+     "w": 274,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": {
+     "top": 2357,
+     "bottom": 2436,
+     "left": 322,
+     "w": 636,
+     "h": 79
+    },
+    "moreButton": {
+     "top": 2388,
+     "bottom": 2436,
+     "left": 322,
+     "w": 636,
+     "h": 48
+    },
+    "chip": null,
+    "protectedFrames": 0
+   },
+   "missingPhotos": [],
+   "origin": "서울 종로·북촌"
+  },
+  "list-na-24-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 22,
+     "w": 185,
+     "h": 24
+    },
+    "headingText": "서울 종로·북촌 · 112곳 중 24곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 121,
+     "w": 86,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 8320,
+     "left": 22,
+     "w": 346,
+     "h": 7929
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 731,
+     "left": 22,
+     "w": 346,
+     "h": 340
+    },
+    "firstName": {
+     "top": 624,
+     "bottom": 647,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 24,
+    "more": {
+     "top": 8334,
+     "bottom": 8413,
+     "left": 22,
+     "w": 346,
+     "h": 79
+    },
+    "moreButton": {
+     "top": 8365,
+     "bottom": 8413,
+     "left": 22,
+     "w": 346,
+     "h": 48
+    },
+    "chip": null,
+    "protectedFrames": 2
+   },
+   "full": {
+    "viewport": [
+     390,
+     8685
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 22,
+     "w": 185,
+     "h": 24
+    },
+    "headingText": "서울 종로·북촌 · 112곳 중 24곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 121,
+     "w": 86,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 8320,
+     "left": 22,
+     "w": 346,
+     "h": 7929
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 731,
+     "left": 22,
+     "w": 346,
+     "h": 340
+    },
+    "firstName": {
+     "top": 624,
+     "bottom": 647,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 24,
+    "more": {
+     "top": 8334,
+     "bottom": 8413,
+     "left": 22,
+     "w": 346,
+     "h": 79
+    },
+    "moreButton": {
+     "top": 8365,
+     "bottom": 8413,
+     "left": 22,
+     "w": 346,
+     "h": 48
+    },
+    "chip": null,
+    "protectedFrames": 2
+   },
+   "missingPhotos": [],
+   "origin": "서울 종로·북촌"
+  },
+  "list-na-end-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 22,
+     "w": 149,
+     "h": 24
+    },
+    "headingText": "부산 해운대·미포 · 21곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 135,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 7063,
+     "left": 22,
+     "w": 346,
+     "h": 6672
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 731,
+     "left": 22,
+     "w": 346,
+     "h": 340
+    },
+    "firstName": {
+     "top": 624,
+     "bottom": 647,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 21,
+    "more": {
+     "top": 7077,
+     "bottom": 7098,
+     "left": 22,
+     "w": 346,
+     "h": 21
+    },
+    "moreButton": null,
+    "chip": null,
+    "protectedFrames": 1
+   },
+   "full": {
+    "viewport": [
+     390,
+     7370
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": null,
+    "heading": {
+     "top": 343,
+     "bottom": 367,
+     "left": 22,
+     "w": 149,
+     "h": 24
+    },
+    "headingText": "부산 해운대·미포 · 21곳",
+    "count": {
+     "top": 346,
+     "bottom": 365,
+     "left": 135,
+     "w": 36,
+     "h": 19
+    },
+    "list": {
+     "top": 391,
+     "bottom": 7063,
+     "left": 22,
+     "w": 346,
+     "h": 6672
+    },
+    "firstCard": {
+     "top": 391,
+     "bottom": 731,
+     "left": 22,
+     "w": 346,
+     "h": 340
+    },
+    "firstName": {
+     "top": 624,
+     "bottom": 647,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 21,
+    "more": {
+     "top": 7077,
+     "bottom": 7098,
+     "left": 22,
+     "w": 346,
+     "h": 21
+    },
+    "moreButton": null,
+    "chip": null,
+    "protectedFrames": 1
+   },
+   "missingPhotos": [],
+   "origin": "부산 해운대·미포"
+  },
+  "list-gana-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": {
+     "top": 222,
+     "bottom": 266,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "heading": {
+     "top": 395,
+     "bottom": 419,
+     "left": 22,
+     "w": 177,
+     "h": 24
+    },
+    "headingText": "서울 홍대·연남 · 66곳 중 12곳",
+    "count": {
+     "top": 398,
+     "bottom": 417,
+     "left": 121,
+     "w": 79,
+     "h": 19
+    },
+    "list": {
+     "top": 443,
+     "bottom": 4257,
+     "left": 22,
+     "w": 346,
+     "h": 3814
+    },
+    "firstCard": {
+     "top": 443,
+     "bottom": 741,
+     "left": 22,
+     "w": 346,
+     "h": 298
+    },
+    "firstName": {
+     "top": 676,
+     "bottom": 699,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": {
+     "top": 4271,
+     "bottom": 4350,
+     "left": 22,
+     "w": 346,
+     "h": 79
+    },
+    "moreButton": {
+     "top": 4302,
+     "bottom": 4350,
+     "left": 22,
+     "w": 346,
+     "h": 48
+    },
+    "chip": {
+     "top": 222,
+     "bottom": 266,
+     "left": 22,
+     "w": 85,
+     "h": 44
+    },
+    "protectedFrames": 3
+   },
+   "full": {
+    "viewport": [
+     390,
+     4622
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "areas": {
+     "top": 222,
+     "bottom": 266,
+     "left": 22,
+     "w": 346,
+     "h": 44
+    },
+    "heading": {
+     "top": 395,
+     "bottom": 419,
+     "left": 22,
+     "w": 177,
+     "h": 24
+    },
+    "headingText": "서울 홍대·연남 · 66곳 중 12곳",
+    "count": {
+     "top": 398,
+     "bottom": 417,
+     "left": 121,
+     "w": 79,
+     "h": 19
+    },
+    "list": {
+     "top": 443,
+     "bottom": 4257,
+     "left": 22,
+     "w": 346,
+     "h": 3814
+    },
+    "firstCard": {
+     "top": 443,
+     "bottom": 741,
+     "left": 22,
+     "w": 346,
+     "h": 298
+    },
+    "firstName": {
+     "top": 676,
+     "bottom": 699,
+     "left": 39,
+     "w": 312,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": {
+     "top": 4271,
+     "bottom": 4350,
+     "left": 22,
+     "w": 346,
+     "h": 79
+    },
+    "moreButton": {
+     "top": 4302,
+     "bottom": 4350,
+     "left": 22,
+     "w": 346,
+     "h": 48
+    },
+    "chip": {
+     "top": 222,
+     "bottom": 266,
+     "left": 22,
+     "w": 85,
+     "h": 44
+    },
+    "protectedFrames": 3
+   },
+   "missingPhotos": [],
+   "origin": "서울 홍대·연남"
+  },
+  "list-gana-1280": {
+   "first": {
+    "viewport": [
+     1280,
+     900
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 322,
+     "w": 636,
+     "h": 44
+    },
+    "areas": {
+     "top": 222,
+     "bottom": 318,
+     "left": 322,
+     "w": 636,
+     "h": 96
+    },
+    "heading": {
+     "top": 447,
+     "bottom": 471,
+     "left": 322,
+     "w": 177,
+     "h": 24
+    },
+    "headingText": "서울 홍대·연남 · 66곳 중 12곳",
+    "count": {
+     "top": 450,
+     "bottom": 469,
+     "left": 421,
+     "w": 79,
+     "h": 19
+    },
+    "list": {
+     "top": 495,
+     "bottom": 2298,
+     "left": 322,
+     "w": 636,
+     "h": 1803
+    },
+    "firstCard": {
+     "top": 495,
+     "bottom": 773,
+     "left": 322,
+     "w": 308,
+     "h": 278
+    },
+    "firstName": {
+     "top": 708,
+     "bottom": 731,
+     "left": 339,
+     "w": 274,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": {
+     "top": 2312,
+     "bottom": 2391,
+     "left": 322,
+     "w": 636,
+     "h": 79
+    },
+    "moreButton": {
+     "top": 2343,
+     "bottom": 2391,
+     "left": 322,
+     "w": 636,
+     "h": 48
+    },
+    "chip": {
+     "top": 222,
+     "bottom": 266,
+     "left": 322,
+     "w": 85,
+     "h": 44
+    },
+    "protectedFrames": 3
+   },
+   "full": {
+    "viewport": [
+     1280,
+     2643
+    ],
+    "cities": {
+     "top": 170,
+     "bottom": 214,
+     "left": 322,
+     "w": 636,
+     "h": 44
+    },
+    "areas": {
+     "top": 222,
+     "bottom": 318,
+     "left": 322,
+     "w": 636,
+     "h": 96
+    },
+    "heading": {
+     "top": 447,
+     "bottom": 471,
+     "left": 322,
+     "w": 177,
+     "h": 24
+    },
+    "headingText": "서울 홍대·연남 · 66곳 중 12곳",
+    "count": {
+     "top": 450,
+     "bottom": 469,
+     "left": 421,
+     "w": 79,
+     "h": 19
+    },
+    "list": {
+     "top": 495,
+     "bottom": 2298,
+     "left": 322,
+     "w": 636,
+     "h": 1803
+    },
+    "firstCard": {
+     "top": 495,
+     "bottom": 773,
+     "left": 322,
+     "w": 308,
+     "h": 278
+    },
+    "firstName": {
+     "top": 708,
+     "bottom": 731,
+     "left": 339,
+     "w": 274,
+     "h": 23
+    },
+    "firstNameInFirstScreen": true,
+    "cards": 12,
+    "more": {
+     "top": 2312,
+     "bottom": 2391,
+     "left": 322,
+     "w": 636,
+     "h": 79
+    },
+    "moreButton": {
+     "top": 2343,
+     "bottom": 2391,
+     "left": 322,
+     "w": 636,
+     "h": 48
+    },
+    "chip": {
+     "top": 222,
+     "bottom": 266,
+     "left": 322,
+     "w": 85,
+     "h": 44
+    },
+    "protectedFrames": 3
+   },
+   "missingPhotos": [],
+   "origin": "서울 홍대·연남"
+  },
+  "detail-before-folk-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "limit": 779,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": null,
+    "photo": {
+     "top": 147,
+     "bottom": 408,
+     "left": 21,
+     "w": 348,
+     "h": 261
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 411,
+     "bottom": 476,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 488,
+     "bottom": 542,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 554,
+     "bottom": 756,
+     "left": 21,
+     "w": 348,
+     "h": 203
+    },
+    "rows": null,
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": false,
+    "introInFirstScreen": false,
+    "smallestText": Infinity
+   },
+   "full": {
+    "viewport": [
+     390,
+     1541
+    ],
+    "limit": 1476,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": null,
+    "photo": {
+     "top": 147,
+     "bottom": 408,
+     "left": 21,
+     "w": 348,
+     "h": 261
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 411,
+     "bottom": 476,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 488,
+     "bottom": 542,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 554,
+     "bottom": 756,
+     "left": 21,
+     "w": 348,
+     "h": 203
+    },
+    "rows": null,
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": false,
+    "introInFirstScreen": false,
+    "smallestText": Infinity
+   },
+   "missingPhotos": [],
+   "place": {
+    "name": "국립민속박물관",
+    "address": null,
+    "hours": null,
+    "facts": [
+     {
+      "kind": "background",
+      "label": "대표사진 배경",
+      "value": "입체적인 구조",
+      "source_label": "해당 대표사진 형태 검토",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Folk_Museum_of_Korea.jpg",
+      "checked_at": "2026-10-07"
+     }
+    ],
+    "photo": {
+     "attribution": "Julian Fong",
+     "license": "CC BY-SA 2.0",
+     "width": 1600,
+     "height": 1200
+    }
+   }
+  },
+  "detail-before-folk-1280": {
+   "first": {
+    "viewport": [
+     1280,
+     900
+    ],
+    "limit": 900,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 322,
+     "w": 636,
+     "h": 42
+    },
+    "address": null,
+    "photo": {
+     "top": 147,
+     "bottom": 624,
+     "left": 322,
+     "w": 636,
+     "h": 477
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 627,
+     "bottom": 692,
+     "left": 322,
+     "w": 636,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 704,
+     "bottom": 758,
+     "left": 322,
+     "w": 636,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 770,
+     "bottom": 972,
+     "left": 322,
+     "w": 636,
+     "h": 203
+    },
+    "rows": null,
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": false,
+    "introInFirstScreen": false,
+    "smallestText": Infinity
+   },
+   "full": {
+    "viewport": [
+     1280,
+     1693
+    ],
+    "limit": 1166,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 322,
+     "w": 636,
+     "h": 42
+    },
+    "address": null,
+    "photo": {
+     "top": 147,
+     "bottom": 624,
+     "left": 322,
+     "w": 636,
+     "h": 477
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 627,
+     "bottom": 692,
+     "left": 322,
+     "w": 636,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 704,
+     "bottom": 758,
+     "left": 322,
+     "w": 636,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 770,
+     "bottom": 972,
+     "left": 322,
+     "w": 636,
+     "h": 203
+    },
+    "rows": null,
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": false,
+    "introInFirstScreen": false,
+    "smallestText": Infinity
+   },
+   "missingPhotos": [],
+   "place": {
+    "name": "국립민속박물관",
+    "address": null,
+    "hours": null,
+    "facts": [
+     {
+      "kind": "background",
+      "label": "대표사진 배경",
+      "value": "입체적인 구조",
+      "source_label": "해당 대표사진 형태 검토",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Folk_Museum_of_Korea.jpg",
+      "checked_at": "2026-10-07"
+     }
+    ],
+    "photo": {
+     "attribution": "Julian Fong",
+     "license": "CC BY-SA 2.0",
+     "width": 1600,
+     "height": 1200
+    }
+   }
+  },
+  "detail-full-folk-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "limit": 779,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": {
+     "text": "서울 종로구 삼청로 37",
+     "top": 138,
+     "bottom": 160,
+     "left": 21,
+     "w": 348,
+     "h": 22
+    },
+    "photo": {
+     "top": 172,
+     "bottom": 433,
+     "left": 21,
+     "w": 348,
+     "h": 261
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 436,
+     "bottom": 501,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 513,
+     "bottom": 567,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 579,
+     "bottom": 835,
+     "left": 21,
+     "w": 348,
+     "h": 256
+    },
+    "rows": {
+     "top": 654,
+     "bottom": 736,
+     "left": 36,
+     "w": 318,
+     "h": 82
+    },
+    "intro": {
+     "top": 847,
+     "bottom": 1011,
+     "left": 21,
+     "w": 348,
+     "h": 164
+    },
+    "sources": [
+     {
+      "text": "한국관광공사 · 2026-12-27 확인 ↗",
+      "top": 776,
+      "bottom": 820,
+      "left": 36,
+      "w": 318,
+      "h": 44
+     },
+     {
+      "text": "한국관광공사 · 2026-12-27 확인 ↗",
+      "top": 950,
+      "bottom": 994,
+      "left": 38,
+      "w": 178,
+      "h": 44
+     }
+    ],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": true,
+    "introInFirstScreen": false,
+    "smallestText": 12
+   },
+   "full": {
+    "viewport": [
+     390,
+     1796
+    ],
+    "limit": 1731,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": {
+     "text": "서울 종로구 삼청로 37",
+     "top": 138,
+     "bottom": 160,
+     "left": 21,
+     "w": 348,
+     "h": 22
+    },
+    "photo": {
+     "top": 172,
+     "bottom": 433,
+     "left": 21,
+     "w": 348,
+     "h": 261
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 436,
+     "bottom": 501,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 513,
+     "bottom": 567,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 579,
+     "bottom": 835,
+     "left": 21,
+     "w": 348,
+     "h": 256
+    },
+    "rows": {
+     "top": 654,
+     "bottom": 736,
+     "left": 36,
+     "w": 318,
+     "h": 82
+    },
+    "intro": {
+     "top": 847,
+     "bottom": 1011,
+     "left": 21,
+     "w": 348,
+     "h": 164
+    },
+    "sources": [
+     {
+      "text": "한국관광공사 · 2026-12-27 확인 ↗",
+      "top": 776,
+      "bottom": 820,
+      "left": 36,
+      "w": 318,
+      "h": 44
+     },
+     {
+      "text": "한국관광공사 · 2026-12-27 확인 ↗",
+      "top": 950,
+      "bottom": 994,
+      "left": 38,
+      "w": 178,
+      "h": 44
+     }
+    ],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": true,
+    "introInFirstScreen": true,
+    "smallestText": 12
+   },
+   "missingPhotos": [],
+   "place": {
+    "name": "국립민속박물관",
+    "address": null,
+    "hours": null,
+    "facts": [
+     {
+      "kind": "background",
+      "label": "대표사진 배경",
+      "value": "입체적인 구조",
+      "source_label": "해당 대표사진 형태 검토",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Folk_Museum_of_Korea.jpg",
+      "checked_at": "2026-10-07"
+     }
+    ],
+    "photo": {
+     "attribution": "Julian Fong",
+     "license": "CC BY-SA 2.0",
+     "width": 1600,
+     "height": 1200
+    }
+   }
+  },
+  "detail-full-folk-1280": {
+   "first": {
+    "viewport": [
+     1280,
+     900
+    ],
+    "limit": 900,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 322,
+     "w": 636,
+     "h": 42
+    },
+    "address": {
+     "text": "서울 종로구 삼청로 37",
+     "top": 138,
+     "bottom": 160,
+     "left": 322,
+     "w": 636,
+     "h": 22
+    },
+    "photo": {
+     "top": 172,
+     "bottom": 649,
+     "left": 322,
+     "w": 636,
+     "h": 477
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 652,
+     "bottom": 717,
+     "left": 322,
+     "w": 636,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 729,
+     "bottom": 783,
+     "left": 322,
+     "w": 636,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 795,
+     "bottom": 1051,
+     "left": 322,
+     "w": 636,
+     "h": 256
+    },
+    "rows": {
+     "top": 870,
+     "bottom": 952,
+     "left": 337,
+     "w": 606,
+     "h": 82
+    },
+    "intro": {
+     "top": 1063,
+     "bottom": 1204,
+     "left": 322,
+     "w": 636,
+     "h": 141
+    },
+    "sources": [
+     {
+      "text": "한국관광공사 · 2026-12-27 확인 ↗",
+      "top": 992,
+      "bottom": 1036,
+      "left": 337,
+      "w": 606,
+      "h": 44
+     },
+     {
+      "text": "한국관광공사 · 2026-12-27 확인 ↗",
+      "top": 1143,
+      "bottom": 1187,
+      "left": 339,
+      "w": 178,
+      "h": 44
+     }
+    ],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": false,
+    "introInFirstScreen": false,
+    "smallestText": 12
+   },
+   "full": {
+    "viewport": [
+     1280,
+     1925
+    ],
+    "limit": 1398,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 322,
+     "w": 636,
+     "h": 42
+    },
+    "address": {
+     "text": "서울 종로구 삼청로 37",
+     "top": 138,
+     "bottom": 160,
+     "left": 322,
+     "w": 636,
+     "h": 22
+    },
+    "photo": {
+     "top": 172,
+     "bottom": 649,
+     "left": 322,
+     "w": 636,
+     "h": 477
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 652,
+     "bottom": 717,
+     "left": 322,
+     "w": 636,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 729,
+     "bottom": 783,
+     "left": 322,
+     "w": 636,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 795,
+     "bottom": 1051,
+     "left": 322,
+     "w": 636,
+     "h": 256
+    },
+    "rows": {
+     "top": 870,
+     "bottom": 952,
+     "left": 337,
+     "w": 606,
+     "h": 82
+    },
+    "intro": {
+     "top": 1063,
+     "bottom": 1204,
+     "left": 322,
+     "w": 636,
+     "h": 141
+    },
+    "sources": [
+     {
+      "text": "한국관광공사 · 2026-12-27 확인 ↗",
+      "top": 992,
+      "bottom": 1036,
+      "left": 337,
+      "w": 606,
+      "h": 44
+     },
+     {
+      "text": "한국관광공사 · 2026-12-27 확인 ↗",
+      "top": 1143,
+      "bottom": 1187,
+      "left": 339,
+      "w": 178,
+      "h": 44
+     }
+    ],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": true,
+    "introInFirstScreen": true,
+    "smallestText": 12
+   },
+   "missingPhotos": [],
+   "place": {
+    "name": "국립민속박물관",
+    "address": null,
+    "hours": null,
+    "facts": [
+     {
+      "kind": "background",
+      "label": "대표사진 배경",
+      "value": "입체적인 구조",
+      "source_label": "해당 대표사진 형태 검토",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Folk_Museum_of_Korea.jpg",
+      "checked_at": "2026-10-07"
+     }
+    ],
+    "photo": {
+     "attribution": "Julian Fong",
+     "license": "CC BY-SA 2.0",
+     "width": 1600,
+     "height": 1200
+    }
+   }
+  },
+  "detail-alt-folk-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "limit": 779,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": {
+     "text": "서울 종로구 삼청로 37",
+     "top": 187,
+     "bottom": 210,
+     "left": 21,
+     "w": 348,
+     "h": 22
+    },
+    "photo": {
+     "top": 222,
+     "bottom": 483,
+     "left": 21,
+     "w": 348,
+     "h": 261
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 486,
+     "bottom": 551,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 563,
+     "bottom": 617,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 629,
+     "bottom": 885,
+     "left": 21,
+     "w": 348,
+     "h": 256
+    },
+    "rows": {
+     "top": 704,
+     "bottom": 785,
+     "left": 36,
+     "w": 318,
+     "h": 82
+    },
+    "intro": {
+     "top": 138,
+     "bottom": 184,
+     "left": 21,
+     "w": 348,
+     "h": 47
+    },
+    "sources": [
+     {
+      "text": "한국관광공사 · 2026-12-27 확인 ↗",
+      "top": 826,
+      "bottom": 870,
+      "left": 36,
+      "w": 318,
+      "h": 44
+     }
+    ],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": false,
+    "introInFirstScreen": true,
+    "smallestText": 12
+   },
+   "full": {
+    "viewport": [
+     390,
+     1669
+    ],
+    "limit": 1604,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": {
+     "text": "서울 종로구 삼청로 37",
+     "top": 187,
+     "bottom": 210,
+     "left": 21,
+     "w": 348,
+     "h": 22
+    },
+    "photo": {
+     "top": 222,
+     "bottom": 483,
+     "left": 21,
+     "w": 348,
+     "h": 261
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 486,
+     "bottom": 551,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 563,
+     "bottom": 617,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 629,
+     "bottom": 885,
+     "left": 21,
+     "w": 348,
+     "h": 256
+    },
+    "rows": {
+     "top": 704,
+     "bottom": 785,
+     "left": 36,
+     "w": 318,
+     "h": 82
+    },
+    "intro": {
+     "top": 138,
+     "bottom": 184,
+     "left": 21,
+     "w": 348,
+     "h": 47
+    },
+    "sources": [
+     {
+      "text": "한국관광공사 · 2026-12-27 확인 ↗",
+      "top": 826,
+      "bottom": 870,
+      "left": 36,
+      "w": 318,
+      "h": 44
+     }
+    ],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": true,
+    "introInFirstScreen": true,
+    "smallestText": 12
+   },
+   "missingPhotos": [],
+   "place": {
+    "name": "국립민속박물관",
+    "address": null,
+    "hours": null,
+    "facts": [
+     {
+      "kind": "background",
+      "label": "대표사진 배경",
+      "value": "입체적인 구조",
+      "source_label": "해당 대표사진 형태 검토",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Folk_Museum_of_Korea.jpg",
+      "checked_at": "2026-10-07"
+     }
+    ],
+    "photo": {
+     "attribution": "Julian Fong",
+     "license": "CC BY-SA 2.0",
+     "width": 1600,
+     "height": 1200
+    }
+   }
+  },
+  "detail-before-seongyo-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "limit": 779,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": {
+     "text": "강릉시   운정길 63",
+     "top": 138,
+     "bottom": 160,
+     "left": 21,
+     "w": 348,
+     "h": 22
+    },
+    "photo": {
+     "top": 172,
+     "bottom": 404,
+     "left": 21,
+     "w": 348,
+     "h": 232
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 407,
+     "bottom": 472,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 484,
+     "bottom": 538,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 550,
+     "bottom": 753,
+     "left": 21,
+     "w": 348,
+     "h": 203
+    },
+    "rows": null,
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": false,
+    "introInFirstScreen": false,
+    "smallestText": Infinity
+   },
+   "full": {
+    "viewport": [
+     390,
+     1537
+    ],
+    "limit": 1472,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": {
+     "text": "강릉시   운정길 63",
+     "top": 138,
+     "bottom": 160,
+     "left": 21,
+     "w": 348,
+     "h": 22
+    },
+    "photo": {
+     "top": 172,
+     "bottom": 404,
+     "left": 21,
+     "w": 348,
+     "h": 232
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 407,
+     "bottom": 472,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 484,
+     "bottom": 538,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 550,
+     "bottom": 753,
+     "left": 21,
+     "w": 348,
+     "h": 203
+    },
+    "rows": null,
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": false,
+    "introInFirstScreen": false,
+    "smallestText": Infinity
+   },
+   "missingPhotos": [],
+   "place": {
+    "name": "강릉선교장",
+    "address": "강릉시   운정길 63",
+    "hours": null,
+    "facts": [
+     {
+      "kind": "background",
+      "label": "대표사진 배경",
+      "value": "곡선이 있는 구조",
+      "source_label": "해당 대표사진 형태 검토",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seongyojang_20220501_060.jpg",
+      "checked_at": "2026-10-07"
+     }
+    ],
+    "photo": {
+     "attribution": "Mobius6",
+     "license": "CC BY-SA 4.0",
+     "width": 3000,
+     "height": 2000
+    }
+   }
+  },
+  "detail-partial-seongyo-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "limit": 779,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": {
+     "text": "강릉시   운정길 63",
+     "top": 138,
+     "bottom": 160,
+     "left": 21,
+     "w": 348,
+     "h": 22
+    },
+    "photo": {
+     "top": 172,
+     "bottom": 404,
+     "left": 21,
+     "w": 348,
+     "h": 232
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 407,
+     "bottom": 472,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 484,
+     "bottom": 538,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 550,
+     "bottom": 686,
+     "left": 21,
+     "w": 348,
+     "h": 136
+    },
+    "rows": {
+     "top": 625,
+     "bottom": 671,
+     "left": 36,
+     "w": 318,
+     "h": 46
+    },
+    "intro": {
+     "top": 698,
+     "bottom": 862,
+     "left": 21,
+     "w": 348,
+     "h": 164
+    },
+    "sources": [
+     {
+      "text": "국가유산진흥원 · 2026-11-13 확인 ↗",
+      "top": 801,
+      "bottom": 845,
+      "left": 38,
+      "w": 189,
+      "h": 44
+     }
+    ],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": true,
+    "introInFirstScreen": false,
+    "smallestText": 12
+   },
+   "full": {
+    "viewport": [
+     390,
+     1647
+    ],
+    "limit": 1582,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": {
+     "text": "강릉시   운정길 63",
+     "top": 138,
+     "bottom": 160,
+     "left": 21,
+     "w": 348,
+     "h": 22
+    },
+    "photo": {
+     "top": 172,
+     "bottom": 404,
+     "left": 21,
+     "w": 348,
+     "h": 232
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 407,
+     "bottom": 472,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 484,
+     "bottom": 538,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 550,
+     "bottom": 686,
+     "left": 21,
+     "w": 348,
+     "h": 136
+    },
+    "rows": {
+     "top": 625,
+     "bottom": 671,
+     "left": 36,
+     "w": 318,
+     "h": 46
+    },
+    "intro": {
+     "top": 698,
+     "bottom": 862,
+     "left": 21,
+     "w": 348,
+     "h": 164
+    },
+    "sources": [
+     {
+      "text": "국가유산진흥원 · 2026-11-13 확인 ↗",
+      "top": 801,
+      "bottom": 845,
+      "left": 38,
+      "w": 189,
+      "h": 44
+     }
+    ],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": true,
+    "introInFirstScreen": true,
+    "smallestText": 12
+   },
+   "missingPhotos": [],
+   "place": {
+    "name": "강릉선교장",
+    "address": "강릉시   운정길 63",
+    "hours": null,
+    "facts": [
+     {
+      "kind": "background",
+      "label": "대표사진 배경",
+      "value": "곡선이 있는 구조",
+      "source_label": "해당 대표사진 형태 검토",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seongyojang_20220501_060.jpg",
+      "checked_at": "2026-10-07"
+     }
+    ],
+    "photo": {
+     "attribution": "Mobius6",
+     "license": "CC BY-SA 4.0",
+     "width": 3000,
+     "height": 2000
+    }
+   }
+  },
+  "detail-before-tea-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "limit": 779,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": null,
+    "photo": {
+     "top": 147,
+     "bottom": 408,
+     "left": 21,
+     "w": 348,
+     "h": 261
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 411,
+     "bottom": 476,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 488,
+     "bottom": 542,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 554,
+     "bottom": 756,
+     "left": 21,
+     "w": 348,
+     "h": 203
+    },
+    "rows": null,
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": false,
+    "introInFirstScreen": false,
+    "smallestText": Infinity
+   },
+   "full": {
+    "viewport": [
+     390,
+     1359
+    ],
+    "limit": 1294,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": null,
+    "photo": {
+     "top": 147,
+     "bottom": 408,
+     "left": 21,
+     "w": 348,
+     "h": 261
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 411,
+     "bottom": 476,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 488,
+     "bottom": 542,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 554,
+     "bottom": 756,
+     "left": 21,
+     "w": 348,
+     "h": 203
+    },
+    "rows": null,
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": false,
+    "introInFirstScreen": false,
+    "smallestText": Infinity
+   },
+   "missingPhotos": [],
+   "place": {
+    "name": "티테라피",
+    "address": null,
+    "hours": null,
+    "facts": [],
+    "photo": {
+     "attribution": "한국관광공사 · 티테라피 (개별 촬영자 미표기)",
+     "license": "공공누리 제3유형",
+     "width": 940,
+     "height": 705
+    }
+   }
+  },
+  "detail-empty-tea-390": {
+   "first": {
+    "viewport": [
+     390,
+     844
+    ],
+    "limit": 779,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": null,
+    "photo": {
+     "top": 147,
+     "bottom": 408,
+     "left": 21,
+     "w": 348,
+     "h": 261
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 411,
+     "bottom": 476,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 488,
+     "bottom": 542,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 554,
+     "bottom": 690,
+     "left": 21,
+     "w": 348,
+     "h": 136
+    },
+    "rows": {
+     "top": 629,
+     "bottom": 675,
+     "left": 36,
+     "w": 318,
+     "h": 46
+    },
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": true,
+    "introInFirstScreen": false,
+    "smallestText": 13
+   },
+   "full": {
+    "viewport": [
+     390,
+     1293
+    ],
+    "limit": 1228,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 21,
+     "w": 348,
+     "h": 42
+    },
+    "address": null,
+    "photo": {
+     "top": 147,
+     "bottom": 408,
+     "left": 21,
+     "w": 348,
+     "h": 261
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 411,
+     "bottom": 476,
+     "left": 21,
+     "w": 348,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 488,
+     "bottom": 542,
+     "left": 21,
+     "w": 348,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 554,
+     "bottom": 690,
+     "left": 21,
+     "w": 348,
+     "h": 136
+    },
+    "rows": {
+     "top": 629,
+     "bottom": 675,
+     "left": 36,
+     "w": 318,
+     "h": 46
+    },
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": true,
+    "introInFirstScreen": false,
+    "smallestText": 13
+   },
+   "missingPhotos": [],
+   "place": {
+    "name": "티테라피",
+    "address": null,
+    "hours": null,
+    "facts": [],
+    "photo": {
+     "attribution": "한국관광공사 · 티테라피 (개별 촬영자 미표기)",
+     "license": "공공누리 제3유형",
+     "width": 940,
+     "height": 705
+    }
+   }
+  },
+  "detail-empty-tea-1280": {
+   "first": {
+    "viewport": [
+     1280,
+     900
+    ],
+    "limit": 900,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 322,
+     "w": 636,
+     "h": 42
+    },
+    "address": null,
+    "photo": {
+     "top": 147,
+     "bottom": 624,
+     "left": 322,
+     "w": 636,
+     "h": 477
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 627,
+     "bottom": 692,
+     "left": 322,
+     "w": 636,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 704,
+     "bottom": 758,
+     "left": 322,
+     "w": 636,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 770,
+     "bottom": 906,
+     "left": 322,
+     "w": 636,
+     "h": 136
+    },
+    "rows": {
+     "top": 845,
+     "bottom": 891,
+     "left": 337,
+     "w": 606,
+     "h": 46
+    },
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": true,
+    "introInFirstScreen": false,
+    "smallestText": 13
+   },
+   "full": {
+    "viewport": [
+     1280,
+     1445
+    ],
+    "limit": 918,
+    "name": {
+     "top": 93,
+     "bottom": 135,
+     "left": 322,
+     "w": 636,
+     "h": 42
+    },
+    "address": null,
+    "photo": {
+     "top": 147,
+     "bottom": 624,
+     "left": 322,
+     "w": 636,
+     "h": 477
+    },
+    "photoFit": "contain",
+    "credit": {
+     "top": 627,
+     "bottom": 692,
+     "left": 322,
+     "w": 636,
+     "h": 65
+    },
+    "visitCheck": {
+     "top": 704,
+     "bottom": 758,
+     "left": 322,
+     "w": 636,
+     "h": 54
+    },
+    "visitInfo": {
+     "top": 770,
+     "bottom": 906,
+     "left": 322,
+     "w": 636,
+     "h": 136
+    },
+    "rows": {
+     "top": 845,
+     "bottom": 891,
+     "left": 337,
+     "w": 606,
+     "h": 46
+    },
+    "intro": null,
+    "sources": [],
+    "visitCheckInFirstScreen": true,
+    "rowsInFirstScreen": true,
+    "introInFirstScreen": false,
+    "smallestText": 13
+   },
+   "missingPhotos": [],
+   "place": {
+    "name": "티테라피",
+    "address": null,
+    "hours": null,
+    "facts": [],
+    "photo": {
+     "attribution": "한국관광공사 · 티테라피 (개별 촬영자 미표기)",
+     "license": "공공누리 제3유형",
+     "width": 940,
+     "height": 705
+    }
+   }
+  }
+ }
+}

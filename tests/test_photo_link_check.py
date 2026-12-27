@@ -316,6 +316,53 @@ def test_a_photo_removed_from_the_catalog_is_dropped_from_the_record():
     assert run(without, TODAY + timedelta(days=1), {}, carry(first))['state']['urls'] == {}
 
 
+@pytest.mark.parametrize('gap', [2, 7])
+def test_failures_with_a_missed_day_between_them_are_not_two_days_in_a_row(gap):
+    photos = photo_set({KOREA: 39})
+    bad = addresses(KOREA, 39)[5]
+    first = run(photos, TODAY, {bad: DOWN})
+    resumed = TODAY + timedelta(days=gap)                                                      # 그 사이 점검이 돌지 않았다
+    later = run(photos, resumed, {bad: DOWN}, carry(first))
+    assert (later['failed'][0]['since'], later['failed'][0]['days']) == (resumed.isoformat(), 1)
+    assert later['counts'] == {'confirmed': 0, 'pending': 1} and not links.needs_open(later)
+    again = run(photos, resumed, {bad: DOWN}, carry(later))                                    # 같은 날 한 번 더 돌려도 하루
+    assert again['state'] == later['state'] and not links.needs_open(again)
+    next_day = run(photos, resumed + timedelta(days=1), {bad: DOWN}, carry(again))             # 다시 이어진 이틀째에 알린다
+    assert (next_day['failed'][0]['since'], next_day['failed'][0]['days']) == (resumed.isoformat(), 2) and links.needs_open(next_day)
+
+
+@pytest.mark.parametrize('first_day', [date(2026, 12, 31), date(2027, 1, 31), date(2027, 2, 28), date(2028, 2, 28), date(2028, 2, 29)])
+def test_the_last_day_of_a_month_or_year_and_the_next_morning_are_two_days_in_a_row(first_day):
+    photos = photo_set({KOREA: 39, WIKI: 40})
+    bad = addresses(KOREA, 39)[5]
+    blocked = lambda url: GONE if url == bad else DENIED if WIKI in url else FINE              # noqa: E731
+    first, second = days(first_day, 2, photos, blocked)
+    assert (second['failed'][0]['since'], second['failed'][0]['days']) == (first_day.isoformat(), 2) and links.needs_open(second)
+    assert (second['unable'][0]['since'], second['unable'][0]['days']) == (first_day.isoformat(), 2)
+
+
+@pytest.mark.parametrize('first_day, resumed', [(date(2026, 12, 30), date(2027, 1, 1)), (date(2026, 12, 31), date(2027, 1, 2)),
+                                                (date(2027, 1, 30), date(2027, 2, 1)), (date(2026, 1, 1), date(2027, 1, 1))])
+def test_a_missed_day_across_a_month_or_year_end_is_not_in_a_row(first_day, resumed):
+    photos = photo_set({KOREA: 39, WIKI: 40})
+    bad = addresses(KOREA, 39)[5]
+    blocked = lambda url: GONE if url == bad else DENIED if WIKI in url else FINE              # noqa: E731
+    later = run(photos, resumed, blocked, carry(run(photos, first_day, blocked)))
+    assert (later['failed'][0]['since'], later['failed'][0]['days']) == (resumed.isoformat(), 1) and not links.needs_open(later)
+    assert (later['unable'][0]['since'], later['unable'][0]['days']) == (resumed.isoformat(), 1)
+
+
+def test_a_photo_already_reported_stays_reported_across_a_missed_day():
+    photos = photo_set({KOREA: 39})
+    bad = addresses(KOREA, 39)[5]
+    first, second = days(TODAY, 2, photos, {bad: GONE})
+    assert links.needs_open(second)
+    later = run(photos, TODAY + timedelta(days=4), {bad: GONE}, carry(second))                 # 이틀 빠진 뒤에도 열리지 않는다
+    assert (later['failed'][0]['since'], later['failed'][0]['days']) == ('2026-12-27', 3) and links.needs_open(later)
+    opened = run(photos, TODAY + timedelta(days=4), {}, carry(second))                         # 그 사이 고쳐졌으면 빠진다
+    assert opened['failed'] == [] and not links.needs_open(opened) and not links.has_record(opened['state'])
+
+
 def test_a_few_failing_photos_on_a_working_host_are_counted_as_photos():
     photos = photo_set({KOREA: 39})
     bad = dict.fromkeys(addresses(KOREA, 39)[:3], DOWN)
@@ -373,6 +420,18 @@ def test_yesterdays_failures_stay_listed_while_their_host_cannot_be_checked():
     assert links.needs_open(blind) and blind['unable'][0]['group'] == KOREA                    # 열려 있던 이슈가 닫혔다 열리지 않는다
     third = run(photos, TODAY + timedelta(days=3), {bad: DOWN}, carry(blind))
     assert third['failed'][0]['days'] == 3 and third['unable'] == []
+
+
+def test_after_a_missed_day_only_reported_photos_are_kept_while_their_host_cannot_be_checked():
+    photos = photo_set({KOREA: 39})
+    reported, pending = addresses(KOREA, 39)[20], addresses(KOREA, 39)[21]
+    first = run(photos, TODAY, {reported: DOWN})
+    second = run(photos, TODAY + timedelta(days=1), {reported: DOWN, pending: DOWN}, carry(first))
+    assert second['counts'] == {'confirmed': 1, 'pending': 1}
+    blind = run(photos, TODAY + timedelta(days=5), lambda url: DENIED, carry(second))          # 사흘 빠진 뒤 호스트가 막혀 있다
+    assert [(f['url'], f['kind'], f['days']) for f in blind['failed']] == [(reported, links.UNVERIFIED, 2)]
+    assert list(blind['state']['urls']) == [links.key_of(reported)] and links.needs_open(blind)
+    assert blind['unable'][0] | {'planned': 0, 'reason': ''} == {'group': KOREA, 'reason': '', 'planned': 0, 'since': '2027-01-01', 'days': 1}
 
 
 def test_a_host_with_too_few_photos_to_tell_is_counted_photo_by_photo():
@@ -531,6 +590,23 @@ def test_a_host_that_cannot_be_checked_never_opens_the_issue_and_is_mentioned_on
         comments[number] = [payload['body'] for method, path, payload in api.calls if path.endswith('/comments')]
     assert [day for day, said in comments.items() if said] == [7, 14]
     assert f'`{KOREA}` 7일째' in comments[7][0] and '사진이 깨졌다는 뜻은 아닙니다' in comments[7][0]
+
+
+def test_missed_days_restart_the_count_toward_the_weekly_mention_and_keep_an_open_issue_open():
+    photos = photo_set({WIKI: 40, KOREA: 39})
+    blocked = lambda url: DENIED if KOREA in url else FINE     # noqa: E731
+    reports = days(TODAY, 6, photos, blocked)                                                  # 엿새째까지 점검하지 못함
+    assert reports[-1]['unable'][0]['days'] == 6
+    resumed = run(photos, TODAY + timedelta(days=9), blocked, carry(reports[-1]))              # 사흘 빠진 뒤에도 막혀 있다
+    assert (resumed['unable'][0]['since'], resumed['unable'][0]['days']) == ('2027-01-05', 1)  # 7일째로 세지 않는다
+    api = Api(issue(reports[-1], 'closed'))
+    assert links.publish(resumed, REPO, api) == '닫힌 이슈 #7의 기록만 고침' and api.kinds() == [('PATCH', 'issues/7', [])]
+
+    _, _, two, _, _ = scenario()                                                               # 이미 열린 이슈의 사진이 며칠 뒤에도 그대로면
+    bad = two['failed'][0]['url']
+    later = run(photo_set({WIKI: 40, KOREA: 39}), TODAY + timedelta(days=5), {bad: GONE}, carry(two))
+    api = Api(issue(two))
+    assert links.publish(later, REPO, api) == '이슈 #7 갱신' and api.kinds() == [('PATCH', 'issues/7', [])]   # 닫혔다 다시 열리지 않는다
 
 
 def test_issues_made_by_someone_else_and_pull_requests_are_never_touched():
