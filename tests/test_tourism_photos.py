@@ -286,3 +286,81 @@ def test_media_url_accepts_both_kto_cms_folders():
     assert tourism_photos.media_url("https://tong.visitkorea.or.kr/cms/resource_photo/22/4127222_image2_1.jpg")
     assert not tourism_photos.media_url("https://tong.visitkorea.or.kr/cms/other/22/x.jpg")
     assert not tourism_photos.media_url("http://tong.visitkorea.or.kr/cms/resource_photo/22/x.jpg")
+
+
+def test_download_retry_waits_longer_each_time_then_surfaces_the_last_error():
+    from urllib.error import HTTPError, URLError
+
+    calls, waits = [], []
+
+    def flaky(url):
+        calls.append(url)
+        if len(calls) < 3:
+            raise TimeoutError("The read operation timed out")
+        return b"image"
+
+    read = tourism_photos.retrying(flaky, attempts=4, pause=2.0, sleep=waits.append)
+    assert read("u") == b"image"
+    assert (len(calls), waits) == (3, [2.0, 4.0])
+
+    calls.clear(), waits.clear()
+
+    def down(url):
+        calls.append(url)
+        raise URLError("unreachable")
+
+    with pytest.raises(URLError):
+        tourism_photos.retrying(down, attempts=3, pause=1.0, sleep=waits.append)("u")
+    assert (len(calls), waits) == (3, [1.0, 2.0])
+
+    # A changed image, an unreviewed host or a missing file will not heal by waiting.
+    for permanent in (
+        ValueError("KTO image changed since review"),
+        HTTPError("u", 404, "Not Found", None, None),
+    ):
+        calls.clear(), waits.clear()
+
+        def refuse(url, error=permanent):
+            calls.append(url)
+            raise error
+
+        with pytest.raises(type(permanent)):
+            tourism_photos.retrying(refuse, sleep=waits.append)("u")
+        assert (len(calls), waits) == (1, [])
+    assert tourism_photos.transient(HTTPError("u", 503, "Busy", None, None))
+    assert tourism_photos.transient(HTTPError("u", 429, "Slow down", None, None))
+    import ssl
+
+    assert not tourism_photos.transient(URLError(ssl.SSLCertVerificationError("certificate verify failed")))
+    with pytest.raises(ValueError):
+        tourism_photos.retrying(flaky, pause=-1)
+    with pytest.raises(ValueError):
+        tourism_photos.retrying(flaky, attempts=0)
+
+
+def test_one_timed_out_download_no_longer_discards_the_whole_run(kto_catalog):
+    source, _, records, _, raw = kto_catalog
+    pid = records[0]["place"]["id"]
+    with sqlite3.connect(source) as conn:
+        conn.execute("DELETE FROM catalog_photos WHERE place_id=?", (pid,))
+    attempts = []
+
+    def read(url):
+        attempts.append(url)
+        if len(attempts) == 1:
+            raise TimeoutError("The read operation timed out")
+        return raw
+
+    # Without the wrapper the first timeout aborts the transaction and nothing is added.
+    with pytest.raises(TimeoutError):
+        tourism_photos.apply(source, records, read)
+    with sqlite3.connect(source) as conn:
+        assert not conn.execute("SELECT 1 FROM catalog_photos WHERE place_id=?", (pid,)).fetchone()
+    attempts.clear()
+    counts = tourism_photos.apply(source, records, tourism_photos.retrying(read, sleep=lambda _: None))
+    assert counts["added"] == 1 and len(attempts) == 2
+    # The reviewed SHA-256 is still enforced on whatever the retry returns.
+    with sqlite3.connect(source) as conn:
+        conn.execute("DELETE FROM catalog_photos WHERE place_id=?", (pid,))
+    with pytest.raises(ValueError, match="changed since review"):
+        tourism_photos.apply(source, records, tourism_photos.retrying(lambda _: raw + b"x", sleep=lambda _: None))
