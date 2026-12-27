@@ -269,6 +269,7 @@ assert.equal(texts(creditedNd).length, 0, 'ND 사진의 짧은 출처는 PhotoCr
     return { opened, items: tree.root.findAllByType('Pressable').filter(n => n.props.accessibilityRole === 'link') };
   };
   assert.ok(links('web').items.every(n => n.props.onPress === undefined), '웹은 브라우저가 열므로 onPress를 함께 두지 않는다(두 번 열림)');
+  for (const os of ['web', 'ios', 'android']) assert.ok(links(os).items.every(n => n.props.style.minHeight === 44), `${os}: 누르는 높이 44px 유지`);
   for (const os of ['ios', 'android']) {
     const { opened, items } = links(os);
     assert.ok(items.every(n => n.props.href === undefined && n.props.hrefAttrs === undefined), `${os}: 웹 속성을 넘기지 않는다`);
