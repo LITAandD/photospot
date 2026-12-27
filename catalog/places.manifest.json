@@ -99,7 +99,7 @@
  },
  "schema_sha256": "90df8a34f22a0ca566ac4102e0cd0f354fe6630d9870be314aa0997bb70ff6e0",
  "schema_version": 1,
- "sha256": "f10c899eac74fbde99facb81710d9e1892442cdb3830de9f00bb1f46421b3d6d",
+ "sha256": "619f904dc1688d2b3c3ef4d201ca841ebab7390d719e066d23bfec27fbc6905d",
  "source_timestamps": {
   "cafe_popularity": {
    "checked_at": "2026-10-06"
@@ -136,7 +136,7 @@
   "catalog_annual_visitors": 36,
   "catalog_descriptions": 14,
   "catalog_instagram": 17,
-  "catalog_photos": 7419,
+  "catalog_photos": 7418,
   "catalog_visitors": 0,
   "catalog_visuals": 219,
   "imports": 13,
