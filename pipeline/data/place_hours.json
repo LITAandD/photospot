@@ -81,13 +81,12 @@
       "10:00–21:00"
     ],
     "notes": [
-      "월–금 라스트오더 19:50",
-      "토·일 라스트오더 20:50"
+      "라스트오더 월–금 19:50, 토·일 20:50은 11/10–11/16 다이닝코드 매장 등록시간 기준 (공식 안내에는 없음)"
     ],
-    "source_url": "https://www.diningcode.com/profile.php?rid=wVsAzOS4BLKV",
-    "checked_at": "2026-11-12",
-    "source_label": "다이닝코드 매장 등록시간 (매장 재확인 권장)",
-    "provider": "directory"
+    "source_url": "https://baekmidang.co.kr/home/branch",
+    "checked_at": "2026-12-27",
+    "source_label": "백미당 공식 홈페이지",
+    "provider": "official"
   },
   {
     "place_id": "3e425403-dffd-54ed-8d4c-eecb2223c763",
