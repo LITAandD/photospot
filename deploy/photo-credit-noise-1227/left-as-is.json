@@ -1,0 +1,1146 @@
+[
+ {
+  "group": "자리 표시 \"(Photographer name)\"",
+  "why_kept": "커먼즈의 Korea.net 표시 틀이 정한 문구 전체다. 저작자가 요구한 표시 문구일 수 있다.",
+  "rows": 399,
+  "distinct": 1,
+  "values": [
+   {
+    "text": "Korea.net / Korean Culture and Information Service (Photographer name)",
+    "rows": 399
+   }
+  ]
+ },
+ {
+  "group": "\"No machine-readable author provided … assumed\"",
+  "why_kept": "커먼즈가 \"저작자를 추정했다\"고 밝힌 문장이다. 지우면 추정이 확정처럼 보인다.",
+  "rows": 10,
+  "distinct": 7,
+  "values": [
+   {
+    "text": "No machine-readable author provided. IGEL assumed (based on copyright claims).",
+    "rows": 3
+   },
+   {
+    "text": "No machine-readable author provided. Pugnari assumed (based on copyright claims).",
+    "rows": 2
+   },
+   {
+    "text": "No machine-readable author provided. Antman1974 assumed (based on copyright claims).",
+    "rows": 1
+   },
+   {
+    "text": "No machine-readable author provided. Danleo~commonswiki assumed (based on copyright claims).",
+    "rows": 1
+   },
+   {
+    "text": "No machine-readable author provided. David McIlwain assumed (based on copyright claims).",
+    "rows": 1
+   },
+   {
+    "text": "No machine-readable author provided. JeongAhn assumed (based on copyright claims).",
+    "rows": 1
+   },
+   {
+    "text": "No machine-readable author provided. Sascha.~commonswiki assumed (based on copyright claims).",
+    "rows": 1
+   }
+  ]
+ },
+ {
+  "group": "\"User:\" 머리말",
+  "why_kept": "위키 계정 표시다. 이름의 일부로 쓰였다.",
+  "rows": 395,
+  "distinct": 26,
+  "values": [
+   {
+    "text": "User:Piotrus",
+    "rows": 322
+   },
+   {
+    "text": "myself ( User:Piotrus )",
+    "rows": 32
+   },
+   {
+    "text": "user:salamander724",
+    "rows": 13
+   },
+   {
+    "text": "User:Laktom",
+    "rows": 3
+   },
+   {
+    "text": "User: (WT-shared) Jpatokal at wts wikivoyage",
+    "rows": 2
+   },
+   {
+    "text": "User:CatOnMars",
+    "rows": 2
+   },
+   {
+    "text": "User:Richardirwin",
+    "rows": 2
+   },
+   {
+    "text": "Original: User:Jpbarrass . Derivative: User:Moataz1997",
+    "rows": 1
+   },
+   {
+    "text": "User: (WT-shared) Hwk at wts wikivoyage",
+    "rows": 1
+   },
+   {
+    "text": "User: (WT-shared) Onyo at wts wikivoyage",
+    "rows": 1
+   },
+   {
+    "text": "User:Asfreeas",
+    "rows": 1
+   },
+   {
+    "text": "User:CaliforniaAliBaba",
+    "rows": 1
+   },
+   {
+    "text": "User:Cinnamon",
+    "rows": 1
+   },
+   {
+    "text": "User:DaronDierkes",
+    "rows": 1
+   },
+   {
+    "text": "User:Gapo",
+    "rows": 1
+   },
+   {
+    "text": "User:Isaac Crumm",
+    "rows": 1
+   },
+   {
+    "text": "User:PuzzletChung",
+    "rows": 1
+   },
+   {
+    "text": "User:Zbabywolf",
+    "rows": 1
+   },
+   {
+    "text": "User:뭉게구름",
+    "rows": 1
+   },
+   {
+    "text": "User:주전자",
+    "rows": 1
+   },
+   {
+    "text": "ja:User:Cinnamon (his own work)",
+    "rows": 1
+   },
+   {
+    "text": "ja:User:Otraff",
+    "rows": 1
+   },
+   {
+    "text": "ko:User:Eggmoon",
+    "rows": 1
+   },
+   {
+    "text": "ko:User:Pectus Solentis (前 ko:User:바리반디 )",
+    "rows": 1
+   },
+   {
+    "text": "user:Daderot",
+    "rows": 1
+   },
+   {
+    "text": "user:Lsm8895",
+    "rows": 1
+   }
+  ]
+ },
+ {
+  "group": "\"from 도시\" (계정 소재지)",
+  "why_kept": "플리커 계정 이름 뒤에 붙는 소재지다. 계정 표시의 일부일 수 있다.",
+  "rows": 1075,
+  "distinct": 62,
+  "values": [
+   {
+    "text": "Republic of Korea from Seoul, Republic of Korea",
+    "rows": 630
+   },
+   {
+    "text": "Richard Mortel from Riyadh, Saudi Arabia",
+    "rows": 160
+   },
+   {
+    "text": "Wei-Te Wong from Taipei City, Taiwan, Republic of China",
+    "rows": 31
+   },
+   {
+    "text": "Gaël Chardon from Paris, France",
+    "rows": 24
+   },
+   {
+    "text": "Jinho Jung from Seoul, South Korea",
+    "rows": 23
+   },
+   {
+    "text": "xiquinhosilva from Cacau",
+    "rows": 21
+   },
+   {
+    "text": "Lee Jeong Woo (이정우) / Ministry of Culture, Sports and Tourism via Republic of Korea from Seoul, Republic of Korea",
+    "rows": 18
+   },
+   {
+    "text": "Michael Sean Gallagher from London, United Kingdom",
+    "rows": 15
+   },
+   {
+    "text": "Nina R from Africa",
+    "rows": 15
+   },
+   {
+    "text": "InSapphoWeTrust from Los Angeles, California, USA",
+    "rows": 14
+   },
+   {
+    "text": "Alain Seguin at Flickr , from Ottawa, Canada",
+    "rows": 13
+   },
+   {
+    "text": "U.S. Department of State from United States",
+    "rows": 10
+   },
+   {
+    "text": "DearEdward from New York, NY, USA",
+    "rows": 8
+   },
+   {
+    "text": "travel oriented from Seoul, South Korea",
+    "rows": 7
+   },
+   {
+    "text": "Honza Soukup from Czech Republic",
+    "rows": 6
+   },
+   {
+    "text": "Laika ac from UK",
+    "rows": 6
+   },
+   {
+    "text": "Cheong Wa Dae (청와대) via Republic of Korea from Seoul, Republic of Korea",
+    "rows": 5
+   },
+   {
+    "text": "neepster from Phoenix, USA",
+    "rows": 5
+   },
+   {
+    "text": "adam nicholson from Seoul, Korea",
+    "rows": 4
+   },
+   {
+    "text": "Charles Lam from Hong Kong, China",
+    "rows": 3
+   },
+   {
+    "text": "Don O'Brien from Piketon, Ohio, United States",
+    "rows": 3
+   },
+   {
+    "text": "redlegsfan21 from Vandalia, OH, United States",
+    "rows": 3
+   },
+   {
+    "text": "Christopher from Shanghai, China",
+    "rows": 2
+   },
+   {
+    "text": "Craig Nagy from Vancouver, Canada",
+    "rows": 2
+   },
+   {
+    "text": "Doo-ho Kim from Seoul, Republic of Korea",
+    "rows": 2
+   },
+   {
+    "text": "Gary Todd from Xinzheng, China",
+    "rows": 2
+   },
+   {
+    "text": "Jordi Sanchez Teruel from Seúl, South Korea",
+    "rows": 2
+   },
+   {
+    "text": "Matjaž Mirt from Krško, Slovenia",
+    "rows": 2
+   },
+   {
+    "text": "Teddy Cross from Seoul, South Korea",
+    "rows": 2
+   },
+   {
+    "text": "The Big Cat (一只大猫) from Shanghai, China",
+    "rows": 2
+   },
+   {
+    "text": "U.S. Army Photo by Staff Sgt. David Chapman, USFK UNC - CFC - USFK from Seoul, Republic of Korea",
+    "rows": 2
+   },
+   {
+    "text": "by Junho Jung at Flickr from South Korea",
+    "rows": 2
+   },
+   {
+    "text": "patrick gookin from Los Angeles, CA, USA",
+    "rows": 2
+   },
+   {
+    "text": "Aleksandr Zykov from Russia",
+    "rows": 1
+   },
+   {
+    "text": "Basanta Thapa from Berlin",
+    "rows": 1
+   },
+   {
+    "text": "Burton Holmes from Ewing Galloway, New York",
+    "rows": 1
+   },
+   {
+    "text": "Christian Senger from Ulm, Germany",
+    "rows": 1
+   },
+   {
+    "text": "Clive Varley from Blackpool, Britain",
+    "rows": 1
+   },
+   {
+    "text": "Derek Hatfield from Peterborough, Canada",
+    "rows": 1
+   },
+   {
+    "text": "Don DeBold from San Jose, CA, USA",
+    "rows": 1
+   },
+   {
+    "text": "Eugene Lim from Hong Kong",
+    "rows": 1
+   },
+   {
+    "text": "Gilbert Corrales Villalobos from Seoul, Korea",
+    "rows": 1
+   },
+   {
+    "text": "Han Kim from San Antonio, United States of America",
+    "rows": 1
+   },
+   {
+    "text": "Hwan Hyeok Kim from Gwacheon, Korea Republic of",
+    "rows": 1
+   },
+   {
+    "text": "KIYOUNG KIM from Seoul, South Korea",
+    "rows": 1
+   },
+   {
+    "text": "Kristoffer Trolle from Copenhagen, Denmark",
+    "rows": 1
+   },
+   {
+    "text": "Mario Sánchez Prada from Staines, United Kingdom",
+    "rows": 1
+   },
+   {
+    "text": "Moody 75 from Phoenix, AZ (currently), Emeraldnabi",
+    "rows": 1
+   },
+   {
+    "text": "Originally from M. Blundeville's Treatise of the first principles of Cosmography and specially of the Sphere",
+    "rows": 1
+   },
+   {
+    "text": "Rowan Peter from Melbourne, Australia",
+    "rows": 1
+   },
+   {
+    "text": "Sheila Sund from Salem, United States",
+    "rows": 1
+   },
+   {
+    "text": "Signal Corps Archive from United States",
+    "rows": 1
+   },
+   {
+    "text": "The White House from Washington, DC",
+    "rows": 1
+   },
+   {
+    "text": "UNC - CFC - USFK from Seoul, Republic of Korea",
+    "rows": 1
+   },
+   {
+    "text": "USMC Archives from Quantico, USA",
+    "rows": 1
+   },
+   {
+    "text": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+    "rows": 1
+   },
+   {
+    "text": "Yeong-Nam from Incheon, South Korea",
+    "rows": 1
+   },
+   {
+    "text": "designmilk from USA",
+    "rows": 1
+   },
+   {
+    "text": "oatsy40 from London",
+    "rows": 1
+   },
+   {
+    "text": "painter from Brockhaus and Efron Encyclopedic Dictionary",
+    "rows": 1
+   },
+   {
+    "text": "takato marui from Osaka, Japan",
+    "rows": 1
+   },
+   {
+    "text": "tsaiproject from Canada",
+    "rows": 1
+   }
+  ]
+ },
+ {
+  "group": "\"via …\"",
+  "why_kept": "원저작자와 전달 계정을 함께 적은 문구다.",
+  "rows": 23,
+  "distinct": 2,
+  "values": [
+   {
+    "text": "Lee Jeong Woo (이정우) / Ministry of Culture, Sports and Tourism via Republic of Korea from Seoul, Republic of Korea",
+    "rows": 18
+   },
+   {
+    "text": "Cheong Wa Dae (청와대) via Republic of Korea from Seoul, Republic of Korea",
+    "rows": 5
+   }
+  ]
+ },
+ {
+  "group": "올린 사람 안내",
+  "why_kept": "저작자 대신 올린 사람을 밝힌 문구다. 하나뿐인 출처 정보일 수 있다.",
+  "rows": 13,
+  "distinct": 9,
+  "values": [
+   {
+    "text": "The original uploader was Jtm71 at Korean Wikipedia .",
+    "rows": 3
+   },
+   {
+    "text": "Original uploader was Klaus314 at en.wikipedia",
+    "rows": 2
+   },
+   {
+    "text": "The original uploader was Appleby at English Wikipedia .",
+    "rows": 2
+   },
+   {
+    "text": "Original uploader was Isaac Crumm at en.wikipedia",
+    "rows": 1
+   },
+   {
+    "text": "Otto Ehrenfried Ehler (1855-1895) – Uploaded by : Immanuel Giel 8 July 2005 08:57 (UTC)",
+    "rows": 1
+   },
+   {
+    "text": "The original uploader was Dingy at French Wikipedia .",
+    "rows": 1
+   },
+   {
+    "text": "The original uploader was Kowloonese at English Wikipedia .",
+    "rows": 1
+   },
+   {
+    "text": "The original uploader was Philippe Kurlapski at French Wikisource .",
+    "rows": 1
+   },
+   {
+    "text": "The original uploader was Ta183ta at Korean Wikipedia .",
+    "rows": 1
+   }
+  ]
+ },
+ {
+  "group": "파일 이름 + \"derivative work\"",
+  "why_kept": "원본 파일과 2차 저작자를 밝힌 문구다. \"( talk )\" 꼬리만 지우고 나머지는 그대로 두었다.",
+  "rows": 7,
+  "distinct": 7,
+  "values": [
+   {
+    "text": "Andrew_Kim.jpg : Swiss James derivative work: Maliepa",
+    "rows": 1
+   },
+   {
+    "text": "E8976-Namdaemun-Turtles-sold-in-ginseng-shop.jpg : Vmenkov derivative work: Vmenkov",
+    "rows": 1
+   },
+   {
+    "text": "Jeoldusan.jpg : Matthew smith 254 derivative work: Rabanus Flavus",
+    "rows": 1
+   },
+   {
+    "text": "Kim_Taegon_Statue_in_Jeoldu-san.jpg : Hijin6908 derivative work: Rabanus Flavus",
+    "rows": 1
+   },
+   {
+    "text": "Korea-Seoul-Blue_House_(Cheongwadae)_Reception_Center_0688&9-07.jpg : Steve46814 derivative work: Humorahead01",
+    "rows": 1
+   },
+   {
+    "text": "Korean_Peninsula_topographic_map.png : Ksiom derivative work: TKostolany",
+    "rows": 1
+   },
+   {
+    "text": "The Imperial Seal of Korea.svg : Malyszkz derivative work: Lawinc82",
+    "rows": 1
+   }
+  ]
+ },
+ {
+  "group": "주소·메일",
+  "why_kept": "저작자가 넣은 연락처·출처 주소일 수 있다.",
+  "rows": 34,
+  "distinct": 14,
+  "values": [
+   {
+    "text": "Photograph by Mike Peel ( www.mikepeel.net ).",
+    "rows": 11
+   },
+   {
+    "text": "© Jorge Royan / http://www.royan.com.ar",
+    "rows": 4
+   },
+   {
+    "text": "김영준 (Kim Youngjun; @eun_gong)",
+    "rows": 4
+   },
+   {
+    "text": "daplaza@free.fr",
+    "rows": 3
+   },
+   {
+    "text": "Department of Foreign Affairs and Trade website – www.dfat.gov.au",
+    "rows": 2
+   },
+   {
+    "text": "https://www.flickr.com/photos/lubozviera/",
+    "rows": 2
+   },
+   {
+    "text": "Arne Müseler / www.arne-mueseler.com",
+    "rows": 1
+   },
+   {
+    "text": "Sean Young (@assanges)",
+    "rows": 1
+   },
+   {
+    "text": "http://www.geographicus.com/mm5/cartographers/homannheirs.txt",
+    "rows": 1
+   },
+   {
+    "text": "http://www.geographicus.com/mm5/cartographers/vuillemin.txt",
+    "rows": 1
+   },
+   {
+    "text": "https://www.flickr.com/people/joopdorresteijn/",
+    "rows": 1
+   },
+   {
+    "text": "https://www.flickr.com/people/laszlo-photo/",
+    "rows": 1
+   },
+   {
+    "text": "https://www.flickr.com/photos/kucinski/",
+    "rows": 1
+   },
+   {
+    "text": "https://www.flickr.com/traveloriented/",
+    "rows": 1
+   }
+  ]
+ },
+ {
+  "group": "저작권 기호",
+  "why_kept": "저작자가 요구한 표시 문구일 수 있다.",
+  "rows": 7,
+  "distinct": 3,
+  "values": [
+   {
+    "text": "© Jorge Royan / http://www.royan.com.ar",
+    "rows": 4
+   },
+   {
+    "text": "(c)한국불교문화사업단, culturalcorpsofkoreanbuddhism",
+    "rows": 2
+   },
+   {
+    "text": "©DGPC/ADF Luísa Oliveira",
+    "rows": 1
+   }
+  ]
+ },
+ {
+  "group": "\"Unknown\"·\"Anonymous\" 꼴",
+  "why_kept": "글자까지 똑같이 두 번인 것만 한 번으로 줄였다. 줄인 뒤의 \"Unknown author\"와, \"Anonymous Unknown author\"처럼 앞뒤가 다른 것은 그대로다.",
+  "rows": 57,
+  "distinct": 7,
+  "values": [
+   {
+    "text": "Unknown author",
+    "rows": 48
+   },
+   {
+    "text": "Anonymous Unknown author",
+    "rows": 3
+   },
+   {
+    "text": "Unknown photographer",
+    "rows": 2
+   },
+   {
+    "text": "Anonymous Unknown author (Spanish)",
+    "rows": 1
+   },
+   {
+    "text": "Anonymous photographer/Government of Seoul; Restored by Adam Cuerden",
+    "rows": 1
+   },
+   {
+    "text": "Publisher: Onbekend / unknown",
+    "rows": 1
+   },
+   {
+    "text": "unknown",
+    "rows": 1
+   }
+  ]
+ },
+ {
+  "group": "\"own work\"·\"자작\"·\"myself\"",
+  "why_kept": "저작자 표시를 대신하는 말이다.",
+  "rows": 34,
+  "distinct": 3,
+  "values": [
+   {
+    "text": "myself ( User:Piotrus )",
+    "rows": 32
+   },
+   {
+    "text": "ja:User:Cinnamon (his own work)",
+    "rows": 1
+   },
+   {
+    "text": "자작",
+    "rows": 1
+   }
+  ]
+ },
+ {
+  "group": "출처 사이트 꼬리 (\"at English Wikipedia\", \"(a flickr user)\", \"at Picasa\")",
+  "why_kept": "어느 사이트의 계정인지 밝힌 문구다. 계정 표시의 일부다.",
+  "rows": 203,
+  "distinct": 64,
+  "values": [
+   {
+    "text": "Robert at w:Picasa",
+    "rows": 21
+   },
+   {
+    "text": "w00kie (a flickr user)",
+    "rows": 20
+   },
+   {
+    "text": "Robert at Picasa",
+    "rows": 16
+   },
+   {
+    "text": "Jpbarrass at English Wikipedia",
+    "rows": 14
+   },
+   {
+    "text": "Alain Seguin at Flickr , from Ottawa, Canada",
+    "rows": 13
+   },
+   {
+    "text": "d'n'c (a flickr user)",
+    "rows": 10
+   },
+   {
+    "text": "Klaus314 at English Wikipedia",
+    "rows": 7
+   },
+   {
+    "text": "Steve46814 at English Wikipedia",
+    "rows": 7
+   },
+   {
+    "text": "HunkinElvis at English Wikipedia",
+    "rows": 6
+   },
+   {
+    "text": "Steve46814 at en.wikipedia",
+    "rows": 5
+   },
+   {
+    "text": "Marcopolis at en.wikipedia",
+    "rows": 4
+   },
+   {
+    "text": "ChunjaeGirl (a flickr user)",
+    "rows": 3
+   },
+   {
+    "text": "Isaac Crumm at English Wikipedia",
+    "rows": 3
+   },
+   {
+    "text": "The original uploader was Jtm71 at Korean Wikipedia .",
+    "rows": 3
+   },
+   {
+    "text": "by nagyman (a flickr user)",
+    "rows": 3
+   },
+   {
+    "text": "http2007 (a flickr user)",
+    "rows": 3
+   },
+   {
+    "text": "(WT-en) Jpatokal at English Wikivoyage",
+    "rows": 2
+   },
+   {
+    "text": "Bcody80 at English Wikipedia",
+    "rows": 2
+   },
+   {
+    "text": "Flickr user riNux",
+    "rows": 2
+   },
+   {
+    "text": "Jtm71 at the Korean Wikipedia",
+    "rows": 2
+   },
+   {
+    "text": "Marcopolis at English Wikipedia",
+    "rows": 2
+   },
+   {
+    "text": "Nagyman (a flickr user)",
+    "rows": 2
+   },
+   {
+    "text": "Original uploader was Klaus314 at en.wikipedia",
+    "rows": 2
+   },
+   {
+    "text": "Pudmaker at Korean Wikipedia",
+    "rows": 2
+   },
+   {
+    "text": "Schellack at English Wikipedia",
+    "rows": 2
+   },
+   {
+    "text": "The original uploader was Appleby at English Wikipedia .",
+    "rows": 2
+   },
+   {
+    "text": "Wikimachine at English Wikipedia",
+    "rows": 2
+   },
+   {
+    "text": "by Junho Jung at Flickr from South Korea",
+    "rows": 2
+   },
+   {
+    "text": "by david&alina at Flickr",
+    "rows": 2
+   },
+   {
+    "text": "ddol-mang (a flickr user)",
+    "rows": 2
+   },
+   {
+    "text": "frakorea (a flickr user)",
+    "rows": 2
+   },
+   {
+    "text": "https://www.flickr.com/photos/lubozviera/",
+    "rows": 2
+   },
+   {
+    "text": "yarra64 (a flickr user)",
+    "rows": 2
+   },
+   {
+    "text": "Abstrakt at the English Wikipedia",
+    "rows": 1
+   },
+   {
+    "text": "Andrew Currie (a flickr user)",
+    "rows": 1
+   },
+   {
+    "text": "DoulosCore at English Wikipedia",
+    "rows": 1
+   },
+   {
+    "text": "Grete Howard at Flickr",
+    "rows": 1
+   },
+   {
+    "text": "Hoangkid at Vietnamese Wikipedia",
+    "rows": 1
+   },
+   {
+    "text": "JackSeoul at the English-language Wikipedia",
+    "rows": 1
+   },
+   {
+    "text": "Kaitak89 at Korean Wikipedia",
+    "rows": 1
+   },
+   {
+    "text": "Khitai (a flickr user)",
+    "rows": 1
+   },
+   {
+    "text": "M. Arnold & Manfred Wieszies, Berlin / Wikimedia Commons",
+    "rows": 1
+   },
+   {
+    "text": "Martin Kliehm (a flickr user)",
+    "rows": 1
+   },
+   {
+    "text": "MinkyOh at English Wikipedia",
+    "rows": 1
+   },
+   {
+    "text": "Misortie at English Wikipedia",
+    "rows": 1
+   },
+   {
+    "text": "Moody75 (a flickr user)",
+    "rows": 1
+   },
+   {
+    "text": "Neaners (a flickr user)",
+    "rows": 1
+   },
+   {
+    "text": "Original uploader was Isaac Crumm at en.wikipedia",
+    "rows": 1
+   },
+   {
+    "text": "Shrhd25 at Korean Wikipedia",
+    "rows": 1
+   },
+   {
+    "text": "Straitgate at the English-language Wikipedia",
+    "rows": 1
+   },
+   {
+    "text": "The original uploader was Dingy at French Wikipedia .",
+    "rows": 1
+   },
+   {
+    "text": "The original uploader was Kowloonese at English Wikipedia .",
+    "rows": 1
+   },
+   {
+    "text": "The original uploader was Ta183ta at Korean Wikipedia .",
+    "rows": 1
+   },
+   {
+    "text": "bellayogi (a flickr user)",
+    "rows": 1
+   },
+   {
+    "text": "by DongSoo Kim (kdsoo) at Flickr",
+    "rows": 1
+   },
+   {
+    "text": "by forcoolife at Flickr",
+    "rows": 1
+   },
+   {
+    "text": "dknisely (a flickr user)",
+    "rows": 1
+   },
+   {
+    "text": "etherego (a Flickr user)",
+    "rows": 1
+   },
+   {
+    "text": "https://www.flickr.com/people/joopdorresteijn/",
+    "rows": 1
+   },
+   {
+    "text": "https://www.flickr.com/people/laszlo-photo/",
+    "rows": 1
+   },
+   {
+    "text": "https://www.flickr.com/photos/kucinski/",
+    "rows": 1
+   },
+   {
+    "text": "https://www.flickr.com/traveloriented/",
+    "rows": 1
+   },
+   {
+    "text": "karendotcom127 (a flickr user)",
+    "rows": 1
+   },
+   {
+    "text": "​ English Wikipedia user JackSeoul",
+    "rows": 1
+   }
+  ]
+ },
+ {
+  "group": "\"by …\"·\"Photo by\"·\"Source:\"·\"Photographer:\" 머리말",
+  "why_kept": "이름 앞의 머리말이다. 떼어도 뜻은 같지만 저작자가 적은 문구 그대로일 수 있다.",
+  "rows": 122,
+  "distinct": 42,
+  "values": [
+   {
+    "text": "by bdnegin (Brian Negin)",
+    "rows": 20
+   },
+   {
+    "text": "U.S. Navy photo by Petty Officer 1st Class Anastasia Bonotto",
+    "rows": 12
+   },
+   {
+    "text": "Photograph by Mike Peel ( www.mikepeel.net ).",
+    "rows": 11
+   },
+   {
+    "text": "U.S. Navy photo by Seaman Apprentice Robert Moses",
+    "rows": 8
+   },
+   {
+    "text": "by Paul_Canning",
+    "rows": 7
+   },
+   {
+    "text": "by frakorea",
+    "rows": 6
+   },
+   {
+    "text": "by Nagyman",
+    "rows": 5
+   },
+   {
+    "text": "Source: Photo by Erik Möller",
+    "rows": 4
+   },
+   {
+    "text": "Photo by Sgt. 1st Class Sean Harp",
+    "rows": 3
+   },
+   {
+    "text": "U.S. Navy photo by Seaman Apprentice Mario Reyes Villatoro",
+    "rows": 3
+   },
+   {
+    "text": "by avantsteve",
+    "rows": 3
+   },
+   {
+    "text": "by nagyman (a flickr user)",
+    "rows": 3
+   },
+   {
+    "text": "Photo by Svdmolen",
+    "rows": 2
+   },
+   {
+    "text": "by Junho Jung at Flickr from South Korea",
+    "rows": 2
+   },
+   {
+    "text": "by LWY",
+    "rows": 2
+   },
+   {
+    "text": "by david&alina at Flickr",
+    "rows": 2
+   },
+   {
+    "text": "by remurd",
+    "rows": 2
+   },
+   {
+    "text": "by sparklig",
+    "rows": 2
+   },
+   {
+    "text": "by thelearnr",
+    "rows": 2
+   },
+   {
+    "text": "Original : Panckoucke ; modifications : User Kergeo",
+    "rows": 1
+   },
+   {
+    "text": "Original: User:Jpbarrass . Derivative: User:Moataz1997",
+    "rows": 1
+   },
+   {
+    "text": "Original: mauveine.kim Edited: Ox1997cow",
+    "rows": 1
+   },
+   {
+    "text": "Photograph by Don Ramey Logan",
+    "rows": 1
+   },
+   {
+    "text": "Photograph by my late father, Alfred Zirkel",
+    "rows": 1
+   },
+   {
+    "text": "Photographer: Gabriel Wicke",
+    "rows": 1
+   },
+   {
+    "text": "by Andrew Currie",
+    "rows": 1
+   },
+   {
+    "text": "by Bernat",
+    "rows": 1
+   },
+   {
+    "text": "by DongSoo Kim (kdsoo) at Flickr",
+    "rows": 1
+   },
+   {
+    "text": "by Koshyk",
+    "rows": 1
+   },
+   {
+    "text": "by by tom jervis",
+    "rows": 1
+   },
+   {
+    "text": "by eimoberg",
+    "rows": 1
+   },
+   {
+    "text": "by forcoolife at Flickr",
+    "rows": 1
+   },
+   {
+    "text": "by functoruser",
+    "rows": 1
+   },
+   {
+    "text": "by hojusaram",
+    "rows": 1
+   },
+   {
+    "text": "by kayakorea (Brandon Butler)",
+    "rows": 1
+   },
+   {
+    "text": "by m-louis",
+    "rows": 1
+   },
+   {
+    "text": "by somedragon2000",
+    "rows": 1
+   },
+   {
+    "text": "by taylorandayumi",
+    "rows": 1
+   },
+   {
+    "text": "by tiseb",
+    "rows": 1
+   },
+   {
+    "text": "by xmatt",
+    "rows": 1
+   },
+   {
+    "text": "photo taken by 9old9",
+    "rows": 1
+   },
+   {
+    "text": "physical object: Jost Bürgi, Antonius Eisenhoit Photograph: Chris Bainbridge",
+    "rows": 1
+   }
+  ]
+ },
+ {
+  "group": "이름이 아닌 설명 문장",
+  "why_kept": "저작자 칸에 이름 대신 설명이 들어 있다. 무엇이 표시 문구인지 가릴 수 없다.",
+  "rows": 21,
+  "distinct": 11,
+  "values": [
+   {
+    "text": "March 16, 2015",
+    "rows": 5
+   },
+   {
+    "text": "Picture published to illustrate a book written by Angus Hamilton and translated in French by Léon Bazalgette",
+    "rows": 4
+   },
+   {
+    "text": "Pictures published to illustrate a book written by Villetard de Laguérie",
+    "rows": 4
+   },
+   {
+    "text": "Government of Seoul, restored by Adam Cuerden",
+    "rows": 1
+   },
+   {
+    "text": "I, Charles Wetzel took this picture at Lotte World",
+    "rows": 1
+   },
+   {
+    "text": "Image has been donated to the public domain by Richard Irwin, Bristol, UK.",
+    "rows": 1
+   },
+   {
+    "text": "Mainly based on 徐光啟's 《崇禎曆書》 (late Ming Dynasty)",
+    "rows": 1
+   },
+   {
+    "text": "PD book by Édouard Fournier",
+    "rows": 1
+   },
+   {
+    "text": "Photo and Share CC",
+    "rows": 1
+   },
+   {
+    "text": "Ra'ike (see also: de:Benutzer:Ra'ike )",
+    "rows": 1
+   },
+   {
+    "text": "author not listed.",
+    "rows": 1
+   }
+  ]
+ }
+]
