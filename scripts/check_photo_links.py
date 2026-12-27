@@ -14,6 +14,7 @@
 - 사진이 ROTATE_OVER장보다 많은 곳(위키미디어)은 하루에 1/7씩 돌아가며 확인해 7일에 한 바퀴, 나머지는 매일 전부.
 - 헛알림을 줄인다. 일시적 오류는 간격을 늘려 다시 묻고, 서로 다른 날 이틀 연속 실패해야 이슈를 연다.
   어제 실패한 주소는 차례와 상관없이 오늘 다시 확인한다. 어제 기록은 이슈 본문 끝의 주석에 둔다(다른 저장소 권한이 필요 없다).
+  점검이 하루 이상 빠져 기록이 어제 것이 아니면 '연속'으로 치지 않고 1일부터 다시 센다(이미 알린 사진은 그대로 둔다).
 - 한 호스트의 주소가 한꺼번에 거부·오류면 '사진이 깨짐'이 아니라 '점검하지 못함'으로 따로 적는다(호스트 장애이거나 점검 요청이
   막힌 것). 그것만으로는 이슈를 열지 않고, 연속 UNABLE_NOTICE_DAYS일마다 댓글로 한 번만 알린다. 404처럼 없어진 것이 분명한 사진은 그대로 센다.
 - 사진 목록과 호스트는 코드에 적어 두지 않는다. 실행할 때마다 카탈로그에서 읽으므로 사진이 늘거나 새 호스트가 생기면 그대로 따라간다.
@@ -242,6 +243,14 @@ def read_state(body):
             'hosts': entries(raw.get('hosts') if isinstance(raw, dict) else None, r'[a-z0-9.-]{1,100}')}
 
 
+def continuing(previous, today):
+    """이어서 셀 수 있는 기록. 오늘·어제 기록이면 그대로다. 점검이 하루 이상 빠져 더 오래된 기록이면 그 뒤의 실패는 '연속'이 아니므로,
+    아직 알리지 않은 실패(CONFIRM_DAYS일 미만)와 점검하지 못한 날 수는 버리고 1일부터 다시 센다.
+    이미 알린 사진은 다시 열리는 것을 본 적이 없으니 그대로 둔다. 그래야 열려 있던 이슈가 닫혔다가 다음 날 다시 열리지 않는다."""
+    if previous['date'] in (today.isoformat(), (today - timedelta(days=1)).isoformat()): return previous
+    return {'date': previous['date'], 'urls': {k: v for k, v in previous['urls'].items() if v[1] >= CONFIRM_DAYS}, 'hosts': {}}
+
+
 def _next(previous, key, table, today):
     since, days = previous[table].get(key, [today, 0])
     return [since, days + (0 if days and previous['date'] == today else 1)]    # 같은 날 다시 돌려도 하루로 센다
@@ -249,7 +258,8 @@ def _next(previous, key, table, today):
 
 def build_report(photos, checked, today, previous=None, seconds=0):
     """checked: {곳: {'served', 'rotating', 'urls', 'results': {주소: (결과, 이유)}, 'stopped': 사유}}"""
-    today, previous = today.isoformat(), previous or {'date': '', 'urls': {}, 'hosts': {}}
+    previous = continuing(previous or {'date': '', 'urls': {}, 'hosts': {}}, today)
+    today = today.isoformat()
     state = {'date': today, 'urls': {}, 'hosts': {}}
     groups, failed, unable, served_keys = [], [], [], {key_of(u) for u in photos}
     for group, info in checked.items():
