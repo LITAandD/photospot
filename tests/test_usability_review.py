@@ -39,7 +39,7 @@ def test_rechecked_and_unverified_hours_use_fixed_dates(monkeypatch, checked, st
         '2026-11-12', date(2026, 11, 12),
     )
     assert result['stale'] is stale
-    assert ('확인 필요' in result['summary']) is stale
+    assert (result['summary'] == f'방문 전 확인 · {checked.isoformat()} 기준') is stale
     assert result['checked_at'] == checked.isoformat()
 
 

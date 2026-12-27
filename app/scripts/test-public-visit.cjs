@@ -20,6 +20,18 @@ for (const uncertain of [null, { ...hours, stale: true }, { ...hours, schedule_k
   assert.equal(visitHours(uncertain).cutoff, null);
 }
 assert.equal(visitHours({ ...hours, closed: true, stale: true }).status, 'unknown', 'expired closure is not a verified closure');
+// 시간을 알 수 없을 때의 제목은 목록 카드('운영시간 · 방문 전 확인 · 날짜 기준')와 같은 말
+for (const uncertain of [null, { ...hours, stale: true, summary: '방문 전 확인 · 2026-11-12 기준' }, { ...hours, schedule_kind: 'source_text', summary: '조건마다 달라요 · 시간표 확인' }]) {
+  assert.equal(visitHours(uncertain).title, '운영시간은 방문 전 확인해 주세요');
+}
+// 촬영일이 공식 게시 범위 밖: 서버 문구를 그대로 제목으로, 상태는 unknown (바뀌기 전 문구도 같은 상태)
+for (const summary of ['촬영일 시간은 공식 안내 확인', '촬영일 운영시간 · 공식 안내 확인']) {
+  const view = visitHours({ ...hours, schedule_kind: 'dated', summary });
+  assert.equal(view.status, 'unknown', summary);
+  assert.equal(view.title, summary);
+}
+// 촬영일 요일이 지도에 등록되지 않음: 전과 같이 guidance
+assert.equal(visitHours({ ...hours, provider: 'openstreetmap', summary: '촬영일 시간 미등록 · 시간표 확인' }).status, 'guidance');
 assert.equal(visitHours({ ...hours, summary: '월 24시간 개방 (정규)' }).title, '24시간 개방 (정규)');
 assert.equal(visitHours({ ...hours, summary: '월 24시간 개방 (정규)' }).status, 'guidance');
 for (const overrides of [
