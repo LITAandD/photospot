@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from contextlib import closing
 from datetime import datetime, timezone
 import hashlib
 from html.parser import HTMLParser
@@ -16,6 +17,7 @@ import json
 import math
 from pathlib import Path
 import re
+import sqlite3
 import time
 import urllib.parse
 import urllib.request
@@ -140,6 +142,27 @@ def plain(value):
     return ' '.join(' '.join(parser.parts).split())
 
 
+CAMERA_NOTE = re.compile(r'\s*This (?:photo|image|file|picture) was taken with [^.;|]*$')
+WIKI_LINKS = re.compile(r'\(\s*(?:talk|Uploads)\s*\)')
+
+
+def credit_text(value):
+    """Author text from Commons without three kinds of template residue.
+
+    Removed: a trailing camera note ("This photo was taken with <model>"), the "( talk )" and
+    "( Uploads )" stubs of a user signature, and a phrase of two or more words repeated word
+    for word ("Unknown author Unknown author"). Names, places, links, a one-word name said
+    twice, and anything that only resembles these stay exactly as given.
+    """
+    given = ' '.join(str(value or '').split())
+    text = ' '.join(WIKI_LINKS.sub(' ', CAMERA_NOTE.sub('', given)).split())
+    words = text.split(' ')
+    half = len(words) // 2
+    if half >= 2 and len(words) % 2 == 0 and words[:half] == words[half:]:
+        text = ' '.join(words[:half])
+    return text or given
+
+
 def https_url(value, hosts):
     value = str(value or '').strip()
     if value.startswith('//'): value = 'https:' + value
@@ -190,7 +213,7 @@ def reusable_image(page):
     elif license_name.startswith('GFDL') and license_url and license_url.startswith('https://www.gnu.org/licenses/'):
         pass
     else: return None
-    artist = meta.get('Attribution') or meta.get('Artist')
+    artist = credit_text(meta.get('Attribution') or meta.get('Artist'))
     if not artist or not license_name: return None
     url = https_url(info.get('thumburl') or info.get('url'), {'upload.wikimedia.org', 'thumb.wikimedia.org'})
     original = https_url(info.get('url'), {'upload.wikimedia.org'})
@@ -364,6 +387,28 @@ def prune_completed_links(place_ids, accepted, path=None):
             AND NOT EXISTS (SELECT 1 FROM accepted_photos a WHERE a.place_id=catalog_photos.place_id AND a.file_title=catalog_photos.file_title)''')
 
 
+def clean_credits(database):
+    """Apply credit_text to the Commons photos already in a catalog copy; only attribution changes.
+
+    Covers the rows the Commons link import writes (wikidata:*, osm:*, curated:commons) and
+    returns the changed ones as {place_id, file_title, before, after}. Reviewed, licensed and
+    official photos are left alone: their text is checked against their own review records.
+    """
+    from .tourism_photos import catalog_copy
+
+    database = catalog_copy(database)
+    with closing(sqlite3.connect(database.as_uri() + '?mode=rw', uri=True)) as conn, conn:
+        conn.execute('BEGIN IMMEDIATE')
+        rows = conn.execute("""SELECT place_id, file_title, attribution FROM catalog_photos
+            WHERE match_method LIKE 'wikidata:%' OR match_method LIKE 'osm:%' OR match_method='curated:commons'
+            ORDER BY rowid""").fetchall()
+        changed = [dict(place_id=pid, file_title=title, before=before, after=credit_text(before))
+                   for pid, title, before in rows if credit_text(before) != before]
+        conn.executemany('UPDATE catalog_photos SET attribution=:after WHERE place_id=:place_id AND file_title=:file_title '
+                         'AND attribution=:before', changed)
+    return changed
+
+
 def link(client, direct_only=False):
     with catalog.connect() as conn:
         initialize(conn)
@@ -462,7 +507,12 @@ def main():
     ap.add_argument('--link', action='store_true')
     ap.add_argument('--direct-only', action='store_true', help='Only representative files; the normal import includes category images too')
     ap.add_argument('--regions', default=','.join(catalog.REGIONS))
+    ap.add_argument('--clean-credits', metavar='DATABASE',
+                    help='Only strip template residue from Commons credit lines in this catalog copy; no network')
     args = ap.parse_args()
+    if args.clean_credits:
+        print(json.dumps(clean_credits(args.clean_credits), ensure_ascii=False, indent=1))
+        return
     regions = args.regions.split(',')
     if any(region not in catalog.REGIONS for region in regions): ap.error('Unknown region')
     client = PublicClient()

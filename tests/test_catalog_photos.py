@@ -208,3 +208,79 @@ def test_commons_kogl_requires_exact_type_and_official_license_url(url, name, ac
         from api.catalog_media import reusable
         assert reusable(result)
         assert result['attribution'] == 'Photographer'
+
+
+@pytest.mark.parametrize('given,expected', [
+    ('kallerna This photo was taken with Fujifilm X-T30', 'kallerna'),
+    ('Kth696586 This photo was taken with Samsung Galaxy J5 (2015)', 'Kth696586'),
+    ('Han Kim from San Antonio, United States of America This photo was taken with Nikon D5000',
+     'Han Kim from San Antonio, United States of America'),
+    ('Sakaori ( talk )', 'Sakaori'),
+    ('Jpbarrass ( talk ) ( Uploads )', 'Jpbarrass'),
+    ('Joachim Dirauf ( Michael Dirauf ( talk ) )', 'Joachim Dirauf ( Michael Dirauf )'),
+    ('Place.jpg : Vmenkov derivative work: Vmenkov ( talk )', 'Place.jpg : Vmenkov derivative work: Vmenkov'),
+    ('Unknown author Unknown author', 'Unknown author'),
+])
+def test_credit_text_strips_only_template_residue(given, expected):
+    assert photos.credit_text(given) == expected
+    assert photos.credit_text(expected) == expected
+
+
+@pytest.mark.parametrize('kept', [
+    'Photographer',
+    'Lang Lang',                                    # a one-word name said twice is a name
+    'Anonymous Unknown author',                     # not the same words twice
+    'Unknown author Unknown photographer',
+    'Korea.net / Korean Culture and Information Service (Photographer name)',
+    'No machine-readable author provided. IGEL assumed (based on copyright claims).',
+    'User:Piotrus', 'myself ( User:Piotrus )',
+    'Republic of Korea from Seoul, Republic of Korea',
+    'The original uploader was Jtm71 at Korean Wikipedia .',
+    'Photograph by Mike Peel ( www.mikepeel.net ).',
+    'A This photo was taken with Canon EOS R3. Credit B on reuse',   # more follows: left whole
+    'This photo was taken with Canon EOS R3',                        # nothing else to credit
+    '한국관광공사 · 구룡산(서울) (개별 촬영자 미표기) · © 서초구청',
+])
+def test_credit_text_leaves_names_and_ambiguous_wording_alone(kept):
+    assert photos.credit_text(kept) == kept
+
+
+def test_collected_commons_credit_drops_the_camera_note():
+    page = image_page()
+    page['imageinfo'][0]['extmetadata']['Artist']['value'] = (
+        '<a href="//commons.wikimedia.org/wiki/User:Kallerna">kallerna</a> '
+        '<div>This photo was taken with <a href="//en.wikipedia.org/wiki/Fujifilm_X-T30">Fujifilm X-T30</a></div>')
+    assert photos.reusable_image(page)['attribution'] == 'kallerna'
+
+
+def test_clean_credits_rewrites_only_commons_attribution_in_a_copy(db):
+    place = catalog.search(37.5796, 126.977, 1000, path=db)[0]
+    base = photos.reusable_image(image_page())
+
+    def record(title, credit, method):
+        return {**base, 'file_title': title, 'attribution': credit, 'place_id': place['id'],
+                'match_method': method, 'match_ref': 'Q1', 'priority': 10}
+    photos.store_photos([
+        record('File:Camera.jpg', 'kallerna This photo was taken with Fujifilm X-T30', 'wikidata:P373'),
+        record('File:Twice.jpg', 'Unknown author Unknown author', 'wikidata:P18'),
+        record('File:Talk.jpg', 'Sakaori ( talk )', 'osm:wikimedia_commons'),
+        record('File:Kept.jpg', 'Korea.net / Korean Culture and Information Service (Photographer name)', 'wikidata:P373'),
+        record('File:Reviewed.jpg', 'Reviewed This photo was taken with Canon EOS R3', 'reviewed:manifest'),
+    ], db)
+    import sqlite3
+    with sqlite3.connect(db) as conn:
+        before = conn.execute('SELECT * FROM catalog_photos ORDER BY rowid').fetchall()
+    with pytest.raises(ValueError, match='catalog copy'):
+        photos.clean_credits(catalog.DEFAULT_DB)
+    changed = photos.clean_credits(db)
+    assert [(c['file_title'], c['before'], c['after']) for c in changed] == [
+        ('File:Camera.jpg', 'kallerna This photo was taken with Fujifilm X-T30', 'kallerna'),
+        ('File:Twice.jpg', 'Unknown author Unknown author', 'Unknown author'),
+        ('File:Talk.jpg', 'Sakaori ( talk )', 'Sakaori')]
+    with sqlite3.connect(db) as conn:
+        conn.row_factory = sqlite3.Row
+        after = conn.execute('SELECT * FROM catalog_photos ORDER BY rowid').fetchall()
+    fields = {key for old, new in zip(before, after) for key, value in zip(new.keys(), old) if new[key] != value}
+    assert fields == {'attribution'} and len(after) == len(before)
+    assert {row['file_title']: row['attribution'] for row in after}['File:Reviewed.jpg'].endswith('Canon EOS R3')
+    assert photos.clean_credits(db) == []
