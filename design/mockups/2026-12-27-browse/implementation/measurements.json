@@ -1,0 +1,310 @@
+{
+ "before-list-320": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-list-320": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "before-list-360": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-list-360": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "before-list-390": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-list-390": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "before-list-1280": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-list-1280": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-area-320": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-area-360": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-area-390": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-area-1280": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "before-more-320": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-more-320": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 24,
+  "page_errors": []
+ },
+ "before-more-360": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-more-360": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 24,
+  "page_errors": []
+ },
+ "before-more-390": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-more-390": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 24,
+  "page_errors": []
+ },
+ "before-more-1280": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 12,
+  "page_errors": []
+ },
+ "after-more-1280": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 24,
+  "page_errors": []
+ },
+ "before-detail-info-320": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-info-320": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "before-detail-info-360": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-info-360": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "before-detail-info-390": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-info-390": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "before-detail-info-1280": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-info-1280": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "before-detail-none-320": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-none-320": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "before-detail-none-360": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-none-360": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "before-detail-none-390": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-none-390": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "before-detail-none-1280": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-none-1280": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "before-detail-intro-320": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-intro-320": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "before-detail-intro-360": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-intro-360": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "before-detail-intro-390": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-intro-390": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "before-detail-intro-1280": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ },
+ "after-detail-intro-1280": {
+  "overflow": 0,
+  "min_font": 12,
+  "small_targets": [],
+  "cards": 0,
+  "page_errors": []
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-27",
+ "counted_on": "2026-12-27",
+ "active_places": 9790,
+ "photo_places": {
+  "seoul": {
+   "before": 12,
+   "after": 368
+  },
+  "busan": {
+   "before": 12,
+   "after": 74
+  },
+  "gangneung": {
+   "before": 12,
+   "after": 22
+  },
+  "jeju": {
+   "before": 12,
+   "after": 28
+  },
+  "total": {
+   "before": 48,
+   "after": 492
+  }
+ },
+ "areas": {
+  "seoul-jongno": 201,
+  "seoul-seongsu": 83,
+  "seoul-hongdae": 107,
+  "seoul-yeouido": 67,
+  "seoul-jamsil": 50,
+  "seoul-namsan": 221,
+  "seoul-gangnam": 72,
+  "busan-haeundae": 23,
+  "busan-gwangalli": 26,
+  "busan-nampo": 29,
+  "busan-yeongdo": 29,
+  "busan-songjeong": 16,
+  "gangneung-gyeongpo": 21,
+  "gangneung-anmok": 14,
+  "jeju-city": 28
+ },
+ "information_in_visible_places": {
+  "address": 179,
+  "hours": {
+   "count": 4,
+   "places": [
+    "경복궁",
+    "국립고궁박물관",
+    "덕수궁",
+    "학림다방"
+   ]
+  },
+  "closed": {
+   "count": 4,
+   "places": [
+    "경복궁",
+    "국립고궁박물관",
+    "덕수궁",
+    "학림다방"
+   ]
+  },
+  "fee": {
+   "count": 3,
+   "places": [
+    "경복궁",
+    "국립고궁박물관",
+    "덕수궁"
+   ]
+  },
+  "intro": {
+   "count": 3,
+   "places": [
+    "해운대 해수욕장",
+    "강릉선교장",
+    "제주목관아"
+   ]
+  },
+  "any_visit_row": 4
+ },
+ "rows": [
+  {
+   "id": "3e425403-dffd-54ed-8d4c-eecb2223c763",
+   "name": "경복궁",
+   "address": true,
+   "hours": "09:00–17:00",
+   "closed": "매주 화요일",
+   "fee": "대인 개인 3,000원 (내국인 만 25~64세·외국인 만 19~64세). 무료·할인 대상은 공식 안내 확인",
+   "intro": null
+  },
+  {
+   "id": "2e36f567-36c0-542c-924a-11c5cd2d8f0c",
+   "name": "국립고궁박물관",
+   "address": true,
+   "hours": "09:30–17:30",
+   "closed": "매월 마지막 월요일 · 1월 1일·설날·추석 당일",
+   "fee": "별도 공지가 있기 전까지 무료 관람",
+   "intro": null
+  },
+  {
+   "id": "7f590a31-602f-5277-8534-ea1f7d86bc7c",
+   "name": "덕수궁",
+   "address": true,
+   "hours": "09:00–21:00",
+   "closed": "매주 월요일",
+   "fee": "대인 개인 1,000원 (내국인 만 25~64세·외국인 만 19~64세). 미술관 관람권은 별도",
+   "intro": null
+  },
+  {
+   "id": "bd8e38de-2cf0-51b4-8485-d8d709c4ecc4",
+   "name": "학림다방",
+   "address": true,
+   "hours": "10:00–23:00",
+   "closed": "설날·추석 연휴",
+   "fee": null,
+   "intro": null
+  },
+  {
+   "id": "0bc2406b-96ec-5d8e-8a37-16f6d5d9bc09",
+   "name": "해운대 해수욕장",
+   "address": false,
+   "hours": null,
+   "closed": null,
+   "fee": null,
+   "intro": "부산관광공사"
+  },
+  {
+   "id": "65e887fa-446a-5312-abd8-f925e14a149c",
+   "name": "강릉선교장",
+   "address": true,
+   "hours": null,
+   "closed": null,
+   "fee": null,
+   "intro": "국가유산진흥원"
+  },
+  {
+   "id": "0815b948-55de-53d5-8484-48fd458eab6a",
+   "name": "제주목관아",
+   "address": false,
+   "hours": null,
+   "closed": null,
+   "fee": null,
+   "intro": "제주관광공사"
+  }
+ ]
+}

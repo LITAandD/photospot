@@ -62,15 +62,18 @@ def register_spa_routes(app, entry_file: Path):
     for path in SPA_ROUTES:
         app.add_api_route(path, entry, methods=['GET', 'HEAD'], include_in_schema=False)
 
-    def public_list(city: str = '', date_param: str = Query('', alias='date')):
-        from api.public_place_info import ORIGINS
+    def public_list(city: str = '', date_param: str = Query('', alias='date'), area: str = ''):
+        from api.public_place_info import ORIGINS, origin_for
         if not entry_file.is_file():
             raise HTTPException(503, '웹 화면을 준비하고 있어요.')
-        origin = ORIGINS.get(city)
+        chosen = origin_for(city, area) if area else None
+        origin = chosen or ORIGINS.get(city)
+        # 검색에는 도시마다 한 주소만 두고, 공유 주소와 제목은 고른 구역을 담는다(app/src/web-meta.ts 와 같다).
         canonical = public_base_url() + '/browse' + (f'?city={city}' if origin else '')
+        share = canonical + (f'&area={area}' if chosen else '')
         title = f"{origin['label']} 둘러보기 · 포토스팟" if origin else '둘러보기 · 포토스팟'
         return Response(page_meta(entry_file.read_text(encoding='utf-8'), canonical,
-            dated_url(canonical, date_param) if origin else canonical, title,
+            dated_url(share, date_param) if origin else canonical, title,
             '개인정보 입력 없이 공간 사진과 확인된 방문 정보를 살펴보세요.'), media_type='text/html')
 
     app.add_api_route('/browse', public_list, methods=['GET', 'HEAD'], include_in_schema=False)
@@ -99,20 +102,21 @@ def register_spa_routes(app, entry_file: Path):
 
     def public_detail(place_id: str, city: str = '', date_param: str = Query('', alias='date')):
         from api.catalog_bridge import find_many
-        from api.public_place_info import browse_city, ORIGINS
+        from api.public_place_info import covering_origin
         if not entry_file.is_file():
             raise HTTPException(503, '웹 화면을 준비하고 있어요.')
         place = find_many([place_id]).get(place_id)
         html = entry_file.read_text(encoding='utf-8')
-        actual_city = browse_city(place) if place else None
+        origin = covering_origin(place) if place else None
+        actual_city = origin['city'] if origin else None
         if place and not city and actual_city:
             relative = f'/browse/{place_id}?city={actual_city}'
             return RedirectResponse(dated_url(relative, date_param), status_code=302)
-        if not place or not city or actual_city != city:
+        if not place or not origin or not city or actual_city != city:
             html = re.sub(r'<link rel="canonical" href="[^"]*">', '<meta name="robots" content="noindex">', html)
             return Response(html, status_code=404, media_type='text/html')
         canonical = f'{public_base_url()}/browse/{place_id}?city={city}'
-        title = f"{place['name']} · {ORIGINS[city]['label']} · 포토스팟"
+        title = f"{place['name']} · {origin['label']} · 포토스팟"
         description = place.get('address') or f"{place['name']}의 공간 사진과 확인된 방문 정보를 살펴보세요."
         html = page_meta(html, canonical, dated_url(canonical, date_param), title, description)
         return Response(html, media_type='text/html')
