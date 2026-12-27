@@ -89,7 +89,7 @@ export function ScoringGuide({ weights, compact = false }: { weights?: ScoreWeig
       <Muted size={12}>체형: 곡선→웨이브 · 직선→내추럴 · 큰 형체→스트레이트. 사진 색조: 난색→웜톤 · 한색→쿨톤. 키는 배점에 반영하지 않아요.</Muted>
       <Muted size={12}>E/I: 2025년 입장객 순위에서 많은 곳/적은 곳을 각각 선호해요. S/N: 출처를 확인한 해당 지점의 공간 설명에서 디테일·섬세·정교·세밀 / 컨셉·콘셉트·테마·세계관 문구를 확인해요. T/F: 건축물 / 자연물 중심 공간을 비교해요. 두 성격이 함께 확인되면 중립으로 평가해요.</Muted>
       <Muted size={12}>체형·MBTI 연결은 이 서비스의 취향 추천 규칙이며 과학적 적합성 판정이 아니에요. 사진 명도·채도는 사진 픽셀 기준으로, 현장 조명 실측값이 아니에요.</Muted>
-      <Muted size={12}>J/P 검토안: 일정 확정 가능성 / 방문 자유도. 예약 조건·운영시간·자유 관람 근거를 갖춘 뒤 도입할 항목으로, 현재 점수에는 포함하지 않아요.</Muted>
+      <Muted size={12}>J/P: 일정 확정 / 자유 방문 취향이에요. 아직 추천 점수에는 반영하지 않아요.</Muted>
       {weights.map((w) => <View key={w.key} style={{ gap: 3 }}>
         <Body size={13}>{w.label} · 가중치 {number(w.weight)}</Body>
         <Muted size={12}>{w.detail}</Muted>

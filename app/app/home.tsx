@@ -4,7 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 
-import { api, today } from "@/api";
+import { api, PUBLIC_WEB, today } from "@/api";
 import { Body, Button, Chip, ErrorBox, IconButton, Muted, RING_ROOM, revealKeyboardFocus, Screen, Title } from "@/components/ui";
 import { BrandMark } from "@/components/brand-mark";
 import { CalendarField } from "@/components/calendar-field";
@@ -147,7 +147,8 @@ export default function Home() {
             </View>
             {home.data?.catalog ? <Muted size={13}>시간대는 촬영 일정 참고용이에요. 확인된 정규 영업시간을 표시하며, 임시휴무와 공휴일 운영은 달라질 수 있어요.</Muted> : null}
           </View>
-          {premium || items.length >= 3 ? <View style={{ gap: 10, borderTopWidth: 1, borderTopColor: colors.divider, paddingTop: 14 }}>
+          {/* 배포한 웹에는 구매 화면으로 가는 안내를 두지 않는다 (설정의 같은 메뉴와 함께 숨김). 이용 중인 사람의 필터는 그대로 */}
+          {premium || (!PUBLIC_WEB && items.length >= 3) ? <View style={{ gap: 10, borderTopWidth: 1, borderTopColor: colors.divider, paddingTop: 14 }}>
             <Body>Plus · 더 세밀하게 찾기</Body>
             {premium ? <><Chip label="사진 있는 장소만" selected={photoOnly} onPress={()=>setPhotoOnly(!photoOnly)}/><View style={s.wrap}>{[0,50,70,90].map(n=><Chip key={n} label={n?`정합도 ${n}점 이상`:'점수 제한 없음'} selected={minFit===n} onPress={()=>setMinFit(n)}/>)}</View><Muted size={13}>정합도가 아직 계산되지 않은 장소는 점수 필터에서 제외돼요.</Muted></>
               : <><Muted size={13}>사진·정합도 추가 필터와 광고 없는 추천을 이용해 보세요.</Muted><Button title="Plus 살펴보기" variant="outline" onPress={()=>router.push('/support')}/></>}

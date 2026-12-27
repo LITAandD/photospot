@@ -58,5 +58,8 @@ for (const file of ['app/home.tsx', 'src/components/score-pie.tsx', 'src/compone
 const traits = source('app/onboarding/traits.tsx');
 assert.doesNotMatch(traits, /검토안|배점 제외|판단 예정|문구 확인/);
 assert.match(traits, /아직 추천 점수에는 반영하지 않아요\. MBTI를 저장하려면 골라 주세요/);
+const guide = source('src/components/score-explanation.tsx');
+assert.doesNotMatch(guide, /검토안|도입할 항목/);
+assert.match(guide, /J\/P: 일정 확정 \/ 자유 방문 취향이에요\. 아직 추천 점수에는 반영하지 않아요\./, "'정합도 판단 기준'도 성향 화면과 같은 뜻으로 말한다");
 assert.match(traits, /mbti: next\.includes\("_"\) \? null : next/, '저장 조건이 바뀌면 위 안내도 고친다');
 console.log('Score status: map-class-only zero and empty totals read 평가 전, measured zeros keep 0점, badge/pie/accessible name agree.');
