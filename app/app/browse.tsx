@@ -102,7 +102,7 @@ export default function Browse() {
           }} />
         </CardExposure></View>)}
       </View> : null}
-      {pages.photoTotal ? <View ref={moreBox} testID="browse-more" style={{ gap: 10 }}>
+      {pages.photoTotal ? <View ref={moreBox} {...ignoreHeldEnter} testID="browse-more" style={{ gap: 10 }}>
         <View role="status" aria-live="polite" accessibilityLiveRegion="polite"><Text style={s.moreNote}>{pages.next
           ? `사진이 준비된 ${pages.photoTotal}곳 중 ${pages.photoShown}곳을 보고 있어요.` : `사진이 준비된 ${pages.photoTotal}곳을 모두 봤어요.`}</Text></View>
         {pages.error ? <ErrorBox message={pages.error} /> : null}

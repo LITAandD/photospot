@@ -154,6 +154,17 @@ with sync_playwright() as pw:
         more = visible(page.get_by_test_id('browse-more'))
         expect(more.get_by_role('status')).to_have_text('사진이 준비된 14곳 중 12곳을 보고 있어요.')
         more.get_by_role('button', name='2곳 더 보기', exact=True).focus()
+        # A failed page keeps the list and focus, and holding Enter asks only once.
+        asked = []
+        page.route(re.compile(r'/preview/browse\?.*offset=12'), lambda route: (asked.append(1), route.fulfill(status=503, headers={'Access-Control-Allow-Origin': '*'}, json={})))
+        for _ in range(8):
+            page.keyboard.down('Enter')
+            page.wait_for_timeout(33)
+        page.keyboard.up('Enter')
+        expect(more.get_by_text('장소를 불러오지 못했어요', exact=False)).to_be_visible()
+        expect(more.get_by_role('button', name='2곳 더 보기', exact=True)).to_be_focused()
+        assert len(asked) == 1, asked
+        page.unroute(re.compile(r'/preview/browse\?.*offset=12'))
         # Holding Enter loads once and must not go on to open the card that receives focus.
         page.keyboard.down('Enter')
         expect(cards()).to_have_count(14)
