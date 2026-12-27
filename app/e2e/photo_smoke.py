@@ -167,6 +167,26 @@ with sync_playwright() as playwright:
         first_url = image_url(first)
         gallery.scroll_into_view_if_needed()
         expect(gallery.get_by_test_id('photo-credit')).to_contain_text('사진 이용 조건')
+        # 출처 링크는 Tab → Enter와 마우스로 각각 새 탭 하나씩만 열린다. 새 탭은 빈 화면으로 채워 출처 사이트에 접속하지 않는다.
+        credit_links = gallery.get_by_test_id('photo-credit').get_by_role('link')
+        expect(credit_links).to_have_count(3)
+        blank = lambda route: route.fulfill(content_type='text/html', body='') if route.request.resource_type == 'document' else route.fallback()
+        context.route(re.compile(r'^https://'), blank)
+        def opens_once(action, how):
+            with context.expect_page() as opened:
+                action()
+            page.wait_for_timeout(300)
+            assert len(context.pages) == 2, f'{how}: a credit link must open exactly one tab'
+            opened.value.close()
+        credit_links.first.focus()
+        for index in range(3):
+            if index:
+                page.keyboard.press('Tab')
+            expect(credit_links.nth(index)).to_be_focused()
+            opens_once(lambda: page.keyboard.press('Enter'), 'Enter')
+        for index in range(3):
+            opens_once(credit_links.nth(index).click, 'click')
+        context.unroute(re.compile(r'^https://'), blank)
         before = gallery.get_by_test_id('photo-credit').inner_text()
         click('다음 사진')
         expect(gallery).to_contain_text(f"2 / {candidate['n']}")
