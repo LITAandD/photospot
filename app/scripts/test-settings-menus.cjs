@@ -8,10 +8,10 @@ const React = require('react');
 const { act, create } = require('react-test-renderer');
 global.IS_REACT_ACT_ENVIRONMENT = true;
 const source = (file) => fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8');
-function load(file, modules, globals = {}) {
+function load(file, modules, globals = {}, fallback = (name) => { throw Error(name); }) {
   const mod = { exports: {} };
   vm.runInNewContext(ts.transpileModule(source(file), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React, esModuleInterop: true } }).outputText,
-    { module: mod, exports: mod.exports, __DEV__: false, ...globals, require: (name) => { if (name === 'react') return React; if (name in modules) return modules[name]; throw Error(name); } });
+    { module: mod, exports: mod.exports, __DEV__: false, ...globals, require: (name) => { if (name === 'react') return React; return name in modules ? modules[name] : fallback(name); } });
   return mod.exports;
 }
 
@@ -29,18 +29,22 @@ assert.match(source('app/scripts/start-demo.cjs'), /EXPO_PUBLIC_DEV_LOGIN: "1"/,
 
 // 2. 설정 화면의 행
 const tags = (...names) => Object.fromEntries(names.map((name) => [name, name]));
+// 이 검사는 메뉴 행만 본다. 화면에 다른 부품(@/components/…)이 더해져도 이름표로 대신해 메뉴와 상관없는 변경에 깨지지 않게 한다
+const anyComponent = (name) => {
+  if (!name.startsWith('@/components/')) throw Error(name);
+  return new Proxy({}, { get: (_, key) => /^use[A-Z]/.test(String(key)) ? () => ({}) : String(key) });
+};
 async function rows(flags) {
   const calls = [{ data: { saju_enabled: false }, loading: false, error: null, reload() {} }, { data: { is_admin: true }, loading: false, error: null, reload() {} }];
   let call = 0;
   const { default: Settings } = load('app/app/settings.tsx', {
     'expo-router': { useRouter: () => ({ push() {}, replace() {} }) }, 'react-native': { ...tags('ActivityIndicator', 'Text', 'View'), StyleSheet: { create: (s) => s } },
     '@/theme': { colors: {}, fonts: {}, radius: {} }, '@/api': { api: {}, ...flags }, '@/analytics': { analyticsAllowed: async () => false, shotAnalyticsAllowed: async () => false },
-    '@/auth/providers': { deleteAccountWithProvider: async () => {}, LoginCancelled: class extends Error {} }, '@/components/icons': tags('BackIcon'),
+    '@/auth/providers': { deleteAccountWithProvider: async () => {}, LoginCancelled: class extends Error {} },
     '@/components/ui': { ...tags('Body', 'Button', 'Card', 'ErrorBox', 'IconButton', 'ListRow', 'Muted', 'Screen', 'Title'), EDGE_RING: {} },
     '@/hooks': { errorMessage: (e) => e.message, useAsync: () => calls[call++ % 2], useDocumentTitle() {}, useRefocus() {} },
     '@/state/onboarding': { useOnboarding: () => ({ dispatch() {} }) }, '@/state/sign-out': { signOutTo() {}, takeSignOutRoute() {} },
-    '@/components/profile-summary': tags('ProfileSummary'), '@/components/shoot-plan': tags('SajuSummary'), '@/components/analytics-choice': tags('AnalyticsChoice'),
-  });
+  }, {}, anyComponent);
   let tree;
   await act(async () => { tree = create(React.createElement(Settings)); });
   const group = tree.root.findByProps({ testID: 'settings-group-account' });
