@@ -325,8 +325,31 @@ def test_failures_with_a_missed_day_between_them_are_not_two_days_in_a_row(gap):
     later = run(photos, resumed, {bad: DOWN}, carry(first))
     assert (later['failed'][0]['since'], later['failed'][0]['days']) == (resumed.isoformat(), 1)
     assert later['counts'] == {'confirmed': 0, 'pending': 1} and not links.needs_open(later)
-    next_day = run(photos, resumed + timedelta(days=1), {bad: DOWN}, carry(later))             # 다시 이어진 이틀째에 알린다
+    again = run(photos, resumed, {bad: DOWN}, carry(later))                                    # 같은 날 한 번 더 돌려도 하루
+    assert again['state'] == later['state'] and not links.needs_open(again)
+    next_day = run(photos, resumed + timedelta(days=1), {bad: DOWN}, carry(again))             # 다시 이어진 이틀째에 알린다
     assert (next_day['failed'][0]['since'], next_day['failed'][0]['days']) == (resumed.isoformat(), 2) and links.needs_open(next_day)
+
+
+@pytest.mark.parametrize('first_day', [date(2026, 12, 31), date(2027, 1, 31), date(2027, 2, 28), date(2028, 2, 28), date(2028, 2, 29)])
+def test_the_last_day_of_a_month_or_year_and_the_next_morning_are_two_days_in_a_row(first_day):
+    photos = photo_set({KOREA: 39, WIKI: 40})
+    bad = addresses(KOREA, 39)[5]
+    blocked = lambda url: GONE if url == bad else DENIED if WIKI in url else FINE              # noqa: E731
+    first, second = days(first_day, 2, photos, blocked)
+    assert (second['failed'][0]['since'], second['failed'][0]['days']) == (first_day.isoformat(), 2) and links.needs_open(second)
+    assert (second['unable'][0]['since'], second['unable'][0]['days']) == (first_day.isoformat(), 2)
+
+
+@pytest.mark.parametrize('first_day, resumed', [(date(2026, 12, 30), date(2027, 1, 1)), (date(2026, 12, 31), date(2027, 1, 2)),
+                                                (date(2027, 1, 30), date(2027, 2, 1)), (date(2026, 1, 1), date(2027, 1, 1))])
+def test_a_missed_day_across_a_month_or_year_end_is_not_in_a_row(first_day, resumed):
+    photos = photo_set({KOREA: 39, WIKI: 40})
+    bad = addresses(KOREA, 39)[5]
+    blocked = lambda url: GONE if url == bad else DENIED if WIKI in url else FINE              # noqa: E731
+    later = run(photos, resumed, blocked, carry(run(photos, first_day, blocked)))
+    assert (later['failed'][0]['since'], later['failed'][0]['days']) == (resumed.isoformat(), 1) and not links.needs_open(later)
+    assert (later['unable'][0]['since'], later['unable'][0]['days']) == (resumed.isoformat(), 1)
 
 
 def test_a_photo_already_reported_stays_reported_across_a_missed_day():
