@@ -4,6 +4,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright, expect
 
+from link_keys import every_link_has_address, opens_one_tab
+
 parser = argparse.ArgumentParser()
 parser.add_argument('--url', default='http://localhost:8081')
 args = parser.parse_args()
@@ -49,6 +51,8 @@ with sync_playwright() as pw:
         expect(coverage).to_contain_text('근거 확보')
         method = visible(page.get_by_test_id('score-method'))
         method.get_by_role('button').click()
+        opens_one_tab(page, method.get_by_role('link', name='평가에 사용한 사진 보기 ↗', exact=True))
+        every_link_has_address(page)
         expect(visible(page.get_by_test_id('score-preference-fit'))).to_contain_text('전체 정합도나 추천 순서와는 달라요')
         brightness = visible(page.get_by_test_id('score-metric-pc_tone.brightness'))
         brightness.get_by_role('button').click()

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Image, Linking, Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from "react-native";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
+import { AddressLink } from "@/components/address-link";
 import { colors, fonts } from "@/theme";
 import { photoAllowsModifications } from "@photospot/client";
 
@@ -69,11 +70,8 @@ export function thumbWidthFor(style?: ViewStyle, explicit?: number): number | un
   return typeof width === "number" && width <= SMALL_FRAME_PX ? THUMB_WIDTH : undefined;
 }
 
-/** 출처 링크 하나. 웹은 실제 주소를 붙인 <a>로 그려 브라우저가 연다: 주소 없는 role="link"는 react-native-web이 Enter를 브라우저에 맡기는데
- * 브라우저도 클릭을 만들지 않아 키보드로 열리지 않았다. onPress를 함께 두면 두 번 열리므로 둘 중 하나만 쓴다. 새 탭·noopener는 웹의 Linking.openURL과 같다. */
 function CreditLink({ title, url, open }: { title: string; url: string; open: (url: string) => void }) {
-  const action = Platform.OS === "web" ? { href: url, hrefAttrs: { target: "_blank", rel: "noopener" } } : { onPress: () => open(url) };
-  return <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} {...action}><Text style={styles.link}>{title}</Text></Pressable>;
+  return <AddressLink href={url} onPress={() => open(url)}><Text style={styles.link}>{title}</Text></AddressLink>;
 }
 
 export function PhotoCredit({ photo, compact = false }: { photo: Photo; compact?: boolean }) {

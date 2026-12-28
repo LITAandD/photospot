@@ -1,8 +1,9 @@
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import type { PublicPlace } from '@/public-browse';
 import { admissionLead, admissionRest, closedDays, openingText, visitHours } from '@/public-visit';
 import { colors, fonts } from '@/theme';
+import { AddressLink } from './address-link';
 import { Body, Card, Muted } from './ui';
 
 type OpenSource = (url: string) => void;
@@ -17,9 +18,9 @@ function Row({ label, testID, children }: { label: string; testID: string; child
 
 /** '출처 · 확인일 ↗'. 글자는 사진 출처와 같은 12px, 누르는 높이는 44px */
 function SourceLink({ label, checkedAt, verb = '확인', url, openSource }: { label: string; checkedAt: string; verb?: string; url: string; openSource: OpenSource }) {
-  return <Pressable accessibilityRole="link" onPress={() => openSource(url)} style={{ minHeight: 44, justifyContent: 'center' }}>
+  return <AddressLink href={url} onPress={() => openSource(url)}>
     <Text style={{ fontFamily: fonts.body, fontSize: 12, lineHeight: 19, color: colors.muted, textDecorationLine: 'underline' }}>{label} · {checkedAt} {verb} ↗</Text>
-  </Pressable>;
+  </AddressLink>;
 }
 
 /** 촬영일 기준 방문 정보 (2026-12-27 요청자 결정): 이용시간 · 쉬는 날 · 요금 세 줄과 늘 보이는 출처 · 확인일. 저장소에 확인된 값만 보여 준다 */

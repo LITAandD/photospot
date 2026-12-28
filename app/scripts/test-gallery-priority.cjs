@@ -26,7 +26,7 @@ const rn = { Platform: { OS: 'web' }, Linking: { openURL: () => Promise.resolve(
   StyleSheet: { create: s => s, absoluteFill: { position: 'absolute' } } };
 const theme = loadTs('theme.ts', { 'react-native': rn });
 const license = loadTs('../../client/src/photo-license.ts', {});
-const placePhoto = loadTs('components/place-photo.tsx', { 'react-native': rn, '@/theme': theme, '@photospot/client': license,
+const placePhoto = loadTs('components/place-photo.tsx', { 'react-native': rn, '@/components/address-link': { AddressLink: 'AddressLink' }, '@/theme': theme, '@photospot/client': license,
   'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Path: 'Path', Rect: 'Rect', Circle: 'Circle' } });
 const { PlaceGallery, THUMBNAIL_DEFER_MS } = loadTs('components/place-gallery.tsx', {
   'react-native': rn, '@/components/place-photo': placePhoto, '@/theme': theme, '@/api': { api: {} }, '@/hooks': { errorMessage: e => e.message },

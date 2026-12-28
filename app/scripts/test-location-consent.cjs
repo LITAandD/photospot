@@ -33,6 +33,8 @@ function load(relative, stubs, globals = {}) {
   vm.runInNewContext(transpile(file), context, { filename: file });
   return mod.exports;
 }
+/** 웹의 누름 이벤트. 기본 이동을 막았는지 prevented 로 본다 */
+const click = (keys = {}) => ({ prevented: false, preventDefault() { this.prevented = true; }, ...keys });
 const flush = () => act(async () => { await Promise.resolve(); await Promise.resolve(); });
 
 (async () => {
@@ -84,7 +86,9 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
   assert.deepEqual(calls, []);
   assert.equal(button(tree, '동의하고 내 주변에서 찾기').length, 1, '동의 시트가 열린다');
   assert.ok(tree.root.findAll((n) => n.type === 'Muted').some((n) => String(n.props.children).includes('저장하지 않으며')));
-  await act(() => tree.root.find((n) => n.type === 'Pressable' && n.props.accessibilityRole === 'link').props.onPress());
+  const termsLink = tree.root.find((n) => n.type === 'Pressable' && n.props.accessibilityRole === 'link');
+  assert.equal(termsLink.props.href, '/policies/location-terms.html', '약관 링크에 실제 주소가 있어야 키보드 Enter로 열린다');
+  await act(() => termsLink.props.onPress(click()));
   assert.deepEqual(opened, ['/policies/location-terms.html']);
   await act(() => button(tree, '다음에 할게요')[0].props.onPress());
   assert.deepEqual(calls, []);

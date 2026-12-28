@@ -110,7 +110,7 @@ act(() => tree.unmount());
 
 const { PlaceHours } = load('components/place-hours.tsx', {
   '@photospot/client': { googleMapUrl: () => null, naverMapUrl: () => null }, '@/analytics': { track() {} },
-  'react-native': { Linking: {}, Pressable: 'Pressable', View: 'View' },
+  'react-native': { Linking: {}, Pressable: 'Pressable', View: 'View' }, '@/components/address-link': { AddressLink: 'AddressLink' },
   '@/components/ui': { Body: 'Body', Button: 'Button', Card: 'Card', Muted: 'Muted', SectionRow: 'SectionRow' },
   '@/components/section-card': { SectionCard: 'SectionCard', SECTION_BODY: {} },
 });
@@ -159,7 +159,7 @@ const { default: Saju } = load('../app/saju.tsx', {
   '@/analytics': { measuredRecommendations: fn => fn() },
   '@/components/card-exposure': { CardExposure: 'CardExposure' },
   'expo-router': { useLocalSearchParams: () => ({ date: '2026-11-12' }), useRouter: () => ({ push: v => navigations.push(v), setParams() {} }) },
-  'react-native': { ActivityIndicator: 'ActivityIndicator', Linking: {}, Pressable: 'Pressable', Text: 'Text', View: 'View' },
+  'react-native': { ActivityIndicator: 'ActivityIndicator', Linking: {}, Pressable: 'Pressable', Text: 'Text', View: 'View' }, '@/components/address-link': { AddressLink: 'AddressLink' },
   '@/api': { api: {}, today: () => '2026-11-12' },
   '@/components/ui': Object.fromEntries(['Body', 'Button', 'Card', 'ErrorBox', 'Muted', 'Screen', 'Title'].map(k => [k, k])),
   '@/components/shoot-plan': { ShootPlan: 'ShootPlan' },

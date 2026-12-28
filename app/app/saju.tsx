@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useState } from "react";
 import { ActivityIndicator, Linking, Pressable, Text, View } from "react-native";
 import { api, today } from "@/api";
+import { AddressLink } from "@/components/address-link";
 import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from "@/components/ui";
 import { ShootPlan } from "@/components/shoot-plan";
 import { RecommendationRow } from "@/components/recommendation-row";
@@ -84,9 +85,9 @@ function Results({ date, search, revision, onEdit }: { date: string; search: { l
     </Card>
     {data.catalog ? <>
       <Muted size={12}>목록에는 기본 정합도와 운영시간을 표시해요. 오행 점수와 세부 근거는 장소 상세에서 확인할 수 있어요.</Muted>
-      <Pressable accessibilityRole="link" onPress={() => { setLinkError(null); Linking.openURL(data.catalog!.license_url).catch(() => setLinkError("출처 링크를 열지 못했어요")); }}>
+      <AddressLink href={data.catalog.license_url} onPress={() => { setLinkError(null); Linking.openURL(data.catalog!.license_url).catch(() => setLinkError("출처 링크를 열지 못했어요")); }}>
         <Muted size={12}>{data.catalog.label} · 이용 조건</Muted>
-      </Pressable>
+      </AddressLink>
       {linkError ? <Muted size={12}>{linkError}</Muted> : null}
     </> : null}
     {data.items.length === 0 ? <Card style={{ gap: 8 }}>

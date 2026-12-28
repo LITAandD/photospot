@@ -1,6 +1,7 @@
 import type { PlaceDetail } from "@photospot/client";
 import React, { useState } from "react";
-import { Linking, Pressable, View } from "react-native";
+import { Linking, View } from "react-native";
+import { AddressLink } from "@/components/address-link";
 import { Body, Label, Muted, SectionRow } from "@/components/ui";
 import { SECTION_BODY, SectionCard } from "@/components/section-card";
 
@@ -18,9 +19,9 @@ export function PlaceElements({ profile }: { profile: PlaceDetail["element_profi
       <Body size={14}>{profile.explanation}</Body>
       {profile.sources.length ? <View style={{ gap: 4 }}>
         <Label>지정 근거</Label>
-        {profile.sources.map((source) => <Pressable key={source.url} accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => {
+        {profile.sources.map((source) => <AddressLink key={source.url} href={source.url} onPress={() => {
           setFailed(false); Linking.openURL(source.url).catch(() => setFailed(true));
-        }}><Body size={13}>{source.title} ↗</Body></Pressable>)}
+        }}><Body size={13}>{source.title} ↗</Body></AddressLink>)}
       </View> : null}
       {failed ? <Muted>출처를 열지 못했어요. 다시 시도해 주세요.</Muted> : null}
       {profile.elements.length ? <Muted size={12}>전통 상징과 지형을 참고한 추천 기준이에요. 해석 방식에 따라 달라질 수 있어요.</Muted> : null}

@@ -30,7 +30,7 @@ const rn = { Platform: platform, Image, Linking: { openURL: async () => {} }, Pr
 const theme = loadTs('theme.ts', { 'react-native': rn });
 // 실제 라이선스 판정(공공누리 3유형 → 가공 금지)과 실제 썸네일 규칙(place-photo.tsx)을 쓴다 (2026-12-17 E안)
 const license = loadTs('../../client/src/photo-license.ts', {});
-const photoModule = loadTs('components/place-photo.tsx', { 'react-native': rn, '@/theme': theme, '@photospot/client': license,
+const photoModule = loadTs('components/place-photo.tsx', { 'react-native': rn, '@/components/address-link': { AddressLink: 'AddressLink' }, '@/theme': theme, '@photospot/client': license,
   'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Circle: 'Circle', Path: 'Path', Rect: 'Rect' } });
 const { thumbnailUrl, thumbnailSrcSet } = photoModule;
 const { PlacePoseGuide } = loadTs('components/place-pose-guide.tsx', {

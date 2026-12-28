@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Image, Linking, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image, Linking, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { AddressLink } from '@/components/address-link';
 import { colors, fonts } from '@/theme';
 
 // 피아크 사진은 두 크기를 둔다. Metro는 정적 require()로만 에셋을 내보내므로 모듈 최상위에서 각각 한 번씩 부른다.
@@ -10,6 +11,10 @@ import { colors, fonts } from '@/theme';
 const P_ARK_FULL = require('../../assets/photography/p-ark-interior.webp');
 const P_ARK_SMALL = require('../../assets/photography/p-ark-interior-780.webp');
 const P_ARK_SMALL_MAX_WIDTH = 600;
+
+function CreditLink({ title, label, url, open }: { title: string; label?: string; url: string; open: (url: string) => void }) {
+  return <AddressLink href={url} accessibilityLabel={label} onPress={() => open(url)}><Text style={s.linkText}>{title} ↗</Text></AddressLink>;
+}
 
 // Existing catalog photographs, reusable under KOGL type 1. No personal scoring is implied.
 export function PhotoShowcase({ compact = false, height = 340 }: { compact?: boolean; height?: number }) {
@@ -36,9 +41,9 @@ export function PhotoShowcase({ compact = false, height = 340 }: { compact?: boo
     <View style={s.credit}>
       <Text style={s.creditText}>사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (2024){'\n'}공공누리 제1유형 · 화면에 맞춰 크롭</Text>
       <View style={s.links}>
-        <Pressable accessibilityRole="link" accessibilityLabel="피아크 사진 출처" style={s.creditLink} onPress={()=>open('https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA015272')}><Text style={s.linkText}>피아크 출처 ↗</Text></Pressable>
-        {!compact ? <Pressable accessibilityRole="link" accessibilityLabel="모모스 사진 출처" style={s.creditLink} onPress={()=>open('https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA013508')}><Text style={s.linkText}>모모스 출처 ↗</Text></Pressable> : null}
-        <Pressable accessibilityRole="link" style={s.creditLink} onPress={()=>open('https://www.kogl.or.kr/info/licenseType1.do')}><Text style={s.linkText}>이용 조건 ↗</Text></Pressable>
+        <CreditLink title="피아크 출처" label="피아크 사진 출처" url="https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA015272" open={open}/>
+        {!compact ? <CreditLink title="모모스 출처" label="모모스 사진 출처" url="https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA013508" open={open}/> : null}
+        <CreditLink title="이용 조건" url="https://www.kogl.or.kr/info/licenseType1.do" open={open}/>
       </View>
       {linkError ? <Text accessibilityRole="alert" style={s.creditText}>출처를 열지 못했어요. 다시 시도해 주세요.</Text> : null}
     </View>
@@ -60,6 +65,5 @@ const s = StyleSheet.create({
   credit: { gap: 0 },
   creditText: { fontFamily: fonts.body, fontSize: 10, color: colors.muted, lineHeight: 16 },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: 14 },
-  creditLink: { minHeight: 44, justifyContent: 'center' },
   linkText: { fontFamily: fonts.body, fontSize: 10, color: colors.accentInk, textDecorationLine: 'underline' },
 });
