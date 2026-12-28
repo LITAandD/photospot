@@ -1,6 +1,6 @@
 # 관광공사 사진 9차 캡처 — 2026-12-28
 
-`deploy/photo-round9-kto/`에서 사진을 붙인 15곳의 전(main 34b8de7)과 후다. 폭 390 px(모바일, 2x), 로컬 체험(계산 서버 8001 + Expo web 8081)에서 Playwright(chromium)로 찍었다. 화면 코드는 바꾸지 않았고 카탈로그와 검수 명단만 다르다.
+`deploy/photo-round9-kto/`에서 사진을 붙인 15곳의 전과 후다. 화면 코드는 둘 다 main 6f0a762이고, 전은 main의 서버·카탈로그·검수 명단, 후는 이 브랜치의 것이다. 폭 390 px(모바일, 2x), 로컬 체험(계산 서버 8001 + Expo web 8081)에서 Playwright(chromium)로 찍었다.
 
 파일 이름은 `<이름>_before_390.png` / `<이름>_after_390.png`이고 이미지는 저장소에 넣지 않았다(작업 폴더에만 있음). 측정값은 `captures_*.json`, `lists_*.json`(역시 미추적)이다.
 
