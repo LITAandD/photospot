@@ -31,8 +31,8 @@ def test_dated_hours_apply_only_to_the_published_dates(monkeypatch):
     expired = hours.hours_for(place(), date(2026, 10, 7), date(2026, 10, 14))
     assert current['summary'] == '수 08:00–22:00 (공식 날짜별)'
     assert current['weekly_hours'][0] == '2026-10-07 (수) 08:00–22:00'
-    assert '08:00' not in next_week['summary'] and '공식 안내 확인' in next_week['summary']
-    assert expired['stale'] and '08:00' not in expired['summary']
+    assert not next_week['stale'] and next_week['summary'] == '촬영일 시간은 공식 안내 확인'
+    assert expired['stale'] and expired['summary'] == '방문 전 확인 · 2026-10-07 기준'
     for patch in [{'name': '스타벅스 다른점'}, {'address': '테스트로 20'}, {'lat': 37.7}]:
         assert hours.hours_for(place(**patch), date(2026, 10, 7), date(2026, 10, 7)) is None
 

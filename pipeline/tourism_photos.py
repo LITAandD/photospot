@@ -5,12 +5,16 @@ from contextlib import closing
 from datetime import date
 from functools import lru_cache
 import hashlib
+from http.client import HTTPException
 from io import BytesIO
 import json
 import logging
 from pathlib import Path
 import re
 import sqlite3
+import ssl
+import time
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
 from .photo_permissions import TYPE1, TYPE3
@@ -181,18 +185,105 @@ def verified(row, place):
         return False
 
 
-def apply(database, records, read_image):
-    from PIL import Image
+def transient(error):
+    """Network trouble worth another try. A changed hash, a host off the allowlist or a 404 is not."""
+    if isinstance(error, HTTPError):
+        return error.code in (408, 425, 429) or error.code >= 500
+    if isinstance(getattr(error, "reason", error), ssl.SSLCertVerificationError):
+        return False  # a certificate that does not verify will not verify in eight seconds either
+    # TimeoutError, URLError, ConnectionError and TLS read errors are all OSError.
+    return isinstance(error, (OSError, HTTPException))
+
+
+def retrying(read_image, attempts=4, pause=2.0, sleep=time.sleep):
+    """Wrap read_image(url): retry transient failures, waiting pause, 2*pause, 4*pause ... seconds.
+
+    apply() runs in one transaction, so a single timed-out download used to discard a whole
+    run (2026-12-19: 403 records, read timeout). The last failure is re-raised unchanged.
+    """
+    if attempts < 1 or pause < 0:
+        raise ValueError("attempts must be at least 1 and pause must not be negative")
+
+    def read(url):
+        for attempt in range(attempts):
+            try:
+                return read_image(url)
+            except Exception as error:  # noqa: BLE001 - re-raised unless transient
+                if attempt + 1 == attempts or not transient(error):
+                    raise
+                log.warning("KTO image download failed (%s); retry %s/%s", type(error).__name__, attempt + 1, attempts - 1)
+                sleep(pause * 2 ** attempt)
+
+    return read
+
+
+def catalog_copy(database):
     from .place_catalog import DEFAULT_DB
-    from .place_editorial import official_photos_for
 
     database = Path(database).resolve()
-
     if database in {
         (MANIFEST.parents[2] / "catalog/places.sqlite3").resolve(),
         Path(DEFAULT_DB).resolve(),
     }:
         raise ValueError("Pass a catalog copy")
+    return database
+
+
+def recredit(database, records, changes):
+    """Rewrite only the credit line of reviewed photos already in a catalog copy.
+
+    changes lists {place_id, file_title, before, after}: the credit now on screen and the one
+    the review manifest already holds. A listed photo that is missing, whose manifest credit
+    is not "after", or that differs from its review in anything but that one line stops the
+    run, and nothing is written.
+    """
+    database = catalog_copy(database)
+    listed = {(c["place_id"], c["file_title"]): c for c in changes}
+    if len(listed) != len(changes):
+        raise ValueError("Credit list names a photo twice")
+    counts = {"recredited": 0, "unchanged": 0}
+    with (
+        closing(sqlite3.connect(database.as_uri() + "?mode=rw", uri=True)) as conn,
+        conn,
+    ):
+        conn.row_factory = sqlite3.Row
+        conn.execute("BEGIN IMMEDIATE")
+        for record in records:
+            pid = record["place"]["id"]
+            place = conn.execute("SELECT * FROM places WHERE id=?", (pid,)).fetchone()
+            if not place:
+                continue
+            row = public_row(record, place)
+            key = (pid, row["file_title"])
+            if key not in listed:
+                continue
+            change = listed.pop(key)
+            if row["attribution"] != change["after"]:
+                raise ValueError("Manifest credit differs from the credit list")
+            existing = conn.execute(
+                "SELECT * FROM catalog_photos WHERE place_id=? AND file_title=?", key
+            ).fetchone()
+            if existing and dict(existing) == row:
+                counts["unchanged"] += 1
+                continue
+            old = {**record, "photo": {**record["photo"], "credit": change["before"]}}
+            if not existing or dict(existing) != public_row(old, place):
+                raise ValueError("Photo differs in more than its credit; review replacement separately")
+            conn.execute(
+                "UPDATE catalog_photos SET attribution=?, match_ref=? WHERE place_id=? AND file_title=?",
+                (row["attribution"], row["match_ref"], *key),
+            )
+            counts["recredited"] += 1
+        if listed:
+            raise ValueError("Credit list names a photo that is not in the review manifest")
+    return counts
+
+
+def apply(database, records, read_image):
+    from PIL import Image
+    from .place_editorial import official_photos_for
+
+    database = catalog_copy(database)
     records = list(records)
     seen = set()
     for record in records:
@@ -250,11 +341,29 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--database", required=True)
-    args = parser.parse_args()
-    print(
-        apply(
-            args.database,
-            json.loads(MANIFEST.read_text(encoding="utf8")),
-            lambda url: read_photo(url, use_cache=False),
-        )
+    parser.add_argument("--attempts", type=int, default=4, help="Download tries per image (waits 2s, 4s, 8s ... between tries)")
+    parser.add_argument("--pause", type=float, default=2.0, help="Seconds before the first retry")
+    parser.add_argument(
+        "--reuse-downloads",
+        action="store_true",
+        help="Resumable run: keep downloaded images under storage/analysis-photos and reuse them next time "
+        "(each is still checked against the reviewed SHA-256) instead of downloading them again",
     )
+    parser.add_argument(
+        "--recredit",
+        metavar="JSON",
+        help="Only rewrite credit lines: a JSON list of {place_id, file_title, before, after}. "
+        "The manifest must already hold each 'after'; nothing is downloaded or added",
+    )
+    args = parser.parse_args()
+    records = json.loads(MANIFEST.read_text(encoding="utf8"))
+    if args.recredit:
+        print(recredit(args.database, records, json.loads(Path(args.recredit).read_text(encoding="utf8"))))
+    else:
+        print(
+            apply(
+                args.database,
+                records,
+                retrying(lambda url: read_photo(url, use_cache=args.reuse_downloads), args.attempts, args.pause),
+            )
+        )

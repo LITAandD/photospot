@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Image, Linking, Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from "react-native";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
+import { AddressLink } from "@/components/address-link";
 import { colors, fonts } from "@/theme";
 import { photoAllowsModifications } from "@photospot/client";
 
@@ -69,6 +70,10 @@ export function thumbWidthFor(style?: ViewStyle, explicit?: number): number | un
   return typeof width === "number" && width <= SMALL_FRAME_PX ? THUMB_WIDTH : undefined;
 }
 
+function CreditLink({ title, url, open }: { title: string; url: string; open: (url: string) => void }) {
+  return <AddressLink href={url} onPress={() => open(url)}><Text style={styles.link}>{title}</Text></AddressLink>;
+}
+
 export function PhotoCredit({ photo, compact = false }: { photo: Photo; compact?: boolean }) {
   const [error, setError] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -77,9 +82,9 @@ export function PhotoCredit({ photo, compact = false }: { photo: Photo; compact?
     <Text style={styles.creditText}>{photo.attribution} {photo.license ? `· ${photo.license}` : ""}</Text>
     {(!compact || expanded) && /creativecommons\.org\/licenses\/by-sa\//i.test(photo.license_url ?? "") ? <Text style={styles.creditText}>크롭·스케치가 적용된 사진 표시에도 같은 CC BY-SA 이용 조건이 적용됩니다.</Text> : null}
     <View style={{ flexDirection: "row", gap: 14, flexWrap: "wrap" }}>
-      {photo.source_url ? <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => open(photo.source_url!)}><Text style={styles.link}>사진 출처</Text></Pressable> : null}
-      {photo.license_url ? <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => open(photo.license_url!)}><Text style={styles.link}>사진 이용 조건</Text></Pressable> : null}
-      {photo.original_url && (!compact || expanded) ? <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => open(photo.original_url!)}><Text style={styles.link}>원본 사진</Text></Pressable> : null}
+      {photo.source_url ? <CreditLink title="사진 출처" url={photo.source_url} open={open} /> : null}
+      {photo.license_url ? <CreditLink title="사진 이용 조건" url={photo.license_url} open={open} /> : null}
+      {photo.original_url && (!compact || expanded) ? <CreditLink title="원본 사진" url={photo.original_url} open={open} /> : null}
       {compact ? <Pressable accessibilityRole="button" aria-expanded={expanded} accessibilityState={{ expanded }} style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => setExpanded(!expanded)}><Text style={styles.link}>{expanded ? '사진 안내 접기 −' : '사진 안내 ＋'}</Text></Pressable> : null}
     </View>
     {error ? <Text style={styles.creditText}>링크를 열지 못했어요. 다시 시도해 주세요.</Text> : null}

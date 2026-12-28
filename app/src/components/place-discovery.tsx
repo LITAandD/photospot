@@ -1,6 +1,7 @@
 import type { RecommendationItem } from "@photospot/client";
 import React, { useState } from "react";
-import { Linking, Pressable, View } from "react-native";
+import { Linking, View } from "react-native";
+import { AddressLink } from "@/components/address-link";
 import { Body, Muted, SectionRow } from "@/components/ui";
 import { SECTION_BODY, SectionCard } from "@/components/section-card";
 
@@ -30,19 +31,19 @@ export function DiscoveryDetails({ evidence }: { evidence?: Evidence | null }) {
     {evidence.curation ? <View style={{ gap: 8 }}>
       <Body>사진 명소 선정 이유</Body>
       <Body size={14}>{evidence.curation.note}</Body>
-      {evidence.curation.sources.map((source) => <Pressable key={source.url} accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }}
+      {evidence.curation.sources.map((source) => <AddressLink key={source.url} href={source.url}
         onPress={() => Linking.openURL(source.url).catch(() => setError("출처를 열지 못했어요"))}>
         <Muted size={12}>{source.label} ↗</Muted>
-      </Pressable>)}
+      </AddressLink>)}
       <Muted size={12}>{evidence.curation.checked_at} 확인 · 공개된 공간·음식 사진과 소개를 참고했어요. 인스타그램 게시물 수 순위는 아니에요.</Muted>
     </View> : null}
     {evidence.popularity?.length ? <Body>리뷰·게시물 참고</Body> : null}
     {(evidence.popularity ?? []).map((signal) => <View key={signal.metric} style={{ gap: 4 }}>
       <Body size={14}>{signalText(signal)}</Body>
       <Muted size={12}>{signal.scope}</Muted>
-      <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => Linking.openURL(signal.source_url).catch(() => setError("출처를 열지 못했어요"))}>
+      <AddressLink href={signal.source_url} onPress={() => Linking.openURL(signal.source_url).catch(() => setError("출처를 열지 못했어요"))}>
         <Muted size={12}>{signal.checked_at} 확인 · 출처 보기 ↗</Muted>
-      </Pressable>
+      </AddressLink>
     </View>)}
     {evidence.popularity?.length ? <Muted size={12}>확인 시점의 공개 집계예요. 방문자·블로그 리뷰가 포함될 수 있으며, 현재 수치와 다를 수 있어요. 추천 순서에 참고하고 정합도 점수에는 더하지 않아요.</Muted> : null}
     {error ? <Muted>{error}</Muted> : null}

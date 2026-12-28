@@ -1,0 +1,62 @@
+name: photo-link-check
+# 운영 화면에 나가는 사진 주소가 열리는지 매일 main에서 확인하고, 이틀 연속 열리지 않는 사진을 GitHub 이슈 하나로 알린다.
+# 알리기만 한다. 자료를 고치거나 PR을 만들지 않는다. 사진은 내려받지 않고(HEAD, 안 되면 첫 1바이트) 호스트마다 1초 간격으로 묻는다.
+# 확인 목록·간격·판정·이슈 글은 scripts/check_photo_links.py에 있고, 이 파일의 권한·명령이 달라지면 tests/test_photo_link_check.py가 실패한다.
+# 외부 호스트에 요청을 보내는 check 작업에는 읽기 권한만, 이슈를 쓰는 publish 작업에는 저장소 코드만 둔다. 비밀 값은 쓰지 않는다.
+on:
+  schedule:
+    - cron: "23 23 * * *"          # 매일 08:23 KST (data-refresh 07:00·data-freshness 07:41 KST 뒤; 실제 시작은 몇 시간 늦을 수 있음)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: photo-link-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60          # 점검 자체의 제한 시간(40분)보다 길게
+    permissions:
+      contents: read
+      issues: read               # 어제 기록(이슈 본문 끝의 주석)을 읽기만 한다
+    outputs:
+      report: ${{ steps.check.outputs.report }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check that the photos served by the app still open
+        id: check
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m scripts.check_photo_links check --from-issue --github-output | tee -a "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: check
+    # check 작업이 실패하면 결과가 비어 있다. 그때는 이슈를 건드리지 않고 이 작업이 실패로 끝나 실행 기록에 남는다
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ needs.check.outputs.report }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -m scripts.check_photo_links publish

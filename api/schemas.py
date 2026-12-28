@@ -421,6 +421,14 @@ class PublicBrowseCard(BaseModel):
 class PublicBrowseList(BaseModel):
     items: list[PublicBrowseCard]
     browse_origin: BrowseOrigin
+    photo_total: int = Field(ge=0, description="이 기준점 주변에서 사진이 준비된 장소 수. '더 보기'는 여기까지만 이어진다")
+
+
+class PublicPlaceIntro(BaseModel):
+    excerpt: str
+    source_label: str
+    source_url: str
+    checked_at: date
 
 
 class PublicPlaceDetail(BaseModel):
@@ -433,6 +441,7 @@ class PublicPlaceDetail(BaseModel):
     browse_origin: BrowseOrigin
     hours: PlaceHours | None
     facts: list[PublicPlaceFact]
+    intro: PublicPlaceIntro | None = None
 
 
 class Tip(BaseModel):

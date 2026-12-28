@@ -6,6 +6,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 from playwright.sync_api import expect, sync_playwright
 
+from link_keys import every_link_has_address, opens_one_tab
+
 parser = argparse.ArgumentParser()
 parser.add_argument('--url', default='http://127.0.0.1:8320')
 args = parser.parse_args()
@@ -123,6 +125,18 @@ with sync_playwright() as pw:
         expect(page.get_by_test_id('shot-result')).to_be_focused()
         shot_events = [e for e in events if e['event'].startswith('shot_')]
         assert not shot_events and not errors, (shot_events,errors)
+        # 실제 자료의 Google 지도 링크: Enter와 클릭이 각각 지도 한 번, 길찾기 기록 한 번. 검수된 컷이 아직 없어 합성 응답의 mode만 바꿔 그린다.
+        def as_catalog(route):
+            response = route.fetch()
+            route.fulfill(response=response, json={**response.json(), 'mode': 'catalog'})
+        page.route('**/preview/shots?*', as_catalog)
+        page.goto(f'{base}/today-shot?date={day}&time=10:00&review=open')
+        google = card.get_by_role('link', name='Google 지도에서 촬영 위치 보기', exact=True)
+        expect(google).to_be_visible(timeout=30000)
+        every_link_has_address(page)
+        opens_one_tab(page, google)
+        directions = [e['props'] for e in events if e['event'] == 'shot_directions']
+        assert [(d['outcome'], d['provider']) for d in directions] == [('opened', 'google')] * 2 and not errors, (directions, errors)
         results.append({'width':width,'scenarios':6,'share_same_cut_date':True,'unauthenticated':True,'events':0,'errors':errors})
         ctx.close()
     browser.close()

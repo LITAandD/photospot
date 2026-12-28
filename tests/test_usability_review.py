@@ -39,7 +39,7 @@ def test_rechecked_and_unverified_hours_use_fixed_dates(monkeypatch, checked, st
         '2026-11-12', date(2026, 11, 12),
     )
     assert result['stale'] is stale
-    assert ('확인 필요' in result['summary']) is stale
+    assert (result['summary'] == f'방문 전 확인 · {checked.isoformat()} 기준') is stale
     assert result['checked_at'] == checked.isoformat()
 
 
@@ -49,7 +49,7 @@ def test_public_browse_uses_no_personal_inputs_or_voter(monkeypatch):
 
     def recommend(body, card, **kwargs):
         seen.append((body, kwargs))
-        return {'recommendations': {'visit_date': body.visit_date, 'radius_m': 5000,
+        return {'photo_total': 0, 'recommendations': {'visit_date': body.visit_date, 'radius_m': 5000,
                                     'items': [], 'missing_inputs': [], 'score_weights': []}}
 
     monkeypatch.setattr(catalog_recommendations, 'recommend', recommend)

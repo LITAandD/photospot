@@ -3,6 +3,7 @@ import { googleMapUrl, naverMapUrl } from "@photospot/client";
 import { track } from "@/analytics";
 import React, { useState } from "react";
 import { Linking, Pressable, View } from "react-native";
+import { AddressLink } from "@/components/address-link";
 import { Body, Button, Card, Muted, SectionRow } from "@/components/ui";
 import { SECTION_BODY, SectionCard } from "@/components/section-card";
 
@@ -25,12 +26,12 @@ export function PlaceHours({ place, compact = false }: { place: Pick<PlaceDetail
       {hours ? <>
         <Muted size={12}>{hours.source_label} · {hours.branch_name}</Muted>
         <Body size={14}>{hours.schedule_kind === "source_text" ? "등록 안내" : "촬영일"} · {hours.summary}</Body>
-        {hours.stale ? <Body size={14}>등록된 시간표를 다시 확인해 주세요.</Body> : null}
+        {hours.stale ? <Body size={14}>등록된 시간표는 바뀌었을 수 있어요.</Body> : null}
         {hours.weekly_hours.map((line) => <Body key={line} size={14}>{line}</Body>)}
         {hours.notes.map((line) => <Muted key={line} size={12}>{line}</Muted>)}
-        <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => open(hours.source_url, "source")}>
+        <AddressLink href={hours.source_url} onPress={() => open(hours.source_url, "source")}>
           <Muted size={12}>{hours.checked_at} {hours.provider === "openstreetmap" ? "수집" : "확인"} · 운영시간 출처 보기 ↗</Muted>
-        </Pressable>
+        </AddressLink>
         <Muted size={12}>{hours.schedule_kind === "dated" ? "공식 안내에 게시된 날짜별 시간이에요. 임시 변경이 있을 수 있어요." : "등록된 운영시간이에요. 공휴일·임시휴무에 따라 달라질 수 있어요."}</Muted>
       </> : <>
         <Body size={14}>지도에서 운영시간을 확인해 주세요.</Body>
@@ -46,15 +47,15 @@ export function PlaceHours({ place, compact = false }: { place: Pick<PlaceDetail
     {hours ? <>
       {!compact ? <Body size={14}>{hours.branch_name}</Body> : null}
       <Body size={14}>{hours.schedule_kind === "source_text" ? "등록 안내" : "촬영일"} · {hours.summary}</Body>
-      {hours.stale ? <Body size={14}>등록된 시간표를 다시 확인해 주세요.</Body> : null}
+      {hours.stale ? <Body size={14}>등록된 시간표는 바뀌었을 수 있어요.</Body> : null}
       {compact ? <Pressable accessibilityRole="button" accessibilityState={{ expanded }} aria-expanded={expanded} style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => setExpanded(!expanded)}><Body size={13}>{expanded ? '시간표·출처 접기 −' : '시간표·출처·확인일 보기 ＋'}</Body></Pressable> : null}
       {expanded ? <>
       {compact ? <Muted size={12}>{hours.source_label} · {hours.branch_name}</Muted> : null}
       {hours.weekly_hours.map((line) => <Body key={line} size={14}>{line}</Body>)}
       {hours.notes.map((line) => <Muted key={line} size={12}>{line}</Muted>)}
-      <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => open(hours.source_url, "source")}>
+      <AddressLink href={hours.source_url} onPress={() => open(hours.source_url, "source")}>
         <Muted size={12}>{hours.checked_at} {hours.provider === "openstreetmap" ? "수집" : "확인"} · 운영시간 출처 보기 ↗</Muted>
-      </Pressable>
+      </AddressLink>
       <Muted size={12}>{hours.schedule_kind === "dated" ? "공식 안내에 게시된 날짜별 시간이에요. 임시 변경이 있을 수 있어요." : "등록된 운영시간이에요. 공휴일·임시휴무에 따라 달라질 수 있어요."}</Muted>
       </> : null}
     </> : <>

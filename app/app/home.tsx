@@ -4,7 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 
-import { api, today } from "@/api";
+import { api, PUBLIC_WEB, today } from "@/api";
 import { Body, Button, Chip, ErrorBox, IconButton, Muted, RING_ROOM, revealKeyboardFocus, Screen, Title } from "@/components/ui";
 import { BrandMark } from "@/components/brand-mark";
 import { CalendarField } from "@/components/calendar-field";
@@ -17,6 +17,7 @@ import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { colors, focusRing, fonts } from "@/theme";
 import { PLACE_GROUPS, placeGroupLabel } from "@/place-groups";
 import { SponsoredPlaces } from '@/components/sponsored-places';
+import { AddressLink } from '@/components/address-link';
 import { StartingPlacePicker } from '@/components/starting-place-picker';
 import { StartOver } from '@/components/start-over';
 import { getCurrentLocation } from '@/current-location';
@@ -147,7 +148,8 @@ export default function Home() {
             </View>
             {home.data?.catalog ? <Muted size={13}>시간대는 촬영 일정 참고용이에요. 확인된 정규 영업시간을 표시하며, 임시휴무와 공휴일 운영은 달라질 수 있어요.</Muted> : null}
           </View>
-          {premium || items.length >= 3 ? <View style={{ gap: 10, borderTopWidth: 1, borderTopColor: colors.divider, paddingTop: 14 }}>
+          {/* 배포한 웹에는 구매 화면으로 가는 안내를 두지 않는다 (설정의 같은 메뉴와 함께 숨김). 이용 중인 사람의 필터는 그대로 */}
+          {premium || (!PUBLIC_WEB && items.length >= 3) ? <View style={{ gap: 10, borderTopWidth: 1, borderTopColor: colors.divider, paddingTop: 14 }}>
             <Body>Plus · 더 세밀하게 찾기</Body>
             {premium ? <><Chip label="사진 있는 장소만" selected={photoOnly} onPress={()=>setPhotoOnly(!photoOnly)}/><View style={s.wrap}>{[0,50,70,90].map(n=><Chip key={n} label={n?`정합도 ${n}점 이상`:'점수 제한 없음'} selected={minFit===n} onPress={()=>setMinFit(n)}/>)}</View><Muted size={13}>정합도가 아직 계산되지 않은 장소는 점수 필터에서 제외돼요.</Muted></>
               : <><Muted size={13}>사진·정합도 추가 필터와 광고 없는 추천을 이용해 보세요.</Muted><Button title="Plus 살펴보기" variant="outline" onPress={()=>router.push('/support')}/></>}
@@ -172,7 +174,7 @@ export default function Home() {
       </View>
       {guideOpen ? <View style={{ gap: 10 }}>
         <Muted size={13}>현재 적용: 기본 프로필 · 사주·일진 미반영 · {radiusM / 1000}km · {date}</Muted>
-        <View testID="discovery-order"><Muted size={13}>전체 정합도가 높은 순으로 추천해요. 동점이면 평가 항목이 많은 장소를 먼저 보여드려요. 산정 전인 장소는 마지막에 표시해요.</Muted></View>
+        <View testID="discovery-order"><Muted size={13}>전체 정합도가 높은 순으로 추천해요. 동점이면 평가 항목이 많은 장소를 먼저 보여드려요. 평가 전인 장소는 마지막에 표시해요.</Muted></View>
         <ScoringGuide weights={home.data?.score_weights} compact />
       </View> : null}
       {firstLoad ? <ActivityIndicator color={colors.accentInk} /> : null}
@@ -187,7 +189,7 @@ export default function Home() {
       {!firstLoad ? <>
       <View style={{ gap: 4 }}>
         <Muted size={12}>{pos.label} 주변 추천이에요. 지금은 {SUPPORTED_REGIONS} 지역 베타예요. 방문 전 영업 여부와 행사 일정을 확인해 주세요.</Muted>
-        {home.data?.catalog ? <Pressable style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }} accessibilityRole="link" onPress={() => Linking.openURL(home.data!.catalog!.license_url).catch(() => setLinkError("출처 링크를 열지 못했어요"))}><Muted size={12}>{home.data.catalog.label} · 이용 조건</Muted></Pressable> : null}
+        {home.data?.catalog ? <AddressLink href={home.data.catalog.license_url} style={{ alignSelf: "flex-start" }} onPress={() => Linking.openURL(home.data!.catalog!.license_url).catch(() => setLinkError("출처 링크를 열지 못했어요"))}><Muted size={12}>{home.data.catalog.label} · 이용 조건</Muted></AddressLink> : null}
         {linkError ? <Muted size={12}>{linkError}</Muted> : null}
       </View>
       <StartOver />

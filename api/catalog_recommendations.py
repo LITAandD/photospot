@@ -136,8 +136,11 @@ def unique_places(entries, photos=None):
 
 
 @catalog_scope()
-def recommend(body, card, nearby=True, *, detail_ids=None, gallery_ids=None, voter=None, public_browse=False):
-    """nearby=False scores only body.place_ids (place detail); each place's result is independent of the others."""
+def recommend(body, card, nearby=True, *, detail_ids=None, gallery_ids=None, voter=None, public_browse=False, offset=0):
+    """nearby=False scores only body.place_ids (place detail); each place's result is independent of the others.
+
+    offset(공개 둘러보기 '더 보기')은 같은 순서의 다음 쪽을 싣는다. 사진이 준비된 곳까지만 잇고, 그 수를 photo_total 로 돌려준다.
+    """
     info = catalog.metadata()
     if not info["count"]:
         from fastapi import HTTPException
@@ -214,7 +217,19 @@ def recommend(body, card, nearby=True, *, detail_ids=None, gallery_ids=None, vot
 
     ranked.sort(key=ranking_key)
     limit = getattr(body, 'limit', 30)
-    recommended = list(islice(unique_places((entry for entry in ranked if eligible(entry[0])), photos), limit))
+    listed = unique_places((entry for entry in ranked if eligible(entry[0])), photos)
+    photo_total = 0
+    if public_browse:
+        # 공개 목록은 사진 있는 곳이 모두 앞에 온다(ranking_key). 그 구간을 끝까지 세고, 첫 쪽이 모자라면 사진 없는 곳으로 채운다.
+        shown = []
+        for entry in listed:
+            photographed = bool(counts.get(entry[0]['id']))
+            if not photographed and len(shown) >= limit: break
+            photo_total += photographed
+            shown.append(entry)
+        recommended = shown[offset:min(offset + limit, photo_total)] if offset else shown[:limit]
+    else:
+        recommended = list(islice(listed, limit))
     recommended_ids = {p['id'] for p, _, _ in recommended}
     selected = set(recommended_ids)
     selected.update(body.place_ids)
@@ -288,4 +303,4 @@ def recommend(body, card, nearby=True, *, detail_ids=None, gallery_ids=None, vot
         for item in items:
             item['public_facts'] = facts_for(item['place_id'], evidence.get(item['place_id']), item['cover_photo'])
     return {"card": card, "recommendations": S.RecommendationList.model_validate(rec),
-            "places": {k: S.PlaceDetail.model_validate(v) for k, v in places.items()}}
+            "places": {k: S.PlaceDetail.model_validate(v) for k, v in places.items()}, "photo_total": photo_total}

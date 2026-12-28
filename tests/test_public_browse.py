@@ -28,7 +28,7 @@ def test_public_photos_rank_before_limit_and_detail_is_public(tmp_path, monkeypa
         listing = client.get('/preview/browse?city=seoul&visit_date=2026-11-12')
         assert listing.status_code == 200 and len(listing.json()['items']) == 12
         assert listing.json()['items'][0]['place_id'] == far
-        assert set(listing.json()) == {'items', 'browse_origin'}
+        assert set(listing.json()) == {'items', 'browse_origin', 'photo_total'} and listing.json()['photo_total'] == 1
         assert set(listing.json()['items'][0]) == {'place_id', 'place_name', 'distance_m', 'cover_photo', 'hours', 'public_facts'}
         assert 'likes_enabled' not in listing.json()['items'][0]['cover_photo']
         detail = client.get(f'/preview/browse/{far}?city=seoul&visit_date=2026-11-19')
@@ -120,4 +120,4 @@ def test_hakrim_current_official_hours_and_future_coverage(monkeypatch):
     assert not current['stale'] and '10:00' in current['summary']
     assert current['source_url'].startswith('https://korean.visitseoul.net/')
     expired = place_hours.hours_for(place, '2026-12-14', date(2026, 12, 14))
-    assert expired['stale'] and '확인 필요' in expired['summary']
+    assert expired['stale'] and expired['summary'] == '방문 전 확인 · 2026-11-12 기준'

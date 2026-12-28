@@ -17,20 +17,38 @@ function load(file, modules = {}, globals = {}) {
   }});
   return mod.exports;
 }
-const summary = load('recommendation-summary.ts');
+const scoreStatus = load('score-status.ts');
+const summary = load('recommendation-summary.ts', { '@/score-status': scoreStatus });
 const item = { place_id: 'x', place_name: '테스트 장소', distance_m: 1000, reasons: [], hours: { closed: true, summary: '목 정기휴무' },
   scoring: { basis: 'photo', score: 60, metrics: [
-    { key: 'color', label: '사진 색조', status: 'scored', points: 15 },
-    { key: 'body', label: '체형', status: 'pending', points: null },
-    { key: 'mbti', label: '공간 분위기', status: 'scored', points: -2 },
+    { key: 'pc_season.color_temp', label: '퍼스널컬러 · 사진 색조', status: 'scored', points: 28, maximum: 28, weight: 28 },
+    { key: 'body_type.form', label: '체형 · 형태', status: 'pending', points: null, maximum: null, weight: 30 },
+    { key: 'pc_tone.brightness', label: '퍼스널컬러 · 명도', status: 'scored', points: -6, maximum: 6, weight: 6 },
   ] } };
-assert.equal(summary.recommendationSummary(item).reason, '사진 색조 · 입력한 취향과 잘 맞아요');
+// 추천 이유는 실제로 점수를 얻은 항목만 말한다 (2026-12-27): 85점에도 17.5점에도 '잘 맞아요'였던 문구를 항목 근거로 바꿨다
+const LABELS = { 'body_type.form': ['체형 · 형태', 30], 'pc_season.color_temp': ['퍼스널컬러 · 사진 색조', 28], 'pc_tone.brightness': ['퍼스널컬러 · 명도', 6], 'pc_tone.saturation': ['퍼스널컬러 · 채도', 6],
+  'mbti_ei.crowd_level': ['MBTI · E/I · 2025 방문객', 10], 'mbti_sn.place_character': ['MBTI · S/N · 공간 설명', 10], 'mbti_tf.space_nature': ['MBTI · T/F · 건축·자연', 10] };
+const reasonFor = (points) => summary.recommendationSummary({ ...item, scoring: { basis: 'photo', score: 1, metrics: Object.entries(LABELS).map(([key, [label, weight]]) =>
+  ({ key, label, weight, status: key in points ? 'scored' : 'pending', points: points[key] ?? null, maximum: key in points ? weight : null })) } }).reason;
+assert.equal(summary.recommendationSummary(item).reason, '사진 색조가 입력한 취향과 맞아요');
+assert.equal(reasonFor({ 'body_type.form': 30, 'pc_season.color_temp': 28, 'mbti_tf.space_nature': 10, 'pc_tone.saturation': 6 }), '형태, 사진 색조 등 4개 항목이 입력한 취향과 맞아요');
+assert.equal(reasonFor({ 'pc_season.color_temp': 28, 'mbti_tf.space_nature': 10 }), '사진 색조, 건축·자연이 입력한 취향과 맞아요');
+assert.equal(reasonFor({ 'pc_season.color_temp': 14, 'pc_tone.saturation': 6 }), '채도가 입력한 취향과 맞아요', '배점을 다 받은 항목이 있으면 그 항목만 말한다');
+assert.equal(reasonFor({ 'pc_season.color_temp': 14 }), '사진 색조가 입력한 취향과 일부 맞아요', '일부만 받은 항목뿐이면 일부 맞는다고 한다');
+assert.equal(reasonFor({ 'mbti_ei.crowd_level': 1.1429 }), '방문객 수가 입력한 취향과 일부 맞아요');
+for (const none of [{}, { 'mbti_tf.space_nature': 0 }, { 'pc_season.color_temp': 0, 'pc_tone.brightness': -6 }]) assert.doesNotMatch(reasonFor(none), /맞아요/, '얻은 항목이 없으면 맞는다고 하지 않는다');
 assert.equal(summary.recommendationSummary(item).evidence, '평가 2/3항목 · 사진 분석 반영');
+// 사진 분석이 있어도 퍼스널컬러·체형을 입력하지 않아 점수에 쓰지 않았으면 '반영'이라고 하지 않는다 ('평가 전'과 '사진 분석 반영'이 나란히 보이던 문제)
+const evidenceFor = (points, value) => summary.recommendationSummary({ ...item, scoring: { basis: 'photo', score: value, metrics: Object.entries(LABELS).map(([key, [label, weight]]) =>
+  ({ key, label, weight, status: key in points ? 'scored' : 'missing_input', points: points[key] ?? null, maximum: key in points ? weight : null })) } }).evidence;
+assert.equal(evidenceFor({ 'mbti_tf.space_nature': 0 }, 0), '공간 분류 1/7항목 · 사진 분석 자료 있음');
+assert.equal(evidenceFor({ 'mbti_tf.space_nature': 10 }, 12.5), '평가 1/7항목 · 사진 분석 자료 있음');
+assert.equal(evidenceFor({ 'body_type.form': 0 }, 0), '평가 1/7항목 · 사진 분석 반영');
 assert.match(summary.recommendationSummary({ ...item, scoring: null }).reason, /둘러볼/);
 const { PlaceRecommendation } = load('components/place-recommendation.tsx', {
   'react-native': { Pressable: 'Pressable', Text: 'Text', View: 'View', StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) } },
   '@photospot/client': { photoAllowsModifications: (photo) => !/공공누리.*3|by-nd/i.test(`${photo?.license ?? ''} ${photo?.license_url ?? ''}`) },
-  '@/theme': { colors: {}, fonts: {}, radius: { card: 16, control: 12 } }, '@/recommendation-summary': summary,
+  '@/theme': { colors: {}, fonts: {}, radius: { card: 16, control: 12 } }, '@/recommendation-summary': summary, '@/score-status': scoreStatus,
   '@/components/place-photo': { PlacePhoto: 'PlacePhoto' }, '@/components/recommendation-badge': { RecommendationBadge: 'Badge' },
 });
 let tree;
@@ -66,6 +84,13 @@ assert.equal(tree.root.findAll(n => n.props.testID === 'compact-photo-placeholde
 const spoken = tree.root.findByType('Pressable').props.accessibilityLabel;
 assert.equal(spoken.split('테스트 장소').length - 1, 1);
 assert.ok(spoken.includes('선택일 휴무') && spoken.includes('목 정기휴무') && spoken.includes('서울 종로·북촌'));
+// 읽어 주는 이름의 운영시간 문구는 화면에 보이는 줄과 같은 말이다
+const shownHours = () => [].concat(tree.root.find(n => n.props.testID === 'hours-summary').props.children).join('');
+assert.ok(spoken.includes(shownHours()), `${spoken} ⊇ ${shownHours()}`);
+act(() => tree.update(React.createElement(PlaceRecommendation, { item: { ...item, hours: { summary: '방문 전 확인 · 2026-11-12 기준', closed: false } }, publicView: true, distanceOrigin: '서울 종로·북촌', onPress() {} })));
+assert.equal(shownHours(), '운영시간 · 방문 전 확인 · 2026-11-12 기준', "요약 앞에 '운영시간'을 한 번만 붙인다");
+assert.ok(tree.root.findByType('Pressable').props.accessibilityLabel.includes('운영시간 · 방문 전 확인 · 2026-11-12 기준'), '만료 안내도 보이는 줄과 같은 말로 읽는다');
+act(() => tree.update(React.createElement(PlaceRecommendation, { item, publicView: true, distanceOrigin: '서울 종로·북촌', onPress() {} })));
 
 assert.ok(!publicCard.includes('추천해') && !publicCard.includes('평가 2/3'));
 assert.equal(tree.root.findAllByType('Badge').length, 0);
@@ -85,16 +110,18 @@ act(() => tree.unmount());
 
 const { PlaceHours } = load('components/place-hours.tsx', {
   '@photospot/client': { googleMapUrl: () => null, naverMapUrl: () => null }, '@/analytics': { track() {} },
-  'react-native': { Linking: {}, Pressable: 'Pressable', View: 'View' },
+  'react-native': { Linking: {}, Pressable: 'Pressable', View: 'View' }, '@/components/address-link': { AddressLink: 'AddressLink' },
   '@/components/ui': { Body: 'Body', Button: 'Button', Card: 'Card', Muted: 'Muted', SectionRow: 'SectionRow' },
   '@/components/section-card': { SectionCard: 'SectionCard', SECTION_BODY: {} },
 });
 act(() => { tree = create(React.createElement(PlaceHours, { compact: true, place: { name: 'Cafe', hours: {
-  summary: '영업시간 확인 필요', stale: true, weekly_hours: ['월–금 10:00–20:00'], notes: ['임시휴무 확인'],
+  summary: '방문 전 확인 · 2026-10-06 기준', stale: true, weekly_hours: ['월–금 10:00–20:00'], notes: ['임시휴무 확인'],
   checked_at: '2026-10-06', source_label: '공식 안내', source_url: 'https://example.com'
 } } })); });
-assert.ok(JSON.stringify(tree.toJSON()).includes('다시 확인'));
-assert.ok(!JSON.stringify(tree.toJSON()).includes('2026-10-06'));
+// 만료된 시간표: 요약('방문 전 확인 · 날짜 기준')과 이유 한 줄만 보이고, 시간표·출처는 펼쳐야 나온다
+assert.ok(JSON.stringify(tree.toJSON()).includes('방문 전 확인 · 2026-10-06 기준'));
+assert.ok(JSON.stringify(tree.toJSON()).includes('등록된 시간표는 바뀌었을 수 있어요.'));
+assert.ok(!JSON.stringify(tree.toJSON()).includes('10:00–20:00') && !JSON.stringify(tree.toJSON()).includes('2026-10-06 확인'));
 act(() => tree.root.findByType('Pressable').props.onPress());
 assert.ok(JSON.stringify(tree.toJSON()).includes('2026-10-06'));
 assert.ok(JSON.stringify(tree.toJSON()).includes('임시휴무 확인'));
@@ -132,7 +159,7 @@ const { default: Saju } = load('../app/saju.tsx', {
   '@/analytics': { measuredRecommendations: fn => fn() },
   '@/components/card-exposure': { CardExposure: 'CardExposure' },
   'expo-router': { useLocalSearchParams: () => ({ date: '2026-11-12' }), useRouter: () => ({ push: v => navigations.push(v), setParams() {} }) },
-  'react-native': { ActivityIndicator: 'ActivityIndicator', Linking: {}, Pressable: 'Pressable', Text: 'Text', View: 'View' },
+  'react-native': { ActivityIndicator: 'ActivityIndicator', Linking: {}, Pressable: 'Pressable', Text: 'Text', View: 'View' }, '@/components/address-link': { AddressLink: 'AddressLink' },
   '@/api': { api: {}, today: () => '2026-11-12' },
   '@/components/ui': Object.fromEntries(['Body', 'Button', 'Card', 'ErrorBox', 'Muted', 'Screen', 'Title'].map(k => [k, k])),
   '@/components/shoot-plan': { ShootPlan: 'ShootPlan' },

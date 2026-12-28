@@ -30,7 +30,7 @@ const rn = { Platform: platform, Image, Linking: { openURL: async () => {} }, Pr
 const theme = loadTs('theme.ts', { 'react-native': rn });
 // 실제 라이선스 판정(공공누리 3유형 → 가공 금지)과 실제 썸네일 규칙(place-photo.tsx)을 쓴다 (2026-12-17 E안)
 const license = loadTs('../../client/src/photo-license.ts', {});
-const photoModule = loadTs('components/place-photo.tsx', { 'react-native': rn, '@/theme': theme, '@photospot/client': license,
+const photoModule = loadTs('components/place-photo.tsx', { 'react-native': rn, '@/components/address-link': { AddressLink: 'AddressLink' }, '@/theme': theme, '@photospot/client': license,
   'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Circle: 'Circle', Path: 'Path', Rect: 'Rect' } });
 const { thumbnailUrl, thumbnailSrcSet } = photoModule;
 const { PlacePoseGuide } = loadTs('components/place-pose-guide.tsx', {
@@ -223,4 +223,61 @@ act(() => { nativeHero()[0].props.onError(); });
 assert.equal(settled, 1);
 act(() => tree.unmount());
 
-console.log('Pose photo priority: web <img fetchpriority=high eager> with alt label, 500px thumbnail + srcset 500w/960w + sizes (KOGL/non-wikimedia: photo.url only), thumbnail onError retries photo.url once then fails, native Image unchanged, onLoad/onError/no-photo settle once, pose guide ready/sketch/measure as before.');
+// 2026-12-27: 이미 받아 둔 사진(목록 카드와 같은 썸네일, 같은 장소를 다시 열 때)은 브라우저가 마운트 직후, 초기화 이펙트(패시브)보다 먼저 load 를 보낸다.
+// 전에는 이펙트가 그 뒤에 '아직 안 받음'으로 되돌려, 사진과 썸네일 줄이 다 뜬 뒤에도 "사진을 불러오는 중…"이 남고 촬영 팁 행이 나오지 않았다.
+platform.OS = 'web';
+function SettlesDuringMount({ event, guide }) {
+  React.useLayoutEffect(() => { hero().props[event](); }, []);   // 레이아웃 이펙트는 PlacePoseGuide의 초기화 이펙트보다 먼저 실행된다
+  return React.createElement(PlacePoseGuide, guide);
+}
+settled = 0;
+act(() => { tree = create(React.createElement(SettlesDuringMount, { event: 'onLoad', guide: { photo, name: '경복궁', onPhotoSettled: () => settled++ } })); });
+layout();
+assert.equal(settled, 1, '마운트 직후의 load 도 onPhotoSettled 1회');
+assert.equal(tipsRows(), 1, '초기화 이펙트보다 먼저 온 load 를 지우지 않는다 → 촬영 팁 행이 켜진다');
+assert.ok(!texts().includes('사진을 불러오는 중…'), '사진이 로드된 뒤에는 "사진을 불러오는 중…"이 남지 않는다');
+act(() => tree.unmount());
+// 마운트 직후의 썸네일 error 도 지우지 않는다 → 원래 URL로 한 번 더 받는다(전에는 재시도 표시가 지워져 실패한 썸네일에 머물렀다)
+settled = 0;
+act(() => { tree = create(React.createElement(SettlesDuringMount, { event: 'onError', guide: { photo, name: '경복궁', onPhotoSettled: () => settled++ } })); });
+assert.equal(hero().props.src, photo.url, '마운트 직후 썸네일이 실패해도 원래 URL로 재시도한다');
+assert.equal(hero().props.srcSet, undefined);
+assert.equal(settled, 0, '재시도 중에는 아직 settled 가 아니다');
+layout();
+act(() => { hero().props.onLoad(); });
+assert.equal(settled, 1);
+assert.equal(tipsRows(), 1);
+act(() => tree.unmount());
+// 같은 사진(URL 그대로)의 크기 정보만 나중에 채워져도 로드 상태를 잃지 않는다(<img> src 가 그대로라 load 가 다시 오지 않는다)
+settled = 0;
+render({ photo: { ...photo, width: null, height: null }, name: '경복궁' });
+layout();
+act(() => { hero().props.onLoad(); });
+assert.equal(tipsRows(), 1);
+act(() => tree.update(React.createElement(PlacePoseGuide, { photo: { ...photo, width: null, height: null, pose_reference: null }, name: '경복궁', onPhotoSettled: () => settled++ })));
+assert.equal(tipsRows(), 1, '같은 URL로 다시 그려도 촬영 팁 행이 그대로');
+assert.ok(!texts().includes('사진을 불러오는 중…'));
+act(() => tree.unmount());
+render({ photo: { ...photo, width: 3000, height: 2000 }, name: '경복궁' });
+layout();
+act(() => { hero().props.onLoad(); });
+const sameSrc = hero().props.src;
+act(() => tree.update(React.createElement(PlacePoseGuide, { photo: { ...photo, width: 3000, height: 2001 }, name: '경복궁', onPhotoSettled: () => settled++ })));
+assert.equal(hero().props.src, sameSrc, '크기 정보만 달라져 src 가 그대로면');
+assert.equal(tipsRows(), 1, '…load 가 다시 오지 않으므로 로드 상태를 지우지 않는다');
+assert.ok(!texts().includes('사진을 불러오는 중…'));
+act(() => tree.unmount());
+// 실패한 사진에서 다른 사진으로 갔다가 돌아오면 전처럼 썸네일부터 다시 받는다(실패 기록은 그 사진을 보는 동안만)
+settled = 0;
+render({ photo, name: '경복궁' });
+act(() => { hero().props.onError(); });
+act(() => { hero().props.onError(); });
+assert.equal(tree.root.findAll(n => n.type === 'img').length, 0, '두 번 실패 → 실패 안내');
+act(() => tree.update(React.createElement(PlacePoseGuide, { photo: other, name: '경복궁', onPhotoSettled: () => settled++ })));
+assert.equal(hero().props.src, thumbnailUrl(other.url, 500, other.width));
+assert.ok(texts().includes('사진을 불러오는 중…'), '새 사진은 로드 전');
+act(() => tree.update(React.createElement(PlacePoseGuide, { photo, name: '경복궁', onPhotoSettled: () => settled++ })));
+assert.equal(hero().props.src, thumb500, '돌아온 사진은 썸네일부터 다시 시도');
+act(() => tree.unmount());
+
+console.log('Pose photo priority: web <img fetchpriority=high eager> with alt label, 500px thumbnail + srcset 500w/960w + sizes (KOGL/non-wikimedia: photo.url only), thumbnail onError retries photo.url once then fails, native Image unchanged, onLoad/onError/no-photo settle once, pose guide ready/sketch/measure as before, load/error arriving before the mount effect is kept (no lingering "loading" text).');
