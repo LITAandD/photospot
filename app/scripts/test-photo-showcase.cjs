@@ -45,6 +45,7 @@ const { PhotoShowcase } = load('components/photo-showcase.tsx', {
   'react-native': { Image: 'Image', Pressable: 'Pressable', Text: 'Text', View: 'View', StyleSheet: { create: (s) => s, absoluteFillObject: {} },
     Linking: { openURL: async (url) => { opened.push(url); } }, useWindowDimensions: () => ({ width, height: 800 }) },
   '@/theme': theme,
+  '@/components/address-link': load('components/address-link.tsx', { 'react-native': { Pressable: 'Pressable', Platform: { OS: 'web' } } }),
 });
 assert.deepEqual(requiredAssets.sort(), [SMALL, FULL].sort(), '모듈을 불러오면 피아크 두 파일이 모두 require 된다 (모모스는 기존대로 렌더 시 인라인 require)');
 
@@ -81,7 +82,8 @@ for (const [w, expected] of cases) {
     assert.deepEqual(links.map(n => n.props.accessibilityLabel), compact ? ['피아크 사진 출처', undefined] : ['피아크 사진 출처', '모모스 사진 출처', undefined]);
     assert.ok(links.every(n => flat(n.props.style).minHeight >= 44), '출처 링크 터치 영역 44px 이상');
     opened.length = 0;
-    for (const link of links) act(() => link.props.onPress());
+    for (const link of links) act(() => link.props.onPress({ preventDefault() {} }));
+    assert.deepEqual(links.map(n => n.props.href), opened, '링크의 주소와 여는 주소가 같다 (주소가 있어야 키보드 Enter로 열린다)');
     assert.deepEqual(opened, compact
       ? ['https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA015272', 'https://www.kogl.or.kr/info/licenseType1.do']
       : ['https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA015272', 'https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA013508', 'https://www.kogl.or.kr/info/licenseType1.do']);

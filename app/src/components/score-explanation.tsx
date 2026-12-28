@@ -1,6 +1,7 @@
 import type { ScoreExplanation, ScoreWeight } from "@photospot/client";
 import React, { useState } from "react";
-import { Linking, Pressable, Text, View } from "react-native";
+import { Linking, Text, View } from "react-native";
+import { AddressLink } from "@/components/address-link";
 import { Body, Card, Muted, SectionRow } from "@/components/ui";
 import { SECTION_BODY, SectionCard } from "@/components/section-card";
 import { coverageLabel, isUnrated, shownScore, UNRATED } from "@/score-status";
@@ -40,9 +41,9 @@ export function ScoreDetails({ scoring }: { scoring?: ScoreExplanation | null })
         {metric.status === 'missing_input' && metric.evidence_status === 'ready' ? <Muted size={12}>이 장소의 근거는 있어요. 해당 프로필을 입력하면 비교할 수 있어요.</Muted> : null}
         {(metric.sources ?? []).map((source) => <View key={source.url} style={{ gap: 3 }}>
           {source.excerpt ? <Muted size={12}>“{source.excerpt}”</Muted> : null}
-          <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => Linking.openURL(source.url)}>
+          <AddressLink href={source.url} onPress={() => Linking.openURL(source.url)}>
             <Text style={{ color: colors.accentInk, fontSize: 12 }}>{source.label}{source.checked_at ? ` · ${source.checked_at} 확인` : ""} ↗</Text>
-          </Pressable>
+          </AddressLink>
         </View>)}
         {metric.key === "mbti_ei.crowd_level" && scoring.visitor_context ? <VisitorCoverage context={scoring.visitor_context} /> : null}
         </ScoreDisclosure>
@@ -59,7 +60,7 @@ export function ScoreDetails({ scoring }: { scoring?: ScoreExplanation | null })
           {scoring.preference_score != null ? <View testID="score-preference-fit"><Muted size={12}>평가한 항목 내 취향 일치도 {number(scoring.preference_score)}% · 미평가 항목을 뺀 참고값으로, 전체 정합도나 추천 순서와는 달라요.</Muted></View> : null}
           <Muted size={12}>{scoring.note}</Muted>
           {scoring.evidence_method ? <Muted size={12}>{scoring.evidence_method}</Muted> : null}
-          {scoring.evidence_url ? <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => Linking.openURL(scoring.evidence_url!)}><Text style={{ color: colors.accentInk, fontSize: 13 }}>평가에 사용한 사진 보기 ↗</Text></Pressable> : null}
+          {scoring.evidence_url ? <AddressLink href={scoring.evidence_url} onPress={() => Linking.openURL(scoring.evidence_url!)}><Text style={{ color: colors.accentInk, fontSize: 13 }}>평가에 사용한 사진 보기 ↗</Text></AddressLink> : null}
         </ScoreDisclosure>
       </View>
       </View>
@@ -74,9 +75,9 @@ function VisitorCoverage({ context }: { context: NonNullable<ScoreExplanation["v
         {context.unit_label ? <Muted size={12}>통계 집계 단위: {context.unit_label}</Muted> : null}
         <Muted size={12}>전체 DB {context.catalog_count.toLocaleString()}곳 중 동일 기간 집계 {context.measured_count.toLocaleString()}곳 · {context.as_of} 기준</Muted>
         <Muted size={12}>2025년 연간 입장객 수를 비교해요. 실시간 혼잡도는 아니며, 규모·운영일수의 영향이 있어요. 미집계 장소는 순위에서 제외하고, 중복 장소는 대표 지점 하나만 집계해요.</Muted>
-        {(context.sources ?? []).map((source) => <Pressable key={source.url} accessibilityRole="link" style={{ minHeight: 44, justifyContent: "center" }} onPress={() => Linking.openURL(source.url)}>
+        {(context.sources ?? []).map((source) => <AddressLink key={source.url} href={source.url} onPress={() => Linking.openURL(source.url)}>
           <Text style={{ color: colors.accentInk, fontSize: 13 }}>{source.label} · 방문객 통계 원문 ↗</Text>
-        </Pressable>)}
+        </AddressLink>)}
       </View>;
 }
 

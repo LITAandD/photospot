@@ -25,7 +25,7 @@ const rn = { Platform: { OS: 'web' }, Linking: { openURL: () => Promise.resolve(
 const theme = loadTs('theme.ts', { 'react-native': rn });
 const ui = { ...tag('Body', 'Button', 'Card', 'Label', 'Muted', 'ErrorBox'), SectionRow: 'SectionRow' };
 const section = { SectionCard: 'SectionCard', SECTION_BODY: { paddingHorizontal: 16 } };
-const common = { 'react-native': rn, '@/components/ui': ui, '@/components/section-card': section, '@/theme': theme, '@/analytics': { track() {} },
+const common = { 'react-native': rn, '@/components/ui': ui, '@/components/address-link': { AddressLink: 'AddressLink' }, '@/components/section-card': section, '@/theme': theme, '@/analytics': { track() {} },
   '@photospot/client': { googleMapUrl: () => 'https://g', naverMapUrl: () => 'https://n', photoAllowsModifications: () => true } };
 const fontSizes = tree => {
   const out = [];

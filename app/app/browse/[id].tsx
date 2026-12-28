@@ -10,6 +10,7 @@ import { BrowseError, fetchBrowse, type PublicPlace } from '@/public-browse';
 import { errorMessage, useAsync, useNoIndex, useDocumentTitle } from '@/hooks';
 import { Body, Button, Card, ErrorBox, Muted, Screen, SectionRow, Title } from '@/components/ui';
 import { SECTION_BODY, SectionCard } from '@/components/section-card';
+import { AddressLink } from '@/components/address-link';
 import { PlacePhoto, PhotoCredit } from '@/components/place-photo';
 import { PlaceCrowding } from '@/components/place-crowding';
 import { PlaceHours } from '@/components/place-hours';
@@ -66,7 +67,7 @@ export default function PublicPlacePage() {
         <SectionRow title="방문 전 확인" detail="시간표·휴관일·예약" expanded={details} headingLevel={2} testID="visit-check-toggle" onPress={() => setDetails(!details)} />
         {details ? <View style={SECTION_BODY}>
           <PlaceHours key={`${place.place_id}:${context.date}`} place={{ name: place.name, hours: place.hours, place_group: place.place_group }} />
-          {place.facts.filter(fact => fact.kind === 'reservation').map((fact, index) => <View key={index} style={{ gap: 4 }}><Body size={14}>{fact.label}</Body><Muted>{fact.value}</Muted><Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => openSource(fact.source_url)}><Muted size={12}>{fact.source_label} · {fact.checked_at} 확인 ↗</Muted></Pressable></View>)}
+          {place.facts.filter(fact => fact.kind === 'reservation').map((fact, index) => <View key={index} style={{ gap: 4 }}><Body size={14}>{fact.label}</Body><Muted>{fact.value}</Muted><AddressLink href={fact.source_url} onPress={() => openSource(fact.source_url)}><Muted size={12}>{fact.source_label} · {fact.checked_at} 확인 ↗</Muted></AddressLink></View>)}
         </View> : null}
       </SectionCard>
       <PublicVisitInfo key={`${place.place_id}:${context.date}`} place={place} date={context.date} openSource={openSource} />
@@ -74,10 +75,10 @@ export default function PublicPlacePage() {
       {background.length ? <Card style={{ gap: 10, borderRadius: 18 }}>
         <Body headingLevel={2} size={18}>어디에서 찍을까요?</Body>
         {background.map((fact, index) => <View key={index} style={{ gap: 3 }}><Muted size={12}>{fact.label}</Muted><Body size={14}>{fact.value}</Body>
-          {fact.kind === 'photo_point' && fact.source_label.includes('관람코스') ? <Pressable accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => openSource(fact.source_url)}><Text style={{ fontFamily: fonts.medium, fontSize: 13, color: colors.accentInk }}>공식 관람코스 보기 ↗</Text></Pressable> : null}
+          {fact.kind === 'photo_point' && fact.source_label.includes('관람코스') ? <AddressLink href={fact.source_url} onPress={() => openSource(fact.source_url)}><Text style={{ fontFamily: fonts.medium, fontSize: 13, color: colors.accentInk }}>공식 관람코스 보기 ↗</Text></AddressLink> : null}
         </View>)}
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: sources }} aria-expanded={sources} style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => setSources(!sources)}><Body size={13}>{sources ? '정보 출처 접기 −' : '정보 출처·확인일 보기 ＋'}</Body></Pressable>
-        {sources ? background.map((fact, index) => <Pressable key={index} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => openSource(fact.source_url)}><Muted size={12}>{fact.label} · {fact.source_label} · {fact.checked_at} 확인 ↗</Muted></Pressable>) : null}
+        {sources ? background.map((fact, index) => <AddressLink key={index} href={fact.source_url} onPress={() => openSource(fact.source_url)}><Muted size={12}>{fact.label} · {fact.source_label} · {fact.checked_at} 확인 ↗</Muted></AddressLink>) : null}
       </Card> : null}
       {!mobile ? actions : null}
       <Muted size={12}>{formatVisitDate(context.date)} · {place.browse_origin.label} 기준 {(place.distance_m / 1000).toFixed(1)}km (직선거리)</Muted>
