@@ -1,7 +1,8 @@
 import { AnalyticsChoice } from "@/components/analytics-choice";
 import React, { useState } from "react";
 import { useRouter } from "expo-router";
-import { Linking, Pressable } from "react-native";
+import { Linking } from "react-native";
+import { AddressLink } from "@/components/address-link";
 import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from "@/components/ui";
 import { DEMO } from "@/api";
 import { POLICY_LABELS, POLICY_URLS, SUPPORT_EMAIL } from "@/policy-links";
@@ -13,7 +14,7 @@ function PolicyLinks({ open }: { open: (url: string) => void }) {
   return <>
     {configured.map((key) => <Button key={key} title={key === "deletion" ? POLICY_LABELS[key] : `${POLICY_LABELS[key]} 전문`} variant="outline" onPress={() => open(POLICY_URLS[key])} />)}
     {!configured.length ? <Muted size={12}>정책 문서 주소가 아직 설정되지 않았어요. 정식 배포 전 EXPO_PUBLIC_PRIVACY_URL·TERMS_URL·LOCATION_TERMS_URL·ACCOUNT_DELETION_URL을 설정해야 해요.</Muted> : null}
-    {SUPPORT_EMAIL ? <Pressable accessibilityRole="link" onPress={() => open(`mailto:${SUPPORT_EMAIL}`)} style={{ minHeight: 44, justifyContent: "center" }}><Muted size={13}>문의: {SUPPORT_EMAIL}</Muted></Pressable> : null}
+    {SUPPORT_EMAIL ? <AddressLink href={`mailto:${SUPPORT_EMAIL}`} onPress={() => open(`mailto:${SUPPORT_EMAIL}`)}><Muted size={13}>문의: {SUPPORT_EMAIL}</Muted></AddressLink> : null}
   </>;
 }
 

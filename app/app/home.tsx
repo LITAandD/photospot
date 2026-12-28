@@ -17,6 +17,7 @@ import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { colors, focusRing, fonts } from "@/theme";
 import { PLACE_GROUPS, placeGroupLabel } from "@/place-groups";
 import { SponsoredPlaces } from '@/components/sponsored-places';
+import { AddressLink } from '@/components/address-link';
 import { StartingPlacePicker } from '@/components/starting-place-picker';
 import { StartOver } from '@/components/start-over';
 import { getCurrentLocation } from '@/current-location';
@@ -188,7 +189,7 @@ export default function Home() {
       {!firstLoad ? <>
       <View style={{ gap: 4 }}>
         <Muted size={12}>{pos.label} 주변 추천이에요. 지금은 {SUPPORTED_REGIONS} 지역 베타예요. 방문 전 영업 여부와 행사 일정을 확인해 주세요.</Muted>
-        {home.data?.catalog ? <Pressable style={{ minHeight: 44, justifyContent: "center", alignSelf: "flex-start" }} accessibilityRole="link" onPress={() => Linking.openURL(home.data!.catalog!.license_url).catch(() => setLinkError("출처 링크를 열지 못했어요"))}><Muted size={12}>{home.data.catalog.label} · 이용 조건</Muted></Pressable> : null}
+        {home.data?.catalog ? <AddressLink href={home.data.catalog.license_url} style={{ alignSelf: "flex-start" }} onPress={() => Linking.openURL(home.data!.catalog!.license_url).catch(() => setLinkError("출처 링크를 열지 못했어요"))}><Muted size={12}>{home.data.catalog.label} · 이용 조건</Muted></AddressLink> : null}
         {linkError ? <Muted size={12}>{linkError}</Muted> : null}
       </View>
       <StartOver />

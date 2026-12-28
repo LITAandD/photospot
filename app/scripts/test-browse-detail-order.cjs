@@ -28,6 +28,7 @@ function load(place, width) {
     '@/hooks': { errorMessage: String, useAsync: () => ({ data: place, loading: false, error: null, reload() {} }), useNoIndex() {}, useDocumentTitle() {} },
     '@/components/ui': tag('Body', 'Button', 'Card', 'ErrorBox', 'Muted', 'SectionRow', 'Title', 'Screen'),
     '@/components/section-card': { SectionCard: 'SectionCard', SECTION_BODY: {} },
+    '@/components/address-link': tag('AddressLink'),
     '@/components/place-photo': tag('PlacePhoto', 'PhotoCredit'),
     '@/components/place-crowding': tag('PlaceCrowding'),
     '@/components/place-hours': tag('PlaceHours'),
@@ -118,6 +119,7 @@ act(() => booking.unmount());
   const { PublicVisitInfo, PlaceIntro } = compile('components/public-visit-info.tsx', {
     react: React, 'react-native': tag('Pressable', 'Text', 'View'), '@/public-visit': compile('public-visit.ts', {}),
     '@/theme': { colors: {}, fonts: {} }, './ui': tag('Body', 'Card', 'Muted'),
+    './address-link': compile('components/address-link.tsx', { react: React, 'react-native': { Pressable: 'Pressable', Platform: { OS: 'web' } } }),
   });
   const text = n => typeof n === 'string' ? n : (n.children ?? []).map(text).join('');
   const draw = element => { let tree; act(() => { tree = create(element); }); return tree; };
@@ -132,7 +134,8 @@ act(() => booking.unmount());
   assert.deepEqual(links(full).map(text), ['궁능유적본부 공식 관람 안내 · 2026-11-12 확인 ↗', '궁능유적본부 관람요금 · 2026-11-12 확인 ↗'], '출처·확인일이 누르지 않아도 보인다');
   assert.ok(links(full).every(n => n.props.style.minHeight >= 44), '출처 링크의 누르는 높이');
   assert.equal(full.root.findAll(n => n.type === 'Pressable' && n.props.accessibilityRole === 'button').length, 0, "'요금 조건·출처·확인일 ＋' 펼침 줄은 없다");
-  act(() => links(full)[1].props.onPress());
+  assert.deepEqual(links(full).map(n => n.props.href), [fixture.hours.source_url, fixture.facts[1].source_url], '출처 링크에 실제 주소가 있어야 키보드 Enter로 열린다');
+  act(() => links(full)[1].props.onPress({ preventDefault() {} }));
   assert.equal(opened.pop(), fixture.facts[1].source_url);
 
   // 일부만 있으면 없는 줄은 '확인 필요', 하나도 없으면 줄 대신 문장 하나. 빈칸·'-' 는 두지 않는다

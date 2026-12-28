@@ -16,6 +16,8 @@ from urllib.parse import parse_qs, urlparse
 from PIL import Image
 from playwright.sync_api import expect, sync_playwright
 
+from link_keys import every_link_has_address, opens_one_tab
+
 parser = argparse.ArgumentParser()
 parser.add_argument('--url', default='http://localhost:8081')
 parser.add_argument('--live', action='store_true')
@@ -135,20 +137,22 @@ with sync_playwright() as pw:
             source = info.get_by_role('link', name=name)
             expect(source).to_be_visible()
             assert source.bounding_box()['height'] >= 44, name
+            opens_one_tab(page, source)
         if not args.live:
             intro = page.get_by_test_id('place-intro')
             expect(intro.get_by_role('heading', level=2, name='장소 소개')).to_be_visible()
             expect(intro.get_by_text(fixture['intro']['excerpt'], exact=True)).to_be_visible()
-            expect(intro.get_by_role('link', name='화면 검사용 기관 · 2026-11-13 확인 ↗')).to_be_visible()
+            opens_one_tab(page, intro.get_by_role('link', name='화면 검사용 기관 · 2026-11-13 확인 ↗'))
         page.get_by_role('button', name='사진 안내 ＋', exact=True).click()
         expect(page.get_by_role('link', name='원본 사진', exact=True)).to_be_visible()
         page.get_by_role('button', name='사진 안내 접기 −', exact=True).click()
-        expect(page.get_by_role('link', name='공식 관람코스 보기 ↗')).to_be_visible()
+        opens_one_tab(page, page.get_by_role('link', name='공식 관람코스 보기 ↗'))
         toggle = page.get_by_role('button', name='방문 전 확인, 시간표·휴관일·예약', exact=True)
         expect(toggle).to_have_attribute('aria-expanded', 'false')
         toggle.click()
         expect(toggle).to_have_attribute('aria-expanded', 'true')
         expect(check.get_by_test_id('place-hours')).to_be_visible()
+        every_link_has_address(page)
         page.get_by_role('button', name='이 조건으로 맞춤 추천 설정').scroll_into_view_if_needed()
         end_button = page.get_by_role('button', name='이 조건으로 맞춤 추천 설정').bounding_box()
         bottom = footer()

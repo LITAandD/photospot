@@ -26,7 +26,7 @@ const photoModule = load(path.join(root, 'src/components/place-photo.tsx'), {
   'react-native': { Image: 'Image', Linking: { openURL: async () => {} }, Platform: platform, Pressable: 'Pressable',
     StyleSheet: { create: s => s, absoluteFill: { position: 'absolute' } }, Text: 'Text', View: 'View' },
   'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Path: 'Path', Rect: 'Rect', Circle: 'Circle' },
-  '@/theme': { colors: {}, fonts: {} },
+  '@/theme': { colors: {}, fonts: {} }, '@/components/address-link': { AddressLink: 'AddressLink' },
   '@photospot/client': license,
 });
 const { thumbnailUrl, thumbnailSrcSet, snapThumbWidth, thumbWidthFor, PlacePhoto, THUMB_WIDTH, SMALL_FRAME_PX, WIKIMEDIA_THUMB_WIDTHS } = photoModule;
@@ -237,7 +237,7 @@ assert.equal(find(creditedNd, 'img').props.style.objectFit, 'contain', 'BY-ND는
 assert.equal(texts(creditedNd).length, 0, 'ND 사진의 짧은 출처는 PhotoCredit이 맡는다(기존 동작 유지)');
 
 // 사진 출처 링크(2026-12-27): 주소 없는 role="link"는 react-native-web이 Enter를 브라우저에 맡기고 브라우저도 클릭을 만들지 않아 키보드로 열리지 않았다.
-// 웹은 설치된 react-native-web으로 실제로 그려 <a href>인지, 앱은 예전처럼 Linking으로 여는지 본다. 실제 키 입력은 e2e/photo_smoke.py가 맡는다.
+// 웹은 설치된 react-native-web으로 실제로 그려 <a href>인지, 앱은 예전처럼 Linking으로 여는지 본다. 실제 키 입력은 e2e/photo_smoke.py가, 공용 부품은 test-address-link.cjs가 맡는다.
 {
   const React = require('react');
   const { renderToStaticMarkup } = require('react-dom/server');
@@ -248,6 +248,7 @@ assert.equal(texts(creditedNd).length, 0, 'ND 사진의 짧은 출처는 PhotoCr
   const loadCredit = reactNative => load(path.join(root, 'src/components/place-photo.tsx'), {
     react: React, 'react-native': reactNative, 'react-native-svg': { __esModule: true, default: 'Svg', Path: 'Path', Rect: 'Rect', Circle: 'Circle' },
     '@/theme': { colors: {}, fonts: {} }, '@photospot/client': license,
+    '@/components/address-link': load(path.join(root, 'src/components/address-link.tsx'), { react: React, 'react-native': reactNative }),
   }).PhotoCredit;
   const html = props => renderToStaticMarkup(React.createElement(loadCredit({ ...require('react-native-web'), Platform: { OS: 'web' } }), props));
   const attribute = (tag, name) => new RegExp(` ${name}="([^"]*)"`).exec(tag)?.[1].replaceAll('&amp;', '&');
@@ -268,7 +269,12 @@ assert.equal(texts(creditedNd).length, 0, 'ND 사진의 짧은 출처는 PhotoCr
     let tree; act(() => { tree = create(React.createElement(Credit, { photo: credited })); });
     return { opened, items: tree.root.findAllByType('Pressable').filter(n => n.props.accessibilityRole === 'link') };
   };
-  assert.ok(links('web').items.every(n => n.props.onPress === undefined), '웹은 브라우저가 열므로 onPress를 함께 두지 않는다(두 번 열림)');
+  {
+    const { opened, items } = links('web'); let prevented = 0;
+    act(() => items.forEach(n => n.props.onPress({ preventDefault() { prevented += 1; } })));
+    assert.equal(prevented, 3, '웹은 브라우저의 기본 이동을 막는다(막지 않으면 두 번 열린다)');
+    assert.deepEqual(opened, expected.map(([, url]) => url), '웹도 한 번씩만 연다');
+  }
   for (const os of ['web', 'ios', 'android']) assert.ok(links(os).items.every(n => n.props.style.minHeight === 44), `${os}: 누르는 높이 44px 유지`);
   for (const os of ['ios', 'android']) {
     const { opened, items } = links(os);

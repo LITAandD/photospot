@@ -2,12 +2,13 @@ import { useRouter, type Href } from "expo-router";
 import React, { useEffect, useRef, useState } from "react";
 
 import { api, DEMO } from "@/api";
-import { Linking, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { Linking, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 
 import { Button, ErrorBox, Muted, Screen, Title } from "@/components/ui";
 import { errorMessage, useDocumentTitle } from "@/hooks";
 import { colors, fonts } from "@/theme";
 import { onSessionChange, takeIntendedRoute } from "@/state/auth-session";
+import { AddressLink } from '@/components/address-link';
 import { BrandMark } from '@/components/brand-mark';
 import { PhotoShowcase } from '@/components/photo-showcase';
 import { IMPORT_REGIONS } from '@/recommendation-regions';
@@ -65,9 +66,9 @@ export default function Welcome() {
       <View style={s.footer}>
         <Text style={s.footerTitle}>취향을 담고. 장소를 찾고. 나답게 찍고.</Text>
         <Muted size={12}>{IMPORT_REGIONS.map(region => region.name).join(' · ')}에서 시작하는 나만의 사진 산책</Muted>
-        <Pressable accessibilityRole="link" accessibilityLabel="LIT A&D 홈페이지" onPress={() => Linking.openURL('https://www.litaandd.com/').catch(() => setError('홈페이지를 열지 못했어요. 잠시 후 다시 시도해 주세요.'))} style={{ minHeight: 44, justifyContent: 'center' }}>
+        <AddressLink href="https://www.litaandd.com/" accessibilityLabel="LIT A&D 홈페이지" onPress={() => Linking.openURL('https://www.litaandd.com/').catch(() => setError('홈페이지를 열지 못했어요. 잠시 후 다시 시도해 주세요.'))}>
           <Text style={{ fontFamily: fonts.medium, fontSize: 12, color: colors.accentInk }}>공간을 탐색하는 새로운 시선, LIT A&D ↗</Text>
-        </Pressable>
+        </AddressLink>
       </View>
     </Screen>
   );
