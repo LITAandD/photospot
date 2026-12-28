@@ -1,9 +1,10 @@
 """Reviewed duplicate catalog records: one representative stays, the others are hidden.
 
 OpenStreetMap often maps one venue twice (a node and a building/area outline). The
-reviewed list in data/place_duplicates.json (A안, deploy/CATALOG_DUPLICATES_20261221.md)
-names, per group, the representative and the records to hide. Hidden records are
-never deleted: ``apply`` only sets ``active=0`` and moves listed photo rows.
+reviewed list in data/place_duplicates.json (A안, deploy/CATALOG_DUPLICATES_20261221.md;
+second round deploy/CATALOG_DUPLICATES_20261228.md) names, per group, the representative
+and the records to hide. Hidden records are never deleted: ``apply`` only sets
+``active=0`` and moves listed photo rows.
 
 * ``hidden_reason`` keeps hidden records out on every re-import (place_quality.exclusion_reason).
 * ``canonical``/``aliases_of`` let saved places, likes and old links that still carry a
@@ -38,7 +39,7 @@ def entries() -> dict[str, dict]:
         reps.add(rep['id'])
         for hidden in group['hidden']:
             entry = {**hidden, 'representative': rep, 'group': group['key'], 'reason': REASON,
-                     'review_source': _data()['review_source']}
+                     'review_source': group.get('review_source', _data()['review_source'])}
             if hidden['source_url'] in result or hidden['id'] in by_id:
                 raise ValueError('Duplicate hidden place in place_duplicates.json')
             result[hidden['source_url']] = by_id[hidden['id']] = entry
@@ -177,6 +178,22 @@ def apply(conn):
             conn.execute('UPDATE places SET active=0 WHERE id=?', (row['id'],))
             report['hidden'].append(row['id'])
     return report
+
+
+def moved_photo_sources(conn):
+    """[(hidden record, representative id, file titles)] for the photos apply() moved.
+
+    The representative often has no wikidata or image tag of its own, so a photo re-import must
+    look its moved photos up through the hidden record. A hidden record that was renamed is back
+    in the catalog under its own id and is not listed.
+    """
+    result = []
+    for entry in entries().values():
+        titles = {move['file_title'] for move in entry.get('move_photos', [])}
+        row = conn.execute('SELECT * FROM places WHERE id=? AND active=0', (entry['id'],)).fetchone() if titles else None
+        if row and (row['name'], row['source_url']) == (entry['name'], entry['source_url']):
+            result.append((dict(row), entry['representative']['id'], titles))
+    return result
 
 
 def _repinned_manifest_ref(match_ref, row, rep):

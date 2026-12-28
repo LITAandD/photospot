@@ -1,12 +1,15 @@
 [
   {
     "place_id": "0303c897-629b-57c0-bfa4-7b9e6d0c3e5e",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Bukchon_Village_Seoul.jpg/960px-Bukchon_Village_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Bukchon_Village_Seoul.jpg",
-    "form": "linear",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Bukchon_Hanok_Village_01.jpg/960px-Bukchon_Hanok_Village_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_01.jpg",
+    "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "내리막 골목 양옆으로 한옥 기와지붕과 처마가 줄지어 화면을 채움, 다만 골목 자체는 곧음",
+    "photo_id": "14abf2239d705a09e6fd3f3257c25700a409f965566f513fba77a623e999107e",
+    "image_sha256": "fd95948dc6e634de9a8f2783a37bc77c5433c6a85667066b5237497b7c2b8128"
   },
   {
     "place_id": "e16ad092-e44c-549c-b25f-bba9cc766926",
@@ -19,12 +22,15 @@
   },
   {
     "place_id": "cdc3e4c0-e5da-5414-8134-d34452571359",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/1954%EB%85%84_%EC%84%9C%EC%9A%B8_%EB%82%A8%EC%82%B0%EC%9E%90%EB%9D%BD%EC%9D%98_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_%EB%92%A4%EB%A1%9C_%EB%B0%B0%EC%B6%94%EB%A5%BC_%EC%8B%A4%EC%9D%80_%EB%A6%AC%EC%96%B4%EC%B9%B4%EB%A5%BC_%EB%81%8C%EA%B3%A0%EA%B0%80%EB%8A%94_%EC%82%AC%EB%9E%8C.jpg/960px-1954%EB%85%84_%EC%84%9C%EC%9A%B8_%EB%82%A8%EC%82%B0%EC%9E%90%EB%9D%BD%EC%9D%98_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_%EB%92%A4%EB%A1%9C_%EB%B0%B0%EC%B6%94%EB%A5%BC_%EC%8B%A4%EC%9D%80_%EB%A6%AC%EC%96%B4%EC%B9%B4%EB%A5%BC_%EB%81%8C%EA%B3%A0%EA%B0%80%EB%8A%94_%EC%82%AC%EB%9E%8C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:1954%EB%85%84_%EC%84%9C%EC%9A%B8_%EB%82%A8%EC%82%B0%EC%9E%90%EB%9D%BD%EC%9D%98_%ED%95%9C%EC%98%A5%EB%A7%88%EC%9D%84_%EB%92%A4%EB%A1%9C_%EB%B0%B0%EC%B6%94%EB%A5%BC_%EC%8B%A4%EC%9D%80_%EB%A6%AC%EC%96%B4%EC%B9%B4%EB%A5%BC_%EB%81%8C%EA%B3%A0%EA%B0%80%EB%8A%94_%EC%82%AC%EB%9E%8C.jpg",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Korea-Seoul-Namsangol-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Korea-Seoul-Namsangol-01.jpg",
     "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "연못 뒤 큰 기와 누각의 휘어진 지붕과 처마가 화면 위쪽 가운데를 넓게 차지함",
+    "photo_id": "b6ca3389f5697aba3a1f645fc7f631a1b20b1301e45880ddd3b94fc5b4c8fad6",
+    "image_sha256": "95dc3bf30edfeeb4d0aad8434abdaa868ecd6794fdb111c4c4cbc5404a9dbeed"
   },
   {
     "place_id": "cf834316-c7d1-54a6-a0f7-6ffe5ccee0d9",
@@ -37,21 +43,27 @@
   },
   {
     "place_id": "067615b6-b0d4-5621-b1e0-b4cefa181d12",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Temple_of_Heaven_Seoul2.jpg/960px-Temple_of_Heaven_Seoul2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_Seoul2.jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Hwangudan_1.jpg/960px-Hwangudan_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Hwangudan_1.jpg",
     "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "위쪽을 돌 아치가 액자처럼 두르고 가운데에 삼층 팔각 기와지붕 건물이 크게 보임",
+    "photo_id": "084e04c6cdabb4f18df55f5ec76574a1d50b961055e5ff1c305b49a2c6aa7098",
+    "image_sha256": "5025e35f4e1737265b7928bd5ab0e6b287440a01294087a90c206fbeea9a158a"
   },
   {
     "place_id": "175909d4-f164-578c-b39e-3144cfb67832",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Lotte_World_morning_view_8.jpg/960px-Lotte_World_morning_view_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Lotte_World_morning_view_8.jpg",
-    "form": "volumetric",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/%EC%A0%9C2%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C_01.jpg/960px-%EC%A0%9C2%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%A0%9C2%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C_01.jpg",
+    "form": "linear",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "곧은 도로를 따라 왼쪽과 가운데에 창 격자가 반복되는 고층 건물이 화면 절반가량을 채움",
+    "photo_id": "8a3e265bffd774797c6fd8573ec367cb8150b9026b23c6ffd2d7d327cd9c9904",
+    "image_sha256": "bafc0ce755ba9ed64f91871ee2513f821a132eecfc91ec76167f5fd90e120fc4"
   },
   {
     "place_id": "136ba3b1-b6bb-5c90-8c79-8377d68d7705",
@@ -64,21 +76,27 @@
   },
   {
     "place_id": "299b67ce-c29e-567a-899a-c4127a8b287e",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/1959%EB%85%84_%EC%84%9C%EC%9A%B8_%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5_%EC%82%BC%EC%84%B1%EC%A0%95%EC%9C%A1%EC%A0%90_%EC%95%9E.jpg/960px-1959%EB%85%84_%EC%84%9C%EC%9A%B8_%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5_%EC%82%BC%EC%84%B1%EC%A0%95%EC%9C%A1%EC%A0%90_%EC%95%9E.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:1959%EB%85%84_%EC%84%9C%EC%9A%B8_%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5_%EC%82%BC%EC%84%B1%EC%A0%95%EC%9C%A1%EC%A0%90_%EC%95%9E.jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%2C_gate_6.jpg/960px-%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%2C_gate_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5,_gate_6.jpg",
     "form": "linear",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "시장 골목 입구의 곧은 가로 보와 기둥 문이 가운데를 가로지르고 뒤에 창이 난 흰 건물과 전봇대가 있음",
+    "photo_id": "60c41df51058601c47f9b95bd195296ae90db0aadd137bba16f10cec5fafa334",
+    "image_sha256": "b36df0369c0bd2aeb2ea0875ccd236ce48b8cdd9a671423e2fbaa6c3e8352b0b"
   },
   {
     "place_id": "71de1a61-bdef-5c97-b5a3-2b440aac223c",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Ihwa.jpg/960px-Ihwa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Ihwa.jpg",
-    "form": "linear",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Ihwajang_Entrance.jpg/960px-Ihwajang_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Ihwajang_Entrance.jpg",
+    "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "왼쪽 가운데 한옥의 박공 기와지붕과 기와 얹은 담장이 주인공이고 오른쪽 앞은 주차된 차임",
+    "photo_id": "7592f7463b4b95b1ebafafffc108d95d9cec015db3f27a35693710b5883d6638",
+    "image_sha256": "b6fdf870d93d351a16898ed22dbc0bf96f4dcb61e5ca605f58081ff17c5efbd4"
   },
   {
     "place_id": "fd311d2e-0037-5a47-ab4a-1824035284bd",
@@ -172,12 +190,15 @@
   },
   {
     "place_id": "3fe8ed45-05ab-5fad-8e2c-7f659665256c",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Yi_Sun-sin_statue_and_12.23_Fountain.JPG/960px-Yi_Sun-sin_statue_and_12.23_Fountain.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Yi_Sun-sin_statue_and_12.23_Fountain.JPG",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Gwangwhamun_Place_20260718_06.jpg/960px-Gwangwhamun_Place_20260718_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gwangwhamun_Place_20260718_06.jpg",
     "form": "volumetric",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "오른쪽에 높은 돌 받침 위 동상이 주인공으로 서 있고 왼쪽 뒤로 창이 반복되는 건물들이 있음",
+    "photo_id": "e5cd331c38cb1fd0a9d91221f16a6e6fbdb9c8a176822da2be817f5e082957ab",
+    "image_sha256": "01e5711148d6a6e7eb13c87bacfc1a56c050dc75c15c0a30b76927174e90e7b4"
   },
   {
     "place_id": "aa316381-f585-5b79-9cc6-2f1fd41cf057",
@@ -190,12 +211,15 @@
   },
   {
     "place_id": "d8831d73-2391-5001-8c20-560a91badefd",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Teddy_Bear_Museum_entrance.JPG/500px-Teddy_Bear_Museum_entrance.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Teddy_Bear_Museum_entrance.JPG",
-    "form": "curved",
+    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Seoul_Tower_%284394893276%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_Tower_(4394893276).jpg",
+    "form": null,
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "멀리 산과 그 위의 탑, 아래쪽 여러 건물과 도로 표지가 비슷하게 섞이고 하늘이 절반 가까이 됨",
+    "photo_id": "b6885493b02d068ec0bf96eb1bf153e492042fa404ae576586bf33c945dee822",
+    "image_sha256": "9350a2cd27089ae65bc952c39e838a4c1ba17509cd1f78037e259cdf5ba57f08"
   },
   {
     "place_id": "a31eef72-0c6c-5bd7-ac20-c5a237c0fbb8",
@@ -208,33 +232,39 @@
   },
   {
     "place_id": "7e9b381b-e8d2-5d73-97c0-d3a1af013cc9",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Busan_Harbor_Bridge2.jpg/960px-Busan_Harbor_Bridge2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Busan_Harbor_Bridge2.jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Bukhang_Bridge.jpg/960px-Bukhang_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bukhang_Bridge.jpg",
     "form": "linear",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "화면을 가로지르는 사장교의 곧은 상판과 주탑, 부챗살처럼 반복되는 곧은 케이블이 우세함",
+    "photo_id": "43201ae2d3d3dafece6145bd4851f4f594b0c848f51b39b7d245098856cbce51",
+    "image_sha256": "a254eb8efdfc890b3fe23b51b27369a611090db3beb97eb6a57f440eb647b905"
   },
   {
     "place_id": "20acdc26-a276-5755-9ab1-b7e224f403a5",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Gamcheon_Culture_Village_1.jpg/960px-Gamcheon_Culture_Village_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Gamcheon_Culture_Village_1.jpg",
-    "form": "linear",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Gamcheon_Cultural_Village%2C_Busan.jpg/960px-Gamcheon_Cultural_Village%2C_Busan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gamcheon_Cultural_Village,_Busan.jpg",
+    "form": null,
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "산비탈에 작은 집 수백 채와 파란 지붕, 숲이 섞여 화면을 채우고 하나로 우세한 형태가 없음",
+    "photo_id": "5f437d66a5f1e8eb328437a54203eb55d297a037bfe8988299f87664bf520870",
+    "image_sha256": "350393a4e5a7f622690eb35015e05acec11ddf5a6784fb8a4c2b231207f072b8"
   },
   {
     "place_id": "6d28016e-ebec-5693-b0a2-ed6f303d8520",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/20150118_110612_%EA%B4%91%EC%95%88%EB%8C%80%EA%B5%90.jpg/960px-20150118_110612_%EA%B4%91%EC%95%88%EB%8C%80%EA%B5%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:20150118_110612_%EA%B4%91%EC%95%88%EB%8C%80%EA%B5%90.jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Gwangan_Bridge.jpg/960px-The_Gwangan_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Gwangan_Bridge.jpg",
     "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-11-13",
-    "method": "representative-photo-review-v2",
-    "note": "현수 케이블과 주탑 아치의 곡선을 확인. 차량 안에서 촬영된 사진이므로 보행 촬영 위치 안내 근거로 사용하지 않음.",
-    "photo_id": "72dbcc0fa587afb0314f411a244dc03768cf6a3aadce64e4b5451a11ff2abdd6",
-    "image_sha256": "07e64796abf4031b03c102efde6150feeff2089b6a8ba6f23d2ea3ccae4ecc78"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "가운데를 가로지르는 현수교의 늘어진 주케이블 곡선이 두 주탑 사이로 뚜렷함",
+    "photo_id": "cb3c3b7c4ec88a07b091a7e1f45ea45ca2ec8513cb5aefa6fbc76bb628fc2f15",
+    "image_sha256": "c0f1f59c75b4fa2bd629d516b7009617cde873c918c8bf7a5cffe3cb0ba764e2"
   },
   {
     "place_id": "36b2588a-7876-5e8d-b172-d9ad776b3f1d",
@@ -3640,15 +3670,15 @@
   },
   {
     "place_id": "8dca972f-9dac-5fbf-aabe-ee0e90e5ea8f",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/%EB%B0%B1%EC%9D%B8%EC%A0%9C_%EA%B0%80%EC%98%A5_%EB%82%B4%EB%B6%80_180707.jpg/960px-%EB%B0%B1%EC%9D%B8%EC%A0%9C_%EA%B0%80%EC%98%A5_%EB%82%B4%EB%B6%80_180707.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:%EB%B0%B1%EC%9D%B8%EC%A0%9C_%EA%B0%80%EC%98%A5_%EB%82%B4%EB%B6%80_180707.jpg",
-    "form": "linear",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/%EB%B0%B1%EC%9D%B8%EC%A0%9C_%EA%B0%80%EC%98%A5_20180707_154524.jpg/960px-%EB%B0%B1%EC%9D%B8%EC%A0%9C_%EA%B0%80%EC%98%A5_20180707_154524.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EB%B0%B1%EC%9D%B8%EC%A0%9C_%EA%B0%80%EC%98%A5_20180707_154524.jpg",
+    "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-11-13",
-    "method": "representative-photo-review-v2",
-    "note": "목재 기둥·문틀·벽면과 복도의 직선 구조를 확인. 원형 조명은 배경 구조보다 작은 부분임.",
-    "photo_id": "e18bf3e6d9d79dbfe3beddfcea070ee1a5d72e9afc91baea9e7fdb9b6812a80e",
-    "image_sha256": "6a3462127b29b0943e97fea59356fe07f7050ca93a53329144a19f1597f72694"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "마당을 둘러싼 한옥 바깥 모습으로 위쪽 절반을 휘어진 기와지붕과 처마가 이어짐",
+    "photo_id": "c6518b0fee4720beb0b91f67444028c4f3877d24d1fd053e041724b1c3286556",
+    "image_sha256": "e084e6f30dd3640557c15ff3482fc4528f502f7140e00e4e596a5f1f24673465"
   },
   {
     "place_id": "a133eea8-fe35-50b1-8402-e975f2bee89d",
@@ -3679,12 +3709,15 @@
   },
   {
     "place_id": "3e425403-dffd-54ed-8d4c-eecb2223c763",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:2012-05-11_Gyeongbokgung.jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4_%EA%B2%BD%EB%B3%B5%EA%B6%81.jpg/960px-%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4_%EA%B2%BD%EB%B3%B5%EA%B6%81.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4_%EA%B2%BD%EB%B3%B5%EA%B6%81.jpg",
     "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "궁궐 전각과 문, 담장의 기와지붕이 화면 가운데를 겹겹이 가득 채움",
+    "photo_id": "d9748c3cbcf925a06937b420c0f42ea2d8d4d1d6e83defdf7e546b5f87336be5",
+    "image_sha256": "19c5d40ccfa88e0cb618801b1134c0e68765b609ce3ad81a87798e7280fd78e0"
   },
   {
     "place_id": "c86cde05-506d-5931-9118-f167ef87ac06",
@@ -3742,12 +3775,15 @@
   },
   {
     "place_id": "03a425ce-a0b2-5048-bacb-e3cad6fcd999",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Yeonjudae_-_Summit_of_Gwanaksan_-_2008-10-25.JPG/960px-Yeonjudae_-_Summit_of_Gwanaksan_-_2008-10-25.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Yeonjudae_-_Summit_of_Gwanaksan_-_2008-10-25.JPG",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Yeonjudae%2C_2011-03-26.jpg/960px-Yeonjudae%2C_2011-03-26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yeonjudae,_2011-03-26.jpg",
     "form": "volumetric",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "왼쪽 아래를 거대한 세로 바위 절벽이 채우고 그 위 기와 암자는 작게 보임",
+    "photo_id": "a02d3f1fcc2e436124057c52b94bf5fd40b1a8312701d828fad9537b1a636132",
+    "image_sha256": "699cdbf80a32907cee65ce26edc7eb4992a6ff593fedd17944ee8fdc418c5120"
   },
   {
     "place_id": "97360e27-fb83-53c6-b894-6be4e640e638",
@@ -3880,12 +3916,15 @@
   },
   {
     "place_id": "791e168b-9a58-551b-801e-eff85258e28b",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Ch%C5%8Fngak_Kayag%C5%ADm_conservato_al_National_Gugak_Museum_di_Seoul.jpg/960px-Ch%C5%8Fngak_Kayag%C5%ADm_conservato_al_National_Gugak_Museum_di_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Ch%C5%8Fngak_Kayag%C5%ADm_conservato_al_National_Gugak_Museum_di_Seoul.jpg",
-    "form": null,
-    "scene_usable": false,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Museum_of_Traditional_Korean_Music_002.JPG/960px-Museum_of_Traditional_Korean_Music_002.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Museum_of_Traditional_Korean_Music_002.JPG",
+    "form": "volumetric",
+    "scene_usable": true,
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "광장 뒤 가운데에 넓은 돌벽의 큰 공연장 건물이 덩어리로 서 있고 아치는 중앙 입구 하나뿐임",
+    "photo_id": "c9201ec2879f4268be2f52632c7acdfc6ebcbfc9dbef6e03beaf38919d1dcd0a",
+    "image_sha256": "2d5138b11230f1d9bef0cee13a109499b4e0d1905ff9b37454c4819e5d1e15a2"
   },
   {
     "place_id": "5bc59b39-803a-5293-938c-9ac088b88515",
@@ -4054,12 +4093,15 @@
   },
   {
     "place_id": "0815b948-55de-53d5-8484-48fd458eab6a",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Gwandeokjeong_Pavilion_2.JPG/960px-Gwandeokjeong_Pavilion_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Gwandeokjeong_Pavilion_2.JPG",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Gwandeokjeong_Pavilion_and_Jeju_Mok_Office_2.JPG/960px-Gwandeokjeong_Pavilion_and_Jeju_Mok_Office_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gwandeokjeong_Pavilion_and_Jeju_Mok_Office_2.JPG",
     "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "오른쪽 문루와 왼쪽 관아 건물의 휘어진 기와지붕이 마당을 둘러싸고 크게 보임",
+    "photo_id": "d3712b0d0c505440474ace1a48edfa41981cadd748b8bde5b30b883dcb10b0e1",
+    "image_sha256": "001ccd78ea969145164b8de8bf914f189cf5a7002d64655cef0cc918f52b2247"
   },
   {
     "place_id": "b071287d-080a-55b1-aae9-a3b49de21c9d",
@@ -4130,8 +4172,11 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Hyochang_Park.jpg",
     "form": "linear",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "가운데 아래에서 언덕 위까지 곧은 돌계단과 길이 이어지고 양옆에 소나무 관목이 줄지어 있음",
+    "photo_id": "f0206159f8196e063293c76a9a104bc8ac1d54d4201e9e160493e022d57579e4",
+    "image_sha256": "707082e368bd99ccfa2c2b18cc5240e7587c3495d847eb1110d722fc109cbe59"
   },
   {
     "place_id": "c3a1e42a-1784-5877-8abc-3d8be4e6f13f",
@@ -4171,12 +4216,15 @@
   },
   {
     "place_id": "2f78eeb6-a4b8-5b5b-9832-908b87c0ae62",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Yangjae_Citizens%27_Forest_-_20211002.jpg/960px-Yangjae_Citizens%27_Forest_-_20211002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Yangjae_Citizens%27_Forest_-_20211002.jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Yangjae_Citizens%27_Forest_01.JPG/960px-Yangjae_Citizens%27_Forest_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Yangjae_Citizens%27_Forest_01.JPG",
     "form": "linear",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "왼쪽의 곧은 산책로와 그 옆 말뚝 울타리가 앞에서 안쪽 끝까지 반복됨",
+    "photo_id": "8f7f62a6551781cb4add4086563444d916ef9eca820d20b2244e26b659f8d171",
+    "image_sha256": "9e113d06c457efaa083db182db6c77d4e70b7452c82c3f6af7cb0cb6b1ac61a9"
   },
   {
     "place_id": "cec47475-07a4-53e1-b492-61a0b4d0fdb5",
@@ -4189,12 +4237,15 @@
   },
   {
     "place_id": "3399de31-b19c-5623-b50c-c136134d2cb1",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/38734_Bell_204_UH-1_Republic_Of_Korea_Army_%287596974176%29.jpg/960px-38734_Bell_204_UH-1_Republic_Of_Korea_Army_%287596974176%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:38734_Bell_204_UH-1_Republic_Of_Korea_Army_(7596974176).jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/20240427_%EB%B3%B4%EB%9D%BC%EB%A7%A4%EA%B3%B5%EC%9B%90_%EC%97%B0%EB%AA%BB_2.jpg/960px-20240427_%EB%B3%B4%EB%9D%BC%EB%A7%A4%EA%B3%B5%EC%9B%90_%EC%97%B0%EB%AA%BB_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20240427_%EB%B3%B4%EB%9D%BC%EB%A7%A4%EA%B3%B5%EC%9B%90_%EC%97%B0%EB%AA%BB_2.jpg",
     "form": null,
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "앞의 풀과 연못, 가운데 나무 띠가 대부분이고 고층 건물은 오른쪽 뒤에 멀리 작게 보임",
+    "photo_id": "0de040a440ff72cf07ed7fbcc6c593ebb4f09e816eef881f4cdb9ddf29521d92",
+    "image_sha256": "0d2d797f6c3e07ebd3be633d321a464617acae2ff713cfcda1c53e7228b8087c"
   },
   {
     "place_id": "ab01f5c5-18dd-5df0-8e7e-8cb5063ac49e",
@@ -4225,30 +4276,39 @@
   },
   {
     "place_id": "d7db028b-7ac6-5e33-a06d-97570a567ac8",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Anguksa_rock_monument.jpg/960px-Anguksa_rock_monument.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Anguksa_rock_monument.jpg",
-    "form": "volumetric",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Naksongde_Temple.jpg/960px-Naksongde_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Naksongde_Temple.jpg",
+    "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "오른쪽 가운데 한옥의 휘어진 기와지붕과 앞쪽 기와 담장이 화면 절반 이상을 차지함",
+    "photo_id": "e853430ef65bdbc0a0327b5e52d0387c74a1091d027ebd4810e3b5bc73295cad",
+    "image_sha256": "dc6301dcfffadd43b5969f97c94adc05e15e390c2c9fa63cde78949a11638db6"
   },
   {
     "place_id": "dd4b9c75-14b4-5eb8-b0d9-2838daf386f4",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Euphorbia_lactea_sihu_alex_Seoul_Botanic_Park_200127.jpg/960px-Euphorbia_lactea_sihu_alex_Seoul_Botanic_Park_200127.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Euphorbia_lactea_sihu_alex_Seoul_Botanic_Park_200127.jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Seoul_botanic_park_05.jpg/960px-Seoul_botanic_park_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_botanic_park_05.jpg",
     "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "온실 실내 위쪽 절반을 휘어진 천장과 큰 아치 구조가 덮고 아래는 식물임",
+    "photo_id": "00aee58ea041b55590dd75ad2817255f5011fac2d67bf3ec21362140fa309b53",
+    "image_sha256": "09d45467f40f65c4987f3734f6231e271cc5afe804ce6af869f0ffd537172698"
   },
   {
     "place_id": "919ff5ee-8566-53af-aaff-76b4236da60f",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Daebang_-_panoramio.jpg/960px-Daebang_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Daebang_-_panoramio.jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%EC%97%AC%EC%9D%98%EB%8F%84%EC%83%9B%EA%B0%95%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90_%EC%A0%84%EA%B2%BD_07.jpg/960px-%EC%97%AC%EC%9D%98%EB%8F%84%EC%83%9B%EA%B0%95%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90_%EC%A0%84%EA%B2%BD_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%97%AC%EC%9D%98%EB%8F%84%EC%83%9B%EA%B0%95%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90_%EC%A0%84%EA%B2%BD_07.jpg",
     "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "물길이 화면 앞에서 가운데 안쪽까지 이어지며 왼쪽 물가가 완만하게 휘고 양옆은 나무임",
+    "photo_id": "8c9149cc40704d952654ceab90411861605adaefaaa0cb4dfe1f5783001da1c9",
+    "image_sha256": "8379c7f970910d66aeac12bac5ce7b4d4e2254b93cabd8ca1e796a1b6f3b373e"
   },
   {
     "place_id": "024e9f2a-398f-595f-9542-08008bdfc14c",
@@ -4261,12 +4321,15 @@
   },
   {
     "place_id": "2e0cb25b-3cec-5129-83ef-99ab0f52cd12",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/World-Cup-Park.jpg/960px-World-Cup-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:World-Cup-Park.jpg",
-    "form": null,
+    "photo_url": "https://archive.visitseoul.net/upload/encoding/image/2025/11/b6e485423ccd48eb9d82ff0034ce2216.jpg",
+    "source_url": "https://archive.visitseoul.net/ko/contents/ARP008ai1",
+    "form": "linear",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "억새 사이 흙길이 화면 아래에서 가운데 안쪽까지 거의 곧게 이어지고 양옆에 말뚝 줄이 있음",
+    "photo_id": "d0616c43d55a2d22724fe4ce886bdfae60c798300b444d5a1add9b3c9d8fdf65",
+    "image_sha256": "1fc085443d61ce7c66ee7a113548647e824396ed26d7d7e2018ec79e582a53dc"
   },
   {
     "place_id": "9d0fb925-bedf-5e7f-92bd-11f843c95d94",
@@ -4297,30 +4360,39 @@
   },
   {
     "place_id": "b79d2adf-9506-5599-8ecc-81e4daab0a79",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/World-Cup-Park.jpg/960px-World-Cup-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:World-Cup-Park.jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Pyeonghwa_%28Peace%29_Park.jpg/960px-Pyeonghwa_%28Peace%29_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pyeonghwa_(Peace)_Park.jpg",
     "form": null,
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "단풍나무와 낙엽 깔린 땅이 화면 전체를 채우고 구조물은 가로등 하나뿐임",
+    "photo_id": "3431b4ba82aec0c64462038d426db5a7b9c1c0e5d53a33d9c5be4650c453a902",
+    "image_sha256": "780bd51ff34fe53d6329f31053d6fd34ddb8c75a2c44a1f0d5837377906ce041"
   },
   {
     "place_id": "d5905160-e25c-5541-9c59-fb726a0bc18a",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/World-Cup-Park.jpg/960px-World-Cup-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:World-Cup-Park.jpg",
-    "form": null,
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Nanjicheon-Park.jpg/960px-Nanjicheon-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nanjicheon-Park.jpg",
+    "form": "linear",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "왼쪽에서 안쪽까지 곧은 나무줄기가 줄지어 반복되고 휘어진 산책로는 오른쪽에 작게 보임",
+    "photo_id": "8caf5d08dd45305aa612f2cfa5bc19154ae41ab0480fa932a5ecdf3000004aaa",
+    "image_sha256": "0131e81b87d2b0a16d299d905307531347f09161c2d2b372819cc012c272cc5a"
   },
   {
     "place_id": "731fbd97-ab65-5d8b-8cbd-901846dc6e58",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Seoul-Olympic.Park-04.jpg/960px-Seoul-Olympic.Park-04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Seoul-Olympic.Park-04.jpg",
-    "form": "curved",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Seoul_Olympic_Park_2017_3.jpg/960px-Seoul_Olympic_Park_2017_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_Olympic_Park_2017_3.jpg",
+    "form": null,
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "앞의 관목과 가운데 연못, 뒤 숲이 대부분이고 은색 달걀 조형물과 정자는 작게만 보여 우세한 구조물이 없음",
+    "photo_id": "0e581e1635f3beace3166825a370d6776b194d6995c33041195ec1bbfe9043c0",
+    "image_sha256": "b33d952f5a9670fba91a845ca4ca02f1b74b8553fd1027fffe3293582ff68451"
   },
   {
     "place_id": "4a2f60e1-f716-52fb-8410-3b8963ea8301",
@@ -4333,12 +4405,15 @@
   },
   {
     "place_id": "ff8cbe19-7179-540b-9926-9f4ea98c2f54",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/1_ansan_mountain_night_2018.jpg/960px-1_ansan_mountain_night_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:1_ansan_mountain_night_2018.jpg",
-    "form": null,
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/%EC%84%9C%EB%8C%80%EB%AC%B8%EB%8F%85%EB%A6%BD%EA%B3%B5%EC%9B%90%EC%9D%98_%EB%AA%A8%EC%8A%B5.jpg/960px-%EC%84%9C%EB%8C%80%EB%AC%B8%EB%8F%85%EB%A6%BD%EA%B3%B5%EC%9B%90%EC%9D%98_%EB%AA%A8%EC%8A%B5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EB%8C%80%EB%AC%B8%EB%8F%85%EB%A6%BD%EA%B3%B5%EC%9B%90%EC%9D%98_%EB%AA%A8%EC%8A%B5.jpg",
+    "form": "linear",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "가운데 곧은 돌길과 양옆 낮은 기둥 줄이 안쪽 계단까지 이어지고 동상은 작게 보임",
+    "photo_id": "98f9031f95ac397e089183204fda718e5d9c7c06be446e750a4cda697116e0f6",
+    "image_sha256": "feadbec04cf142baa518c0c2e7512bc4a85cc7a093d6493d5c14588b1ceaa9a2"
   },
   {
     "place_id": "2095c898-535f-5436-8c72-81aa657ecf5b",
@@ -4360,12 +4435,15 @@
   },
   {
     "place_id": "7c69d5eb-caa7-5cf1-b700-065e03e7825e",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/World-Cup-Park.jpg/960px-World-Cup-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:World-Cup-Park.jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg",
     "form": null,
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "가운데 억새밭과 풀 비탈, 하늘이 대부분이고 밧줄 울타리 말뚝 세 개와 아래쪽 돌은 작은 일부임",
+    "photo_id": "5cad1df0de66572b865ccd0206ba944d8fa9389078a8f8a1e07eeec09555a691",
+    "image_sha256": "59856af31c127cebdd2bb5115089717e6a9484dbab8d42bc752a7cf6ecfe7805"
   },
   {
     "place_id": "d50523ec-8c1f-529b-a1f5-306d9b95c4e5",
@@ -4466,8 +4544,11 @@
     "source_url": "https://commons.wikimedia.org/wiki/File:Gwanaksan_Seoul_KR.jpg",
     "form": "volumetric",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "가운데를 가로지르는 큰 산이 주인공이고 능선과 비탈 곳곳에 바위가 드러남, 앞은 숲임",
+    "photo_id": "cdc504c86fa52a60873646e542a55d9f3a8b4381fe155369e32430c1b9cbfb52",
+    "image_sha256": "fbf946a32925c45dbe36833fa1749fdaa408d3b9209e455ecdc92c88f265ca9a"
   },
   {
     "place_id": "6b576160-c4a7-5031-8b67-77c1eb31384d",
@@ -4552,12 +4633,15 @@
   },
   {
     "place_id": "209168cd-7099-5f43-abe7-4705ddb06d16",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Lotte_World.jpg/960px-Lotte_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Lotte_World.jpg",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Seoul_Lotte_World.jpg/960px-Seoul_Lotte_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_Lotte_World.jpg",
     "form": "curved",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "실내 위쪽 절반을 거대한 둥근 유리 천장의 아치 골조가 덮고 아래 광장과 레일도 휘어 있음",
+    "photo_id": "cb3f96da9f1574cc4db842ebcbce549df201606231fb43315d80c0e537b9ccf4",
+    "image_sha256": "245d671ffbfbbbf0a48e55bbff3a6e836d8c52d77b6630b9b4617467b58eee27"
   },
   {
     "place_id": "8394b93c-5670-5e2e-ad7b-01d67effd14a",
@@ -4570,12 +4654,15 @@
   },
   {
     "place_id": "eece0782-a835-5d92-b7ce-95c427d33bdc",
-    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/In_late_summer_%2829385325145%29.jpg/960px-In_late_summer_%2829385325145%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "source_url": "https://commons.wikimedia.org/wiki/File:In_late_summer_(29385325145).jpg",
-    "form": "linear",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Busan_Tower_and_Yongdusan_Park_20200522_003.jpg/960px-Busan_Tower_and_Yongdusan_Park_20200522_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Busan_Tower_and_Yongdusan_Park_20200522_003.jpg",
+    "form": "volumetric",
     "scene_usable": true,
-    "checked_at": "2026-10-07",
-    "method": "representative-photo-review-v1"
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "왼쪽 앞에 큰 표지석이 받침돌 위에 서서 주인공이고 가운데 흰 탑과 오른쪽 팔각정은 뒤에 작게 보임",
+    "photo_id": "582c12932b705fc47c3f93bc870873d888323e035c6d6e5f126d8061aba6938c",
+    "image_sha256": "16c62b9885cd0ef8cff99b8ad8134d0dd18ba1169314e01dd9fcac81059fdda7"
   },
   {
     "place_id": "31e3e660-59e6-59cd-8796-4f1b6e67925e",
@@ -5545,15 +5632,15 @@
   },
   {
     "place_id": "45858440-6e94-5e95-9f73-e57ba2d8e08a",
-    "photo_url": "https://tong.visitkorea.or.kr/cms/resource/13/3527813_image2_1.jpg",
-    "source_url": "https://www.data.go.kr/data/15101578/openapi.do",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Savina_museum_20200328_01.jpg/960px-Savina_museum_20200328_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Savina_museum_20200328_01.jpg",
     "form": "volumetric",
     "scene_usable": true,
     "checked_at": "2026-12-28",
     "method": "representative-photo-review-v3",
-    "review_note": "창이 거의 없는 넓은 벽돌 벽과 뾰족한 모서리의 덩어리 건물이 가운데에 크게 섬",
-    "photo_id": "88ad576542400e040ff0e881afb61d0692f489d006983eab949651e2cfbbde04",
-    "image_sha256": "55995a400ada2fea859341bfe84a74b5fa5d549c97143b07d65c5f6be83bc426"
+    "review_note": "가운데에 창이 거의 없는 벽돌 벽과 뚜렷한 모서리의 큰 건물 덩어리가 화면 절반을 차지함",
+    "photo_id": "6da19e72085d2d0924dad481a1e29eb28b1c743c1ce427b2006c03787ba863f5",
+    "image_sha256": "478f9f37b5fb845eb227c6591d4553f5aca0519d5e46aa45f24cb00e5066727a"
   },
   {
     "place_id": "45d60650-2c0e-5b31-98c3-0040be8086b3",
@@ -6421,15 +6508,15 @@
   },
   {
     "place_id": "7c32489a-e3ed-55fa-84c4-66f3d884f98a",
-    "photo_url": "https://tong.visitkorea.or.kr/cms/resource/72/3500872_image2_1.jpg",
-    "source_url": "https://www.data.go.kr/data/15101578/openapi.do",
-    "form": null,
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Seokchon_Lake_Park.jpg/960px-Seokchon_Lake_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seokchon_Lake_Park.jpg",
+    "form": "curved",
     "scene_usable": true,
     "checked_at": "2026-12-28",
     "method": "representative-photo-review-v3",
-    "review_note": "두 검토가 갈려 비움 (큰 형체 / 직선).",
-    "photo_id": "d2a23c6f8bd4e4b54a3be84119157b9882e3d3ce3bbe824f3ee32ce8c8a81e27",
-    "image_sha256": "1985fd3bfc87d2cf8718b77b33b696eb6bb65ee4888f396b8afd96accd5cd59d"
+    "review_note": "왼쪽 앞에서 가운데 안쪽까지 호숫가 경계가 크게 휘어 이어지며 벚나무 줄이 이를 따라감",
+    "photo_id": "195c511e35ca3b9107959a6ef145ea96d09a6ecce43fa2f1c3fdd938de3c637c",
+    "image_sha256": "4c2a1cce44a38e80fe50706594d4c2a440a738cec09220aa32ab3af9bd86e8d0"
   },
   {
     "place_id": "7d92c953-d799-5d0a-95bc-e7ba689618b1",
@@ -8233,15 +8320,15 @@
   },
   {
     "place_id": "eb3d0021-97a6-50b5-8cee-0b22da77b30d",
-    "photo_url": "https://www.visitbusan.net/archive/upload/2025/02/20/20250220153350651815_m.png",
-    "source_url": "https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA004544",
+    "photo_url": "https://tong.visitkorea.or.kr/cms/resource/29/3495929_image2_1.jpg",
+    "source_url": "https://www.data.go.kr/data/15101578/openapi.do",
     "form": "curved",
     "scene_usable": true,
     "checked_at": "2026-12-28",
     "method": "representative-photo-review-v3",
-    "review_note": "해안선이 왼쪽 앞에서 가운데 안쪽까지 휘어 들어감. 앞에 카약, 오른쪽에 건물들이 있음",
-    "photo_id": "1413eb17e35bcd7201e8f8a22ab6b7c039dfe6588db6f5a8eed1907e74cf404b",
-    "image_sha256": "077fe9e4a90b7e399c43e555dc603c46acaf8811fb33f5ff632e3d0aa0254d32"
+    "review_note": "오른쪽 가운데에서 왼쪽 안쪽으로 해안선이 휘어 들어가며 모래사장이 화면 아래 절반을 차지함",
+    "photo_id": "4f3721b1ad805a50e999d80f6c663db66acadceadb50f1f47321392e413bb4e1",
+    "image_sha256": "9bc073bb799bcf3b15a46dd8f5d9f90a13f6e78cb8e326e4c85e7c44f76b26ff"
   },
   {
     "place_id": "ec242451-75c7-5e09-8d5c-bfd07efe8578",
@@ -8746,5 +8833,29 @@
     "review_note": "두 검토가 갈려 비움 (곡선 / 직선).",
     "photo_id": "3520dcded0cbd3439d060600290e2902c9853ad351d1aaffcd38b11c4aed84ae",
     "image_sha256": "a0038909a6fadf3e7209e0220013752408143e02ad147498a3c5a1296170c6a7"
+  },
+  {
+    "place_id": "04c400ff-bb5b-5744-a53d-f0828d54adc7",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/UN_Memorial_Cemetery_in_Korea_October_2023.jpg/960px-UN_Memorial_Cemetery_in_Korea_October_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:UN_Memorial_Cemetery_in_Korea_October_2023.jpg",
+    "form": "linear",
+    "scene_usable": true,
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "가운데 곧은 잔디길 양옆으로 낮은 묘비판과 네모난 관목이 줄 맞춰 반복되어 화면 아래 절반을 채움",
+    "photo_id": "8b73af96bfc94059ace5329897421cb057ef91731f8bee3e64a1688aeca49e53",
+    "image_sha256": "0a5d080b3d0836c142705880c8007461dc8c054a77bb502760e2b4aac4f1eb86"
+  },
+  {
+    "place_id": "8e7b1b8f-9d1d-5131-82d3-0d63a49df35d",
+    "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Nakdong_river_as_seen_from_a_train_on_Busan_metro_line_3_20180403_113806.jpg/960px-Nakdong_river_as_seen_from_a_train_on_Busan_metro_line_3_20180403_113806.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nakdong_river_as_seen_from_a_train_on_Busan_metro_line_3_20180403_113806.jpg",
+    "form": null,
+    "scene_usable": true,
+    "checked_at": "2026-12-28",
+    "method": "representative-photo-review-v3",
+    "review_note": "강물이 화면 아래 3분의 2를 채우고 다리와 아파트 스카이라인은 멀리 가는 띠로만 보임",
+    "photo_id": "9a84d8d156049863e906e1361bb940e47039b798966f81218bb2a19b7148f362",
+    "image_sha256": "1ec30d0e3d715d0693068f39a8c8f28a12d66d0730606ce9bdac6e0ecf6460f3"
   }
 ]

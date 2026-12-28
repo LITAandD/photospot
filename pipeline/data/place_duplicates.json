@@ -2587,71 +2587,6 @@
    ]
   },
   {
-   "key": "시간박물관",
-   "kind": "bulk",
-   "representative": {
-    "id": "4a1f87cb-49d1-525b-8f3e-57761fb3e98b",
-    "source_url": "https://www.openstreetmap.org/way/1522576032",
-    "name": "시간박물관",
-    "category": "museum",
-    "address": null,
-    "photos": 0,
-    "osm": "way/1522576032"
-   },
-   "hidden": [
-    {
-     "id": "4a909d1f-57a0-5d7d-94e4-600dd3cfd718",
-     "source_url": "https://www.openstreetmap.org/way/1522576033",
-     "name": "시간박물관",
-     "category": "museum",
-     "address": null,
-     "photos": 0,
-     "distance_m": 22,
-     "osm": "way/1522576033"
-    },
-    {
-     "id": "354333fb-b486-586e-9dcb-1a70fb45be5f",
-     "source_url": "https://www.openstreetmap.org/way/1522576034",
-     "name": "시간박물관",
-     "category": "museum",
-     "address": null,
-     "photos": 0,
-     "distance_m": 43,
-     "osm": "way/1522576034"
-    },
-    {
-     "id": "2511c661-2c70-588d-8a94-b0db8ee0f0af",
-     "source_url": "https://www.openstreetmap.org/way/1522576035",
-     "name": "시간박물관",
-     "category": "museum",
-     "address": null,
-     "photos": 0,
-     "distance_m": 65,
-     "osm": "way/1522576035"
-    },
-    {
-     "id": "54f5cb98-aeac-5f91-8dde-ca5d509586c7",
-     "source_url": "https://www.openstreetmap.org/way/1522576036",
-     "name": "시간박물관",
-     "category": "museum",
-     "address": null,
-     "photos": 0,
-     "distance_m": 87,
-     "osm": "way/1522576036"
-    },
-    {
-     "id": "6b38e68d-b533-5e75-8b24-c5013856167d",
-     "source_url": "https://www.openstreetmap.org/way/1522576037",
-     "name": "시간박물관",
-     "category": "museum",
-     "address": null,
-     "photos": 0,
-     "distance_m": 108,
-     "osm": "way/1522576037"
-    }
-   ]
-  },
-  {
    "key": "신원공원",
    "kind": "bulk",
    "representative": {
@@ -5042,6 +4977,1866 @@
      "distance_m": 5,
      "osm": "node/12107957069",
      "address_check": "one_address_missing_within_50m"
+    }
+   ]
+  },
+  {
+   "key": "청계천",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "d5014e15-3bc1-53dc-b022-7b5832b8fbb0",
+    "source_url": "https://www.openstreetmap.org/relation/10718843",
+    "name": "청계천",
+    "category": "waterfront",
+    "address": null,
+    "photos": 100,
+    "osm": "relation/10718843"
+   },
+   "hidden": [
+    {
+     "id": "fb27bfa9-efee-5623-ae90-1c9129de5df5",
+     "source_url": "https://www.openstreetmap.org/relation/19175488",
+     "name": "청계천공원",
+     "category": "park",
+     "address": null,
+     "photos": 100,
+     "osm": "relation/19175488",
+     "distance_m": 784,
+     "review": "사진 100장과 위키데이터 번호가 똑같고, 청계천 윤곽의 54%가 청계천공원 안에 들어감. 천변 산책로를 공원으로 한 번 더 그린 것"
+    }
+   ]
+  },
+  {
+   "key": "덕수궁 중명전",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "a133eea8-fe35-50b1-8402-e975f2bee89d",
+    "source_url": "https://www.openstreetmap.org/way/646147127",
+    "name": "덕수궁 중명전",
+    "category": "heritage",
+    "address": "서울특별시 중구  정동길 41-11",
+    "photos": 29,
+    "osm": "way/646147127"
+   },
+   "hidden": [
+    {
+     "id": "2dfbc8ce-811a-5e99-9b91-43c9a7b1ebfe",
+     "source_url": "https://www.openstreetmap.org/relation/10754626",
+     "name": "중명전",
+     "category": "park",
+     "address": null,
+     "photos": 1,
+     "osm": "relation/10754626",
+     "distance_m": 19,
+     "move_photos": [
+      {
+       "file_title": "KTO:kor:1017547:1017547_first",
+       "url": "https://tong.visitkorea.or.kr/cms/resource/92/4114192_image2_1.jpg"
+      }
+     ],
+     "review": "건물(516㎡)과 그 마당(2,576㎡)을 따로 그림. 두 곳 사진 모두 덕수궁 중명전"
+    }
+   ]
+  },
+  {
+   "key": "가회동백인제가옥",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "8dca972f-9dac-5fbf-aabe-ee0e90e5ea8f",
+    "source_url": "https://www.openstreetmap.org/way/611541494",
+    "name": "가회동백인제가옥",
+    "category": "heritage",
+    "address": "서울특별시 종로구  북촌로7길 16",
+    "photos": 12,
+    "osm": "way/611541494"
+   },
+   "hidden": [
+    {
+     "id": "7e323e90-8b02-5ffd-a8ea-e4df05ee1356",
+     "source_url": "https://www.openstreetmap.org/node/7230569985",
+     "name": "백인제가옥",
+     "category": "attraction",
+     "address": null,
+     "photos": 1,
+     "osm": "node/7230569985",
+     "distance_m": 260,
+     "move_photos": [
+      {
+       "file_title": "KTO:kor:2481866:3096687_6",
+       "url": "https://tong.visitkorea.or.kr/cms/resource/87/3096687_image2_1.jpg"
+      }
+     ],
+     "review": "백인제가옥은 한 채뿐(가회동 백인제 가옥). 영문 이름도 같은 집. 점의 위치가 260 m 어긋남"
+    }
+   ]
+  },
+  {
+   "key": "사근진해수욕장",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "5c19d625-29da-5b8c-aea4-7d6b9edd700f",
+    "source_url": "https://www.openstreetmap.org/way/671165990",
+    "name": "사근진해수욕장",
+    "category": "waterfront",
+    "address": null,
+    "photos": 1,
+    "osm": "way/671165990"
+   },
+   "hidden": [
+    {
+     "id": "f4f576ad-8d3b-5a7b-b7ff-587fe30b891d",
+     "source_url": "https://www.openstreetmap.org/node/2375891382",
+     "name": "사근진해변",
+     "category": "waterfront",
+     "address": null,
+     "photos": 1,
+     "osm": "node/2375891382",
+     "distance_m": 29,
+     "move_photos": [
+      {
+       "file_title": "KTO:kor:128727:128727_first",
+       "url": "https://tong.visitkorea.or.kr/cms/resource/04/4095604_image2_1.jpg"
+      }
+     ],
+     "review": "29 m. 두 곳 사진의 출처가 모두 \"사근진해변(사근진해수욕장)\""
+    }
+   ]
+  },
+  {
+   "key": "가시연습지",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "5120c532-932d-56d3-81c5-7dd9c0c31786",
+    "source_url": "https://www.openstreetmap.org/way/471360033",
+    "name": "가시연습지",
+    "category": "waterfront",
+    "address": null,
+    "photos": 1,
+    "osm": "way/471360033"
+   },
+   "hidden": [
+    {
+     "id": "e28eb211-1f93-52fc-b8f8-e07f14ee0def",
+     "source_url": "https://www.openstreetmap.org/node/13988334403",
+     "name": "경포가시연습지",
+     "category": "park",
+     "address": null,
+     "photos": 1,
+     "osm": "node/13988334403",
+     "distance_m": 423,
+     "move_photos": [
+      {
+       "file_title": "KTO:kor:2717933:3492914_5",
+       "url": "https://tong.visitkorea.or.kr/cms/resource/14/3492914_image2_1.jpg"
+      }
+     ],
+     "review": "두 곳 사진의 출처가 모두 \"경포가시연습지\". 습지 전체가 27만㎡(지름 약 500 m)라 423 m 떨어진 두 점이 한 습지 안"
+    }
+   ]
+  },
+  {
+   "key": "사라봉공원",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "ae79e6a2-0ca0-53b4-ab38-dab5fd603c69",
+    "source_url": "https://www.openstreetmap.org/way/572268256",
+    "name": "사라봉공원",
+    "category": "park",
+    "address": null,
+    "photos": 1,
+    "osm": "way/572268256"
+   },
+   "hidden": [
+    {
+     "id": "0cd3aba9-5c7c-5227-abae-9d05f6dc93a9",
+     "source_url": "https://www.openstreetmap.org/node/3746150325",
+     "name": "사라봉",
+     "category": "scenic",
+     "address": null,
+     "photos": 1,
+     "osm": "node/3746150325",
+     "distance_m": 204,
+     "move_photos": [
+      {
+       "file_title": "KTO:kor:1069144:4105453_1",
+       "url": "https://tong.visitkorea.or.kr/cms/resource/53/4105453_image2_1.jpg"
+      }
+     ],
+     "review": "봉우리 점이 공원 면 안에 있음(경계까지 193 m). 1차의 용두산·용두산공원과 같은 경우"
+    }
+   ]
+  },
+  {
+   "key": "이촌한강공원",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "e94cb7fc-bc9d-534d-82ef-2d70c8bafdd5",
+    "source_url": "https://www.openstreetmap.org/way/416763235",
+    "name": "이촌한강공원",
+    "category": "park",
+    "address": null,
+    "photos": 1,
+    "osm": "way/416763235"
+   },
+   "hidden": [
+    {
+     "id": "8b5320f5-bfe9-5416-aece-5ac48169b542",
+     "source_url": "https://www.openstreetmap.org/way/815751336",
+     "name": "이촌한강공원",
+     "category": "park",
+     "address": null,
+     "photos": 1,
+     "osm": "way/815751336",
+     "distance_m": 529,
+     "move_photos": [
+      {
+       "file_title": "ARP007wx1",
+       "url": "https://archive.visitseoul.net/upload/encoding/image/2025/01/80586a6a89f54db69e0e1731fffd56f6.jpg"
+      }
+     ],
+     "review": "이름·관리기관(한강사업본부)이 같고, 작은 조각이 큰 면 안에 들어감(면끼리 틈 7 m)"
+    }
+   ]
+  },
+  {
+   "key": "반포한강공원",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "2d60d879-d294-5029-8fde-7aca344711ae",
+    "source_url": "https://www.openstreetmap.org/way/418249072",
+    "name": "반포한강공원",
+    "category": "park",
+    "address": "서울특별시 서초구  신반포로11길 40",
+    "photos": 1,
+    "osm": "way/418249072"
+   },
+   "hidden": [
+    {
+     "id": "d0181e06-61cc-5430-b067-2e930a7095e5",
+     "source_url": "https://www.openstreetmap.org/way/769712608",
+     "name": "반포한강공원",
+     "category": "park",
+     "address": "서울특별시 서초구",
+     "photos": 0,
+     "osm": "way/769712608",
+     "distance_m": 786,
+     "review": "이름이 같고 작은 면이 큰 면 안에 100% 들어감"
+    }
+   ]
+  },
+  {
+   "key": "매직아일랜드",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "39890f4c-fff0-572f-85b9-249407ab7271",
+    "source_url": "https://www.openstreetmap.org/node/12273498329",
+    "name": "매직아일랜드",
+    "category": "theme_park",
+    "address": null,
+    "photos": 1,
+    "osm": "node/12273498329"
+   },
+   "hidden": [
+    {
+     "id": "64c6ade2-d710-5310-867f-eb7314648d67",
+     "source_url": "https://www.openstreetmap.org/relation/9932996",
+     "name": "롯데월드 매직아일랜드",
+     "category": "theme_park",
+     "address": "서울특별시 송파구  송파나루길 15",
+     "photos": 0,
+     "osm": "relation/9932996",
+     "distance_m": 5,
+     "review": "점이 매직아일랜드 면 안에 있음(5 m). 사진 제목도 \"석촌호수 롯데월드 매직아일랜드\""
+    }
+   ]
+  },
+  {
+   "key": "무무대",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "f2fb7cb7-f654-51e2-990f-24e67e5c6813",
+    "source_url": "https://www.openstreetmap.org/node/13682541639",
+    "name": "무무대",
+    "category": "scenic",
+    "address": null,
+    "photos": 1,
+    "osm": "node/13682541639"
+   },
+   "hidden": [
+    {
+     "id": "deba7066-ebe5-5e6a-b6fc-13503a03869c",
+     "source_url": "https://www.openstreetmap.org/node/11503392066",
+     "name": "무무대 전망소",
+     "category": "viewpoint",
+     "address": null,
+     "photos": 0,
+     "osm": "node/11503392066",
+     "distance_m": 8,
+     "review": "8 m. 무무대는 인왕산둘레길 전망대 이름(사진 제목 \"전망대 무무대\")"
+    }
+   ]
+  },
+  {
+   "key": "복천동 고분군",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "44c55916-6150-5417-84d7-4c88b88902a7",
+    "source_url": "https://www.openstreetmap.org/node/4695161166",
+    "name": "복천동 고분군",
+    "category": "heritage",
+    "address": null,
+    "photos": 1,
+    "osm": "node/4695161166"
+   },
+   "hidden": [
+    {
+     "id": "6fec3dcf-cc83-563c-9419-9b7922a4dd67",
+     "source_url": "https://www.openstreetmap.org/way/475756216",
+     "name": "동내 복천동 고분군",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "way/475756216",
+     "distance_m": 92,
+     "review": "점이 고분군 면 안에 있음. \"동내\"는 \"동래\"의 오타"
+    }
+   ]
+  },
+  {
+   "key": "숭실대학교 한국기독교박물관",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "26c0dbff-9443-5719-95d8-1f61472adfa7",
+    "source_url": "https://www.openstreetmap.org/node/368734773",
+    "name": "숭실대학교 한국기독교박물관",
+    "category": "museum",
+    "address": "서울특별시 동작구",
+    "photos": 1,
+    "osm": "node/368734773"
+   },
+   "hidden": [
+    {
+     "id": "65886f4b-9abf-5a93-b8fa-2970c92fcc7d",
+     "source_url": "https://www.openstreetmap.org/way/1381653408",
+     "name": "한국기독교박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "osm": "way/1381653408",
+     "distance_m": 11,
+     "review": "점이 박물관 건물 안에 있음(11 m), 숭실대학교 한국기독교박물관"
+    }
+   ]
+  },
+  {
+   "key": "영산양재홀",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "9a612156-5943-5bb6-9d7f-d76454e82b29",
+    "source_url": "https://www.openstreetmap.org/node/13805210120",
+    "name": "영산양재홀",
+    "category": "cultural_venue",
+    "address": "서초구   바우뫼로37길 45",
+    "photos": 1,
+    "osm": "node/13805210120"
+   },
+   "hidden": [
+    {
+     "id": "fc22efd1-98c6-532e-9ade-c2e58e742171",
+     "source_url": "https://www.openstreetmap.org/way/175369306",
+     "name": "영산양재홀 (Youngsan Yangjae Hall)",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "way/175369306",
+     "distance_m": 1,
+     "review": "1 m, 같은 이름(한쪽에 영문 병기)"
+    }
+   ]
+  },
+  {
+   "key": "동래문화회관 (Dongnae Cultural Center)",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "1cf876c5-08ee-53c9-abc1-bbe96500cfab",
+    "source_url": "https://www.openstreetmap.org/way/474950835",
+    "name": "동래문화회관 (Dongnae Cultural Center)",
+    "category": "cultural_venue",
+    "address": "부산광역시 동래구",
+    "photos": 1,
+    "osm": "way/474950835"
+   },
+   "hidden": [
+    {
+     "id": "09e121c0-c1e9-5c67-b206-49eb1fd35c88",
+     "source_url": "https://www.openstreetmap.org/way/474950836",
+     "name": "동래문화회관",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "way/474950836",
+     "distance_m": 31,
+     "review": "건물이 부지 면 안에 100% 들어감, 같은 이름(한쪽에 영문 병기)"
+    }
+   ]
+  },
+  {
+   "key": "한국가구박물관 ( Korea Furniture Museum)",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "e66f216b-9eae-55f4-b9f2-f5f9b2c1522b",
+    "source_url": "https://www.openstreetmap.org/node/2724781047",
+    "name": "한국가구박물관 ( Korea Furniture Museum)",
+    "category": "museum",
+    "address": null,
+    "photos": 3,
+    "osm": "node/2724781047"
+   },
+   "hidden": [
+    {
+     "id": "670289db-d0e1-54a6-a3c6-a7f93607c5f3",
+     "source_url": "https://www.openstreetmap.org/way/415858989",
+     "name": "한국가구박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "osm": "way/415858989",
+     "distance_m": 77,
+     "review": "같은 이름의 박물관. 점이 부지 경계에서 13 m"
+    }
+   ]
+  },
+  {
+   "key": "롤링홀",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "6b77a491-fdee-5b08-81cb-e2281a42ad68",
+    "source_url": "https://www.openstreetmap.org/node/13805210093",
+    "name": "롤링홀",
+    "category": "cultural_venue",
+    "address": "마포구   어울마당로 35",
+    "photos": 1,
+    "osm": "node/13805210093"
+   },
+   "hidden": [
+    {
+     "id": "2f98f7b1-7670-5e94-9ec1-43d18bdbd4a4",
+     "source_url": "https://www.openstreetmap.org/node/2542538332",
+     "name": "홍대 롤링홀",
+     "category": "cultural_venue",
+     "address": "서울특별시 마포구  어울마당로 35",
+     "photos": 0,
+     "osm": "node/2542538332",
+     "distance_m": 9,
+     "review": "9 m, 주소가 같음(어울마당로 35)"
+    }
+   ]
+  },
+  {
+   "key": "환구단",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "067615b6-b0d4-5621-b1e0-b4cefa181d12",
+    "source_url": "https://www.openstreetmap.org/node/7174513259",
+    "name": "환구단",
+    "category": "attraction",
+    "address": null,
+    "photos": 40,
+    "osm": "node/7174513259"
+   },
+   "hidden": [
+    {
+     "id": "cba2c1d6-38ed-5cd2-bfe6-8b8deffbc6db",
+     "source_url": "https://www.openstreetmap.org/way/487584156",
+     "name": "환구단터",
+     "category": "heritage",
+     "address": "서울특별시 중구  소공로 106",
+     "photos": 0,
+     "osm": "way/487584156",
+     "distance_m": 2,
+     "review": "2 m. 터 쪽 지도 설명이 \"사적 157호 환구단\""
+    }
+   ]
+  },
+  {
+   "key": "대학로자유극장",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "3efa262c-b28d-54ba-a02d-be0d6d084568",
+    "source_url": "https://www.openstreetmap.org/way/357953895",
+    "name": "대학로자유극장",
+    "category": "cultural_venue",
+    "address": "서울특별시 종로구  대학로12길 31",
+    "photos": 1,
+    "osm": "way/357953895"
+   },
+   "hidden": [
+    {
+     "id": "096be61b-76ad-5081-ae0c-8a30937bc8ce",
+     "source_url": "https://www.openstreetmap.org/node/13805210440",
+     "name": "자유극장",
+     "category": "cultural_venue",
+     "address": "종로구   대학로12길 31",
+     "photos": 0,
+     "osm": "node/13805210440",
+     "distance_m": 1,
+     "review": "1 m, 주소가 같음(대학로12길 31)"
+    }
+   ]
+  },
+  {
+   "key": "수영성남문",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "9a5ec3b1-ada3-5aa8-8578-71812721a9c3",
+    "source_url": "https://www.openstreetmap.org/node/2430740485",
+    "name": "수영성남문",
+    "category": "heritage",
+    "address": null,
+    "photos": 1,
+    "osm": "node/2430740485"
+   },
+   "hidden": [
+    {
+     "id": "92387a6f-bee3-5d06-8935-7c24aae6d463",
+     "source_url": "https://www.openstreetmap.org/node/11342719544",
+     "name": "남문 유적",
+     "category": "heritage",
+     "address": null,
+     "photos": 0,
+     "osm": "node/11342719544",
+     "distance_m": 2,
+     "review": "2 m. 수영성의 남문을 두 번 표시(원래 자리는 \"좌수영 남문 자리\"로 따로 있음)"
+    }
+   ]
+  },
+  {
+   "key": "모차르트 콘서트홀",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "85abd352-1783-5e13-9ec1-4db2eac11b55",
+    "source_url": "https://www.openstreetmap.org/node/13805209951",
+    "name": "모차르트 콘서트홀",
+    "category": "cultural_venue",
+    "address": "서초구   명달로 104",
+    "photos": 1,
+    "osm": "node/13805209951"
+   },
+   "hidden": [
+    {
+     "id": "c51f2865-da4e-56e4-bc0b-550b12031415",
+     "source_url": "https://www.openstreetmap.org/way/1445235861",
+     "name": "모차르트홀",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "way/1445235861",
+     "distance_m": 4,
+     "review": "점이 건물 안에 있음(4 m), 같은 공연장"
+    }
+   ]
+  },
+  {
+   "key": "한전아트센터",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "7c49c5b3-2073-5151-abb7-cee9455b8563",
+    "source_url": "https://www.openstreetmap.org/node/13805209954",
+    "name": "한전아트센터",
+    "category": "cultural_venue",
+    "address": "서초구   효령로72길 60",
+    "photos": 1,
+    "osm": "node/13805209954"
+   },
+   "hidden": [
+    {
+     "id": "b480dfa4-630f-57d0-ac35-2b620bcb5443",
+     "source_url": "https://www.openstreetmap.org/node/5585735223",
+     "name": "한전아트센타",
+     "category": "cultural_venue",
+     "address": "서울특별시 서초구  효령로72길 60",
+     "photos": 0,
+     "osm": "node/5585735223",
+     "distance_m": 28,
+     "review": "주소가 같음(효령로72길 60), \"센타\"와 \"센터\" 표기 차이"
+    }
+   ]
+  },
+  {
+   "key": "정동진시간박물관",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "23b41bed-0e6d-5252-bdbf-415c7400e1fc",
+    "source_url": "https://www.openstreetmap.org/way/530918057",
+    "name": "정동진시간박물관",
+    "category": "museum",
+    "address": null,
+    "photos": 1,
+    "osm": "way/530918057"
+   },
+   "hidden": [
+    {
+     "id": "4a1f87cb-49d1-525b-8f3e-57761fb3e98b",
+     "source_url": "https://www.openstreetmap.org/way/1522576032",
+     "name": "시간박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "osm": "way/1522576032",
+     "distance_m": 97,
+     "review": "정동진 시간박물관은 약 180 m 길이의 기차 한 대. 97 m 떨어진 두 건물은 그 기차의 두 부분"
+    },
+    {
+     "id": "4a909d1f-57a0-5d7d-94e4-600dd3cfd718",
+     "source_url": "https://www.openstreetmap.org/way/1522576033",
+     "name": "시간박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "distance_m": 75,
+     "osm": "way/1522576033",
+     "merged_from": "4a1f87cb-49d1-525b-8f3e-57761fb3e98b"
+    },
+    {
+     "id": "354333fb-b486-586e-9dcb-1a70fb45be5f",
+     "source_url": "https://www.openstreetmap.org/way/1522576034",
+     "name": "시간박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "distance_m": 53,
+     "osm": "way/1522576034",
+     "merged_from": "4a1f87cb-49d1-525b-8f3e-57761fb3e98b"
+    },
+    {
+     "id": "2511c661-2c70-588d-8a94-b0db8ee0f0af",
+     "source_url": "https://www.openstreetmap.org/way/1522576035",
+     "name": "시간박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "distance_m": 33,
+     "osm": "way/1522576035",
+     "merged_from": "4a1f87cb-49d1-525b-8f3e-57761fb3e98b"
+    },
+    {
+     "id": "54f5cb98-aeac-5f91-8dde-ca5d509586c7",
+     "source_url": "https://www.openstreetmap.org/way/1522576036",
+     "name": "시간박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "distance_m": 15,
+     "osm": "way/1522576036",
+     "merged_from": "4a1f87cb-49d1-525b-8f3e-57761fb3e98b"
+    },
+    {
+     "id": "6b38e68d-b533-5e75-8b24-c5013856167d",
+     "source_url": "https://www.openstreetmap.org/way/1522576037",
+     "name": "시간박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "distance_m": 17,
+     "osm": "way/1522576037",
+     "merged_from": "4a1f87cb-49d1-525b-8f3e-57761fb3e98b"
+    }
+   ]
+  },
+  {
+   "key": "망우역사문화공원",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "6e9b6349-577d-58f9-80c7-ab2a27aae4f5",
+    "source_url": "https://www.openstreetmap.org/way/761536642",
+    "name": "망우역사문화공원",
+    "category": "park",
+    "address": null,
+    "photos": 1,
+    "osm": "way/761536642"
+   },
+   "hidden": [
+    {
+     "id": "48a034b8-33a1-5e68-9d4d-b966fcc1e3db",
+     "source_url": "https://www.openstreetmap.org/way/761518431",
+     "name": "망우리 역사문화공원",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "way/761518431",
+     "distance_m": 250,
+     "review": "망우역사문화공원의 옛 표기(망우리). 250 m"
+    }
+   ]
+  },
+  {
+   "key": "KB아트홀",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "663c25ab-1622-59e7-a762-f9904a0a8b48",
+    "source_url": "https://www.openstreetmap.org/node/13805209920",
+    "name": "KB아트홀",
+    "category": "cultural_venue",
+    "address": "강남구   테헤란로 117",
+    "photos": 0,
+    "osm": "node/13805209920"
+   },
+   "hidden": [
+    {
+     "id": "dd05eae2-738c-557c-beeb-5fda22d4258f",
+     "source_url": "https://www.openstreetmap.org/node/4658796967",
+     "name": "KB아트홀(강남)",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "node/4658796967",
+     "distance_m": 15,
+     "review": "15 m, 같은 공연장(한쪽에 \"강남\" 표기)"
+    }
+   ]
+  },
+  {
+   "key": "강동구도시농업공원",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "214a3c90-5646-55a2-9204-a9c224dc358e",
+    "source_url": "https://www.openstreetmap.org/way/672814432",
+    "name": "강동구도시농업공원",
+    "category": "park",
+    "address": null,
+    "photos": 0,
+    "osm": "way/672814432"
+   },
+   "hidden": [
+    {
+     "id": "2309dd5c-c8b5-524b-ad1b-632aa7f98b7d",
+     "source_url": "https://www.openstreetmap.org/node/6222402285",
+     "name": "도시농업공원",
+     "category": "park",
+     "address": "서울특별시 강동구  강동구 둔촌동 565벉ㅣ",
+     "photos": 0,
+     "osm": "node/6222402285",
+     "distance_m": 81,
+     "review": "점이 공원 면 안에 있음, 영문 이름도 같음"
+    }
+   ]
+  },
+  {
+   "key": "정동극장",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "d35f577c-3efb-5957-aa7d-76502dbb689b",
+    "source_url": "https://www.openstreetmap.org/way/518561390",
+    "name": "정동극장",
+    "category": "cultural_venue",
+    "address": "서울특별시 중구  정동길 43",
+    "photos": 0,
+    "osm": "way/518561390"
+   },
+   "hidden": [
+    {
+     "id": "2dab768d-79b3-5970-9d9e-53eb5579346d",
+     "source_url": "https://www.openstreetmap.org/node/13805210298",
+     "name": "국립정동극장",
+     "category": "cultural_venue",
+     "address": "중구   정동길 43",
+     "photos": 0,
+     "osm": "node/13805210298",
+     "distance_m": 3,
+     "review": "주소가 같음(정동길 43), 3 m"
+    }
+   ]
+  },
+  {
+   "key": "국사봉",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "ef1d5f3b-4bef-554e-b0ab-86abe23ed431",
+    "source_url": "https://www.openstreetmap.org/node/2828072307",
+    "name": "국사봉",
+    "category": "scenic",
+    "address": null,
+    "photos": 0,
+    "osm": "node/2828072307"
+   },
+   "hidden": [
+    {
+     "id": "f089c907-06c8-55ff-9846-af41d38cc3b6",
+     "source_url": "https://www.openstreetmap.org/way/885817296",
+     "name": "국사봉 정상",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "way/885817296",
+     "distance_m": 15,
+     "review": "봉우리 점이 정상 면 안에 있음(15 m)"
+    }
+   ]
+  },
+  {
+   "key": "노천극장",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "c07d13bf-4db7-5d92-a73b-f3e60d4a246d",
+    "source_url": "https://www.openstreetmap.org/way/180788744",
+    "name": "노천극장",
+    "category": "cultural_venue",
+    "address": null,
+    "photos": 0,
+    "osm": "way/180788744"
+   },
+   "hidden": [
+    {
+     "id": "189901de-3ac0-53fa-8f35-1d56e6fa5d4d",
+     "source_url": "https://www.openstreetmap.org/way/1444457411",
+     "name": "노천극장 (401)",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "way/1444457411",
+     "distance_m": 33,
+     "review": "건물 조각이 노천극장 면 안에 100% 들어감, 같은 이름"
+    }
+   ]
+  },
+  {
+   "key": "홍대난타극장",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "80e36359-553c-5556-b560-95055a00df61",
+    "source_url": "https://www.openstreetmap.org/node/13805210089",
+    "name": "홍대난타극장",
+    "category": "cultural_venue",
+    "address": "마포구   양화로16길 29",
+    "photos": 0,
+    "osm": "node/13805210089"
+   },
+   "hidden": [
+    {
+     "id": "459e6696-947e-50f8-b4b3-abafdb22f798",
+     "source_url": "https://www.openstreetmap.org/node/4416271204",
+     "name": "난타극장",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "node/4416271204",
+     "distance_m": 10,
+     "review": "10 m. 지도에 지점이 \"홍대\"로 적혀 있음"
+    }
+   ]
+  },
+  {
+   "key": "신선대",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "3082536f-f3d9-54dd-ab74-fb9ee697c72e",
+    "source_url": "https://www.openstreetmap.org/node/4426352081",
+    "name": "신선대",
+    "category": "viewpoint",
+    "address": null,
+    "photos": 0,
+    "osm": "node/4426352081"
+   },
+   "hidden": [
+    {
+     "id": "a86f1372-d613-5731-a70f-ccabf43e45c6",
+     "source_url": "https://www.openstreetmap.org/node/11377228354",
+     "name": "도봉산신선대",
+     "category": "scenic",
+     "address": null,
+     "photos": 0,
+     "osm": "node/11377228354",
+     "distance_m": 4,
+     "review": "4 m, 높이가 같음(726 m)"
+    }
+   ]
+  },
+  {
+   "key": "운현궁 유물전시관",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "d77b27ec-b7dd-5b0f-86f8-e6ee77038e2a",
+    "source_url": "https://www.openstreetmap.org/node/1949249828",
+    "name": "운현궁 유물전시관",
+    "category": "museum",
+    "address": null,
+    "photos": 0,
+    "osm": "node/1949249828"
+   },
+   "hidden": [
+    {
+     "id": "877e26e5-12f5-561e-a28f-730a3ba9bf53",
+     "source_url": "https://www.openstreetmap.org/way/414771659",
+     "name": "유물전시관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "osm": "way/414771659",
+     "distance_m": 4,
+     "review": "점이 건물 안에 있음(4 m), 별칭이 \"유물전시관\""
+    }
+   ]
+  },
+  {
+   "key": "동국대학교 이해랑예술극장",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "50821c64-617a-5e46-a364-726870ab166e",
+    "source_url": "https://www.openstreetmap.org/node/13805210218",
+    "name": "동국대학교 이해랑예술극장",
+    "category": "cultural_venue",
+    "address": "중구   필동로1길 40",
+    "photos": 0,
+    "osm": "node/13805210218"
+   },
+   "hidden": [
+    {
+     "id": "33a1e7c8-af88-5eef-8171-bf364cf545de",
+     "source_url": "https://www.openstreetmap.org/node/13629574722",
+     "name": "이해랑예술극장",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "node/13629574722",
+     "distance_m": 266,
+     "review": "동국대학교 이해랑예술극장은 하나뿐. 점의 위치가 266 m 어긋남"
+    }
+   ]
+  },
+  {
+   "key": "제주도 민속자연사박물관;제주민속자연사박물관",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "e8391505-57fb-51af-bd27-6da321ef787d",
+    "source_url": "https://www.openstreetmap.org/way/1513358325",
+    "name": "제주도 민속자연사박물관;제주민속자연사박물관",
+    "category": "museum",
+    "address": null,
+    "photos": 0,
+    "osm": "way/1513358325"
+   },
+   "hidden": [
+    {
+     "id": "4da131c9-123f-5697-b2ac-07e4325e9541",
+     "source_url": "https://www.openstreetmap.org/node/13931773845",
+     "name": "제주민속자연사박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "osm": "node/13931773845",
+     "distance_m": 79,
+     "review": "점이 박물관 부지 안에 있음, 이름이 같음"
+    }
+   ]
+  },
+  {
+   "key": "주한중남미문화원 부설박물관",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "4f2bd2f1-5843-59fa-8a57-8c969fc80dcc",
+    "source_url": "https://www.openstreetmap.org/way/476326957",
+    "name": "주한중남미문화원 부설박물관",
+    "category": "museum",
+    "address": "고양시 덕양구  대양로285번길 33-15",
+    "photos": 0,
+    "osm": "way/476326957"
+   },
+   "hidden": [
+    {
+     "id": "2b13090a-225f-5939-92b1-26bf52bc6347",
+     "source_url": "https://www.openstreetmap.org/node/368734708",
+     "name": "중남미문화원 병설 박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "osm": "node/368734708",
+     "distance_m": 2,
+     "review": "점이 건물 안에 있음(2 m), 중남미문화원 박물관"
+    }
+   ]
+  },
+  {
+   "key": "청운대",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "3c205aad-dad4-5ccf-9ee1-e0d10f33e682",
+    "source_url": "https://www.openstreetmap.org/node/5760288547",
+    "name": "청운대",
+    "category": "attraction",
+    "address": null,
+    "photos": 0,
+    "osm": "node/5760288547"
+   },
+   "hidden": [
+    {
+     "id": "01e3cae7-e382-5c25-af74-ede3cc2daa00",
+     "source_url": "https://www.openstreetmap.org/node/13682461151",
+     "name": "청운대 293m",
+     "category": "scenic",
+     "address": null,
+     "photos": 0,
+     "osm": "node/13682461151",
+     "distance_m": 10,
+     "review": "10 m. 백악산 청운대(293 m)를 두 번 표시"
+    }
+   ]
+  },
+  {
+   "key": "탄허기념박물관",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "02814155-4198-5173-b8bc-23cd1012c140",
+    "source_url": "https://www.openstreetmap.org/way/703087364",
+    "name": "탄허기념박물관",
+    "category": "museum",
+    "address": "서울특별시 강남구",
+    "photos": 0,
+    "osm": "way/703087364"
+   },
+   "hidden": [
+    {
+     "id": "e5628cc9-c80b-595e-967d-0706f1c4dcfb",
+     "source_url": "https://www.openstreetmap.org/node/6602796797",
+     "name": "탄허대종사 기념박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "osm": "node/6602796797",
+     "distance_m": 2,
+     "review": "점이 건물 안에 있음(2 m), 탄허 기념박물관"
+    }
+   ]
+  },
+  {
+   "key": "한국SGI성북문화회관",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "222fcd3a-4557-5144-bb66-388f5f887374",
+    "source_url": "https://www.openstreetmap.org/node/368874329",
+    "name": "한국SGI성북문화회관",
+    "category": "cultural_venue",
+    "address": null,
+    "photos": 0,
+    "osm": "node/368874329"
+   },
+   "hidden": [
+    {
+     "id": "94943cb3-d71d-5472-9a37-3a1ec070ffa1",
+     "source_url": "https://www.openstreetmap.org/way/1344970176",
+     "name": "성북문화회관",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "way/1344970176",
+     "distance_m": 6,
+     "review": "점이 건물 안에 있음(6 m). \"성북문화회관\"만 남기면 구립 시설로 오해할 수 있어 \"한국SGI성북문화회관\"을 남김(총괄팀장 결정)"
+    }
+   ]
+  },
+  {
+   "key": "국립정동극장 세실",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "c7854a7a-1a4f-572f-805b-4c1c9bc982e1",
+    "source_url": "https://www.openstreetmap.org/node/13805210303",
+    "name": "국립정동극장 세실",
+    "category": "cultural_venue",
+    "address": "중구   세종대로19길 16",
+    "photos": 0,
+    "osm": "node/13805210303"
+   },
+   "hidden": [
+    {
+     "id": "2dd11fdc-ff83-5c1d-acc4-1ee9d070b21e",
+     "source_url": "https://www.openstreetmap.org/node/368635469",
+     "name": "세실극장",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "node/368635469",
+     "distance_m": 6,
+     "review": "6 m. 세실극장을 2022년부터 국립정동극장이 \"국립정동극장 세실\"로 운영"
+    }
+   ]
+  },
+  {
+   "key": "아르코꿈밭극장",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "ce3a39b8-7a8a-58ca-aa8c-227eaa1705a6",
+    "source_url": "https://www.openstreetmap.org/node/13805210418",
+    "name": "아르코꿈밭극장",
+    "category": "cultural_venue",
+    "address": "종로구   대학로12길 46",
+    "photos": 0,
+    "osm": "node/13805210418"
+   },
+   "hidden": [
+    {
+     "id": "8486faf0-e26f-506b-ac92-e5fc71b5456f",
+     "source_url": "https://www.openstreetmap.org/way/357697413",
+     "name": "학전블루소극장",
+     "category": "cultural_venue",
+     "address": "서울특별시 종로구  대학로12길 46",
+     "photos": 0,
+     "osm": "way/357697413",
+     "distance_m": 3,
+     "review": "주소가 같음(대학로12길 46), 3 m. 학전이 2024년에 아르코꿈밭극장이 됨"
+    }
+   ]
+  },
+  {
+   "key": "씨어터 조이",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "a2a957a6-4b7a-513b-91d2-8250cbc99aa8",
+    "source_url": "https://www.openstreetmap.org/node/13805210396",
+    "name": "씨어터 조이",
+    "category": "cultural_venue",
+    "address": "종로구   이화장길 78",
+    "photos": 0,
+    "osm": "node/13805210396"
+   },
+   "hidden": [
+    {
+     "id": "4e49f18c-5160-5e11-90e1-bf280c68db2e",
+     "source_url": "https://www.openstreetmap.org/way/358007379",
+     "name": "마당세실극장",
+     "category": "cultural_venue",
+     "address": "서울특별시 종로구  이화장길 78",
+     "photos": 0,
+     "osm": "way/358007379",
+     "distance_m": 2,
+     "review": "주소가 같음(이화장길 78), 2 m. 공연 안내에 \"씨어터조이(구. 마당세실극장)\""
+    }
+   ]
+  },
+  {
+   "key": "세종문화회관 체임버홀",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "9048a07c-38e0-54c6-84bc-035028ba5b2d",
+    "source_url": "https://www.openstreetmap.org/way/223158439",
+    "name": "세종문화회관 체임버홀",
+    "category": "cultural_venue",
+    "address": "서울특별시 종로구  세종대로 175",
+    "photos": 0,
+    "osm": "way/223158439"
+   },
+   "hidden": [
+    {
+     "id": "7f8ac9c9-20f3-5314-b9b4-19ae01afbc34",
+     "source_url": "https://www.openstreetmap.org/node/13805210442",
+     "name": "세종체임버홀",
+     "category": "cultural_venue",
+     "address": "종로구   세종대로 175",
+     "photos": 0,
+     "osm": "node/13805210442",
+     "distance_m": 35,
+     "review": "주소가 같음(세종대로 175), 같은 홀"
+    }
+   ]
+  },
+  {
+   "key": "국립중앙박물관 극장용",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "f728ca62-f2d5-59ea-9e75-a93472fbd9e0",
+    "source_url": "https://www.openstreetmap.org/node/5708865020",
+    "name": "국립중앙박물관 극장용",
+    "category": "cultural_venue",
+    "address": "서울특별시 용산구  서빙고로 137",
+    "photos": 0,
+    "osm": "node/5708865020"
+   },
+   "hidden": [
+    {
+     "id": "2056fc78-f7fd-5955-8aaf-b397056a0470",
+     "source_url": "https://www.openstreetmap.org/node/13805210181",
+     "name": "극장 용",
+     "category": "cultural_venue",
+     "address": "용산구   서빙고로 137",
+     "photos": 0,
+     "osm": "node/13805210181",
+     "distance_m": 301,
+     "review": "주소가 같음(서빙고로 137), 국립중앙박물관 안의 극장 용은 하나뿐. 위치가 301 m 어긋남"
+    }
+   ]
+  },
+  {
+   "key": "장자호수공원",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "d65236ef-3724-5eed-90a7-adf48a8ea429",
+    "source_url": "https://www.openstreetmap.org/way/471119379",
+    "name": "장자호수공원",
+    "category": "park",
+    "address": null,
+    "photos": 0,
+    "osm": "way/471119379"
+   },
+   "hidden": [
+    {
+     "id": "066f1872-011a-528a-9b38-bd2afd275ade",
+     "source_url": "https://www.openstreetmap.org/way/470922476",
+     "name": "장자호수공원",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "way/470922476",
+     "distance_m": 655,
+     "review": "같은 이름의 공원 면이 맞닿음(틈 0 m)"
+    }
+   ]
+  },
+  {
+   "key": "서울장미공원",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "f98da27d-a580-56f8-9c14-d88993eafacf",
+    "source_url": "https://www.openstreetmap.org/relation/10094821",
+    "name": "서울장미공원",
+    "category": "park",
+    "address": null,
+    "photos": 0,
+    "osm": "relation/10094821"
+   },
+   "hidden": [
+    {
+     "id": "f2fc2452-822d-562e-9ad7-cfc111e1ac01",
+     "source_url": "https://www.openstreetmap.org/node/7492212057",
+     "name": "서울장미공원",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "node/7492212057",
+     "distance_m": 704,
+     "review": "점이 공원 면 안에 있음, 같은 이름"
+    }
+   ]
+  },
+  {
+   "key": "수변 공원",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "1dee5bca-e8dc-5d68-aa9c-d3332a7a4a2b",
+    "source_url": "https://www.openstreetmap.org/way/475779075",
+    "name": "수변 공원",
+    "category": "park",
+    "address": "광안해변로 361 민락공원",
+    "photos": 0,
+    "osm": "way/475779075"
+   },
+   "hidden": [
+    {
+     "id": "25faf0b0-add7-51a5-854d-da582da73ac1",
+     "source_url": "https://www.openstreetmap.org/way/759987826",
+     "name": "수변공원",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "way/759987826",
+     "distance_m": 166,
+     "review": "민락수변공원의 두 면이 맞닿음(틈 0 m). 1차에서 \"윤곽을 몰라 보류\"한 짝"
+    }
+   ]
+  },
+  {
+   "key": "성균관대학교 박물관",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "9f085556-743b-5d61-916b-d535063ac5a0",
+    "source_url": "https://www.openstreetmap.org/node/13959839333",
+    "name": "성균관대학교 박물관",
+    "category": "museum",
+    "address": null,
+    "photos": 0,
+    "osm": "node/13959839333"
+   },
+   "hidden": [
+    {
+     "id": "5c487c38-53e7-5815-b884-75d0bf5577ad",
+     "source_url": "https://www.openstreetmap.org/node/368734745",
+     "name": "성균관대학교박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "osm": "node/368734745",
+     "distance_m": 414,
+     "review": "성균관대학교 박물관은 하나뿐. 위치가 414 m 어긋남"
+    }
+   ]
+  },
+  {
+   "key": "Bread Cafe Double.H",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "a4ffa132-966d-59a4-a48d-fba0cba41909",
+    "source_url": "https://www.openstreetmap.org/node/4343828889",
+    "name": "Bread Cafe Double.H",
+    "category": "cafe",
+    "address": null,
+    "photos": 0,
+    "osm": "node/4343828889"
+   },
+   "hidden": [
+    {
+     "id": "ce11b13d-4133-5c56-8df3-38f3e543ee9f",
+     "source_url": "https://www.openstreetmap.org/node/4346680189",
+     "name": "Bread & Cafe Double. H",
+     "category": "cafe",
+     "address": null,
+     "photos": 0,
+     "osm": "node/4346680189",
+     "distance_m": 2,
+     "review": "2 m, 전화번호가 같음(지도)"
+    }
+   ]
+  },
+  {
+   "key": "테라커피 연희점",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "463a3e3e-c7cd-515d-9375-3dda3c6b1884",
+    "source_url": "https://www.openstreetmap.org/node/13727831402",
+    "name": "테라커피 연희점",
+    "category": "cafe",
+    "address": null,
+    "photos": 0,
+    "osm": "node/13727831402"
+   },
+   "hidden": [
+    {
+     "id": "33543137-6a5b-501a-9aea-657bf39b3200",
+     "source_url": "https://www.openstreetmap.org/node/12537032286",
+     "name": "테라커피",
+     "category": "cafe",
+     "address": null,
+     "photos": 0,
+     "osm": "node/12537032286",
+     "distance_m": 10,
+     "review": "10 m, 같은 상호(한쪽에 지점 이름)"
+    }
+   ]
+  },
+  {
+   "key": "리움",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "4166ad21-e163-5f70-a2d5-a617d6804028",
+    "source_url": "https://www.openstreetmap.org/node/4392431393",
+    "name": "리움",
+    "category": "museum",
+    "address": null,
+    "photos": 1,
+    "osm": "node/4392431393"
+   },
+   "hidden": [
+    {
+     "id": "f71475ef-9801-524c-8a68-35aab9b57c78",
+     "source_url": "https://www.openstreetmap.org/way/350284406",
+     "name": "Leeum",
+     "category": "museum",
+     "address": null,
+     "photos": 4,
+     "osm": "way/350284406",
+     "distance_m": 37,
+     "move_photos": [
+      {
+       "file_title": "File:Hannam-dong, where art and culture meet.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Hannam-dong%2C_where_art_and_culture_meet.jpg/960px-Hannam-dong%2C_where_art_and_culture_meet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Leeum, Samsung Museum of Art.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Leeum%2C_Samsung_Museum_of_Art.jpg/960px-Leeum%2C_Samsung_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+     ],
+     "review": "리움미술관은 하나뿐. \"리움\" 점과 \"삼성미술관 리움\" 건물이 모두 \"Leeum\" 부지 면 안에 있음"
+    },
+    {
+     "id": "b4f35d13-1e52-51f6-961c-0eba45a9dcda",
+     "source_url": "https://www.openstreetmap.org/way/464463043",
+     "name": "삼성미술관 리움",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "osm": "way/464463043",
+     "distance_m": 58,
+     "review": "리움미술관은 하나뿐. \"리움\" 점과 \"삼성미술관 리움\" 건물이 모두 \"Leeum\" 부지 면 안에 있음"
+    }
+   ]
+  },
+  {
+   "key": "PKM갤러리",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "928485e1-2f23-5867-a0b7-f0224442d711",
+    "source_url": "https://www.openstreetmap.org/node/13682461142",
+    "name": "PKM갤러리",
+    "category": "gallery",
+    "address": null,
+    "photos": 0,
+    "osm": "node/13682461142"
+   },
+   "hidden": [
+    {
+     "id": "7abfe004-b42e-5a4b-813c-848aa6872a66",
+     "source_url": "https://www.openstreetmap.org/node/10014433817",
+     "name": "PKM Galeria de arte",
+     "category": "gallery",
+     "address": null,
+     "photos": 0,
+     "osm": "node/10014433817",
+     "distance_m": 19,
+     "review": "19 m. PKM갤러리의 외국어 표기를 한 번 더 올린 것"
+    }
+   ]
+  },
+  {
+   "key": "사비나미술관",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "45858440-6e94-5e95-9f73-e57ba2d8e08a",
+    "source_url": "https://www.openstreetmap.org/way/626325635",
+    "name": "사비나미술관",
+    "category": "gallery",
+    "address": "서울특별시 은평구  진관1로 93",
+    "photos": 1,
+    "osm": "way/626325635"
+   },
+   "hidden": [
+    {
+     "id": "f11559db-f8aa-5c23-ab21-32066b959107",
+     "source_url": "https://www.openstreetmap.org/node/368725477",
+     "name": "사비나 미술관",
+     "category": "cultural_venue",
+     "address": "서울특별시 종로구  율곡로 49-4",
+     "photos": 3,
+     "osm": "node/368725477",
+     "distance_m": 7705,
+     "move_photos": [
+      {
+       "file_title": "File:Savina museum 20200328 01.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Savina_museum_20200328_01.jpg/960px-Savina_museum_20200328_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Savina museum 20200328 02.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Savina_museum_20200328_02.jpg/960px-Savina_museum_20200328_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Savina museum 20200328 03.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Savina_museum_20200328_03.jpg/960px-Savina_museum_20200328_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+     ],
+     "review": "사비나미술관은 2018년에 안국동에서 진관동으로 옮김. 옛 자리 점에 붙은 사진 3장도 옮긴 뒤(2020년)의 새 건물"
+    }
+   ]
+  },
+  {
+   "key": "석촌호수",
+   "kind": "photo",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "representative": {
+    "id": "7c32489a-e3ed-55fa-84c4-66f3d884f98a",
+    "source_url": "https://www.openstreetmap.org/relation/9856886",
+    "name": "석촌호수",
+    "category": "waterfront",
+    "address": null,
+    "photos": 1,
+    "osm": "relation/9856886"
+   },
+   "hidden": [
+    {
+     "id": "1b311345-86fa-5e1a-bba7-ced603f78239",
+     "source_url": "https://www.openstreetmap.org/way/73533846",
+     "name": "송파나루공원",
+     "category": "park",
+     "address": null,
+     "photos": 69,
+     "osm": "way/73533846",
+     "distance_m": 13,
+     "move_photos": [
+      {
+       "file_title": "File:20230325 석촌호수공원.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/20230325_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90.jpg/960px-20230325_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:20230325 석촌호수공원2.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/20230325_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%902.jpg/960px-20230325_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%902.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:20250409 석촌호수공원 1.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_1.jpg/960px-20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:20250409 석촌호수공원 2.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_2.jpg/960px-20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:20250409 석촌호수공원 3.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_3.jpg/960px-20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:20250409 석촌호수공원 4.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_4.jpg/960px-20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:20250409 석촌호수공원 5.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_5.jpg/960px-20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:20250409 석촌호수공원 6.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_6.jpg/960px-20250409_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:LacSeokchon.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/LacSeokchon.jpg/960px-LacSeokchon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:LacSeokchon2.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/LacSeokchon2.jpg/960px-LacSeokchon2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:LacSeokchon3.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/LacSeokchon3.jpg/960px-LacSeokchon3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World Groupe F Seoul.jpg",
+       "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Lotte_World_Groupe_F_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      {
+       "file_title": "File:Lotte World day view 10.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Lotte_World_day_view_10.jpg/960px-Lotte_World_day_view_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World day view 2.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Lotte_World_day_view_2.jpg/960px-Lotte_World_day_view_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World day view 3.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Lotte_World_day_view_3.jpg/960px-Lotte_World_day_view_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World day view 4.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Lotte_World_day_view_4.jpg/960px-Lotte_World_day_view_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World day view 5.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Lotte_World_day_view_5.jpg/960px-Lotte_World_day_view_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World day view 7.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Lotte_World_day_view_7.jpg/960px-Lotte_World_day_view_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World day view 8.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Lotte_World_day_view_8.jpg/960px-Lotte_World_day_view_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World day view 9.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Lotte_World_day_view_9.jpg/960px-Lotte_World_day_view_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World morning view 1.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Lotte_World_morning_view_1.jpg/960px-Lotte_World_morning_view_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World morning view 5.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Lotte_World_morning_view_5.jpg/960px-Lotte_World_morning_view_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World morning view 6.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Lotte_World_morning_view_6.jpg/960px-Lotte_World_morning_view_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World morning view 7.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Lotte_World_morning_view_7.jpg/960px-Lotte_World_morning_view_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World morning view 9.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Lotte_World_morning_view_9.jpg/960px-Lotte_World_morning_view_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Lotte World night view 2.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Lotte_World_night_view_2.jpg/960px-Lotte_World_night_view_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Rubber Duck in Seoul, October 14, 2014 (2).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Rubber_Duck_in_Seoul%2C_October_14%2C_2014_%282%29.jpg/960px-Rubber_Duck_in_Seoul%2C_October_14%2C_2014_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Seokchon Lake 2.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Seokchon_Lake_2.jpg/960px-Seokchon_Lake_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Seokchon Lake Cherry Blossoms 2020.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Seokchon_Lake_Cherry_Blossoms_2020.jpg/960px-Seokchon_Lake_Cherry_Blossoms_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Seokchon Lake Park - Oct 10 2005.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Seokchon_Lake_Park_-_Oct_10_2005.jpg/960px-Seokchon_Lake_Park_-_Oct_10_2005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Seokchon Lake Park.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Seokchon_Lake_Park.jpg/960px-Seokchon_Lake_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Seokchon Lake in Seoul.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Seokchon_Lake_in_Seoul.jpg/960px-Seokchon_Lake_in_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Seokchon Lake.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Seokchon_Lake.jpg/960px-Seokchon_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Seoul Lotte.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Seoul_Lotte.jpg/960px-Seoul_Lotte.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:Seoul Songpagu sunset.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Seoul_Songpagu_sunset.jpg/960px-Seoul_Songpagu_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:View of Seokchon Lake.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/View_of_Seokchon_Lake.jpg/960px-View_of_Seokchon_Lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 (1).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%281%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 (2).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%282%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 (3).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%283%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 (4).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%284%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 길 (1).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EA%B8%B8_%281%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EA%B8%B8_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 길 (2).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EA%B8%B8_%282%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EA%B8%B8_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 길 (3).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EA%B8%B8_%283%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EA%B8%B8_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 길 (5).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EA%B8%B8_%285%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EA%B8%B8_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 물고기 (1).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EB%AC%BC%EA%B3%A0%EA%B8%B0_%281%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EB%AC%BC%EA%B3%A0%EA%B8%B0_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 물고기 (2).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EB%AC%BC%EA%B3%A0%EA%B8%B0_%282%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EB%AC%BC%EA%B3%A0%EA%B8%B0_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 파노라마 (1).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88_%281%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 파노라마 (2).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88_%282%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 파노라마 (3).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88_%283%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 푯말.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%91%AF%EB%A7%90.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%91%AF%EB%A7%90.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 호수 (1).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%281%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 호수 (10).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%2810%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 호수 (11).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%2811%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 호수 (2).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%282%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 호수 (3).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%283%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 호수 (4).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%284%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 호수 (5).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%285%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 호수 (6).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%286%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 호수 (7).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%287%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 호수 (9).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%289%29.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌 호수공원 호수 분수.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%EB%B6%84%EC%88%98.jpg/960px-%EC%84%9D%EC%B4%8C_%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%ED%98%B8%EC%88%98_%EB%B6%84%EC%88%98.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌호수 - panoramio (1).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98_-_panoramio_%281%29.jpg/960px-%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌호수 - panoramio (2).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98_-_panoramio_%282%29.jpg/960px-%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98_-_panoramio_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌호수 - panoramio (3).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98_-_panoramio_%283%29.jpg/960px-%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98_-_panoramio_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌호수 - panoramio (4).jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98_-_panoramio_%284%29.jpg/960px-%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98_-_panoramio_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌호수 - panoramio.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98_-_panoramio.jpg/960px-%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌호수.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98.jpg/960px-%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:석촌호수와거위.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EC%99%80%EA%B1%B0%EC%9C%84.jpg/960px-%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98%EC%99%80%EA%B1%B0%EC%9C%84.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      {
+       "file_title": "File:잠실 석촌호수.jpg",
+       "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/%EC%9E%A0%EC%8B%A4_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98.jpg/960px-%EC%9E%A0%EC%8B%A4_%EC%84%9D%EC%B4%8C%ED%98%B8%EC%88%98.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      }
+     ],
+     "review": "호수가 공원 안에 100% 들어가고 공원 넓이의 56%. 공원의 다른 이름이 \"석촌호수공원\"이고 사진도 대부분 석촌호수. 총괄팀장 결정으로 같은 곳으로 보고 \"석촌호수\"를 남김"
     }
    ]
   }
@@ -7741,34 +9536,6 @@
    ]
   },
   {
-   "key": "수변 공원",
-   "kind": "generic_name",
-   "verdict": "unclear",
-   "reason": "민락 수변공원의 두 구역일 수 있으나(166 m) 공원 경계를 알 수 없음",
-   "places": [
-    {
-     "id": "1dee5bca-e8dc-5d68-aa9c-d3332a7a4a2b",
-     "source_url": "https://www.openstreetmap.org/way/475779075",
-     "name": "수변 공원",
-     "category": "park",
-     "address": "광안해변로 361 민락공원",
-     "photos": 0,
-     "verdict": "unclear",
-     "reason": "민락 수변공원의 두 구역일 수 있으나(166 m) 공원 경계를 알 수 없음"
-    },
-    {
-     "id": "25faf0b0-add7-51a5-854d-da582da73ac1",
-     "source_url": "https://www.openstreetmap.org/way/759987826",
-     "name": "수변공원",
-     "category": "park",
-     "address": null,
-     "photos": 0,
-     "verdict": "unclear",
-     "reason": "민락 수변공원의 두 구역일 수 있으나(166 m) 공원 경계를 알 수 없음"
-    }
-   ]
-  },
-  {
    "key": "수변공원",
    "kind": "generic_name",
    "verdict": "unclear",
@@ -8101,6 +9868,614 @@
      "photos": 0,
      "verdict": "keep",
      "reason": "요청자 결정(2026-12-21): 승학산·시약산은 숨기지 않고 되살림"
+    }
+   ]
+  },
+  {
+   "key": "세종문화회관·세종문화회관 대극장",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "사진 5장·위키데이터 번호·주소가 모두 같지만, 대극장은 회관 안의 한 건물. \"시설은 다른 곳\" 기준을 따름. 목록에는 지금도 한 곳만 나옴",
+   "places": [
+    {
+     "id": "3575a6c0-88d1-5c2c-ac34-2cd20dc41932",
+     "source_url": "https://www.openstreetmap.org/way/543729863",
+     "name": "세종문화회관",
+     "category": "cultural_venue",
+     "address": "서울특별시 종로구  세종대로 175",
+     "photos": 5,
+     "osm": "way/543729863",
+     "verdict": "unclear",
+     "reason": "사진 5장·위키데이터 번호·주소가 모두 같지만, 대극장은 회관 안의 한 건물. \"시설은 다른 곳\" 기준을 따름. 목록에는 지금도 한 곳만 나옴"
+    },
+    {
+     "id": "aa4af0c8-41b8-5b1c-a4c5-61298c146123",
+     "source_url": "https://www.openstreetmap.org/way/223158436",
+     "name": "세종문화회관 대극장",
+     "category": "cultural_venue",
+     "address": "서울특별시 종로구  세종대로 175",
+     "photos": 5,
+     "osm": "way/223158436",
+     "verdict": "unclear",
+     "reason": "사진 5장·위키데이터 번호·주소가 모두 같지만, 대극장은 회관 안의 한 건물. \"시설은 다른 곳\" 기준을 따름. 목록에는 지금도 한 곳만 나옴"
+    }
+   ]
+  },
+  {
+   "key": "석조전·대한제국역사관",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "대한제국역사관은 석조전 건물 안의 전시관",
+   "places": [
+    {
+     "id": "ee4a4fb6-cc98-530c-8bc1-ce7fa13eeaf6",
+     "source_url": "https://www.openstreetmap.org/relation/19357693",
+     "name": "석조전",
+     "category": "museum",
+     "address": "서울특별시 중구  세종대로 99",
+     "photos": 108,
+     "osm": "relation/19357693",
+     "verdict": "unclear",
+     "reason": "대한제국역사관은 석조전 건물 안의 전시관"
+    },
+    {
+     "id": "a3600f65-147e-5b7e-be0e-f644983a8549",
+     "source_url": "https://www.openstreetmap.org/node/7181112122",
+     "name": "대한제국역사관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "osm": "node/7181112122",
+     "verdict": "unclear",
+     "reason": "대한제국역사관은 석조전 건물 안의 전시관"
+    }
+   ]
+  },
+  {
+   "key": "생명과학박물관·생명과학체험박물관",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "2 m. 같은 박물관일 가능성이 크지만 \"체험박물관\"이라는 이름을 확인하지 못함",
+   "places": [
+    {
+     "id": "ecc8d2dd-88d2-58a6-bfe6-375490b9d4a0",
+     "source_url": "https://www.openstreetmap.org/node/368735446",
+     "name": "생명과학박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 1,
+     "osm": "node/368735446",
+     "verdict": "unclear",
+     "reason": "2 m. 같은 박물관일 가능성이 크지만 \"체험박물관\"이라는 이름을 확인하지 못함"
+    },
+    {
+     "id": "d9275521-2516-5082-9bea-fed375117aff",
+     "source_url": "https://www.openstreetmap.org/node/368734389",
+     "name": "생명과학체험박물관",
+     "category": "museum",
+     "address": null,
+     "photos": 0,
+     "osm": "node/368734389",
+     "verdict": "unclear",
+     "reason": "2 m. 같은 박물관일 가능성이 크지만 \"체험박물관\"이라는 이름을 확인하지 못함"
+    }
+   ]
+  },
+  {
+   "key": "모두예술극장·구세군아트홀",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "주소가 같음(충정로 7). 구세군빌딩을 고쳐 2023년에 연 극장이나, 옛 이름이 구세군아트홀이었는지 확인하지 못함",
+   "places": [
+    {
+     "id": "c924aa7a-92a5-5a68-baeb-97bc0ee2c409",
+     "source_url": "https://www.openstreetmap.org/node/13805210110",
+     "name": "모두예술극장",
+     "category": "cultural_venue",
+     "address": "서대문구   충정로 7",
+     "photos": 1,
+     "osm": "node/13805210110",
+     "verdict": "unclear",
+     "reason": "주소가 같음(충정로 7). 구세군빌딩을 고쳐 2023년에 연 극장이나, 옛 이름이 구세군아트홀이었는지 확인하지 못함"
+    },
+    {
+     "id": "aea1e47e-9259-5379-9161-192a7bab1ede",
+     "source_url": "https://www.openstreetmap.org/node/4456007889",
+     "name": "구세군아트홀",
+     "category": "cultural_venue",
+     "address": "서울특별시 서대문구  충정로 7",
+     "photos": 0,
+     "osm": "node/4456007889",
+     "verdict": "unclear",
+     "reason": "주소가 같음(충정로 7). 구세군빌딩을 고쳐 2023년에 연 극장이나, 옛 이름이 구세군아트홀이었는지 확인하지 못함"
+    }
+   ]
+  },
+  {
+   "key": "ECC 삼성홀·삼성홀",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "125 m. 이화여대 ECC 삼성홀로 보이나 다른 점의 건물을 확인하지 못함",
+   "places": [
+    {
+     "id": "d3502be3-db42-59b3-9b50-3a151c0ebb22",
+     "source_url": "https://www.openstreetmap.org/node/13805210461",
+     "name": "ECC 삼성홀",
+     "category": "cultural_venue",
+     "address": "서대문구   이화여대길 52",
+     "photos": 0,
+     "osm": "node/13805210461",
+     "verdict": "unclear",
+     "reason": "125 m. 이화여대 ECC 삼성홀로 보이나 다른 점의 건물을 확인하지 못함"
+    },
+    {
+     "id": "cc5da518-fe22-52c9-aafc-0f6ba60db9ee",
+     "source_url": "https://www.openstreetmap.org/node/4887002921",
+     "name": "삼성홀",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "node/4887002921",
+     "verdict": "unclear",
+     "reason": "125 m. 이화여대 ECC 삼성홀로 보이나 다른 점의 건물을 확인하지 못함"
+    }
+   ]
+  },
+  {
+   "key": "명보극장·명보아트홀(라온홀)",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "명보극장 건물 안. 이름이 바뀐 것인지 건물 안의 홀인지 모름",
+   "places": [
+    {
+     "id": "75f0749c-3bcf-59c6-b577-9b3b9d6e2019",
+     "source_url": "https://www.openstreetmap.org/way/536527290",
+     "name": "명보극장",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "way/536527290",
+     "verdict": "unclear",
+     "reason": "명보극장 건물 안. 이름이 바뀐 것인지 건물 안의 홀인지 모름"
+    },
+    {
+     "id": "fa8f5f9a-33ab-57ee-94d2-f03966ffce82",
+     "source_url": "https://www.openstreetmap.org/node/13805210292",
+     "name": "명보아트홀(라온홀)",
+     "category": "cultural_venue",
+     "address": "중구   마른내로 47",
+     "photos": 0,
+     "osm": "node/13805210292",
+     "verdict": "unclear",
+     "reason": "명보극장 건물 안. 이름이 바뀐 것인지 건물 안의 홀인지 모름"
+    }
+   ]
+  },
+  {
+   "key": "명보극장·Jump Theathre",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "명보극장 건물 안의 점프 공연장. 지금도 있는지 모름",
+   "places": [
+    {
+     "id": "75f0749c-3bcf-59c6-b577-9b3b9d6e2019",
+     "source_url": "https://www.openstreetmap.org/way/536527290",
+     "name": "명보극장",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "way/536527290",
+     "verdict": "unclear",
+     "reason": "명보극장 건물 안의 점프 공연장. 지금도 있는지 모름"
+    },
+    {
+     "id": "7777cf5d-b5c3-5b76-9113-0fb725429c16",
+     "source_url": "https://www.openstreetmap.org/node/4416300892",
+     "name": "Jump Theathre",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "node/4416300892",
+     "verdict": "unclear",
+     "reason": "명보극장 건물 안의 점프 공연장. 지금도 있는지 모름"
+    }
+   ]
+  },
+  {
+   "key": "알과핵소극장·Sh art hall",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "주소가 같음(동숭길 25). 이름이 바뀐 것인지 두 극장인지 모름",
+   "places": [
+    {
+     "id": "fb19aa88-741e-5383-9671-0a18fdf1e162",
+     "source_url": "https://www.openstreetmap.org/way/357706084",
+     "name": "알과핵소극장",
+     "category": "cultural_venue",
+     "address": "서울특별시 종로구  동숭길 25",
+     "photos": 0,
+     "osm": "way/357706084",
+     "verdict": "unclear",
+     "reason": "주소가 같음(동숭길 25). 이름이 바뀐 것인지 두 극장인지 모름"
+    },
+    {
+     "id": "46e6a989-5270-5861-80ab-339e09dc9b44",
+     "source_url": "https://www.openstreetmap.org/node/13805210357",
+     "name": "Sh art hall",
+     "category": "cultural_venue",
+     "address": "종로구   동숭길 25",
+     "photos": 0,
+     "osm": "node/13805210357",
+     "verdict": "unclear",
+     "reason": "주소가 같음(동숭길 25). 이름이 바뀐 것인지 두 극장인지 모름"
+    }
+   ]
+  },
+  {
+   "key": "한성화랑·한성당화랑",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "좌표가 같음. 한성화랑·한성당화랑이 같은 곳인지 모름",
+   "places": [
+    {
+     "id": "a29c53fe-4e1d-5195-b54c-81ebe05758a2",
+     "source_url": "https://www.openstreetmap.org/node/368727651",
+     "name": "한성화랑",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "node/368727651",
+     "verdict": "unclear",
+     "reason": "좌표가 같음. 한성화랑·한성당화랑이 같은 곳인지 모름"
+    },
+    {
+     "id": "a68a1e6c-e7ec-5a2a-9d4d-7a5e41b74615",
+     "source_url": "https://www.openstreetmap.org/node/368727641",
+     "name": "한성당화랑",
+     "category": "cultural_venue",
+     "address": null,
+     "photos": 0,
+     "osm": "node/368727641",
+     "verdict": "unclear",
+     "reason": "좌표가 같음. 한성화랑·한성당화랑이 같은 곳인지 모름"
+    }
+   ]
+  },
+  {
+   "key": "계남근린공원·계남공원",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "계남공원의 71%가 계남근린공원 안. 근린공원 쪽은 이미 추천에서 빠져 목록에 겹쳐 나오지 않음",
+   "places": [
+    {
+     "id": "343164e8-cd47-5225-aab3-41b4471fb706",
+     "source_url": "https://www.openstreetmap.org/way/276664704",
+     "name": "계남근린공원",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "way/276664704",
+     "verdict": "unclear",
+     "reason": "계남공원의 71%가 계남근린공원 안. 근린공원 쪽은 이미 추천에서 빠져 목록에 겹쳐 나오지 않음"
+    },
+    {
+     "id": "4dc6c59b-e880-5e2c-a1be-5108e1db667c",
+     "source_url": "https://www.openstreetmap.org/way/1442834229",
+     "name": "계남공원",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "way/1442834229",
+     "verdict": "unclear",
+     "reason": "계남공원의 71%가 계남근린공원 안. 근린공원 쪽은 이미 추천에서 빠져 목록에 겹쳐 나오지 않음"
+    }
+   ]
+  },
+  {
+   "key": "경춘숲공원·경춘숲공원",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "같은 이름의 숲길공원 두 구간(틈 173 m)",
+   "places": [
+    {
+     "id": "d1285105-9c3e-5ce9-b97c-1566f1f72db3",
+     "source_url": "https://www.openstreetmap.org/way/1082248340",
+     "name": "경춘숲공원",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "way/1082248340",
+     "verdict": "unclear",
+     "reason": "같은 이름의 숲길공원 두 구간(틈 173 m)"
+    },
+    {
+     "id": "38671aec-e89e-598d-ae94-4e0a6b71dd94",
+     "source_url": "https://www.openstreetmap.org/way/1367926042",
+     "name": "경춘숲공원",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "way/1367926042",
+     "verdict": "unclear",
+     "reason": "같은 이름의 숲길공원 두 구간(틈 173 m)"
+    }
+   ]
+  },
+  {
+   "key": "성라공원·성라공원",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "같은 이름의 공원 두 면(틈 429 m)",
+   "places": [
+    {
+     "id": "98df077d-c84f-5c55-b572-c77f0ff339e4",
+     "source_url": "https://www.openstreetmap.org/relation/11207787",
+     "name": "성라공원",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "relation/11207787",
+     "verdict": "unclear",
+     "reason": "같은 이름의 공원 두 면(틈 429 m)"
+    },
+    {
+     "id": "b1ee9eb2-e835-579a-88cb-99df275c56e0",
+     "source_url": "https://www.openstreetmap.org/way/596138927",
+     "name": "성라공원",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "way/596138927",
+     "verdict": "unclear",
+     "reason": "같은 이름의 공원 두 면(틈 429 m)"
+    }
+   ]
+  },
+  {
+   "key": "응봉산 공원·응봉산",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "봉우리가 공원 안에 있지만 산 전체와 공원의 범위가 다름. 가까워서 목록에는 한 곳만 나옴",
+   "places": [
+    {
+     "id": "eeebe665-cec1-521b-92db-8a8cee8b5a57",
+     "source_url": "https://www.openstreetmap.org/relation/14528902",
+     "name": "응봉산 공원",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "relation/14528902",
+     "verdict": "unclear",
+     "reason": "봉우리가 공원 안에 있지만 산 전체와 공원의 범위가 다름. 가까워서 목록에는 한 곳만 나옴"
+    },
+    {
+     "id": "0f65b557-c900-5522-b53c-a70cc1139c2c",
+     "source_url": "https://www.openstreetmap.org/node/2668327734",
+     "name": "응봉산",
+     "category": "scenic",
+     "address": null,
+     "photos": 1,
+     "osm": "node/2668327734",
+     "verdict": "unclear",
+     "reason": "봉우리가 공원 안에 있지만 산 전체와 공원의 범위가 다름. 가까워서 목록에는 한 곳만 나옴"
+    }
+   ]
+  },
+  {
+   "key": "송도해수욕장·송도유원지",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "해수욕장의 26%가 유원지 면과 겹침. 유원지의 범위가 더 넓은지 모름",
+   "places": [
+    {
+     "id": "ffc81720-ce72-55a3-979e-00eb51bf4640",
+     "source_url": "https://www.openstreetmap.org/way/474957001",
+     "name": "송도해수욕장",
+     "category": "waterfront",
+     "address": null,
+     "photos": 1,
+     "osm": "way/474957001",
+     "verdict": "unclear",
+     "reason": "해수욕장의 26%가 유원지 면과 겹침. 유원지의 범위가 더 넓은지 모름"
+    },
+    {
+     "id": "d46db368-59c5-50b1-933d-28d96dc7abc1",
+     "source_url": "https://www.openstreetmap.org/way/474958008",
+     "name": "송도유원지",
+     "category": "park",
+     "address": null,
+     "photos": 0,
+     "osm": "way/474958008",
+     "verdict": "unclear",
+     "reason": "해수욕장의 26%가 유원지 면과 겹침. 유원지의 범위가 더 넓은지 모름"
+    }
+   ]
+  },
+  {
+   "key": "마이홈(행운)·마이홈",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "주소가 같음(면목로 99). \"행운\"이 다른 상호인지 모름",
+   "places": [
+    {
+     "id": "de2d410e-b9c4-563a-898f-1b9c89899e55",
+     "source_url": "https://www.openstreetmap.org/node/12074632999",
+     "name": "마이홈(행운)",
+     "category": "cafe",
+     "address": "서울특별시 광진구  면목로 99",
+     "photos": 0,
+     "osm": "node/12074632999",
+     "verdict": "unclear",
+     "reason": "주소가 같음(면목로 99). \"행운\"이 다른 상호인지 모름"
+    },
+    {
+     "id": "450b3f18-3815-5b96-b397-1698b30f4680",
+     "source_url": "https://www.openstreetmap.org/node/13851764808",
+     "name": "마이홈",
+     "category": "cafe",
+     "address": "광진구  중곡동 면목로 99",
+     "photos": 0,
+     "osm": "node/13851764808",
+     "verdict": "unclear",
+     "reason": "주소가 같음(면목로 99). \"행운\"이 다른 상호인지 모름"
+    }
+   ]
+  },
+  {
+   "key": "숏 스트리트 커피 고르터스·숏스트리트",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "49 m. 같은 상호의 줄임말일 수 있음",
+   "places": [
+    {
+     "id": "fe4c246a-0b44-5427-9438-b0a3a2276871",
+     "source_url": "https://www.openstreetmap.org/node/5850476585",
+     "name": "숏 스트리트 커피 고르터스",
+     "category": "cafe",
+     "address": "서울특별시 중구",
+     "photos": 0,
+     "osm": "node/5850476585",
+     "verdict": "unclear",
+     "reason": "49 m. 같은 상호의 줄임말일 수 있음"
+    },
+    {
+     "id": "e697971b-dce4-5bd0-86f1-d7641e276f66",
+     "source_url": "https://www.openstreetmap.org/node/12070819852",
+     "name": "숏스트리트",
+     "category": "cafe",
+     "address": null,
+     "photos": 0,
+     "osm": "node/12070819852",
+     "verdict": "unclear",
+     "reason": "49 m. 같은 상호의 줄임말일 수 있음"
+    }
+   ]
+  },
+  {
+   "key": "커피앳웍스 센터원점·커피앳웍스",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "46 m. 센터원점과 같은 매장인지 모름",
+   "places": [
+    {
+     "id": "f813c381-5c20-5556-8c6b-51be8ab73fc0",
+     "source_url": "https://www.openstreetmap.org/node/13851760280",
+     "name": "커피앳웍스 센터원점",
+     "category": "cafe",
+     "address": "중구  수하동 을지로5길 19",
+     "photos": 0,
+     "osm": "node/13851760280",
+     "verdict": "unclear",
+     "reason": "46 m. 센터원점과 같은 매장인지 모름"
+    },
+    {
+     "id": "0469715a-2611-56f6-95fd-874bf5bb0ca2",
+     "source_url": "https://www.openstreetmap.org/node/10158891817",
+     "name": "커피앳웍스",
+     "category": "cafe",
+     "address": null,
+     "photos": 0,
+     "osm": "node/10158891817",
+     "verdict": "unclear",
+     "reason": "46 m. 센터원점과 같은 매장인지 모름"
+    }
+   ]
+  },
+  {
+   "key": "SA HALL·링크아트센터",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "주소가 같고(동숭길 145) 점이 건물 안에 있음. 링크아트센터 안의 홀인지 옛 이름인지 확인하지 못함",
+   "places": [
+    {
+     "id": "dc5c7049-51a1-5981-b895-f9e233efa9b9",
+     "source_url": "https://www.openstreetmap.org/node/13805210425",
+     "name": "SA HALL",
+     "category": "cultural_venue",
+     "address": "종로구   동숭길 145",
+     "photos": 0,
+     "osm": "node/13805210425",
+     "verdict": "unclear",
+     "reason": "주소가 같고(동숭길 145) 점이 건물 안에 있음. 링크아트센터 안의 홀인지 옛 이름인지 확인하지 못함"
+    },
+    {
+     "id": "da1aa88d-cc99-5b9e-9298-99e1533ef358",
+     "source_url": "https://www.openstreetmap.org/way/357953887",
+     "name": "링크아트센터",
+     "category": "cultural_venue",
+     "address": "서울특별시 종로구  동숭길 145",
+     "photos": 0,
+     "osm": "way/357953887",
+     "verdict": "unclear",
+     "reason": "주소가 같고(동숭길 145) 점이 건물 안에 있음. 링크아트센터 안의 홀인지 옛 이름인지 확인하지 못함"
+    }
+   ]
+  },
+  {
+   "key": "페이지룸8·페이지룸8 PAGEROOM8",
+   "kind": "name_variant",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "verdict": "unclear",
+   "reason": "6 m, 같은 화랑이지만 지금 지도에서는 두 점 모두 지워짐. 문을 닫았는지 먼저 확인 필요",
+   "places": [
+    {
+     "id": "fa977bdc-ff30-57af-85bf-1e6106f43580",
+     "source_url": "https://www.openstreetmap.org/node/7232057985",
+     "name": "페이지룸8",
+     "category": "gallery",
+     "address": null,
+     "photos": 0,
+     "osm": "node/7232057985",
+     "verdict": "unclear",
+     "reason": "6 m, 같은 화랑이지만 지금 지도에서는 두 점 모두 지워짐. 문을 닫았는지 먼저 확인 필요"
+    },
+    {
+     "id": "79727c5b-e193-5355-8c24-b5d32a262466",
+     "source_url": "https://www.openstreetmap.org/node/8427819902",
+     "name": "페이지룸8 PAGEROOM8",
+     "category": "cultural_venue",
+     "address": "서울특별시 종로구  북촌로11길 73-10",
+     "photos": 0,
+     "osm": "node/8427819902",
+     "verdict": "unclear",
+     "reason": "6 m, 같은 화랑이지만 지금 지도에서는 두 점 모두 지워짐. 문을 닫았는지 먼저 확인 필요"
     }
    ]
   }

@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "rule": "목록에 있는 장소는 이 사진을 맨 앞에 둔다. 사진이 없어지거나 숨겨지면 원래 순서로 돌아간다. 장소 순서와 점수는 바꾸지 않는다.",
+  "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+  "places": [
+    {
+      "place_id": "5120c532-932d-56d3-81c5-7dd9c0c31786",
+      "place_name": "가시연습지",
+      "file_title": "KTO:kor:2717933:3492916_3",
+      "photo_url": "https://tong.visitkorea.or.kr/cms/resource/16/3492916_image2_1.jpg",
+      "source_url": "https://www.data.go.kr/data/15101578/openapi.do",
+      "shows": "중복을 합치기 전의 대표 사진을 그대로 둠",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "8dca972f-9dac-5fbf-aabe-ee0e90e5ea8f",
+      "place_name": "가회동백인제가옥",
+      "file_title": "File:백인제 가옥 20180707 154524.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/%EB%B0%B1%EC%9D%B8%EC%A0%9C_%EA%B0%80%EC%98%A5_20180707_154524.jpg/960px-%EB%B0%B1%EC%9D%B8%EC%A0%9C_%EA%B0%80%EC%98%A5_20180707_154524.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%EB%B0%B1%EC%9D%B8%EC%A0%9C_%EA%B0%80%EC%98%A5_20180707_154524.jpg",
+      "shows": "안채와 마당",
+      "replaces": "어두운 방문 틈. 제목의 \"내부\" 때문",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "20acdc26-a276-5755-9ab1-b7e224f403a5",
+      "place_name": "감천문화마을",
+      "file_title": "File:Gamcheon Cultural Village, Busan.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Gamcheon_Cultural_Village%2C_Busan.jpg/960px-Gamcheon_Cultural_Village%2C_Busan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gamcheon_Cultural_Village,_Busan.jpg",
+      "shows": "산비탈의 색색 집들",
+      "replaces": "마을 들머리 찻길. 제목의 \"Entrance\" 때문",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "3e425403-dffd-54ed-8d4c-eecb2223c763",
+      "place_name": "경복궁",
+      "file_title": "File:아름다운 경복궁.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4_%EA%B2%BD%EB%B3%B5%EA%B6%81.jpg/960px-%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4_%EA%B2%BD%EB%B3%B5%EA%B6%81.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4_%EA%B2%BD%EB%B3%B5%EA%B6%81.jpg",
+      "shows": "근정전 지붕과 전각들이 한 화면에 들어오는 전경",
+      "replaces": "행사용 북과 악기",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "3d53b447-5735-5625-9ff2-8318a86b81ff",
+      "place_name": "관악산",
+      "file_title": "File:Gwanaksan Seoul KR.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Gwanaksan_Seoul_KR.jpg/960px-Gwanaksan_Seoul_KR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gwanaksan_Seoul_KR.jpg",
+      "shows": "관악산 전체 모습",
+      "replaces": "관악산공원 정문(찻길). 제목의 \"입구\" 때문",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "6d28016e-ebec-5693-b0a2-ed6f303d8520",
+      "place_name": "광안대교",
+      "file_title": "File:The Gwangan Bridge.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/The_Gwangan_Bridge.jpg/960px-The_Gwangan_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Gwangan_Bridge.jpg",
+      "shows": "바다에서 본 다리 전체",
+      "replaces": "차 안에서 앞유리로 찍은 사진",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "3fe8ed45-05ab-5fad-8e2c-7f659665256c",
+      "place_name": "광화문광장",
+      "file_title": "File:Gwangwhamun Place 20260718 06.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Gwangwhamun_Place_20260718_06.jpg/960px-Gwangwhamun_Place_20260718_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gwangwhamun_Place_20260718_06.jpg",
+      "shows": "2026년 7월의 광장과 이순신 동상",
+      "replaces": "2010년의 어두운 사진, 광장이 보이지 않음",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "791e168b-9a58-551b-801e-eff85258e28b",
+      "place_name": "국악박물관",
+      "file_title": "File:Museum of Traditional Korean Music 002.JPG",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Museum_of_Traditional_Korean_Music_002.JPG/960px-Museum_of_Traditional_Korean_Music_002.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Museum_of_Traditional_Korean_Music_002.JPG",
+      "shows": "박물관 건물 정면",
+      "replaces": "가야금 한 점",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "8e7b1b8f-9d1d-5131-82d3-0d63a49df35d",
+      "place_name": "낙동강",
+      "file_title": "File:Nakdong river as seen from a train on Busan metro line 3 20180403 113806.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Nakdong_river_as_seen_from_a_train_on_Busan_metro_line_3_20180403_113806.jpg/960px-Nakdong_river_as_seen_from_a_train_on_Busan_metro_line_3_20180403_113806.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nakdong_river_as_seen_from_a_train_on_Busan_metro_line_3_20180403_113806.jpg",
+      "shows": "부산에서 본 넓은 강",
+      "replaces": "1950년 전쟁 때의 군인 사진(흑백)",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "d7db028b-7ac6-5e33-a06d-97570a567ac8",
+      "place_name": "낙성대공원",
+      "file_title": "File:Naksongde Temple.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Naksongde_Temple.jpg/960px-Naksongde_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Naksongde_Temple.jpg",
+      "shows": "안국사 건물과 담",
+      "replaces": "글씨를 새긴 돌",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "d5905160-e25c-5541-9c59-fb726a0bc18a",
+      "place_name": "난지천공원",
+      "file_title": "File:Nanjicheon-Park.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Nanjicheon-Park.jpg/960px-Nanjicheon-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nanjicheon-Park.jpg",
+      "shows": "난지천공원 가을 숲길",
+      "replaces": "가로등 켜진 저녁 길(어느 공원인지 알 수 없음)",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "299b67ce-c29e-567a-899a-c4127a8b287e",
+      "place_name": "남대문시장",
+      "file_title": "File:남대문시장, gate 6.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%2C_gate_6.jpg/960px-%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%2C_gate_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5,_gate_6.jpg",
+      "shows": "시장 6번 문과 가게 거리",
+      "replaces": "1959년 사진",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "cdc3e4c0-e5da-5414-8134-d34452571359",
+      "place_name": "남산골한옥마을",
+      "file_title": "File:Korea-Seoul-Namsangol-01.jpg",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Korea-Seoul-Namsangol-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Korea-Seoul-Namsangol-01.jpg",
+      "shows": "연못과 정자",
+      "replaces": "방 안 가구",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "d8831d73-2391-5001-8c20-560a91badefd",
+      "place_name": "남산서울타워",
+      "file_title": "File:Seoul Tower (4394893276).jpg",
+      "photo_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Seoul_Tower_%284394893276%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_Tower_(4394893276).jpg",
+      "shows": "산 위의 타워",
+      "replaces": "곰인형 박물관",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "209168cd-7099-5f43-abe7-4705ddb06d16",
+      "place_name": "롯데월드",
+      "file_title": "File:Seoul Lotte World.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Seoul_Lotte_World.jpg/960px-Seoul_Lotte_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_Lotte_World.jpg",
+      "shows": "실내 놀이공원 전체",
+      "replaces": "어두운 놀이기구 안",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "175909d4-f164-578c-b39e-3144cfb67832",
+      "place_name": "롯데월드타워",
+      "file_title": "File:제2롯데월드타워 01.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/%EC%A0%9C2%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C_01.jpg/960px-%EC%A0%9C2%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%EC%A0%9C2%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C_01.jpg",
+      "shows": "거리에서 본 타워",
+      "replaces": "매표소 글자",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "4166ad21-e163-5f70-a2d5-a617d6804028",
+      "place_name": "리움",
+      "file_title": "KTO:kor:130525:130525_first",
+      "photo_url": "https://tong.visitkorea.or.kr/cms/resource/43/4104643_image2_1.jpg",
+      "source_url": "https://www.data.go.kr/data/15101578/openapi.do",
+      "shows": "중복을 합치며 옮겨 온 입구 통로 사진(밤, 앞에 사람)보다 로비 사진이 미술관을 잘 보여 줌",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "3399de31-b19c-5623-b50c-c136134d2cb1",
+      "place_name": "보라매공원",
+      "file_title": "File:20240427 보라매공원 연못 2.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/20240427_%EB%B3%B4%EB%9D%BC%EB%A7%A4%EA%B3%B5%EC%9B%90_%EC%97%B0%EB%AA%BB_2.jpg/960px-20240427_%EB%B3%B4%EB%9D%BC%EB%A7%A4%EA%B3%B5%EC%9B%90_%EC%97%B0%EB%AA%BB_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:20240427_%EB%B3%B4%EB%9D%BC%EB%A7%A4%EA%B3%B5%EC%9B%90_%EC%97%B0%EB%AA%BB_2.jpg",
+      "shows": "연못과 나무",
+      "replaces": "전시용 헬기. 제목의 영어 낱말 때문",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "eece0782-a835-5d92-b7ce-95c427d33bdc",
+      "place_name": "부산타워",
+      "file_title": "File:Busan Tower and Yongdusan Park 20200522 003.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Busan_Tower_and_Yongdusan_Park_20200522_003.jpg/960px-Busan_Tower_and_Yongdusan_Park_20200522_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Busan_Tower_and_Yongdusan_Park_20200522_003.jpg",
+      "shows": "타워와 광장",
+      "replaces": "흑백 골목, 타워가 작게 보임",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "7e9b381b-e8d2-5d73-97c0-d3a1af013cc9",
+      "place_name": "부산항대교",
+      "file_title": "File:Bukhang Bridge.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Bukhang_Bridge.jpg/960px-Bukhang_Bridge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bukhang_Bridge.jpg",
+      "shows": "완공된 다리",
+      "replaces": "공사 중인 다리(흑백)",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "0303c897-629b-57c0-bfa4-7b9e6d0c3e5e",
+      "place_name": "북촌한옥마을",
+      "file_title": "File:Bukchon Hanok Village 01.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Bukchon_Hanok_Village_01.jpg/960px-Bukchon_Hanok_Village_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_01.jpg",
+      "shows": "한옥 골목길",
+      "replaces": "한 업소의 대문",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "5c19d625-29da-5b8c-aea4-7d6b9edd700f",
+      "place_name": "사근진해수욕장",
+      "file_title": "KTO:kor:128727:4095599_3",
+      "photo_url": "https://tong.visitkorea.or.kr/cms/resource/99/4095599_image2_1.jpg",
+      "source_url": "https://www.data.go.kr/data/15101578/openapi.do",
+      "shows": "중복을 합치기 전의 대표 사진을 그대로 둠",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "ae79e6a2-0ca0-53b4-ab38-dab5fd603c69",
+      "place_name": "사라봉공원",
+      "file_title": "KTO:kor:126454:Luz3ze",
+      "photo_url": "https://tong.visitkorea.or.kr/cms/resource_photo/59/3406859_image2_1.jpg",
+      "source_url": "https://www.data.go.kr/data/15101578/openapi.do",
+      "shows": "중복을 합치기 전의 대표 사진을 그대로 둠",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "ff8cbe19-7179-540b-9926-9f4ea98c2f54",
+      "place_name": "서대문독립공원",
+      "file_title": "File:서대문독립공원의 모습.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/%EC%84%9C%EB%8C%80%EB%AC%B8%EB%8F%85%EB%A6%BD%EA%B3%B5%EC%9B%90%EC%9D%98_%EB%AA%A8%EC%8A%B5.jpg/960px-%EC%84%9C%EB%8C%80%EB%AC%B8%EB%8F%85%EB%A6%BD%EA%B3%B5%EC%9B%90%EC%9D%98_%EB%AA%A8%EC%8A%B5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%EC%84%9C%EB%8C%80%EB%AC%B8%EB%8F%85%EB%A6%BD%EA%B3%B5%EC%9B%90%EC%9D%98_%EB%AA%A8%EC%8A%B5.jpg",
+      "shows": "공원 산책로와 잔디",
+      "replaces": "공원 밖 이진아기념도서관",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "dd4b9c75-14b4-5eb8-b0d9-2838daf386f4",
+      "place_name": "서울식물원",
+      "file_title": "File:Seoul botanic park 05.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Seoul_botanic_park_05.jpg/960px-Seoul_botanic_park_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_botanic_park_05.jpg",
+      "shows": "온실 안 전체",
+      "replaces": "선인장 하나",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "7c32489a-e3ed-55fa-84c4-66f3d884f98a",
+      "place_name": "석촌호수",
+      "file_title": "File:Seokchon Lake Park.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Seokchon_Lake_Park.jpg/960px-Seokchon_Lake_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seokchon_Lake_Park.jpg",
+      "shows": "벚꽃길을 따라 넓게 보이는 호수",
+      "replaces": "롯데월드타워가 가운데 선 호수 사진(같은 호수)",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "eb3d0021-97a6-50b5-8cee-0b22da77b30d",
+      "place_name": "송정해수욕장",
+      "file_title": "KTO:kor:126080:3495929_7",
+      "photo_url": "https://tong.visitkorea.or.kr/cms/resource/29/3495929_image2_1.jpg",
+      "source_url": "https://www.data.go.kr/data/15101578/openapi.do",
+      "shows": "모래사장과 바다, 송정 글자 조형물",
+      "replaces": "카약이 화면의 주인공",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "2f78eeb6-a4b8-5b5b-9832-908b87c0ae62",
+      "place_name": "양재시민의숲",
+      "file_title": "File:Yangjae Citizens' Forest 01.JPG",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Yangjae_Citizens%27_Forest_01.JPG/960px-Yangjae_Citizens%27_Forest_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Yangjae_Citizens%27_Forest_01.JPG",
+      "shows": "숲길",
+      "replaces": "숲 밖의 하천",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "919ff5ee-8566-53af-aaff-76b4236da60f",
+      "place_name": "여의도샛강생태공원",
+      "file_title": "File:여의도샛강생태공원 전경 07.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%EC%97%AC%EC%9D%98%EB%8F%84%EC%83%9B%EA%B0%95%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90_%EC%A0%84%EA%B2%BD_07.jpg/960px-%EC%97%AC%EC%9D%98%EB%8F%84%EC%83%9B%EA%B0%95%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90_%EC%A0%84%EA%B2%BD_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%EC%97%AC%EC%9D%98%EB%8F%84%EC%83%9B%EA%B0%95%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90_%EC%A0%84%EA%B2%BD_07.jpg",
+      "shows": "샛강 물길",
+      "replaces": "찻길과 자전거길",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "03a425ce-a0b2-5048-bacb-e3cad6fcd999",
+      "place_name": "연주대",
+      "file_title": "File:Yeonjudae, 2011-03-26.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Yeonjudae%2C_2011-03-26.jpg/960px-Yeonjudae%2C_2011-03-26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Yeonjudae,_2011-03-26.jpg",
+      "shows": "절벽 위 연주대",
+      "replaces": "해 질 녘의 다른 봉우리, 연주대가 거의 보이지 않음",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "731fbd97-ab65-5d8b-8cbd-901846dc6e58",
+      "place_name": "올림픽공원",
+      "file_title": "File:Seoul Olympic Park 2017 3.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Seoul_Olympic_Park_2017_3.jpg/960px-Seoul_Olympic_Park_2017_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_Olympic_Park_2017_3.jpg",
+      "shows": "몽촌호와 언덕",
+      "replaces": "핸드볼경기장 출입구. 제목의 \"입구\"라는 말 때문에 앞에 옴",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "7c69d5eb-caa7-5cf1-b700-065e03e7825e",
+      "place_name": "월드컵공원",
+      "file_title": "File:20241103 월드컵공원 내부3.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg",
+      "shows": "낮의 억새밭",
+      "replaces": "가로등 켜진 저녁 길",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "e94cb7fc-bc9d-534d-82ef-2d70c8bafdd5",
+      "place_name": "이촌한강공원",
+      "file_title": "KTO:kor:970636:970636_first",
+      "photo_url": "https://tong.visitkorea.or.kr/cms/resource/62/4123162_image2_1.jpg",
+      "source_url": "https://www.data.go.kr/data/15101578/openapi.do",
+      "shows": "중복을 합치기 전의 대표 사진을 그대로 둠",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "71de1a61-bdef-5c97-b5a3-2b440aac223c",
+      "place_name": "이화장",
+      "file_title": "File:Ihwajang Entrance.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Ihwajang_Entrance.jpg/960px-Ihwajang_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ihwajang_Entrance.jpg",
+      "shows": "이화장 대문과 담",
+      "replaces": "이화장 앞 찻길",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "04c400ff-bb5b-5744-a53d-f0828d54adc7",
+      "place_name": "재한국 국제연합 기념공원",
+      "file_title": "File:UN Memorial Cemetery in Korea October 2023.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/UN_Memorial_Cemetery_in_Korea_October_2023.jpg/960px-UN_Memorial_Cemetery_in_Korea_October_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:UN_Memorial_Cemetery_in_Korea_October_2023.jpg",
+      "shows": "묘역 전체",
+      "replaces": "정문 안내판과 경비병",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "0815b948-55de-53d5-8484-48fd458eab6a",
+      "place_name": "제주목관아",
+      "file_title": "File:Gwandeokjeong Pavilion and Jeju Mok Office 2.JPG",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Gwandeokjeong_Pavilion_and_Jeju_Mok_Office_2.JPG/960px-Gwandeokjeong_Pavilion_and_Jeju_Mok_Office_2.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gwandeokjeong_Pavilion_and_Jeju_Mok_Office_2.JPG",
+      "shows": "목관아 정문과 관덕정",
+      "replaces": "옆에 있는 관덕정만 보임",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "b79d2adf-9506-5599-8ecc-81e4daab0a79",
+      "place_name": "평화의공원",
+      "file_title": "File:Pyeonghwa (Peace) Park.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Pyeonghwa_%28Peace%29_Park.jpg/960px-Pyeonghwa_%28Peace%29_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pyeonghwa_(Peace)_Park.jpg",
+      "shows": "평화의공원 단풍 숲",
+      "replaces": "가로등 켜진 저녁 길(어느 공원인지 알 수 없음)",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "2e0cb25b-3cec-5129-83ef-99ab0f52cd12",
+      "place_name": "하늘공원",
+      "file_title": "ARP008ai1",
+      "photo_url": "https://archive.visitseoul.net/upload/encoding/image/2025/11/b6e485423ccd48eb9d82ff0034ce2216.jpg",
+      "source_url": "https://archive.visitseoul.net/ko/contents/ARP008ai1",
+      "shows": "하늘공원 억새 산책길",
+      "replaces": "가로등 켜진 저녁 길(어느 공원인지 알 수 없음)",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "067615b6-b0d4-5621-b1e0-b4cefa181d12",
+      "place_name": "환구단",
+      "file_title": "File:Hwangudan 1.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Hwangudan_1.jpg/960px-Hwangudan_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hwangudan_1.jpg",
+      "shows": "황궁우와 마당",
+      "replaces": "오래된 흑백 사진",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "place_id": "8be55f53-3e9c-5899-a374-b9808567a969",
+      "place_name": "효창공원",
+      "file_title": "File:Hyochang Park.jpg",
+      "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Hyochang_Park.jpg/960px-Hyochang_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hyochang_Park.jpg",
+      "shows": "공원 잔디와 숲",
+      "replaces": "어린이 놀이터",
+      "checked_at": "2026-12-28"
+    }
+  ]
+}
