@@ -1,0 +1,1069 @@
+{
+ "browse-390": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "12": 6,
+   "13": 5,
+   "14": 2,
+   "15": 2,
+   "16": 3,
+   "28": 1
+  },
+  "fontKinds": 7,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "16px": 1,
+   "24px": 4,
+   "12px": 1,
+   "22px": 3
+  },
+  "buttons": 20,
+  "smallButtons": [],
+  "textColorCount": 3,
+  "bgColorCount": 6,
+  "overlaysOnPhotos": [],
+  "cardCount": 12,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 456,
+  "cardWidth": 346,
+  "photoHeights": [
+   112
+  ],
+  "hScroll": false,
+  "scrollWidth": 390,
+  "title": "서울 종로·북촌 둘러보기 · 포토스팟",
+  "tab": [
+   "처음으로",
+   "서울",
+   "부산",
+   "제주",
+   "강릉",
+   "촬영일 달력 열기",
+   "경복궁, 운영시간 · 금 09:00–17:00 (정규), 살펴볼 촬영 배",
+   "경회지, 서울 종로·북촌 기준 · 0.1km (직선)",
+   "국립민속박물관, 대표사진 배경 · 입체적인 구조, 서울 종로·북촌 기준 ",
+   "국립현대미술관 서울관, 운영시간 · 등록 운영시간 · 재확인 필요, 대표",
+   "금호미술관, 운영시간 · 등록 운영시간 · 재확인 필요, 대표사진 배경 ",
+   "국립고궁박물관, 운영시간 · 금 09:30–17:30 (정규), 공간 ·",
+   "대림미술관, 대표사진 배경 · 직선적인 구조, 서울 종로·북촌 기준 · ",
+   "아트선재센터, 운영시간 · 등록 운영시간 · 재확인 필요, 대표사진 배경",
+   "세계 장신구 박물관, 대표사진 배경 · 직선적인 구조, 서울 종로·북촌 ",
+   "백인제가옥, 서울 종로·북촌 기준 · 0.5km (직선)",
+   "서울교육박물관, 대표사진 배경 · 직선적인 구조, 서울 종로·북촌 기준 ",
+   "대한민국역사박물관, 운영시간 · 등록 운영시간 · 재확인 필요, 대표사진",
+   "이 조건으로 맞춤 추천 설정",
+   "개인정보 안내 · 통계 선택"
+  ]
+ },
+ "home-390": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "11": 4,
+   "12": 9,
+   "13": 5,
+   "14": 1,
+   "15": 1,
+   "16": 2,
+   "17": 1,
+   "18": 1,
+   "22": 1,
+   "30": 1
+  },
+  "fontKinds": 11,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 담는 장소",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "FIND YOUR PHOTOSPOT",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 피아크",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "다음 사진의 배경",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 모모스 영도",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (20",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "피아크 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "모모스 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "이용 조건 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "나를 위한 오늘의 배경",
+    "size": 11,
+    "top": 161,
+    "visible": true
+   },
+   {
+    "text": "추천 시작 장소",
+    "size": 11,
+    "top": 287,
+    "visible": true
+   },
+   {
+    "text": "현재 적용: 기본 프로필 · 사주·일진 미반영",
+    "size": 11,
+    "top": 569,
+    "visible": true
+   },
+   {
+    "text": "5km ·2026-12-11",
+    "size": 11,
+    "top": 622,
+    "visible": true
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 861,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1017,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1173,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1795,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1951,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2133,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2315,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2471,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2627,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2783,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2939,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3095,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3251,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3407,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3563,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3737,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3911,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4085,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4259,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4433,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4589,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4763,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4937,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5137,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5311,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5485,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5659,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5833,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 6007,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 6163,
+    "visible": false
+   },
+   {
+    "text": "서울 종로·북촌주변 추천이에요. 방문 전 영업 여부와 ",
+    "size": 11,
+    "top": 6273,
+    "visible": false
+   },
+   {
+    "text": "© OpenStreetMap contributors· ",
+    "size": 11,
+    "top": 6339,
+    "visible": false
+   }
+  ],
+  "radii": {
+   "22px": 2,
+   "16px": 1,
+   "24px": 4
+  },
+  "buttons": 46,
+  "smallButtons": [
+   {
+    "label": "베타 안내 닫기",
+    "w": 21,
+    "h": 36,
+    "top": 103
+   }
+  ],
+  "textColorCount": 4,
+  "bgColorCount": 6,
+  "overlaysOnPhotos": [],
+  "cardCount": 30,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 789,
+  "cardWidth": 346,
+  "photoHeights": [
+   112
+  ],
+  "hScroll": false,
+  "scrollWidth": 390,
+  "title": "포토스팟",
+  "tab": [
+   "처음으로",
+   "♡ 저장한 장소",
+   "내 정보 · 설정",
+   "베타 안내 닫기",
+   "내 주변에서 찾기",
+   "도시·주요 장소에서 선택",
+   "전체",
+   "카페 및 식당",
+   "여행 명소",
+   "축제·행사 공간",
+   "촬영일·거리·시간",
+   "정합도 판단 기준 상세",
+   "청계천공원 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항목 ·",
+   "청계천 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항목 · 사",
+   "우정총국 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항목 · ",
+   "Plus 살펴보기",
+   "사주·일진 추천 추가",
+   "기본 추천만 볼게요",
+   "식민지역사박물관 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항",
+   "국립고궁박물관 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항목",
+   "아트선재센터 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항목 ",
+   "북촌미술관 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항목 ·",
+   "탑골공원 팔각정 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항",
+   "덕수궁 중명전 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항목",
+   "환구단 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 4/7항목 · 사",
+   "한국의집 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 4/7항목 · ",
+   "서울 동관왕묘 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항목",
+   "서울시립미술관 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 6/7항목",
+   "운현궁 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항목 · 사",
+   "경희궁 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항목 · 사",
+   "북악산 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가 5/7",
+   "안산 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가 5/7항",
+   "서울광장 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가 4/",
+   "와룡공원 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가 4/",
+   "마로니에공원 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가 ",
+   "창덕궁 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 6/7항목 · 사",
+   "사비나 미술관 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가",
+   "국립현대미술관 서울관 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아",
+   "인왕산 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가 5/7",
+   "손기정체육공원 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가",
+   "장충단공원 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가 5",
+   "탑골공원 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가 4/",
+   "서대문독립공원 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가",
+   "남산 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요 / 평가 4/7항",
+   "남산서울타워 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 5/7항목 "
+  ]
+ },
+ "home-320": {
+  "viewport": {
+   "w": 320,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "11": 4,
+   "12": 8,
+   "13": 5,
+   "14": 1,
+   "15": 1,
+   "16": 2,
+   "17": 1,
+   "18": 1,
+   "22": 1,
+   "30": 1
+  },
+  "fontKinds": 11,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 위한 오늘의 배경",
+    "size": 11,
+    "top": 161,
+    "visible": true
+   },
+   {
+    "text": "추천 시작 장소",
+    "size": 11,
+    "top": 287,
+    "visible": true
+   },
+   {
+    "text": "현재 적용: 기본 프로필 · 사주·일진 미반영",
+    "size": 11,
+    "top": 560,
+    "visible": true
+   },
+   {
+    "text": "5km ·2026-12-11",
+    "size": 11,
+    "top": 622,
+    "visible": true
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 898,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1072,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1246,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1886,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2060,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2278,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2496,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2670,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2844,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3018,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3192,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3366,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3540,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3714,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3888,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4062,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4236,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4410,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4584,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4758,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4932,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5106,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5280,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5498,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5672,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5846,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 6020,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 6194,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 6368,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 6542,
+    "visible": false
+   },
+   {
+    "text": "서울 종로·북촌주변 추천이에요. 방문 전 영업 여부와 ",
+    "size": 11,
+    "top": 6670,
+    "visible": false
+   },
+   {
+    "text": "© OpenStreetMap contributors· ",
+    "size": 11,
+    "top": 6736,
+    "visible": false
+   }
+  ],
+  "radii": {
+   "22px": 2,
+   "16px": 1,
+   "24px": 4
+  },
+  "buttons": 46,
+  "smallButtons": [
+   {
+    "label": "베타 안내 닫기",
+    "w": 21,
+    "h": 36,
+    "top": 103
+   }
+  ],
+  "textColorCount": 4,
+  "bgColorCount": 6,
+  "overlaysOnPhotos": [],
+  "cardCount": 30,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 808,
+  "cardWidth": 276,
+  "photoHeights": [
+   92
+  ],
+  "hScroll": false,
+  "scrollWidth": 320
+ },
+ "browse-320": {
+  "viewport": {
+   "w": 320,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "12": 6,
+   "13": 5,
+   "14": 2,
+   "15": 2,
+   "16": 2,
+   "28": 1
+  },
+  "fontKinds": 7,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "16px": 1,
+   "24px": 4,
+   "12px": 1,
+   "22px": 2
+  },
+  "buttons": 20,
+  "smallButtons": [],
+  "textColorCount": 3,
+  "bgColorCount": 6,
+  "overlaysOnPhotos": [],
+  "cardCount": 12,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 478,
+  "cardWidth": 276,
+  "photoHeights": [
+   92
+  ],
+  "hScroll": false,
+  "scrollWidth": 320
+ },
+ "home-1280": {
+  "viewport": {
+   "w": 1280,
+   "h": 900
+  },
+  "fontSizesInView": {
+   "10": 2,
+   "11": 4,
+   "12": 11,
+   "13": 5,
+   "14": 1,
+   "15": 1,
+   "16": 2,
+   "17": 1,
+   "18": 1,
+   "22": 1,
+   "30": 1
+  },
+  "fontKinds": 11,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 위한 오늘의 배경",
+    "size": 11,
+    "top": 161,
+    "visible": true
+   },
+   {
+    "text": "추천 시작 장소",
+    "size": 11,
+    "top": 287,
+    "visible": true
+   },
+   {
+    "text": "현재 적용: 기본 프로필 · 사주·일진 미반영",
+    "size": 11,
+    "top": 569,
+    "visible": true
+   },
+   {
+    "text": "5km ·2026-12-11",
+    "size": 11,
+    "top": 622,
+    "visible": true
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 842,
+    "visible": true
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 998,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1154,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1731,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 1887,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2069,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2251,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2407,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2563,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2719,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 2875,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3031,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3187,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3343,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3499,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3655,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3811,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 3967,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4123,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4279,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4435,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4591,
+    "visible": false
+   },
+   {
+    "text": "평가 6/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4747,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 4929,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5085,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5241,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5397,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5553,
+    "visible": false
+   },
+   {
+    "text": "평가 4/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5709,
+    "visible": false
+   },
+   {
+    "text": "평가 5/7항목 · 사진 분석 반영",
+    "size": 10,
+    "top": 5865,
+    "visible": false
+   },
+   {
+    "text": "서울 종로·북촌주변 추천이에요. 방문 전 영업 여부와 ",
+    "size": 11,
+    "top": 5975,
+    "visible": false
+   },
+   {
+    "text": "© OpenStreetMap contributors· ",
+    "size": 11,
+    "top": 6024,
+    "visible": false
+   }
+  ],
+  "radii": {
+   "22px": 2,
+   "16px": 1,
+   "24px": 4
+  },
+  "buttons": 46,
+  "smallButtons": [
+   {
+    "label": "베타 안내 닫기",
+    "w": 21,
+    "h": 36,
+    "top": 103
+   }
+  ],
+  "textColorCount": 4,
+  "bgColorCount": 6,
+  "overlaysOnPhotos": [],
+  "cardCount": 30,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 770,
+  "cardWidth": 636,
+  "photoHeights": [
+   112
+  ],
+  "hScroll": false,
+  "scrollWidth": 1280
+ },
+ "browse-1280": {
+  "viewport": {
+   "w": 1280,
+   "h": 900
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "12": 8,
+   "13": 5,
+   "14": 2,
+   "15": 2,
+   "16": 3,
+   "28": 1
+  },
+  "fontKinds": 7,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "16px": 1,
+   "24px": 4,
+   "12px": 1,
+   "22px": 3
+  },
+  "buttons": 20,
+  "smallButtons": [],
+  "textColorCount": 3,
+  "bgColorCount": 6,
+  "overlaysOnPhotos": [],
+  "cardCount": 12,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 437,
+  "cardWidth": 636,
+  "photoHeights": [
+   112
+  ],
+  "hScroll": false,
+  "scrollWidth": 1280
+ }
+}
