@@ -839,6 +839,787 @@
           "notes": "덕수궁 미술관(way/181574568) 중복 정리로 옮겨 온 7차 서울 사진(2026-12-21). 7차 검수: 덕수궁 미술관(석조전 서관) 외관과 계단, 지상 시점, 인물 없음. 덕수궁관 건물 사진"
         }
       ]
+    },
+    {
+      "place_id": "2e0cb25b-3cec-5129-83ef-99ab0f52cd12",
+      "place_name": "하늘공원",
+      "policy": "reviewed_spaces_only",
+      "checked_at": "2026-12-28",
+      "method": "visual-space-subject-review-v1",
+      "source_category": "https://commons.wikimedia.org/wiki/Category:World_Cup_Park,_Seoul",
+      "photos": [
+        {
+          "file_title": "File:20241103 월드컵공원 내부.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:20241103 월드컵공원 내부2.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:20241103 월드컵공원 내부3.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg",
+          "subject": "space",
+          "notes": "하늘공원(억새밭·해바라기밭)을 찍은 사진"
+        },
+        {
+          "file_title": "File:A stream (6907569197).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/A_stream_%286907569197%29.jpg/960px-A_stream_%286907569197%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:A_stream_(6907569197).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 16 (10471408226).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/KOCIS_Korea_Autumn_SkyPark_16_%2810471408226%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_16_%2810471408226%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_16_(10471408226).jpg",
+          "subject": "space",
+          "notes": "하늘공원(억새밭·해바라기밭)을 찍은 사진"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 17 (10471407646).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/KOCIS_Korea_Autumn_SkyPark_17_%2810471407646%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_17_%2810471407646%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_17_(10471407646).jpg",
+          "subject": "space",
+          "notes": "하늘공원(억새밭·해바라기밭)을 찍은 사진"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 18 (10471578603).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/KOCIS_Korea_Autumn_SkyPark_18_%2810471578603%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_18_%2810471578603%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_18_(10471578603).jpg",
+          "subject": "space",
+          "notes": "하늘공원(억새밭·해바라기밭)을 찍은 사진"
+        },
+        {
+          "file_title": "File:Nanjicheon-Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Nanjicheon-Park.jpg/960px-Nanjicheon-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Nanjicheon-Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Noeul Park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Noeul_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Noeul_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Pyeonghwa (Peace) Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Pyeonghwa_%28Peace%29_Park.jpg/960px-Pyeonghwa_%28Peace%29_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Pyeonghwa_(Peace)_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Sunflowers in the Sky Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sunflowers_in_the_Sky_Park.jpg/960px-Sunflowers_in_the_Sky_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Sunflowers_in_the_Sky_Park.jpg",
+          "subject": "space",
+          "notes": "하늘공원(억새밭·해바라기밭)을 찍은 사진"
+        },
+        {
+          "file_title": "File:ViewofKoreanpark.JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/ViewofKoreanpark.JPG/960px-ViewofKoreanpark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:ViewofKoreanpark.JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:World Cup Park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/World_Cup_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:World_Cup_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:World-Cup-Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/World-Cup-Park.jpg/960px-World-Cup-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:World-Cup-Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Wouldcup park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Wouldcup_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Wouldcup_park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (1).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%281%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(1).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (2).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%282%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(2).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (3).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%283%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(3).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (4).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%284%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(4).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (5).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%285%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%285%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(5).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (6).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%286%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%286%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(6).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (7).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%287%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(7).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (8).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%288%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%288%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(8).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (9).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%289%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%289%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(9).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 파노라마.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "ARP008ai1",
+          "photo_url": "https://archive.visitseoul.net/upload/encoding/image/2025/11/b6e485423ccd48eb9d82ff0034ce2216.jpg",
+          "source_url": "https://archive.visitseoul.net/ko/contents/ARP008ai1",
+          "subject": "space",
+          "notes": "억새 사이 산책길, 지상 시점, 인물 없음. 노원·도봉 쪽 하늘공원(way/1363817319)에 잘못 붙어 있던 7차 서울 사진을 옮김(2026-12-28)"
+        }
+      ]
+    },
+    {
+      "place_id": "b79d2adf-9506-5599-8ecc-81e4daab0a79",
+      "place_name": "평화의공원",
+      "policy": "reviewed_spaces_only",
+      "checked_at": "2026-12-28",
+      "method": "visual-space-subject-review-v1",
+      "source_category": "https://commons.wikimedia.org/wiki/Category:World_Cup_Park,_Seoul",
+      "photos": [
+        {
+          "file_title": "File:20241103 월드컵공원 내부.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:20241103 월드컵공원 내부2.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:20241103 월드컵공원 내부3.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:A stream (6907569197).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/A_stream_%286907569197%29.jpg/960px-A_stream_%286907569197%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:A_stream_(6907569197).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 16 (10471408226).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/KOCIS_Korea_Autumn_SkyPark_16_%2810471408226%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_16_%2810471408226%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_16_(10471408226).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 17 (10471407646).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/KOCIS_Korea_Autumn_SkyPark_17_%2810471407646%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_17_%2810471407646%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_17_(10471407646).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 18 (10471578603).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/KOCIS_Korea_Autumn_SkyPark_18_%2810471578603%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_18_%2810471578603%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_18_(10471578603).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Nanjicheon-Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Nanjicheon-Park.jpg/960px-Nanjicheon-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Nanjicheon-Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Noeul Park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Noeul_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Noeul_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Pyeonghwa (Peace) Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Pyeonghwa_%28Peace%29_Park.jpg/960px-Pyeonghwa_%28Peace%29_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Pyeonghwa_(Peace)_Park.jpg",
+          "subject": "space",
+          "notes": "평화의공원을 찍은 사진"
+        },
+        {
+          "file_title": "File:Sunflowers in the Sky Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sunflowers_in_the_Sky_Park.jpg/960px-Sunflowers_in_the_Sky_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Sunflowers_in_the_Sky_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:ViewofKoreanpark.JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/ViewofKoreanpark.JPG/960px-ViewofKoreanpark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:ViewofKoreanpark.JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:World Cup Park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/World_Cup_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:World_Cup_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:World-Cup-Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/World-Cup-Park.jpg/960px-World-Cup-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:World-Cup-Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Wouldcup park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Wouldcup_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Wouldcup_park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (1).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%281%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(1).JPG",
+          "subject": "space",
+          "notes": "평화의공원을 찍은 사진"
+        },
+        {
+          "file_title": "File:평화의공원 (2).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%282%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(2).JPG",
+          "subject": "space",
+          "notes": "평화의공원을 찍은 사진"
+        },
+        {
+          "file_title": "File:평화의공원 (3).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%283%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(3).JPG",
+          "subject": "space",
+          "notes": "평화의공원을 찍은 사진"
+        },
+        {
+          "file_title": "File:평화의공원 (4).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%284%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(4).JPG",
+          "subject": "space",
+          "notes": "평화의공원을 찍은 사진"
+        },
+        {
+          "file_title": "File:평화의공원 (5).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%285%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%285%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(5).JPG",
+          "subject": "space",
+          "notes": "평화의공원을 찍은 사진"
+        },
+        {
+          "file_title": "File:평화의공원 (6).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%286%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%286%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(6).JPG",
+          "subject": "space",
+          "notes": "평화의공원을 찍은 사진"
+        },
+        {
+          "file_title": "File:평화의공원 (7).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%287%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(7).JPG",
+          "subject": "space",
+          "notes": "평화의공원을 찍은 사진"
+        },
+        {
+          "file_title": "File:평화의공원 (8).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%288%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%288%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(8).JPG",
+          "subject": "space",
+          "notes": "평화의공원을 찍은 사진"
+        },
+        {
+          "file_title": "File:평화의공원 (9).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%289%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%289%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(9).JPG",
+          "subject": "space",
+          "notes": "평화의공원을 찍은 사진"
+        },
+        {
+          "file_title": "File:평화의공원 파노라마.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg",
+          "subject": "space",
+          "notes": "평화의공원을 찍은 사진"
+        }
+      ]
+    },
+    {
+      "place_id": "d5905160-e25c-5541-9c59-fb726a0bc18a",
+      "place_name": "난지천공원",
+      "policy": "reviewed_spaces_only",
+      "checked_at": "2026-12-28",
+      "method": "visual-space-subject-review-v1",
+      "source_category": "https://commons.wikimedia.org/wiki/Category:World_Cup_Park,_Seoul",
+      "photos": [
+        {
+          "file_title": "File:20241103 월드컵공원 내부.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:20241103 월드컵공원 내부2.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:20241103 월드컵공원 내부3.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:A stream (6907569197).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/A_stream_%286907569197%29.jpg/960px-A_stream_%286907569197%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:A_stream_(6907569197).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 16 (10471408226).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/KOCIS_Korea_Autumn_SkyPark_16_%2810471408226%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_16_%2810471408226%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_16_(10471408226).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 17 (10471407646).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/KOCIS_Korea_Autumn_SkyPark_17_%2810471407646%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_17_%2810471407646%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_17_(10471407646).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 18 (10471578603).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/KOCIS_Korea_Autumn_SkyPark_18_%2810471578603%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_18_%2810471578603%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_18_(10471578603).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Nanjicheon-Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Nanjicheon-Park.jpg/960px-Nanjicheon-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Nanjicheon-Park.jpg",
+          "subject": "space",
+          "notes": "난지천공원을 찍은 사진"
+        },
+        {
+          "file_title": "File:Noeul Park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Noeul_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Noeul_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Pyeonghwa (Peace) Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Pyeonghwa_%28Peace%29_Park.jpg/960px-Pyeonghwa_%28Peace%29_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Pyeonghwa_(Peace)_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Sunflowers in the Sky Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sunflowers_in_the_Sky_Park.jpg/960px-Sunflowers_in_the_Sky_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Sunflowers_in_the_Sky_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:ViewofKoreanpark.JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/ViewofKoreanpark.JPG/960px-ViewofKoreanpark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:ViewofKoreanpark.JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:World Cup Park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/World_Cup_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:World_Cup_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:World-Cup-Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/World-Cup-Park.jpg/960px-World-Cup-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:World-Cup-Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:Wouldcup park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Wouldcup_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Wouldcup_park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (1).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%281%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(1).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (2).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%282%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(2).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (3).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%283%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(3).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (4).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%284%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(4).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (5).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%285%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%285%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(5).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (6).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%286%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%286%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(6).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (7).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%287%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(7).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (8).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%288%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%288%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(8).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 (9).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%289%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%289%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(9).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        },
+        {
+          "file_title": "File:평화의공원 파노라마.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 다섯 공원이 함께 쓰는 묶음의 사진. 이 공원을 찍은 것인지 확인되지 않음"
+        }
+      ]
+    },
+    {
+      "place_id": "024e9f2a-398f-595f-9542-08008bdfc14c",
+      "place_name": "난지한강공원",
+      "policy": "reviewed_spaces_only",
+      "checked_at": "2026-12-28",
+      "method": "visual-space-subject-review-v1",
+      "source_category": "https://commons.wikimedia.org/wiki/Category:World_Cup_Park,_Seoul",
+      "photos": [
+        {
+          "file_title": "File:20241103 월드컵공원 내부.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%80.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:20241103 월드컵공원 내부2.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%802.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:20241103 월드컵공원 내부3.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg/960px-20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:20241103_%EC%9B%94%EB%93%9C%EC%BB%B5%EA%B3%B5%EC%9B%90_%EB%82%B4%EB%B6%803.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:A stream (6907569197).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/A_stream_%286907569197%29.jpg/960px-A_stream_%286907569197%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:A_stream_(6907569197).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 16 (10471408226).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/KOCIS_Korea_Autumn_SkyPark_16_%2810471408226%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_16_%2810471408226%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_16_(10471408226).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 17 (10471407646).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/KOCIS_Korea_Autumn_SkyPark_17_%2810471407646%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_17_%2810471407646%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_17_(10471407646).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:KOCIS Korea Autumn SkyPark 18 (10471578603).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/KOCIS_Korea_Autumn_SkyPark_18_%2810471578603%29.jpg/960px-KOCIS_Korea_Autumn_SkyPark_18_%2810471578603%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_Autumn_SkyPark_18_(10471578603).jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:Nanjicheon-Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Nanjicheon-Park.jpg/960px-Nanjicheon-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Nanjicheon-Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:Noeul Park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Noeul_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Noeul_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:Pyeonghwa (Peace) Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Pyeonghwa_%28Peace%29_Park.jpg/960px-Pyeonghwa_%28Peace%29_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Pyeonghwa_(Peace)_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:Sunflowers in the Sky Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sunflowers_in_the_Sky_Park.jpg/960px-Sunflowers_in_the_Sky_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Sunflowers_in_the_Sky_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:ViewofKoreanpark.JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/ViewofKoreanpark.JPG/960px-ViewofKoreanpark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:ViewofKoreanpark.JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:World Cup Park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/World_Cup_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:World_Cup_Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:World-Cup-Park.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/World-Cup-Park.jpg/960px-World-Cup-Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:World-Cup-Park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:Wouldcup park.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/80/Wouldcup_park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Wouldcup_park.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:평화의공원 (1).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%281%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(1).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:평화의공원 (2).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%282%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(2).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:평화의공원 (3).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%283%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(3).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:평화의공원 (4).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%284%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(4).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:평화의공원 (5).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%285%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%285%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(5).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:평화의공원 (6).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%286%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%286%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(6).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:평화의공원 (7).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%287%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(7).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:평화의공원 (8).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%288%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%288%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(8).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:평화의공원 (9).JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%289%29.JPG/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%289%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_(9).JPG",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        },
+        {
+          "file_title": "File:평화의공원 파노라마.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg/960px-%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%ED%8F%89%ED%99%94%EC%9D%98%EA%B3%B5%EC%9B%90_%ED%8C%8C%EB%85%B8%EB%9D%BC%EB%A7%88.jpg",
+          "subject": "unverified",
+          "notes": "월드컵공원 묶음의 사진. 난지한강공원을 찍은 사진이 아님"
+        }
+      ]
+    },
+    {
+      "place_id": "41a46a2f-0f33-505a-81ff-134ba2fdf621",
+      "place_name": "청계폭포",
+      "policy": "reviewed_spaces_only",
+      "checked_at": "2026-12-28",
+      "method": "visual-space-subject-review-v1",
+      "source_category": "https://archive.visitseoul.net/ko/contents/ARP005151",
+      "photos": [
+        {
+          "file_title": "ARP005151",
+          "photo_url": "https://archive.visitseoul.net/upload/encoding/image/2021/07/061ebaa710874cc7bf37d0a4875edb5d.jpg",
+          "source_url": "https://archive.visitseoul.net/ko/contents/ARP005151",
+          "subject": "unverified",
+          "notes": "종로구 청계광장의 폭포분수(자료 해시태그 #청계광장). 이곳은 청계산의 폭포"
+        }
+      ]
+    },
+    {
+      "place_id": "71823d8c-cd68-5bf6-b472-cb4fc7964e84",
+      "place_name": "나비정원",
+      "policy": "reviewed_spaces_only",
+      "checked_at": "2026-12-28",
+      "method": "visual-space-subject-review-v1",
+      "source_category": "https://archive.visitseoul.net/ko/contents/ARP002y41",
+      "photos": [
+        {
+          "file_title": "ARP002y41",
+          "photo_url": "https://archive.visitseoul.net/upload/encoding/image/2020/12/img_migration_3820.jpg",
+          "source_url": "https://archive.visitseoul.net/ko/contents/ARP002y41",
+          "subject": "unverified",
+          "notes": "노원구 불암산 나비정원(자료 해시태그 #불암산·#노원구). 이곳은 서울숲 안의 나비정원"
+        }
+      ]
     }
   ],
   "photos": [

@@ -17,7 +17,7 @@
 | 603a044c-3b26-50b5-8ac9-dc313ed1e44c | 경희궁 · gyeonghui-01/02 | 정면 건축 / 마당 인물 | [관람안내](https://museum.seoul.go.kr/www/support/ghp/supportBranchGHPShow.jsp?sso=ok) | 부분 통제·촬영·실제 진입 동선 |
 | 2e36f567-36c0-542c-924a-11c5cd2d8f0c | 국립고궁박물관 · palace-museum-01/02 | 외관 / 접근 공간 | [박물관 공식](https://www.gogung.go.kr/gogung/main/main.do) | 시설 주변 접근·지점별 촬영 조건 |
 | 64dcd142-8201-52d2-9cbb-64ec642873c7 | 대한민국역사박물관 · much-01/02 | 정면 / 지상 진입부 | [관람·촬영 유의사항](https://www.much.go.kr/MUCH/contents/M01020100000.do) | 지상 핀 확인. 옥상 조감뷰 제외 |
-| 2dab768d-79b3-5970-9d9e-53eb5579346d | 국립정동극장 · theatre-01/02 | 외관 / 야외마당 | [시설 소개](https://www.jeongdong.or.kr/portal/main/contents.do?menuNo=200011) | 비공연일 마당 출입·촬영·공사 여부 |
+| d35f577c-3efb-5957-aa7d-76502dbb689b | 국립정동극장 · theatre-01/02 | 외관 / 야외마당 | [시설 소개](https://www.jeongdong.or.kr/portal/main/contents.do?menuNo=200011) | 비공연일 마당 출입·촬영·공사 여부 |
 
 덕수궁과 경희궁은 카탈로그의 동명이인·중복 노드 중 주소가 확인된 시설 ID 하나만 사용했다. 장소 중심 좌표는 촬영 핀으로 복사하지 않았다. 기존 사진 URL과 SQLite SHA-256 `12bd640466c8104ab2e331785f000526964c6c71ea1ce859b1bb0806f8e60996`를 보존한다. 매니페스트는 신규 후보 JSON 해시만 추가한다.
 

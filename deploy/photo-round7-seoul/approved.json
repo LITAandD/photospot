@@ -2991,13 +2991,13 @@
  },
  {
   "place": {
-   "id": "8b5320f5-bfe9-5416-aece-5ac48169b542",
+   "id": "e94cb7fc-bc9d-534d-82ef-2d70c8bafdd5",
    "name": "이촌한강공원",
    "category": "park",
    "address": null,
-   "lat": 37.5157058,
-   "lng": 126.9785615,
-   "source_url": "https://www.openstreetmap.org/way/815751336",
+   "lat": 37.5185912,
+   "lng": 126.9737959,
+   "source_url": "https://www.openstreetmap.org/way/416763235",
    "city": "서울",
    "priority": null
   },
@@ -3050,17 +3050,34 @@
    "한강공원",
    "이촌한강공원",
    "한강"
-  ]
+  ],
+  "place_repinned": {
+   "from": {
+    "id": "8b5320f5-bfe9-5416-aece-5ac48169b542",
+    "name": "이촌한강공원",
+    "category": "park",
+    "address": null,
+    "lat": 37.5157058,
+    "lng": 126.9785615,
+    "source_url": "https://www.openstreetmap.org/way/815751336",
+    "city": "서울",
+    "priority": null
+   },
+   "reason": "duplicate_of_reviewed_place",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "note": "같은 장소의 중복 등록(way/815751336)에서 way/416763235로 옮김. 사진·라이선스·출처·검수 내용은 그대로."
+  }
  },
  {
   "place": {
-   "id": "701a72b2-f9aa-5dff-a824-b93daf7129a4",
+   "id": "2e0cb25b-3cec-5129-83ef-99ab0f52cd12",
    "name": "하늘공원",
    "category": "park",
    "address": null,
-   "lat": 37.6643574,
-   "lng": 127.0761154,
-   "source_url": "https://www.openstreetmap.org/way/1363817319",
+   "lat": 37.5682111,
+   "lng": 126.8854731,
+   "source_url": "https://www.openstreetmap.org/way/474196879",
    "city": "서울",
    "priority": null
   },
@@ -3113,7 +3130,24 @@
    "마포구",
    "억새",
    "억새축제"
-  ]
+  ],
+  "place_repinned": {
+   "from": {
+    "id": "701a72b2-f9aa-5dff-a824-b93daf7129a4",
+    "name": "하늘공원",
+    "category": "park",
+    "address": null,
+    "lat": 37.6643574,
+    "lng": 127.0761154,
+    "source_url": "https://www.openstreetmap.org/way/1363817319",
+    "city": "서울",
+    "priority": null
+   },
+   "reason": "photo_of_another_place",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "note": "이름이 같은 다른 장소(way/1363817319)에서 way/474196879로 옮김. 사진·라이선스·출처·검수 내용은 그대로."
+  }
  },
  {
   "place": {

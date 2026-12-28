@@ -256,6 +256,9 @@ def main():
         data = build(conn)
     finally:
         conn.close()
+    if OUTPUT.exists():                                                 # keep the second round (2026-12-28)
+        from scripts.build_place_duplicates_2 import carry_over
+        data = carry_over(data, json.loads(OUTPUT.read_text(encoding='utf-8')))
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     counts = {}
     for g in data['groups']:

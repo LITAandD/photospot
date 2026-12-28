@@ -26,6 +26,8 @@ import urllib.error
 from . import place_catalog as catalog
 from .place_categories import GROUPS
 from .photo_framing import prefer_close_views, thumbnail_rank
+from .place_covers import cover_first
+from .place_duplicates import moved_photo_sources
 from .pose_reference import reference_for
 from .photo_subjects import recommended_photo
 
@@ -329,6 +331,24 @@ def candidates(client, places, include_categories=True):
     return files
 
 
+def candidates_with_moved(client, places, moved, include_categories=True):
+    """candidates() plus the photos moved off hidden duplicates (place_duplicates.moved_photo_sources).
+
+    They are found through the hidden record's own map tags and credited to the place that was
+    kept. Only the listed files count; anything else linked to the hidden record stays out.
+    """
+    files = candidates(client, places, include_categories)
+    active_ids = {place['id'] for place in places}
+    moved = [source for source in moved if source[1] in active_ids]
+    if moved:
+        found = candidates(client, [row for row, _, _ in moved], include_categories)
+        for row, kept, titles in moved:
+            for title in titles:
+                match = found.get(title, {}).get(row['id'])
+                if match: files[title].setdefault(kept, match)
+    return files
+
+
 def store_photos(records, path=None):
     now = datetime.now(timezone.utc).isoformat()
     with catalog.connect(path) as conn:
@@ -421,11 +441,12 @@ def link(client, direct_only=False):
     with catalog.connect() as conn:
         initialize(conn)
         places = [dict(r) for r in conn.execute('SELECT * FROM places WHERE active=1')]
+        moved = moved_photo_sources(conn)
     # Save representative photos first, then collect the remaining category photos.
-    direct = candidates(client, places, include_categories=False)
+    direct = candidates_with_moved(client, places, moved, include_categories=False)
     accepted = import_files(client, direct)
     if not direct_only:
-        files = candidates(client, places)
+        files = candidates_with_moved(client, places, moved)
         files = {title: {pid: match for pid, match in matches.items() if pid not in direct.get(title, {})}
                  for title, matches in files.items()}
         files = {title: matches for title, matches in files.items() if matches}
@@ -506,7 +527,7 @@ def photos_for(ids, path=None):
             'original_url': row['original_url'], 'title': title,
             'width': row['width'], 'height': row['height'],
             'pose_reference': reference_for(row['url'], row['source_url'])}))
-    return {pid: prefer_close_views(photos) for pid, photos in result.items()}
+    return {pid: cover_first(pid, prefer_close_views(photos)) for pid, photos in result.items()}
 
 
 def main():

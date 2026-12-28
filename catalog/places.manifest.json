@@ -1,5 +1,5 @@
 {
- "bytes": 14934016,
+ "bytes": 14962688,
  "file": "places.sqlite3",
  "imports": {
   "busan": {
@@ -72,7 +72,7 @@
  "pipeline_data_sha256": {
   "cafe_photos.json": "f5bcf5a67e4b6550c73b5eeee8070eb406be6e0a6fec80cd28c8a20e11a3e538",
   "cafe_popularity.json": "8167a0bc03bfa53854ed962ee8f9e40b2094abaf3c278f70d8ad3fd4c365e9a0",
-  "catalog_photo_reviews.json": "2de53bb0d1e7e4117327a8c6b03efc75fdc43cd548d919a1cf76e02adc3bf292",
+  "catalog_photo_reviews.json": "0de3d184ba7db73e93363c1e57c8fa7d83ceaaf8e7d5a3de1b03833d35514f26",
   "dining_curation.json": "0adc465946c15747560c784dc9acc656829eb52b48a982ed8c9dbeaf57a7f90d",
   "dining_osm.json": "5c40bc43aba4b67e5053c2f7d4dd6a9fdfc2d8ea8aceabefea1832096cd1c30d",
   "instagram_places.json": "d564087be3c396fd74351cceb91e9cbfd740782c3f397a2325a50e1b0937e1a7",
@@ -86,20 +86,21 @@
   "photo_framing_reviews.json": "c852b4328e64a2e3cea5729f24b1a1f7c4881e264affaaf0124c2f038df6ef2e",
   "photo_viewpoint_reviews.json": "8a68e5ab737187aca56d3b7e026db5ef17c5466f62ac721f13ef43f6d1dd2909",
   "place_classifications.json": "59f50978e46c485a8162b1a14bf61f66e4544c89b6a9cdce10b4626ebf62728b",
+  "place_cover_photos.json": "12ea081de50f1fe7abd80241c7c2f9fee73ac4e9b9a48cb833705211e8d879bd",
   "place_descriptions.json": "6eed25096044ed0ce68e548aa382abc1460f41a4bd63c212d7bca4339ea0a35f",
-  "place_duplicates.json": "c83262e250d9d015ef33fdabb63fe92b29bd74774a915118609a0a1bebd6e3fb",
+  "place_duplicates.json": "165b93ac77cd9e949130cd44afcbddf2195eb02756f96adc733513b1af3f077a",
   "place_editorial.json": "c4f1c85f05f9f84fd27beb3875b9fed3f630fc9ab2e38ac3cd267c7f5340d71f",
   "place_hours.json": "6010a8a84ae6d8e5b5b70dfa3e92c664a53f77854bc5c89b8596377433f28bd8",
-  "place_photo_subject_reviews.json": "3112b38ac6531f8492e03bc1ec81dd9dc92d6cd8292da0c3f85f1aba3ab939b8",
+  "place_photo_subject_reviews.json": "936f017784daad8e54cfecf1185d53bcd6ce0c6bafee27bb98aa065d05d03508",
   "pose_reference_reviews.json": "9530958d34d83e98f5586a9f7ceb9a85cb6afda2f4fea9d97561ef2a628a717d",
   "public_place_info.json": "2a2edcfbd0f20e6c4dde19fe8d4a3f6adf48f48d58119d61849c97c9550b8c33",
-  "shot_guides.json": "7e544b71618f62d61e35d0b6ba96fc40a058f11ea4b61c0990160025a99c8299",
+  "shot_guides.json": "14380e5a554262f917889d1a5c2baea08e9d49c3dfbfae3d88642553ecbc624e",
   "visitor_pilot_gyeongbokgung.json": "f3dabadfa84458631add893ff07d259002ac1ad9a2c708424010f75583d34c5e",
   "visitors_2025.json": "369ae12d6742c694927665268b4bb5459f6adf910c038f30e43d455a02e8c904"
  },
  "schema_sha256": "90df8a34f22a0ca566ac4102e0cd0f354fe6630d9870be314aa0997bb70ff6e0",
  "schema_version": 1,
- "sha256": "12d2436a1b8232d068e0d11822dd97840bfc979b74cf7a427cb39610cb5d213e",
+ "sha256": "e25b0f6025d24ed2bbd62292f9b8d813d07ab66f9a7a65849f67f05ae946be2c",
  "source_timestamps": {
   "cafe_popularity": {
    "checked_at": "2026-10-06"
@@ -118,7 +119,7 @@
    "fetched_at": "2026-12-28"
   },
   "catalog_visuals": {
-   "checked_at": "2026-12-28T01:52:26.955471+00:00"
+   "checked_at": "2026-12-28T05:42:18.171352+00:00"
   },
   "imports": {
    "fetched_at": "2026-10-08T05:37:32.924814+00:00",

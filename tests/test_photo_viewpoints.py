@@ -6,7 +6,7 @@ import pytest
 from fastapi import BackgroundTasks, HTTPException
 
 from api import catalog_bridge, catalog_media, photo_likes, photo_like_routes
-from pipeline import catalog_photos, catalog_visuals, photo_subjects
+from pipeline import catalog_photos, catalog_visuals, photo_subjects, place_duplicates
 from pipeline.photo_identity import photo_id
 from pipeline.photo_viewpoints import REVIEWS, bird_view
 
@@ -90,12 +90,16 @@ def test_feed_gallery_bookmarks_counts_and_like_ranking_use_filtered_photos(cata
              {'like_count': 1_000_000, 'liked': True} for review in REVIEWS for place in review['places']}
     ranked = photo_likes.rank(photos, votes, True)
     bookmarks = catalog_bridge.bookmark_rows(ids)
+    # A saved duplicate that is hidden now shows the place that was kept, so its cover is that place's.
+    shown = {pid: place_duplicates.canonical(pid) for pid in ids}
+    covers = catalog_media.photos_for(set(shown.values()))
     for pid in ids:
         gallery = photos.get(pid, [])
         assert counts.get(pid, 0) == len(gallery)
         assert all(not bird_view(p['url'], p['source_url'], p['title']) for p in ranked.get(pid, []))
         cover = bookmarks[pid]['cover_photo']
-        assert (cover['url'] if cover else None) == (gallery[0]['url'] if gallery else None)
+        kept = covers.get(shown[pid], [])
+        assert (cover['url'] if cover else None) == (kept[0]['url'] if kept else None)
     for review in REVIEWS:
         assert review['checked_at'] and review['notes'] and review['places']
         assert review['viewpoint'] == 'bird_view' and review['method'] == 'visual-viewpoint-review-v1'

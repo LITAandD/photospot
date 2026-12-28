@@ -216,21 +216,68 @@ def test_shipped_snapshot_has_one_active_place_per_processed_group(shipped):
         state = dict(conn.execute('SELECT id, active FROM places'))
     assert data['groups'] and all(state[g['representative']['id']] == 1 for g in data['groups'])
     hidden = [h['id'] for g in data['groups'] for h in g['hidden']]
-    assert len(hidden) == len(set(hidden)) == 232 and all(state[pid] == 0 for pid in hidden)
+    assert len(hidden) == len(set(hidden)) == 232 + 53 and all(state[pid] == 0 for pid in hidden)
     # Held groups (different cafe addresses, generic names) were left unchanged.
     assert all(state[p['id']] == 1 for h in data['held'] for p in h['places'])
-    # Applying the reviewed list to the shipped snapshot again changes nothing.
+    # Applying the reviewed lists to the shipped snapshot again changes nothing.
+    from scripts import build_place_duplicates_2 as second
     with sqlite3.connect(shipped) as conn:
         conn.row_factory = sqlite3.Row
         assert duplicates.apply(conn) == {'hidden': [], 'moved_photos': [], 'skipped': []}
+        assert not any(second.apply(conn, second.load(second.DECISIONS)).values())
+
+
+def test_second_round_matches_its_decisions_and_survives_a_rebuild_of_the_first(shipped):
+    from scripts import build_place_duplicates_2 as second
+    data, decisions = second.load(second.OUTPUT), second.load(second.DECISIONS)
+    later = [g for g in data['groups'] if 'review_source' in g]
+    assert [(g['representative']['osm'], [h['osm'] for h in g['hidden'] if 'merged_from' not in h], g['hidden'][0]['review'])
+            for g in later] == [(d['keep'], d['hide'], d['evidence']) for d in decisions['groups']]
+    assert sum(len(d['hide']) for d in decisions['groups']) == 53
+    assert all((ROOT / g['review_source']).is_file() for g in later)
+    names = {g['representative']['name'] for g in later}
+    # Team decisions: the full name of the private hall stays, and lake and park are one place.
+    assert {'한국SGI성북문화회관', '석촌호수', '리움'} <= names and not {'성북문화회관', '송파나루공원'} & names
+    # A round-one representative hidden now hands its records to the new one instead of forming a chain.
+    museum = next(g for g in later if g['representative']['name'] == '정동진시간박물관')
+    assert sorted(h.get('merged_from') is None for h in museum['hidden']) == [False] * 5 + [True]
+    with sqlite3.connect(shipped) as conn:
+        for hidden in museum['hidden']:
+            assert duplicates.canonical(hidden['id']) == museum['representative']['id']
+        # The two photos the review left behind did not move.
+        kept = {(p['place'], p['file_title']) for p in decisions['photos_not_moved']}
+        assert {(f'{kind}/{ref}', title) for kind, ref, title in conn.execute(
+            'SELECT osm_type, osm_id, file_title FROM catalog_photos c JOIN places p ON p.id=c.place_id')} >= kept
+    first = {**data, 'groups': [g for g in data['groups'] if 'review_source' not in g],
+             'held': [h for h in data['held'] if 'review_source' not in h]}
+    assert second.carry_over(first, data) == data
 
 
 def test_moved_photos_show_on_the_representative(shipped):
     from api.catalog_media import photos_for
     data = json.loads(duplicates.MANIFEST.read_text(encoding='utf-8'))
     moves = [(g['key'], g['representative']['id'], m['url']) for g in data['groups'] for h in g['hidden'] for m in h.get('move_photos', [])]
-    assert {key for key, _, _ in moves} == {'국립민속박물관', '송정해수욕장', '국립현대미술관 덕수궁관·덕수궁 미술관'}
+    assert {key for key, _, _ in moves} == {
+        '국립민속박물관', '송정해수욕장', '국립현대미술관 덕수궁관·덕수궁 미술관',
+        # second round (2026-12-28)
+        '덕수궁 중명전', '가회동백인제가옥', '사근진해수욕장', '가시연습지', '사라봉공원', '이촌한강공원', '리움', '사비나미술관', '석촌호수'}
     for key, rep, url in moves:
         shown = photos_for([rep]).get(rep, [])
         assert url in [p['url'] for p in shown], key
         assert all(p['attribution'] and p['license'] for p in shown)
+
+
+def test_moved_photos_keep_their_credit_licence_and_source(shipped):
+    """The record a moved photo was reviewed under now names the new place, and nothing else about it changed."""
+    from api.catalog_media import photos_for
+    from scripts import build_place_duplicates_2 as second
+    rows = [(r['place'], r['place_repinned']['from'], r['photo']['url'], r['photo']['credit'], r['photo']['license_url'])
+            for r in second.load(second.TOURISM) if r.get('place_repinned', {}).get('review_source') == second.load(second.DECISIONS)['review_source']]
+    rows += [(r['place'], r['place_repinned']['from'], r['app_url'], r['credit'], r['license_url'])
+             for r in second.load(ROOT / 'deploy/photo-round7-seoul/approved.json')
+             if r.get('place_repinned', {}).get('review_source') == second.load(second.DECISIONS)['review_source']]
+    assert len(rows) == 7
+    for place, before, url, credit, licence in rows:
+        shown = next(p for p in photos_for([place['id']])[place['id']] if p['url'] == url)
+        assert (shown['attribution'], shown['license_url']) == (credit, licence)
+        assert place['id'] != before['id'] and url not in [p['url'] for p in photos_for([before['id']]).get(before['id'], [])]

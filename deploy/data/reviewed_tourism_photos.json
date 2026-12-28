@@ -65,12 +65,12 @@
    "mapy": "37.7894061273"
   },
   "place": {
-   "id": "e28eb211-1f93-52fc-b8f8-e07f14ee0def",
-   "name": "경포가시연습지",
-   "source_url": "https://www.openstreetmap.org/node/13988334403",
+   "id": "5120c532-932d-56d3-81c5-7dd9c0c31786",
+   "name": "가시연습지",
+   "source_url": "https://www.openstreetmap.org/way/471360033",
    "address": null,
-   "lat": 37.7888002,
-   "lng": 128.8974168
+   "lat": 37.7903355,
+   "lng": 128.9018215
   },
   "photo": {
    "operation": "detailImage2",
@@ -107,6 +107,20 @@
     "color_analysis": true,
     "form_analysis": true
    }
+  },
+  "place_repinned": {
+   "from": {
+    "id": "e28eb211-1f93-52fc-b8f8-e07f14ee0def",
+    "name": "경포가시연습지",
+    "source_url": "https://www.openstreetmap.org/node/13988334403",
+    "address": null,
+    "lat": 37.7888002,
+    "lng": 128.8974168
+   },
+   "reason": "duplicate_of_reviewed_place",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "note": "같은 장소의 중복 등록(node/13988334403)에서 way/471360033로 옮김. 사진·라이선스·출처·검수 내용은 그대로. 공통정보 좌표와 새 장소 좌표 거리 297m."
   }
  },
  {
@@ -399,12 +413,12 @@
    "mapy": "37.8127060786"
   },
   "place": {
-   "id": "f4f576ad-8d3b-5a7b-b7ff-587fe30b891d",
-   "name": "사근진해변",
-   "source_url": "https://www.openstreetmap.org/node/2375891382",
+   "id": "5c19d625-29da-5b8c-aea4-7d6b9edd700f",
+   "name": "사근진해수욕장",
+   "source_url": "https://www.openstreetmap.org/way/671165990",
    "address": null,
-   "lat": 37.8128204,
-   "lng": 128.8987427
+   "lat": 37.812569,
+   "lng": 128.8988371
   },
   "photo": {
    "operation": "detailCommon2",
@@ -442,6 +456,20 @@
     "color_analysis": true,
     "form_analysis": true
    }
+  },
+  "place_repinned": {
+   "from": {
+    "id": "f4f576ad-8d3b-5a7b-b7ff-587fe30b891d",
+    "name": "사근진해변",
+    "source_url": "https://www.openstreetmap.org/node/2375891382",
+    "address": null,
+    "lat": 37.8128204,
+    "lng": 128.8987427
+   },
+   "reason": "duplicate_of_reviewed_place",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "note": "같은 장소의 중복 등록(node/2375891382)에서 way/671165990로 옮김. 사진·라이선스·출처·검수 내용은 그대로. 공통정보 좌표와 새 장소 좌표 거리 16m."
   }
  },
  {
@@ -735,12 +763,12 @@
    "mapy": "33.5175946428"
   },
   "place": {
-   "id": "0cd3aba9-5c7c-5227-abae-9d05f6dc93a9",
-   "name": "사라봉",
-   "source_url": "https://www.openstreetmap.org/node/3746150325",
+   "id": "ae79e6a2-0ca0-53b4-ab38-dab5fd603c69",
+   "name": "사라봉공원",
+   "source_url": "https://www.openstreetmap.org/way/572268256",
    "address": null,
-   "lat": 33.5181076,
-   "lng": 126.5448002
+   "lat": 33.5173679,
+   "lng": 126.5468164
   },
   "photo": {
    "operation": "detailImage2",
@@ -778,6 +806,20 @@
     "color_analysis": true,
     "form_analysis": true
    }
+  },
+  "place_repinned": {
+   "from": {
+    "id": "0cd3aba9-5c7c-5227-abae-9d05f6dc93a9",
+    "name": "사라봉",
+    "source_url": "https://www.openstreetmap.org/node/3746150325",
+    "address": null,
+    "lat": 33.5181076,
+    "lng": 126.5448002
+   },
+   "reason": "duplicate_of_reviewed_place",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "note": "같은 장소의 중복 등록(node/3746150325)에서 way/572268256로 옮김. 사진·라이선스·출처·검수 내용은 그대로. 공통정보 좌표와 새 장소 좌표 거리 68m."
   }
  },
  {
@@ -1309,12 +1351,12 @@
    "mapy": "37.5804153635"
   },
   "place": {
-   "id": "7e323e90-8b02-5ffd-a8ea-e4df05ee1356",
-   "name": "백인제가옥",
-   "source_url": "https://www.openstreetmap.org/node/7230569985",
-   "address": null,
-   "lat": 37.5823845,
-   "lng": 126.9821147
+   "id": "8dca972f-9dac-5fbf-aabe-ee0e90e5ea8f",
+   "name": "가회동백인제가옥",
+   "source_url": "https://www.openstreetmap.org/way/611541494",
+   "address": "서울특별시 종로구  북촌로7길 16",
+   "lat": 37.5807135,
+   "lng": 126.9841722
   },
   "photo": {
    "operation": "detailImage2",
@@ -1352,6 +1394,20 @@
     "color_analysis": true,
     "form_analysis": true
    }
+  },
+  "place_repinned": {
+   "from": {
+    "id": "7e323e90-8b02-5ffd-a8ea-e4df05ee1356",
+    "name": "백인제가옥",
+    "source_url": "https://www.openstreetmap.org/node/7230569985",
+    "address": null,
+    "lat": 37.5823845,
+    "lng": 126.9821147
+   },
+   "reason": "duplicate_of_reviewed_place",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "note": "같은 장소의 중복 등록(node/7230569985)에서 way/611541494로 옮김. 사진·라이선스·출처·검수 내용은 그대로. 공통정보 좌표와 새 장소 좌표 거리 33m."
   }
  },
  {
@@ -15435,12 +15491,12 @@
    "mapy": "37.5667252702"
   },
   "place": {
-   "id": "2dfbc8ce-811a-5e99-9b91-43c9a7b1ebfe",
-   "name": "중명전",
-   "source_url": "https://www.openstreetmap.org/relation/10754626",
-   "address": null,
-   "lat": 37.5665567,
-   "lng": 126.9725404
+   "id": "a133eea8-fe35-50b1-8402-e975f2bee89d",
+   "name": "덕수궁 중명전",
+   "source_url": "https://www.openstreetmap.org/way/646147127",
+   "address": "서울특별시 중구  정동길 41-11",
+   "lat": 37.5667304,
+   "lng": 126.9725543
   },
   "photo": {
    "operation": "detailCommon2",
@@ -15478,6 +15534,20 @@
     "color_analysis": true,
     "form_analysis": true
    }
+  },
+  "place_repinned": {
+   "from": {
+    "id": "2dfbc8ce-811a-5e99-9b91-43c9a7b1ebfe",
+    "name": "중명전",
+    "source_url": "https://www.openstreetmap.org/relation/10754626",
+    "address": null,
+    "lat": 37.5665567,
+    "lng": 126.9725404
+   },
+   "reason": "duplicate_of_reviewed_place",
+   "checked_at": "2026-12-28",
+   "review_source": "deploy/CATALOG_DUPLICATES_20261228.md",
+   "note": "같은 장소의 중복 등록(relation/10754626)에서 way/646147127로 옮김. 사진·라이선스·출처·검수 내용은 그대로. 공통정보 좌표와 새 장소 좌표 거리 2m."
   }
  },
  {
