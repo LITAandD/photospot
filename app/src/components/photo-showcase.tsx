@@ -13,7 +13,7 @@ const P_ARK_SMALL = require('../../assets/photography/p-ark-interior-780.webp');
 const P_ARK_SMALL_MAX_WIDTH = 600;
 
 function CreditLink({ title, label, url, open }: { title: string; label?: string; url: string; open: (url: string) => void }) {
-  return <AddressLink href={url} accessibilityLabel={label} onPress={() => open(url)}><Text style={s.linkText}>{title} ↗</Text></AddressLink>;
+  return <AddressLink href={url} accessibilityLabel={label} onPress={() => open(url)}><Text style={s.linkText}>{`${title} ↗`}</Text></AddressLink>;
 }
 
 // Existing catalog photographs, reusable under KOGL type 1. No personal scoring is implied.
