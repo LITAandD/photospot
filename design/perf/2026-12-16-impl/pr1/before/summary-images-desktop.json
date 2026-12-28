@@ -1,0 +1,192 @@
+{
+ "browse": {
+  "n": 1,
+  "form": "desktop",
+  "path": "/browse?city=seoul&date=2026-12-16",
+  "image_requests": 22,
+  "image_failed": 10,
+  "image_4xx": 0,
+  "image_neterr": 10,
+  "image_ok": 12,
+  "neterr_reasons": {
+   "net::ERR_BLOCKED_BY_ORB": 10
+  },
+  "widths_failed_total": {
+   "800": 10
+  },
+  "failed_url_http_check": {
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/800px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   },
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gyeonghoeru%2C_Gyeongbokgung.jpg/800px-Gyeonghoeru%2C_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   },
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/800px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   },
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg/800px-National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   },
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kumho_Museum_of_Art.jpg/800px-Kumho_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   }
+  },
+  "image_transferKB": 2505.2,
+  "image_rt_transferKB": 1921.3,
+  "fcp": 1268,
+  "lcp": 3460,
+  "cls": 0.13935634266138078,
+  "content_ready_ms": 1965,
+  "widths_ok_total": {
+   "orig": 2,
+   "960": 10
+  },
+  "lcp_element": {
+   "t": 3460,
+   "size": 61228,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gyeonghoeru%2C_Gyeongbokgung.jpg/960px-Gyeonghoeru%2C_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "text": ""
+  },
+  "failed_url_examples": [
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/800px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gyeonghoeru%2C_Gyeongbokgung.jpg/800px-Gyeonghoeru%2C_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/800px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg/800px-National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kumho_Museum_of_Art.jpg/800px-Kumho_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  ],
+  "network_quiet_reached": [
+   true
+  ]
+ },
+ "home": {
+  "n": 1,
+  "form": "desktop",
+  "path": "/home",
+  "image_requests": 20,
+  "image_failed": 10,
+  "image_4xx": 0,
+  "image_neterr": 10,
+  "image_ok": 10,
+  "neterr_reasons": {
+   "net::ERR_BLOCKED_BY_ORB": 10
+  },
+  "widths_failed_total": {
+   "800": 10
+  },
+  "failed_url_http_check": {
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/800px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   },
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg/800px-Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   },
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Museum_of_Japanese_Colonial_History_in_Korea.jpg/800px-Museum_of_Japanese_Colonial_History_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   },
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/800px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   },
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/800px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   }
+  },
+  "image_transferKB": 2148.7,
+  "image_rt_transferKB": 2131.4,
+  "fcp": 1248,
+  "lcp": 3836,
+  "cls": 0.05649819370508194,
+  "content_ready_ms": 1982,
+  "widths_ok_total": {
+   "960": 10
+  },
+  "lcp_element": {
+   "t": 3836,
+   "size": 61166,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/960px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "text": ""
+  },
+  "failed_url_examples": [
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/800px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg/800px-Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Museum_of_Japanese_Colonial_History_in_Korea.jpg/800px-Museum_of_Japanese_Colonial_History_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/800px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/800px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  ],
+  "network_quiet_reached": [
+   true
+  ]
+ },
+ "saved": {
+  "n": 1,
+  "form": "desktop",
+  "path": "/saved",
+  "image_requests": 4,
+  "image_failed": 2,
+  "image_4xx": 0,
+  "image_neterr": 2,
+  "image_ok": 2,
+  "neterr_reasons": {
+   "net::ERR_BLOCKED_BY_ORB": 2
+  },
+  "widths_failed_total": {
+   "360": 2
+  },
+  "failed_url_http_check": {
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/360px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   },
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/360px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+    "status": 400,
+    "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+    "content_type": "text/html; charset=utf-8"
+   }
+  },
+  "image_transferKB": 473.5,
+  "image_rt_transferKB": 470.1,
+  "fcp": 1248,
+  "lcp": 2208,
+  "cls": 0.006527973794937135,
+  "content_ready_ms": 1446,
+  "widths_ok_total": {
+   "960": 2
+  },
+  "lcp_element": {
+   "t": 2208,
+   "size": 37268,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "text": ""
+  },
+  "failed_url_examples": [
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/360px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/360px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  ],
+  "network_quiet_reached": [
+   true
+  ]
+ }
+}

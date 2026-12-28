@@ -21,6 +21,7 @@ from psycopg import sql
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool, PoolTimeout
 
+from pipeline import place_duplicates
 from pipeline.photo_identity import photo_id
 
 log = logging.getLogger(__name__)
@@ -143,16 +144,39 @@ def _read(ids, identity):
 
 
 def read(ids, identity=None):
-    """(votes, evidence rows, enabled) for a candidate set; degrades to ({}, [], False)."""
+    """(votes, evidence rows, enabled) for a candidate set; degrades to ({}, [], False).
+
+    Likes stored under a hidden duplicate's id (pipeline/place_duplicates) count for its
+    representative, so they survive the duplicate being hidden without moving rows.
+    """
     ids = list(ids)
     if not ids or not available():
         return {}, [], False
+    aliases = {hidden: pid for pid in ids for hidden in place_duplicates.aliases_of(pid)}
     try:
-        votes, evidence = _read(ids, identity)
+        votes, evidence = _read(ids + [hidden for hidden in aliases if hidden not in ids], identity)
     except STORE_ERRORS as exc:
         unavailable(exc)
         return {}, [], False
+    if aliases:
+        votes, evidence = _fold(votes, evidence, aliases)
     return votes, evidence, True
+
+
+def _fold(votes, evidence, aliases):
+    """Merge a hidden duplicate's votes and observations into its representative's.
+    A voter who liked the same photo under both ids is counted twice until the next
+    change of that like (set_like counts distinct voters)."""
+    merged = {}
+    for (pid, photo), vote in votes.items():
+        key = (aliases.get(pid, pid), photo)
+        before = merged.get(key, {'like_count': 0, 'liked': False})
+        merged[key] = {'like_count': before['like_count'] + vote['like_count'], 'liked': bool(before['liked'] or vote['liked'])}
+    own = {(row['place_id'], row['photo_id']) for row in evidence if row['place_id'] not in aliases}
+    rows = [row if row['place_id'] not in aliases else {**row, 'place_id': aliases[row['place_id']]}
+            for row in evidence
+            if row['place_id'] not in aliases or (aliases[row['place_id']], row['photo_id']) not in own]
+    return merged, rows
 
 
 def snapshot(ids, identity=None):
@@ -183,6 +207,8 @@ def rank(photos, votes, enabled):
 
 def set_like(place_id, photo, identity, liked):
     key = (place_id, photo_id(photo), voter_hash(identity))
+    # Ids hidden as duplicates of this place: an unlike also clears a like saved under them.
+    same = [place_id, *place_duplicates.aliases_of(place_id)]
     with connection() as conn:
         conn.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))', ('voter:' + key[2],))
         if conn.execute('SELECT 1 FROM revoked_photo_voters WHERE voter_hash=%s', (key[2],)).fetchone():
@@ -192,8 +218,9 @@ def set_like(place_id, photo, identity, liked):
         if liked:
             conn.execute('INSERT INTO photo_likes (place_id,photo_id,voter_hash) VALUES (%s,%s,%s) ON CONFLICT DO NOTHING', key)
         else:
-            conn.execute('DELETE FROM photo_likes WHERE place_id=%s AND photo_id=%s AND voter_hash=%s', key)
-        total = conn.execute('SELECT count(*) FROM photo_likes WHERE place_id=%s AND photo_id=%s', key[:2]).fetchone()[0]
+            conn.execute('DELETE FROM photo_likes WHERE place_id = ANY(%s) AND photo_id=%s AND voter_hash=%s', (same, *key[1:]))
+        total = conn.execute('SELECT count(DISTINCT voter_hash) FROM photo_likes WHERE place_id = ANY(%s) AND photo_id=%s',
+                             (same, key[1])).fetchone()[0]
     # The pool transaction commits before this response can be sent.
     return {'photo_id': key[1], 'like_count': total, 'liked': liked}
 

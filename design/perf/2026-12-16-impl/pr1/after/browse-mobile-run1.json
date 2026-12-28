@@ -1,0 +1,641 @@
+{
+ "fcp": 5348,
+ "lcp": {
+  "t": 12812,
+  "size": 75610,
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "tag": "IMG",
+  "text": ""
+ },
+ "cls": 0.2546930565533861,
+ "shifts": [
+  {
+   "t": 5118.5,
+   "v": 0.009478672985781991,
+   "nodes": [
+    "BODY#:\n    \n    \n      You need to e"
+   ]
+  },
+  {
+   "t": 6822.400000035763,
+   "v": 0.2417669218617086,
+   "nodes": [
+    "DIV#:내 취향으로 더 좁혀볼까요?맞춤 설정은 선택이에요. 도",
+    "BUTTON#개인정보 안내 · 통계 선택:개인정보 안내 · 통계 선택"
+   ]
+  }
+ ],
+ "longTasks": [
+  {
+   "t": 4767.600000023842,
+   "d": 347
+  },
+  {
+   "t": 5135.800000011921,
+   "d": 71
+  },
+  {
+   "t": 5248.700000047684,
+   "d": 91
+  },
+  {
+   "t": 5345.200000047684,
+   "d": 69
+  },
+  {
+   "t": 6726.300000011921,
+   "d": 80
+  }
+ ],
+ "tbt": 30,
+ "resources": [
+  {
+   "url": "http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable",
+   "type": "script",
+   "start": 206,
+   "dur": 4548.400000035763,
+   "transfer": 906355,
+   "encoded": 906055,
+   "decoded": 5151751
+  },
+  {
+   "url": "http://localhost:8081/src/demo/fetch.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable&modulesOnly=true&runModule=false",
+   "type": "fetch",
+   "start": 5159.800000011921,
+   "dur": 188.69999998807907,
+   "transfer": 6344,
+   "encoded": 6044,
+   "decoded": 18103
+  },
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap",
+   "type": "link",
+   "start": 5165.200000047684,
+   "dur": 548.3999999761581,
+   "transfer": 53105,
+   "encoded": 52805,
+   "decoded": 238290
+  },
+  {
+   "url": "http://localhost:8001/preview/browse?city=seoul&visit_date=2026-12-16",
+   "type": "fetch",
+   "start": 5396.300000011921,
+   "dur": 1326.6000000238419,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "http://localhost:8001/preview/shots?visit_date=2026-12-16&view=entry",
+   "type": "fetch",
+   "start": 5404.900000035763,
+   "dur": 172.5999999642372,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacT7HmqQ.woff2",
+   "type": "css",
+   "start": 5797.600000023842,
+   "dur": 2311.300000011921,
+   "transfer": 16604,
+   "encoded": 16304,
+   "decoded": 16304
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "css",
+   "start": 5797.800000011921,
+   "dur": 1947,
+   "transfer": 14128,
+   "encoded": 13828,
+   "decoded": 13828
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "css",
+   "start": 5801,
+   "dur": 1729.9000000357628,
+   "transfer": 13060,
+   "encoded": 12760,
+   "decoded": 12760
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "css",
+   "start": 5801.100000023842,
+   "dur": 2050.100000023842,
+   "transfer": 14444,
+   "encoded": 14144,
+   "decoded": 14144
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "css",
+   "start": 5801.900000035763,
+   "dur": 2231.300000011921,
+   "transfer": 15612,
+   "encoded": 15312,
+   "decoded": 15312
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.108.woff2",
+   "type": "css",
+   "start": 5803.800000011921,
+   "dur": 2178.699999988079,
+   "transfer": 16076,
+   "encoded": 15776,
+   "decoded": 15776
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbT7HmqQ.woff2",
+   "type": "css",
+   "start": 5809.800000011921,
+   "dur": 2314.199999988079,
+   "transfer": 16892,
+   "encoded": 16592,
+   "decoded": 16592
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "css",
+   "start": 5813.900000035763,
+   "dur": 1854.800000011921,
+   "transfer": 12988,
+   "encoded": 12688,
+   "decoded": 12688
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "css",
+   "start": 5814.5,
+   "dur": 2067.2000000476837,
+   "transfer": 14488,
+   "encoded": 14188,
+   "decoded": 14188
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "css",
+   "start": 5814.800000011921,
+   "dur": 2278.699999988079,
+   "transfer": 16116,
+   "encoded": 15816,
+   "decoded": 15816
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.113.woff2",
+   "type": "css",
+   "start": 5815,
+   "dur": 2278.5,
+   "transfer": 16440,
+   "encoded": 16140,
+   "decoded": 16140
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNOwtW_Wg.woff2",
+   "type": "css",
+   "start": 5817,
+   "dur": 2261.400000035763,
+   "transfer": 15412,
+   "encoded": 15112,
+   "decoded": 15112
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.118.woff2",
+   "type": "css",
+   "start": 5817.100000023842,
+   "dur": 1912.199999988079,
+   "transfer": 12236,
+   "encoded": 11936,
+   "decoded": 11936
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.119.woff2",
+   "type": "css",
+   "start": 5817.100000023842,
+   "dur": 1912.5,
+   "transfer": 13056,
+   "encoded": 12756,
+   "decoded": 12756
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.117.woff2",
+   "type": "css",
+   "start": 5817.200000047684,
+   "dur": 1882,
+   "transfer": 13228,
+   "encoded": 12928,
+   "decoded": 12928
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.115.woff2",
+   "type": "css",
+   "start": 5817.900000035763,
+   "dur": 2139.800000011921,
+   "transfer": 14568,
+   "encoded": 14268,
+   "decoded": 14268
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.110.woff2",
+   "type": "css",
+   "start": 5818.700000047684,
+   "dur": 2123.5,
+   "transfer": 15156,
+   "encoded": 14856,
+   "decoded": 14856
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.110.woff2",
+   "type": "css",
+   "start": 5822.700000047684,
+   "dur": 2290.7999999523163,
+   "transfer": 16640,
+   "encoded": 16340,
+   "decoded": 16340
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.112.woff2",
+   "type": "css",
+   "start": 5824.100000023842,
+   "dur": 2345.699999988079,
+   "transfer": 16140,
+   "encoded": 15840,
+   "decoded": 15840
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.116.woff2",
+   "type": "css",
+   "start": 5827.900000035763,
+   "dur": 2235.599999964237,
+   "transfer": 14648,
+   "encoded": 14348,
+   "decoded": 14348
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.113.woff2",
+   "type": "css",
+   "start": 5831.400000035763,
+   "dur": 2216.899999976158,
+   "transfer": 15044,
+   "encoded": 14744,
+   "decoded": 14744
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.107.woff2",
+   "type": "css",
+   "start": 5832,
+   "dur": 2171.900000035763,
+   "transfer": 14660,
+   "encoded": 14360,
+   "decoded": 14360
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.112.woff2",
+   "type": "css",
+   "start": 5834.900000035763,
+   "dur": 2213.800000011921,
+   "transfer": 14376,
+   "encoded": 14076,
+   "decoded": 14076
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "css",
+   "start": 5837.700000047684,
+   "dur": 2145,
+   "transfer": 14044,
+   "encoded": 13744,
+   "decoded": 13744
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "css",
+   "start": 5838.300000011921,
+   "dur": 2300.699999988079,
+   "transfer": 15756,
+   "encoded": 15456,
+   "decoded": 15456
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.114.woff2",
+   "type": "css",
+   "start": 6808.900000035763,
+   "dur": 1573.8999999761581,
+   "transfer": 14684,
+   "encoded": 14384,
+   "decoded": 14384
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "css",
+   "start": 6809.900000035763,
+   "dur": 1632.5999999642372,
+   "transfer": 15976,
+   "encoded": 15676,
+   "decoded": 15676
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.114.woff2",
+   "type": "css",
+   "start": 6810.700000047684,
+   "dur": 1647,
+   "transfer": 16352,
+   "encoded": 16052,
+   "decoded": 16052
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 6823.800000011921,
+   "dur": 5975.900000035763,
+   "transfer": 262811,
+   "encoded": 262511,
+   "decoded": 262511
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gyeonghoeru%2C_Gyeongbokgung.jpg/500px-Gyeonghoeru%2C_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 6824,
+   "dur": 2563.100000023842,
+   "transfer": 48365,
+   "encoded": 48065,
+   "decoded": 48065
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/960px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 6824,
+   "dur": 5548.400000035763,
+   "transfer": 218528,
+   "encoded": 218228,
+   "decoded": 218228
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg/960px-National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 6824.100000023842,
+   "dur": 4952.899999976158,
+   "transfer": 175818,
+   "encoded": 175518,
+   "decoded": 175518
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kumho_Museum_of_Art.jpg/960px-Kumho_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 6824.100000023842,
+   "dur": 6190.199999988079,
+   "transfer": 304859,
+   "encoded": 304559,
+   "decoded": 304559
+  }
+ ],
+ "imgElements": [
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/500px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 960w",
+   "sizes": "calc(100vw - 44px)",
+   "w": 344,
+   "h": 220,
+   "nw": 346,
+   "nh": 230,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gyeonghoeru%2C_Gyeongbokgung.jpg/500px-Gyeonghoeru%2C_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 344,
+   "h": 220,
+   "nw": 500,
+   "nh": 332,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/960px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/500px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/960px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 960w",
+   "sizes": "calc(100vw - 44px)",
+   "w": 344,
+   "h": 220,
+   "nw": 346,
+   "nh": 259,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg/960px-National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg/500px-National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg/960px-National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 960w",
+   "sizes": "calc(100vw - 44px)",
+   "w": 344,
+   "h": 220,
+   "nw": 346,
+   "nh": 259,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kumho_Museum_of_Art.jpg/960px-Kumho_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kumho_Museum_of_Art.jpg/500px-Kumho_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kumho_Museum_of_Art.jpg/960px-Kumho_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 960w",
+   "sizes": "calc(100vw - 44px)",
+   "w": 344,
+   "h": 220,
+   "nw": 346,
+   "nh": 461,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/500px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/500px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/960px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 960w",
+   "sizes": "calc(100vw - 44px)",
+   "w": 344,
+   "h": 220,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Daelim_Museum.jpg/500px-Daelim_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Daelim_Museum.jpg/500px-Daelim_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Daelim_Museum.jpg/960px-Daelim_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 960w",
+   "sizes": "calc(100vw - 44px)",
+   "w": 344,
+   "h": 220,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/500px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/500px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/960px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 960w",
+   "sizes": "calc(100vw - 44px)",
+   "w": 344,
+   "h": 220,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/World_jewellery_museum.jpg/500px-World_jewellery_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/World_jewellery_museum.jpg/500px-World_jewellery_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/World_jewellery_museum.jpg/960px-World_jewellery_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 960w",
+   "sizes": "calc(100vw - 44px)",
+   "w": 344,
+   "h": 220,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://tong.visitkorea.or.kr/cms/resource/87/3096687_image2_1.jpg",
+   "srcset": null,
+   "sizes": null,
+   "w": 344,
+   "h": 220,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/20260409_%EC%84%9C%EC%9A%B8%EA%B5%90%EC%9C%A1%EB%B0%95%EB%AC%BC%EA%B4%80_%EB%B4%89%EB%A1%80.jpg/500px-20260409_%EC%84%9C%EC%9A%B8%EA%B5%90%EC%9C%A1%EB%B0%95%EB%AC%BC%EA%B4%80_%EB%B4%89%EB%A1%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "srcset": null,
+   "sizes": null,
+   "w": 344,
+   "h": 220,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/National_Museum_of_Korean_Contemporary_History.jpg/500px-National_Museum_of_Korean_Contemporary_History.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/National_Museum_of_Korean_Contemporary_History.jpg/500px-National_Museum_of_Korean_Contemporary_History.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/National_Museum_of_Korean_Contemporary_History.jpg/960px-National_Museum_of_Korean_Contemporary_History.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 960w",
+   "sizes": "calc(100vw - 44px)",
+   "w": 344,
+   "h": 220,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  }
+ ],
+ "nav": {
+  "ttfb": 16.900000035762787,
+  "domContentLoaded": 5112.400000035763,
+  "load": 5120.600000023842,
+  "transfer": 1585,
+  "decoded": 1285
+ },
+ "domNodes": 235,
+ "perfError": null,
+ "failed_url_http_check": {},
+ "label": "browse",
+ "form": "mobile",
+ "dpr": 2,
+ "path": "/browse?city=seoul&date=2026-12-16",
+ "run": 1,
+ "content_ready_ms": 7181,
+ "errors": [],
+ "images": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 264593,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gyeonghoeru%2C_Gyeongbokgung.jpg/500px-Gyeonghoeru%2C_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 50018,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 500
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/960px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 220279,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg/960px-National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 177593,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kumho_Museum_of_Art.jpg/960px-Kumho_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 306654,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  }
+ ],
+ "images_playwright": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/960px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kumho_Museum_of_Art.jpg/960px-Kumho_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg/960px-National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gyeonghoeru%2C_Gyeongbokgung.jpg/500px-Gyeonghoeru%2C_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  }
+ ],
+ "img_summary": {
+  "image_requests": 5,
+  "image_ok": 5,
+  "image_4xx": 0,
+  "image_5xx": 0,
+  "image_neterr": 0,
+  "image_failed": 0,
+  "neterr_reasons": {},
+  "widths_failed": {},
+  "image_transferKB": 995.3,
+  "image_transferKB_all": 995.3,
+  "image_rt_transferKB": 986.7,
+  "image_rt_count": 5,
+  "widths_ok": {
+   "960": 4,
+   "500": 1
+  },
+  "widths_4xx": {},
+  "failed_urls": [],
+  "ok_urls": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 258.4
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gyeonghoeru%2C_Gyeongbokgung.jpg/500px-Gyeonghoeru%2C_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 48.8
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/960px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 215.1
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg/960px-National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 173.4
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kumho_Museum_of_Art.jpg/960px-Kumho_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 299.5
+   }
+  ]
+ },
+ "network_quiet_reached": true
+}

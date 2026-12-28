@@ -1,0 +1,133 @@
+{
+ "n": 3,
+ "screen": "public",
+ "form": "mobile",
+ "path": "/browse/3e425403-dffd-54ed-8d4c-eecb2223c763?city=seoul&date=2026-12-17",
+ "fcp_ms": 3424,
+ "lcp_ms": 6892,
+ "cls": 0.0109,
+ "shifts_after_fcp": 0,
+ "transferKB_all": 1054.8,
+ "requests_all": 35,
+ "font_css_requests": 1,
+ "font_css_KB": 52.1,
+ "font_css_end_ms": 979,
+ "font_chunks": 28,
+ "font_chunks_ok": 28,
+ "font_chunks_KB": 384.6,
+ "font_first_chunk_start_ms": 3353,
+ "font_last_chunk_end_ms": 5732,
+ "alias_style_at_ms": 3091,
+ "link_rel_switched_at_ms": 3091,
+ "first_face_loaded_ms": 5746,
+ "hangul_face_loaded_ms": 5746,
+ "image_requests": 1,
+ "image_failed": 0,
+ "image_KB": 258.6,
+ "hero_KB": 258.6,
+ "hero_start_ms": 3675,
+ "hero_end_ms": 6879,
+ "render_blocking_font_css": [
+  false,
+  false,
+  false
+ ],
+ "render_blocking": [],
+ "link": {
+  "rel": "stylesheet",
+  "as": null,
+  "media": null,
+  "crossorigin": "anonymous",
+  "hasSheet": true,
+  "href": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
+ },
+ "link_rel_initial": "preload",
+ "alias_rules": 377,
+ "faces_by_family": {
+  "Gowun Batang": 0,
+  "IBM Plex Sans KR": 0,
+  "GowunBatang_700Bold": 0,
+  "IBMPlexSansKR_400Regular": 10,
+  "IBMPlexSansKR_500Medium": 10,
+  "IBMPlexSansKR_600SemiBold": 8
+ },
+ "h1_font": "IBMPlexSansKR_600SemiBold, system-ui, sans-serif",
+ "lcp_tags": [
+  "IMG",
+  "IMG",
+  "IMG"
+ ],
+ "hero": {
+  "currentSrc": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/500px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/500px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 500w, https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 960w",
+  "sizes": "(max-width: 680px) calc(100vw - 42px), 636px",
+  "naturalW": 347,
+  "rect": {
+   "x": 21,
+   "y": 172,
+   "w": 348,
+   "h": 232
+  },
+  "complete": true,
+  "fetchpriority": "high"
+ },
+ "hero_status": [
+  200,
+  200,
+  200
+ ],
+ "hero_priority": [
+  "High",
+  "High",
+  "High"
+ ],
+ "failed_urls": [],
+ "per_run": [
+  {
+   "fcp_ms": 2888,
+   "lcp_ms": 6368,
+   "cls": 0.011,
+   "transferKB_all": 1055.1,
+   "font_css_KB": 52.1,
+   "font_chunks_ok": 28,
+   "font_chunks_KB": 384.8,
+   "alias_style_at_ms": 2721,
+   "hangul_face_loaded_ms": 5236,
+   "hero_KB": 258.6,
+   "image_failed": 0,
+   "quiet": true,
+   "errors": []
+  },
+  {
+   "fcp_ms": 3424,
+   "lcp_ms": 6892,
+   "cls": 0.0109,
+   "transferKB_all": 1054.8,
+   "font_css_KB": 52.1,
+   "font_chunks_ok": 28,
+   "font_chunks_KB": 384.5,
+   "alias_style_at_ms": 3091,
+   "hangul_face_loaded_ms": 5746,
+   "hero_KB": 258.6,
+   "image_failed": 0,
+   "quiet": true,
+   "errors": []
+  },
+  {
+   "fcp_ms": 3488,
+   "lcp_ms": 6932,
+   "cls": 0.0109,
+   "transferKB_all": 1054.8,
+   "font_css_KB": 52.1,
+   "font_chunks_ok": 28,
+   "font_chunks_KB": 384.6,
+   "alias_style_at_ms": 3120,
+   "hangul_face_loaded_ms": 5780,
+   "hero_KB": 258.6,
+   "image_failed": 0,
+   "quiet": true,
+   "errors": []
+  }
+ ]
+}

@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import sys
 import time
 
@@ -21,6 +22,16 @@ log = logging.getLogger('photospot.http')
 NO_STORE = 'no-store'
 IMMUTABLE = 'public, max-age=31536000, immutable'
 PUBLIC_HOUR = 'public, max-age=3600'
+# 사용자와 무관한 공개 응답(도시·날짜·장소 id만으로 정해지는 것)만 CDN이 5분 보관하고 그 뒤 10분은 묵은 사본을 주며 뒤에서 갱신한다.
+# 브라우저 쪽은 max-age=0 이라 지금처럼 매번 서버(CDN)에 묻는다. Vercel은 s-maxage·stale-while-revalidate 를 CDN에서 소비하고
+# 브라우저에는 `public, max-age=0, must-revalidate` 로 내려보낸다.
+PUBLIC_CDN = 'public, max-age=0, s-maxage=300, stale-while-revalidate=600'
+_UUID = r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
+# CDN 캐시 허용 목록(2026-12-16 성능 F). 요청 헤더·쿠키·세션에 따라 내용이 달라지지 않는 GET 응답만 적는다.
+# 여기 없는 /preview/* 경로는 전부 no-store 다(기본값이 차단). 좋아요 쿠키를 읽는 evaluate·places/summary·사진 페이지,
+# 접수 관리 코드를 쓰는 visitor-photos/receipts, 오늘 날짜에 따라 바뀌는 shots, 철회 뒤 CDN 사본으로 다시 보이면 안 되는
+# 방문객 예시사진 목록(visitor-photos/places/{id}, deploy/VISITOR_PHOTO_SUBMISSIONS.md)은 넣지 않는다.
+PUBLIC_GET_PATHS = re.compile(rf'^/preview/(?:browse|browse/{_UUID}|visitor-photos/policy)$')
 
 
 class JsonFormatter(logging.Formatter):
@@ -104,11 +115,19 @@ def health(mode):
             'likes': {'configured': photo_likes.configured(), 'reachable': photo_likes.probe(timeout=1.0)}}
 
 
-def cache_control(path, content_type=''):
-    """Hashed bundles cache forever; API responses, HTML and health never; SEO files an hour."""
+def public_cacheable(path, method='GET', status=200, set_cookie=False):
+    """허용 목록의 공개 GET 응답이 200이고 쿠키를 심지 않을 때만 참. 429·404·5xx, POST, Set-Cookie 응답은 캐시하지 않는다."""
+    return (method in ('GET', 'HEAD') and status == 200 and not set_cookie
+            and PUBLIC_GET_PATHS.match(path) is not None)
+
+
+def cache_control(path, content_type='', method='GET', status=200, set_cookie=False):
+    """Hashed bundles cache forever; listed public GETs five minutes on the CDN; other API responses, HTML and health never; SEO files an hour."""
     if path.startswith(('/_expo/static/', '/assets/')):
         return IMMUTABLE
-    if path.startswith(('/preview/', '/v1/')) or path == '/health' or content_type.startswith('text/html'):
+    if public_cacheable(path, method, status, set_cookie):
+        return PUBLIC_CDN
+    if path.startswith(('/preview/', '/v1/', '/internal/')) or path == '/health' or content_type.startswith('text/html'):
         return NO_STORE
     if path in ('/robots.txt', '/sitemap.xml'):
         return PUBLIC_HOUR
@@ -131,7 +150,8 @@ class ResponseHeaders:
                 headers = MutableHeaders(scope=message)
                 for key, value in self.headers.items():
                     headers[key] = value
-                policy = cache_control(scope['path'], headers.get('content-type', ''))
+                policy = cache_control(scope['path'], headers.get('content-type', ''), scope.get('method', 'GET'),
+                                       message['status'], 'set-cookie' in headers)
                 if policy:
                     headers['Cache-Control'] = policy
             await send(message)

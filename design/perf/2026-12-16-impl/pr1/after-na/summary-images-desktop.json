@@ -1,0 +1,102 @@
+{
+ "browse": {
+  "n": 1,
+  "form": "desktop",
+  "path": "/browse?city=seoul&date=2026-12-16",
+  "image_requests": 12,
+  "image_failed": 0,
+  "image_4xx": 0,
+  "image_neterr": 0,
+  "image_ok": 12,
+  "neterr_reasons": {},
+  "widths_failed_total": {},
+  "failed_url_http_check": {},
+  "image_transferKB": 644.0,
+  "image_rt_transferKB": 625.9,
+  "fcp": 1028,
+  "lcp": 2180,
+  "cls": 0.13925261054039004,
+  "content_ready_ms": 1454,
+  "widths_ok_total": {
+   "500": 11,
+   "orig": 1
+  },
+  "lcp_element": {
+   "t": 2180,
+   "size": 61228,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gyeonghoeru%2C_Gyeongbokgung.jpg/500px-Gyeonghoeru%2C_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "text": ""
+  },
+  "failed_url_examples": [],
+  "network_quiet_reached": [
+   false
+  ]
+ },
+ "home": {
+  "n": 1,
+  "form": "desktop",
+  "path": "/home",
+  "image_requests": 10,
+  "image_failed": 0,
+  "image_4xx": 0,
+  "image_neterr": 0,
+  "image_ok": 10,
+  "neterr_reasons": {},
+  "widths_failed_total": {},
+  "failed_url_http_check": {},
+  "image_transferKB": 669.7,
+  "image_rt_transferKB": 653.2,
+  "fcp": 1020,
+  "lcp": 2212,
+  "cls": 0.05799555358886718,
+  "content_ready_ms": 1458,
+  "widths_ok_total": {
+   "500": 10
+  },
+  "lcp_element": {
+   "t": 2212,
+   "size": 61166,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/500px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "text": ""
+  },
+  "failed_url_examples": [],
+  "network_quiet_reached": [
+   true
+  ]
+ },
+ "saved": {
+  "n": 1,
+  "form": "desktop",
+  "path": "/saved",
+  "image_requests": 2,
+  "image_failed": 0,
+  "image_4xx": 0,
+  "image_neterr": 0,
+  "image_ok": 2,
+  "neterr_reasons": {},
+  "widths_failed_total": {},
+  "failed_url_http_check": {},
+  "image_transferKB": 135.3,
+  "image_rt_transferKB": 132.0,
+  "fcp": 1020,
+  "lcp": 1700,
+  "cls": 0.006529567289352418,
+  "content_ready_ms": 1459,
+  "widths_ok_total": {
+   "500": 2
+  },
+  "lcp_element": {
+   "t": 1700,
+   "size": 37268,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/500px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "text": ""
+  },
+  "failed_url_examples": [],
+  "network_quiet_reached": [
+   true
+  ]
+ }
+}

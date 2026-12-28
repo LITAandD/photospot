@@ -25,7 +25,7 @@ def new_context(browser, events):
                               permissions=['geolocation', 'clipboard-read', 'clipboard-write'])
     # Web Share 가 없는 브라우저(데스크톱 파이어폭스·리눅스 크롬)를 재현한다 → 클립보드 폴백
     ctx.add_init_script("try { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); } catch (e) {}")
-    ctx.route(lambda u: any(h in u for h in ['wikimedia.org', 'pstatic.net', 'istarbucks', 'poxo.com', 'visitbusan']),
+    ctx.route(lambda u: any(h in u for h in ['wikimedia.org', 'pstatic.net', 'istarbucks', 'poxo.com', 'visitbusan', 'visitseoul']),
               lambda r: r.fulfill(status=200, body=PNG, headers={'content-type': 'image/png', 'access-control-allow-origin': '*'}))
     ctx.on('request', lambda r: events.append(json.loads(r.post_data)) if r.url.endswith('/preview/events') and r.post_data else None)
     ctx.set_default_timeout(20000)

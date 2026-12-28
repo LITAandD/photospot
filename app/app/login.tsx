@@ -8,13 +8,14 @@ import { ActivityIndicator, Linking, Platform, Pressable, StyleSheet, Text, View
 import { DEMO, DEV_LOGIN } from "@/api";
 import { Button, Muted, Screen, Title } from "@/components/ui";
 import { useOnboarding } from "@/state/onboarding";
-import { errorMessage, useAsync } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle } from "@/hooks";
 import { api } from '@/api';
 import { devLogin, isAppleAvailable, isExpoGo, LoginCancelled, PROVIDERS, type ProviderId } from "@/auth/providers";
 import { POLICY_URLS } from "@/policy-links";
 import { track } from "@/analytics";
 import { takeIntendedRoute } from "@/state/auth-session";
 import { colors, fonts } from "@/theme";
+import { AddressLink } from '@/components/address-link';
 import { BrandMark } from '@/components/brand-mark';
 import { PhotoShowcase } from '@/components/photo-showcase';
 
@@ -29,7 +30,7 @@ const CONSENTS: { key: ConsentKey; title: string; detail?: string; link?: "terms
 ];
 const NONE: Record<ConsentKey, boolean> = { terms: false, privacy: false, age: false };
 
-function ConsentRow({ checked, title, detail, onToggle, onOpen }: { checked: boolean; title: string; detail?: string; onToggle: () => void; onOpen?: () => void }) {
+function ConsentRow({ checked, title, detail, onToggle, policyUrl, onOpen }: { checked: boolean; title: string; detail?: string; onToggle: () => void; policyUrl?: string; onOpen?: () => void }) {
   return (
     <View style={s.consentRow}>
       <Pressable accessibilityRole="checkbox" accessibilityState={{ checked }} aria-checked={checked} accessibilityLabel={title} onPress={onToggle}
@@ -42,13 +43,14 @@ function ConsentRow({ checked, title, detail, onToggle, onOpen }: { checked: boo
           {detail ? <Text style={s.consentDetail}>{detail}</Text> : null}
         </View>
       </Pressable>
-      {onOpen ? <Pressable accessibilityRole="link" accessibilityLabel={`${title} 전문 보기`} onPress={onOpen} style={s.consentLink}><Text style={s.consentLinkText}>보기</Text></Pressable> : null}
+      {onOpen ? <AddressLink href={policyUrl || "/privacy"} inApp={!policyUrl} accessibilityLabel={`${title} 전문 보기`} onPress={onOpen} style={s.consentLink}><Text style={s.consentLinkText}>보기</Text></AddressLink> : null}
     </View>
   );
 }
 
 export default function Login() {
   const router = useRouter();
+  useDocumentTitle(DEMO ? "웹에서 나의 포토 타입을 만들어요 · 포토스팟" : "로그인하고 나의 포토 타입을 만들어요 · 포토스팟");
   const wide = useWindowDimensions().width >= 840;
   const { dispatch } = useOnboarding();
   const [busy, setBusy] = useState<ProviderId | "dev" | null>(null);
@@ -101,11 +103,11 @@ export default function Login() {
       {DEMO ? <Button title="개인정보 입력 없이 장소 둘러보기" variant="outline" onPress={() => { const context = pendingBrowse(); clearBrowseCustomization(true); router.dismissTo(context ? browseHref(context) : "/browse"); }} /> : null}
       {error ? <Text accessibilityRole="alert" style={{ fontFamily: fonts.body, fontSize: 13, color: colors.terracotta }}>{error}</Text> : null}
       <View style={{ gap: 10 }}>
-        <Pressable accessibilityRole="link" accessibilityLabel="개인정보 및 서비스 안내 읽기" onPress={()=>router.push('/privacy')} style={{ minHeight: 44, justifyContent: 'center' }}><Text style={s.policyLink}>개인정보 및 서비스 안내 읽기 ↗</Text></Pressable>
+        <AddressLink href="/privacy" inApp accessibilityLabel="개인정보 및 서비스 안내 읽기" onPress={()=>router.push('/privacy')}><Text style={s.policyLink}>개인정보 및 서비스 안내 읽기 ↗</Text></AddressLink>
         <View style={s.consents}>
           <ConsentRow checked={allAgreed} title="모두 동의" onToggle={() => setAgreed(allAgreed ? NONE : { terms: true, privacy: true, age: true })} />
           <View style={s.consentDivider} />
-          {CONSENTS.map((c) => <ConsentRow key={c.key} checked={agreed[c.key]} title={c.title} detail={c.detail} onToggle={() => setAgreed({ ...agreed, [c.key]: !agreed[c.key] })} onOpen={c.link ? () => openPolicy(c.link!) : undefined} />)}
+          {CONSENTS.map((c) => <ConsentRow key={c.key} checked={agreed[c.key]} title={c.title} detail={c.detail} onToggle={() => setAgreed({ ...agreed, [c.key]: !agreed[c.key] })} policyUrl={c.link && POLICY_URLS[c.link]} onOpen={c.link ? () => openPolicy(c.link!) : undefined} />)}
           <Muted size={12}>위치정보 이용은 추천 화면에서 '내 주변에서 찾기'를 누를 때 따로 동의받아요.</Muted>
         </View>
         {PROVIDERS.filter((p) => (p.id !== "apple" || apple) && server.data?.providers.includes(p.id)).map((p) => (

@@ -1,0 +1,154 @@
+{
+ "screen": "public",
+ "form": "mobile",
+ "css_delay_ms": 4000,
+ "pre": {
+  "t": 5833,
+  "text": true,
+  "alias": true,
+  "loaded": 0,
+  "hangul": false,
+  "fcp": null,
+  "shot_done": {
+   "t": 8336,
+   "loaded": 28
+  }
+ },
+ "post": {
+  "t": 8641,
+  "fonts": {
+   "aliasStyleAt": 5532.300000011921,
+   "linkRelAt": null,
+   "linkRelInitial": "stylesheet",
+   "firstFaceLoadedAt": 8249.699999988079,
+   "hangulLoadedAt": 8249.699999988079,
+   "loadingdone": [
+    {
+     "t": 8249.699999988079,
+     "loaded": 28
+    }
+   ],
+   "postFcpShift": 0
+  }
+ },
+ "states": [
+  {
+   "t": 257,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4320,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4396,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4472,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4537,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4612,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4687,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 4765,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5386,
+   "text": false,
+   "alias": false,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5555,
+   "text": false,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5641,
+   "text": false,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 5833,
+   "text": true,
+   "alias": true,
+   "loaded": 0,
+   "hangul": false,
+   "fcp": null
+  },
+  {
+   "t": 8407,
+   "text": true,
+   "alias": true,
+   "loaded": 28,
+   "hangul": true,
+   "fcp": null
+  }
+ ],
+ "final_fonts": {
+  "aliasStyleAt": 5532.300000011921,
+  "linkRelAt": null,
+  "linkRelInitial": "stylesheet",
+  "firstFaceLoadedAt": 8249.699999988079,
+  "hangulLoadedAt": 8249.699999988079,
+  "loadingdone": [
+   {
+    "t": 8249.699999988079,
+    "loaded": 28
+   }
+  ],
+  "postFcpShift": 0
+ }
+}

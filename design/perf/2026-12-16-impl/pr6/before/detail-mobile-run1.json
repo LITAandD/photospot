@@ -1,0 +1,46 @@
+{
+ "screen": "detail",
+ "run": 1,
+ "lcp_ms": 9212,
+ "lcp": {
+  "t": 9212,
+  "size": 101400,
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "tag": "IMG",
+  "testid": "pose-place-photo"
+ },
+ "fcp_ms": 5612,
+ "wall_ms": 10788,
+ "api": [
+  {
+   "url": "preview/evaluate",
+   "method": "OPTIONS",
+   "status": 200,
+   "cache_control": "no-store",
+   "ttfb_ms": 1,
+   "transfer": 0,
+   "ms": 1,
+   "raw": null
+  },
+  {
+   "url": "preview/evaluate",
+   "method": "POST",
+   "status": 200,
+   "cache_control": "no-store",
+   "ttfb_ms": 214,
+   "transfer": 26276,
+   "ms": 316,
+   "raw": 218666
+  },
+  {
+   "url": "preview/visitor-photos/policy",
+   "method": "GET",
+   "status": 200,
+   "cache_control": "no-store",
+   "ttfb_ms": 257,
+   "transfer": 479,
+   "ms": 256,
+   "raw": 159
+  }
+ ]
+}

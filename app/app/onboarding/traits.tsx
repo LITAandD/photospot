@@ -7,7 +7,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import { api, DEMO } from "@/api";
 import { Button, ErrorBox, Label, Muted, Screen, StepHeader, Title } from "@/components/ui";
-import { errorMessage } from "@/hooks";
+import { errorMessage, useDocumentTitle } from "@/hooks";
 import { takeIntendedRoute } from "@/state/auth-session";
 import { toOnboarding, useOnboarding } from "@/state/onboarding";
 import { colors, fonts } from "@/theme";
@@ -21,13 +21,14 @@ const PAIRS: [number, string, string, string, string][] = [
 
 const CRITERIA = [
   "2025년 입장객 수와 집계 장소 내 순위 · 실시간 혼잡도는 아니에요",
-  "네이버지도·인스타그램의 공간 설명·리뷰에서 디테일 / 컨셉 문구 확인",
+  "장소 소개와 후기에 디테일이나 컨셉을 말하는 표현이 있는지 봐요",
   "지도 유형·태그로 건축물 중심 / 자연물 중심 공간 분류",
-  "검토안 · 예약·운영시간 / 자유 관람 조건으로 판단 예정, 현재 배점 제외",
+  "아직 추천 점수에는 반영하지 않아요. MBTI를 저장하려면 골라 주세요",
 ];
 
 export default function Traits() {
   const router = useRouter();
+  useDocumentTitle("성향을 더해볼까요 · 포토스팟");
   const { draft, dispatch } = useOnboarding();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -94,10 +94,10 @@ Dockerfile의 uvicorn은 `--proxy-headers`로 뜨지만 기본으로는 `127.0.0
 
 ### 만료된 운영시간 (official_place_hours / place_hours)
 
-앱 동작: 공식 날짜별 시간(스타벅스 3곳)은 게시된 마지막 날짜가 지나면, 검수 영업시간(`pipeline/data/place_hours.json`)은 확인 후 30일이 지나면 **사실처럼 보여 주지 않습니다** — 지도 등록시간이 30일 이내면 그쪽을, 아니면 `영업시간 확인 필요 (YYYY-MM-DD 확인)`/`촬영일 운영시간 · 공식 안내 확인`을 표시합니다. 그래서 만료는 장애가 아니라 데이터 품질 저하이며, `data-freshness` 워크플로가 매일 같은 제목의 이슈를 만들거나 갱신합니다.
+앱 동작: 공식 날짜별 시간(스타벅스 3곳)은 게시된 마지막 날짜가 지나면, 검수 영업시간(`pipeline/data/place_hours.json`)은 확인 후 30일이 지나면 **사실처럼 보여 주지 않습니다** — 지도 등록시간이 30일 이내면 그쪽을, 아니면 시간 대신 `방문 전 확인 · YYYY-MM-DD 기준`을 표시합니다(문구는 `pipeline/hours_copy.py`). 그래서 만료는 장애가 아니라 데이터 품질 저하이며, `data-freshness` 워크플로가 매일 같은 제목의 이슈를 만들거나 갱신합니다.
 
 1. 현황: `python -m scripts.check_data_freshness` (로컬, 네트워크 없음). CI `test` 작업의 'Data freshness (warning only)' 주석과 같은 내용입니다.
-2. 공식 날짜별 시간은 더북한산(4091)·파미에파크R(9990)·서울웨이브아트센터(3956)의 게시 일정만 수집합니다. 수동 실행은 `gh workflow run data-refresh.yml --ref main -R LITAandD/photospot`입니다. 일부 실패하면 해당 지점의 기존 일정·확인일을 유지하고, 전체 실패하면 작업이 실패하고 PR 단계는 건너뜁니다. 403/429이면 남은 호출을 멈춥니다. 실행의 `data-refresh-reports`에서 지점별 실패를 볼 수 있습니다. 게시 기간 밖은 ‘공식 안내 확인’입니다.
+2. 공식 날짜별 시간은 더북한산(4091)·파미에파크R(9990)·서울웨이브아트센터(3956)의 게시 일정만 수집합니다. 수동 실행은 `gh workflow run data-refresh.yml --ref main -R LITAandD/photospot`입니다. 일부 실패하면 해당 지점의 기존 일정·확인일을 유지하고, 전체 실패하면 작업이 실패하고 PR 단계는 건너뜁니다. 403/429이면 남은 호출을 멈춥니다. 실행의 `data-refresh-reports`에서 지점별 실패를 볼 수 있습니다. 게시 기간 안에서 촬영일만 범위 밖이면 ‘촬영일 시간은 공식 안내 확인’, 게시 기간이 끝났으면 위의 ‘방문 전 확인 · (확인일) 기준’입니다.
 3. 검수 영업시간: `pipeline/data/place_hours.json`의 각 항목을 `source_url`(네이버지도)에서 다시 확인하고, 바뀐 시간은 `week`/`seasonal_hours`/`monthly_closures`에 반영한 뒤 `checked_at`을 **실제로 확인한 날짜**로 갱신해 PR. 확인하지 않은 항목의 날짜만 올리지 않습니다. 궁·박물관처럼 계절표가 있는 곳은 분기마다 묶어서 확인하면 됩니다.
 4. 이슈는 다음 날 점검에서 자료가 모두 유효하면 자동으로 닫힙니다.
 
@@ -108,6 +108,27 @@ PR 단계가 실패하면 로그에서 prepare 충돌, 파일 검사, push, PR �
 ### CI `security` 작업 실패 (새 CVE)
 
 `pip_audit`/`npm audit`에 상류 CVE가 새로 뜨면 게이트가 빨개집니다. 수정 버전이 있으면 `constraints.txt`+`pyproject.toml`(둘 다, `python -m scripts.check_dependencies`) 또는 `app/package-lock.json`을 올립니다. 없으면 `security/python-audit-exceptions.json` / `security/app-audit-exceptions.json`에 근거·완화책과 `review_after`(Python 최대 45일, npm 30일 권장)를 적어 시간 제한 예외로 등록합니다. 예외를 개수로 통과시키지 않습니다.
+
+### 매일 보안 권고 점검 (`security-watch` 이슈)
+
+`security-watch`가 매일 새벽 `main`에서 CI `security` 작업과 같은 명령을 돌리고, 확인할 것이 있으면 `보안 권고: 확인이 필요한 항목 (자동 점검)` 이슈 하나를 만들거나 본문을 갱신합니다. 통과·실패 기준은 CI와 같으며 이 작업이 PR을 막지는 않습니다.
+
+- **이슈가 열리는 경우**: CI를 막을 권고가 있음, 검토 예외(`security/*.json`)의 `review_after`가 7일 안에 끝나거나 지남, 점검을 끝내지 못함(`확인하지 못함`). 이 이슈만으로 사이트가 위험하다는 뜻은 아닙니다.
+- **할 일**: 보안 담당에게 처리를 요청합니다. 처리 방법은 위 'CI `security` 작업 실패'와 같습니다. `확인하지 못함`만 있으면 다음 날 자동으로 다시 확인하고, 이틀 이상 이어질 때 실행 기록을 봅니다.
+- **알림**: 본문은 매일 조용히 갱신하고, 댓글은 전에 없던 항목이 생긴 날과 이슈를 닫을 때만 답니다. 모든 점검이 끝났고 남은 항목이 없으면 자동으로 닫습니다.
+- **수동 실행**: `gh workflow run security-watch.yml` (`main`에서만 동작). 로컬에서 이슈 글만 보려면 `pip install -r requirements-quality.txt` 뒤 `python -m scripts.security_watch check` (GitHub에 쓰지 않음).
+- `ci.yml` `security` 작업의 명령을 바꾸면 `scripts/security_watch.py`의 `COMMANDS`도 같이 바꿉니다. 다르면 `tests/test_security_watch.py`가 실패합니다.
+
+### 매일 사진 주소 점검 (`photo-link-check` 이슈)
+
+`photo-link-check`가 매일 아침 `main`에서 운영 화면에 나가는 사진 주소가 열리는지 확인하고, 같은 사진이 서로 다른 날 이틀 연속 열리지 않으면 `사진 주소 점검: 열리지 않는 사진 (자동 점검)` 이슈 하나를 열거나 본문을 갱신합니다. **알리기만 하며** 사진 자료를 고치거나 PR을 만들지 않습니다. 사진은 내려받지 않고(HEAD, 받지 않는 곳은 첫 1바이트만) 같은 호스트에는 1초 간격으로 하나씩 묻습니다. 확인 목록은 실행할 때마다 `catalog/places.sqlite3`에서 운영 API와 같은 기준으로 읽으므로 사진이나 호스트가 늘면 그대로 따라갑니다. 사진 주소가 500개를 넘는 곳(위키미디어)은 하루에 1/7씩 돌아 7일에 한 바퀴, 나머지(관광 사이트·네이버 블로그 CCL)는 매일 전부 확인합니다.
+
+- **이슈가 열리는 경우**: 이틀 이상 연속으로 열리지 않는 사진이 있음(없어짐 404·410, 사진이 아닌 응답, 호스트는 되는데 그 사진만 거부·오류). 첫날 실패는 알림이 아니라 기록입니다. 닫힌 이슈의 본문에 적어 두고 다음 날 차례와 상관없이 다시 확인합니다.
+- **`점검하지 못함`**: 한 호스트의 주소가 한꺼번에(확인한 것의 80% 이상) 거부되거나 오류면 사진이 깨진 것이 아니라 호스트 장애이거나 GitHub에서 보낸 점검 요청이 막힌 것으로 보고 따로 적습니다. 이것만으로는 이슈를 열지 않으며, 연속 7일마다 닫힌 이슈에 댓글을 한 번 답니다. 그 댓글이 오면 브라우저에서 그 호스트의 사진이 보이는지 확인합니다.
+- **할 일**: 총괄팀장에게 처리를 요청합니다. 사진을 빼거나 바꾸는 일은 사진 담당이 PR로 합니다. 병합된 뒤 점검에서 목록에서 빠지고, 남은 것이 없으면 이슈가 자동으로 닫힙니다.
+- **알림**: 본문은 매일 조용히 갱신합니다. 알림이 가는 때는 기록용 이슈를 처음 만들 때(만들고 바로 닫아 둠), 이슈를 다시 열 때, 열려 있는 이슈에 전에 없던 사진이 더해진 날, 닫을 때, 그리고 위 `점검하지 못함` 댓글입니다.
+- **수동 실행**: `gh workflow run photo-link-check.yml` (`main`에서만 동작). 로컬에서 결과 표만 보려면 `python -m scripts.check_photo_links check` (GitHub에 쓰지 않음, 2026-12-27 측정으로 주소 957개에 약 21분). 요청 없이 오늘 차례만 보려면 `--list`, 위키미디어까지 한 번에 전부 보려면 `--all`(주소 5,500여 개, 약 2시간 반)을 붙입니다.
+- 간격·기준은 `scripts/check_photo_links.py` 위쪽의 상수(`INTERVAL`, `ROTATE_OVER`, `CONFIRM_DAYS`, `UNABLE_NOTICE_DAYS`)입니다. 워크플로의 권한·명령이 달라지면 `tests/test_photo_link_check.py`가 실패합니다.
 
 ## 5. 백업·롤백
 
@@ -141,10 +162,13 @@ JSON
 
 | 주기 | 작업 | 위치 |
 | --- | --- | --- |
+| 매일 05:17 KST (전날 20:17 UTC) | `main`의 보안 권고와 검토 예외 기한 점검 → 이슈 생성/갱신/닫기 | `.github/workflows/security-watch.yml` |
 | 매일 07:00 KST (전날 22:00 UTC) | 스타벅스 3곳의 날짜별 운영시간 확인 → 변경 시 검토용 PR | `.github/workflows/data-refresh.yml` |
 | 매일 07:41 KST | 자료 만료 점검 → 이슈 생성/갱신/닫기 | `.github/workflows/data-freshness.yml` |
+| 매일 08:23 KST (전날 23:23 UTC) | 운영 사진 주소가 열리는지 점검 → 이틀 연속 열리지 않으면 이슈 생성/갱신/닫기 | `.github/workflows/photo-link-check.yml` |
 | PR·push마다 | 7일 내 만료 경고(비차단), pip-audit·npm audit 게이트 | `.github/workflows/ci.yml` |
-| 주 1회 | `pip_audit`·`npm audit` 결과와 `security/*.json`의 `review_after` 확인 (현재 npm 예외 4건 2026-12-09 만료) | 3절 9번 |
+| 주 1회 | `security-watch`가 매일 실행됐는지와 열린 보안 권고 이슈 확인 | 4절 '매일 보안 권고 점검' |
+| 주 1회 | `photo-link-check`가 매일 실행됐는지와 `점검하지 못함`이 이어지는 호스트 확인 | 4절 '매일 사진 주소 점검' |
 | 분기 | 검수 영업시간 재확인, Neon/Vercel 복구 연습, PAT 만료일 | 4·5절 |
 
 예약은 기본 브랜치에 병합된 워크플로에서 실행됩니다. GitHub Actions는 정각에 요청이 몰리면 실행이 지연되거나 누락될 수 있습니다. 누락 시 위 수동 실행을 사용합니다. [GitHub 예약 실행 안내](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)

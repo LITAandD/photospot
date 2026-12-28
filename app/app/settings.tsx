@@ -3,10 +3,10 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "expo-router";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { analyticsAllowed, shotAnalyticsAllowed } from "@/analytics";
-import { api, DEMO } from "@/api";
+import { api, DEMO, PUBLIC_WEB } from "@/api";
 import { deleteAccountWithProvider, LoginCancelled } from "@/auth/providers";
 import { BackIcon } from "@/components/icons";
-import { Body, Button, Card, ErrorBox, IconButton, ListRow, Muted, Screen, Title } from "@/components/ui";
+import { Body, Button, Card, EDGE_RING, ErrorBox, IconButton, ListRow, Muted, Screen, Title } from "@/components/ui";
 import { errorMessage, useAsync, useDocumentTitle, useRefocus } from "@/hooks";
 import { useOnboarding } from "@/state/onboarding";
 import { signOutTo, takeSignOutRoute } from "@/state/sign-out";
@@ -47,12 +47,17 @@ export default function Settings() {
   };
   return <Screen style={s.screen}>
     <View style={s.topBar}>
-      <IconButton label="추천 목록으로" onPress={() => router.replace("/home")} style={{ marginLeft: -10 }}><BackIcon /></IconButton>
+      <IconButton label="추천 목록으로" onPress={() => router.replace("/home")} style={{ marginLeft: -10, ...EDGE_RING }}><BackIcon /></IconButton>
       <Muted size={13}>추천 목록</Muted>
       <View style={{ width: 34 }} />
     </View>
     <Title headingLevel={1}>내 정보 · 설정</Title>
-    {profile.loading && !profile.data ? <ActivityIndicator /> : null}
+    {/* 프로필이 오기 전에도 ProfileSummary 카드와 같은 높이(119.6px)를 잡아 아래 묶음이 밀리지 않게 한다 (CLS 0.137 → 자리 확보).
+        profile-summary.tsx 기준: Card 테두리 1×2 + paddingVertical 12×2 + 헤더 줄 44('수정' 터치 영역, 글줄 22보다 큼) + gap 4 + Muted 14 → 22.4 + gap 4 + Muted 12 → 19.2
+        = 2 + 24 + 93.6 = 119.6. 안쪽 View 93.6 = 44 + 4 + 22.4 + 4 + 19.2 */}
+    {profile.loading && !profile.data ? <Card testID="settings-profile-placeholder" style={s.profilePlaceholder}>
+      <View style={s.profilePlaceholderBody}><ActivityIndicator /></View>
+    </Card> : null}
     {profile.error ? <ErrorBox message={errorMessage(profile.error)} onRetry={profile.reload} /> : null}
     {error ? <ErrorBox message={error} /> : null}
     {notice ? <View accessibilityLiveRegion="polite"><Card><Body>{notice}</Body></Card></View> : null}
@@ -64,10 +69,12 @@ export default function Settings() {
 
     <View style={s.group} testID="settings-group-account">
       <Text style={s.groupTitle} accessibilityRole="header" aria-level={2}>{DEMO ? "브라우저 데이터 · 포토스팟과 함께하기" : "계정 · 포토스팟과 함께하기"}</Text>
-      <ListRow title="SNS 계정 연결" href="/accounts" />
-      <View style={s.divider} /><ListRow title="개발자 후원 · 포토스팟 Plus" href="/support" />
-      <View style={s.divider} /><ListRow title={DEMO ? "의견 메모 · 브라우저에 저장" : "의견 보내기 · 내 피드백"} href="/feedback" />
-      {session.data?.is_admin ? <><View style={s.divider} /><ListRow title={DEMO ? "운영 관리 미리보기" : "운영 관리"} href="/admin" /></> : null}
+      {/* 배포한 웹에서는 동작하지 않는 메뉴를 숨긴다 (2026-12-27 결정 39). 설치형 앱과 PC 체험에는 그대로 보인다 */}
+      {!PUBLIC_WEB ? <><ListRow title="SNS 계정 연결" href="/accounts" />
+        <View style={s.divider} /><ListRow title="개발자 후원 · 포토스팟 Plus" href="/support" />
+        <View style={s.divider} /></> : null}
+      <ListRow title={DEMO ? "의견 메모 · 브라우저에 저장" : "의견 보내기 · 내 피드백"} href="/feedback" />
+      {session.data?.is_admin && !PUBLIC_WEB ? <><View style={s.divider} /><ListRow title={DEMO ? "운영 관리 미리보기" : "운영 관리"} href="/admin" /></> : null}
     </View>
 
     {profile.data?.saju_enabled ? <Card style={{ gap: 12 }}>
@@ -106,4 +113,7 @@ const s = StyleSheet.create({
   groupBody: { paddingHorizontal: 16, paddingBottom: 16 },
   divider: { height: 1, backgroundColor: colors.divider, marginHorizontal: 16 },
   groupTitle: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 18, color: colors.muted, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 2 },
+  // ProfileSummary 의 s.card(paddingVertical 12)와 같은 바깥 치수. 높이 근거는 위 주석
+  profilePlaceholder: { paddingVertical: 12 },
+  profilePlaceholderBody: { height: 93.6, justifyContent: "center" },
 });

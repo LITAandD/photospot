@@ -28,8 +28,10 @@ with sync_playwright() as playwright:
     context = browser.new_context(viewport={'width':390,'height':844}, locale='ko-KR',
                                   geolocation={'latitude': 37.5796, 'longitude': 126.977}, permissions=['geolocation'])
     if args.offline_images:
-        # Test-only raster response: never written to the catalog or served to the user.
-        pixel = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jWZkAAAAASUVORK5CYII=')
+        # Test-only raster response (32x32 gray PNG): never written to the catalog or served to the user.
+        # 32x32: card/saved-tile <img> carry srcset (500w·960w) and sizes, so naturalWidth is the pixel width divided by the
+        # chosen density (500w / ~170px ≈ 2.9). A 1x1 stand-in rounded to naturalWidth 0 and failed loaded() (run 49659887322).
+        pixel = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJklEQVR42u3NMQ0AAAwDoDqv9arYsQQMkB6LQCAQCAQCgUAg+BIMaZf0THiEKRAAAAAASUVORK5CYII=')
         context.route('https://*.wikimedia.org/**', lambda route: route.fulfill(status=200,content_type='image/png',body=pixel))
     page = context.new_page()
     page.set_default_timeout(20000)
@@ -165,6 +167,26 @@ with sync_playwright() as playwright:
         first_url = image_url(first)
         gallery.scroll_into_view_if_needed()
         expect(gallery.get_by_test_id('photo-credit')).to_contain_text('사진 이용 조건')
+        # 출처 링크는 Tab → Enter와 마우스로 각각 새 탭 하나씩만 열린다. 새 탭은 빈 화면으로 채워 출처 사이트에 접속하지 않는다.
+        credit_links = gallery.get_by_test_id('photo-credit').get_by_role('link')
+        expect(credit_links).to_have_count(3)
+        blank = lambda route: route.fulfill(content_type='text/html', body='') if route.request.resource_type == 'document' else route.fallback()
+        context.route(re.compile(r'^https://'), blank)
+        def opens_once(action, how):
+            with context.expect_page() as opened:
+                action()
+            page.wait_for_timeout(300)
+            assert len(context.pages) == 2, f'{how}: a credit link must open exactly one tab'
+            opened.value.close()
+        credit_links.first.focus()
+        for index in range(3):
+            if index:
+                page.keyboard.press('Tab')
+            expect(credit_links.nth(index)).to_be_focused()
+            opens_once(lambda: page.keyboard.press('Enter'), 'Enter')
+        for index in range(3):
+            opens_once(credit_links.nth(index).click, 'click')
+        context.unroute(re.compile(r'^https://'), blank)
         before = gallery.get_by_test_id('photo-credit').inner_text()
         click('다음 사진')
         expect(gallery).to_contain_text(f"2 / {candidate['n']}")

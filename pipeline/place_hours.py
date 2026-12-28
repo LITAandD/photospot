@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from .hours_copy import check_before_visit
 from .place_catalog import distance_m
 
 DATA = Path(__file__).with_name('data') / 'place_hours.json'
@@ -71,7 +72,7 @@ class ReviewedHours(WeekSchedule):
     @model_validator(mode='after')
     def validate_source(self):
         url = urlsplit(self.source_url)
-        if (url.scheme != 'https' or url.hostname not in {'map.naver.com', 'pcmap.place.naver.com', 'm.place.naver.com', 'search.naver.com', 'royal.khs.go.kr', 'www.gogung.go.kr', 'www.diningcode.com', 'korean.visitseoul.net'}
+        if (url.scheme != 'https' or url.hostname not in {'map.naver.com', 'pcmap.place.naver.com', 'm.place.naver.com', 'search.naver.com', 'royal.khs.go.kr', 'www.gogung.go.kr', 'www.diningcode.com', 'korean.visitseoul.net', 'baekmidang.co.kr'}
                 or url.username or url.password or url.port):
             raise ValueError('Use a reviewed public source host')
         months = [month for season in self.seasonal_hours for month in season.months]
@@ -124,7 +125,7 @@ def hours_for(place, visit_date, today=None):
         lines.append(f'{label} {hours}')
     stale = age > 30
     if stale:
-        # 검수 후 30일이 지난 시간표는 사실처럼 보여 주지 않는다. 지도 등록시간이 최신이면 그쪽을, 아니면 확인 날짜와 함께 '확인 필요'로 표시
+        # 검수 후 30일이 지난 시간표는 사실처럼 보여 주지 않는다. 지도 등록시간이 최신이면 그쪽을, 아니면 확인 날짜와 함께 '방문 전 확인'으로 표시
         fallback = osm_place_hours.hours_for(place, visit_date, today)
         if fallback and not fallback['stale']:
             fallback['notes'] = [f'검수한 영업시간({entry.checked_at.isoformat()} 확인)이 30일을 넘겨 지도 등록시간을 보여드려요.',
@@ -132,7 +133,7 @@ def hours_for(place, visit_date, today=None):
             return fallback
         notes.insert(0, f'{entry.checked_at.isoformat()}에 확인한 시간표예요. 30일이 지나 바뀌었을 수 있으니 출처에서 다시 확인해 주세요.')
     basis = '특별 일정' if visit_date in entry.date_overrides else '정규'
-    summary = (f'영업시간 확인 필요 ({entry.checked_at.isoformat()} 확인)' if stale
+    summary = (check_before_visit(entry.checked_at.isoformat()) if stale
                else f'{DAYS[visit_date.weekday()]} {visit_hours} ({basis})')
     return {'provider': entry.provider, 'source_label': entry.source_label, 'source_url': entry.source_url,
             'checked_at': entry.checked_at.isoformat(), 'stale': stale, 'summary': summary,

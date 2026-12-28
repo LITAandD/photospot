@@ -1,6 +1,7 @@
 """Local-only public detail layout regression; --live checks the real catalog/photo.
 
-The fixed fixture is main's public response captured 2026-11-20 for 2026-11-23.
+The fixed fixture is main's public response captured 2026-11-20 for 2026-11-23,
+plus a made-up `intro` (the catalog has none for this place).
 Synthetic variants and offline image pixels never reach the catalog or production.
 """
 import argparse
@@ -14,6 +15,8 @@ from urllib.parse import parse_qs, urlparse
 
 from PIL import Image
 from playwright.sync_api import expect, sync_playwright
+
+from link_keys import every_link_has_address, opens_one_tab
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--url', default='http://localhost:8081')
@@ -103,26 +106,53 @@ with sync_playwright() as pw:
         image.evaluate('(i) => i.decode()')
         ratio = image.evaluate('(i) => ({actual:i.width/i.height, original:i.naturalWidth/i.naturalHeight})')
         assert abs(ratio['actual'] - ratio['original']) < .02, ratio
-        assert page.get_by_role('heading', level=1).bounding_box()['y'] < image.bounding_box()['y'] < info.bounding_box()['y']
+        # 2026-12-22: name, photo, photo credit, '방문 전 확인' row, visit info. 2026-12-27: the intro card follows visit info.
+        check = page.get_by_test_id('visit-check')
+        boxes = [page.get_by_role('heading', level=1), image, page.get_by_test_id('photo-credit'), check, info]
+        if not args.live:
+            boxes.append(page.get_by_test_id('place-intro'))
+        order = [box.bounding_box()['y'] for box in boxes]
+        assert order == sorted(order) and len(set(order)) == len(order), order
         assert page.get_by_text(fixture['address'], exact=True).bounding_box()['y'] < image.bounding_box()['y']
         expect(page.get_by_role('link', name='사진 출처', exact=True)).to_be_visible()
         expect(page.get_by_role('link', name='사진 이용 조건', exact=True)).to_be_visible()
         first_footer = footer()
         if width < 680:
-            # The date, clock and fee lead are visible without scrolling on both target widths.
-            fee = info.get_by_text('일반 관람료 · 대인 개인 3,000원', exact=True).bounding_box()
-            assert fee['y'] + fee['height'] <= first_footer['y'], (width, fee, first_footer)
+            # Hours and the closing day are visible without scrolling on both target widths, and the fee lead too at 390x844.
+            # The three rows chosen on 2026-12-27 put the fee just below the fold on the shorter 360x740 screen.
+            for lead in ['09:00–17:00', '매주 화요일'] + (['대인 개인 3,000원'] if width == 390 else []):
+                shown = info.get_by_text(lead, exact=True).bounding_box()
+                assert shown['y'] + shown['height'] <= first_footer['y'], (width, lead, shown, first_footer)
+            row = check.bounding_box()
+            assert row['y'] + row['height'] <= first_footer['y'], (width, row, first_footer)
         page.screenshot(path=str(shots / f'after-{width}.png'))
-        info.get_by_role('button', name='요금 조건·출처·확인일 ＋').click()
-        expect(info.get_by_text(fixture['facts'][1]['value'], exact=True)).to_be_visible()
-        expect(info.get_by_role('link', name='궁능유적본부 공식 관람 안내 · 2026-11-12 확인 ↗')).to_be_visible()
-        info.get_by_role('button', name='방문 정보 접기 −').click()
+        # 2026-12-27: hours, closing days and fee are three rows; conditions, sources and check dates need no tap.
+        expect(info.get_by_role('button')).to_have_count(0)
+        expect(info.get_by_test_id('visit-closed-days').get_by_text('매주 화요일', exact=True)).to_be_visible()
+        expect(info.get_by_text('휴궁일이 공휴일이면 다음 날 휴궁', exact=True)).to_be_visible()
+        expect(info.get_by_text('(내국인 만 25~64세·외국인 만 19~64세). 무료·할인 대상은 공식 안내 확인', exact=True)).to_be_visible()
+        rows = [info.get_by_test_id(name).bounding_box()['y'] for name in ('visit-hours', 'visit-closed-days', 'visit-fee')]
+        assert rows == sorted(rows), rows
+        for name in ['궁능유적본부 공식 관람 안내 · 2026-11-12 확인 ↗', '궁능유적본부 관람요금 · 2026-11-12 확인 ↗']:
+            source = info.get_by_role('link', name=name)
+            expect(source).to_be_visible()
+            assert source.bounding_box()['height'] >= 44, name
+            opens_one_tab(page, source)
+        if not args.live:
+            intro = page.get_by_test_id('place-intro')
+            expect(intro.get_by_role('heading', level=2, name='장소 소개')).to_be_visible()
+            expect(intro.get_by_text(fixture['intro']['excerpt'], exact=True)).to_be_visible()
+            opens_one_tab(page, intro.get_by_role('link', name='화면 검사용 기관 · 2026-11-13 확인 ↗'))
         page.get_by_role('button', name='사진 안내 ＋', exact=True).click()
         expect(page.get_by_role('link', name='원본 사진', exact=True)).to_be_visible()
         page.get_by_role('button', name='사진 안내 접기 −', exact=True).click()
-        expect(page.get_by_role('link', name='공식 관람코스 보기 ↗')).to_be_visible()
-        page.get_by_role('button', name='상세 방문 안내', exact=True).click()
-        expect(page.get_by_test_id('place-hours')).to_be_visible()
+        opens_one_tab(page, page.get_by_role('link', name='공식 관람코스 보기 ↗'))
+        toggle = page.get_by_role('button', name='방문 전 확인, 시간표·휴관일·예약', exact=True)
+        expect(toggle).to_have_attribute('aria-expanded', 'false')
+        toggle.click()
+        expect(toggle).to_have_attribute('aria-expanded', 'true')
+        expect(check.get_by_test_id('place-hours')).to_be_visible()
+        every_link_has_address(page)
         page.get_by_role('button', name='이 조건으로 맞춤 추천 설정').scroll_into_view_if_needed()
         end_button = page.get_by_role('button', name='이 조건으로 맞춤 추천 설정').bounding_box()
         bottom = footer()
@@ -162,9 +192,9 @@ with sync_playwright() as pw:
                     current = context.request.get(f'{base}/preview/browse/{place_id}?city=seoul&visit_date=2026-11-24').json()
                     assert current['hours']['closed'], 'Real catalog must identify the selected Tuesday closure'
             elif variant == 'unknown':
-                current.update(hours=None, cover_photo=None, facts=[])
+                current.update(hours=None, cover_photo=None, facts=[], address=None, intro=None)
             else:
-                current['hours'].update(stale=True, summary='공식 안내 확인 (게시 기간 만료)')
+                current['hours'].update(stale=True, summary='방문 전 확인 · 2026-11-12 기준')
             open_detail('2026-11-24' if variant == 'closed' else '2026-11-23')
             footer()
             if current['cover_photo']:
@@ -175,10 +205,15 @@ with sync_playwright() as pw:
                 expect(page.get_by_test_id('place-photo-image')).to_have_count(0)
             if variant == 'closed':
                 expect(info.get_by_text('선택일 휴관·휴무', exact=True)).to_be_visible()
-            if variant in {'unknown', 'stale'}:
-                expect(info.get_by_text('운영시간 확인 필요', exact=True)).to_be_visible()
+            if variant == 'stale':
+                for name in ('visit-hours', 'visit-closed-days'):
+                    expect(info.get_by_test_id(name).get_by_text('확인 필요', exact=True)).to_be_visible()
+                expect(info.get_by_role('link')).to_have_count(1)
             if variant == 'unknown':
-                expect(info.get_by_text('관람료 · 확인 필요', exact=True)).to_be_visible()
+                expect(info.get_by_text('이용시간·쉬는 날·요금은 아직 확인된 정보가 없어요.', exact=True)).to_be_visible()
+                expect(info.get_by_text('방문 전에 지도나 공식 안내를 확인해 주세요.', exact=True)).to_be_visible()
+                expect(info.get_by_test_id('visit-hours')).to_have_count(0)
+                expect(page.get_by_test_id('place-intro')).to_have_count(0)
             if variant in {'closed', 'unknown', 'stale'}:
                 expect(info.get_by_text('입장 마감 16:00', exact=True)).to_have_count(0)
             page.screenshot(path=str(shots / f'{variant}-{width}.png'))

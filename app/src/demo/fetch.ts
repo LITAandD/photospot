@@ -30,6 +30,15 @@ async function compute(path: string, body: unknown, signal?: AbortSignal | null)
     return problem(503, "계산 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
   }
 }
+/** 계산 서버의 GET 조회(좋아요 쿠키 포함). 지금은 장소 사진의 다음 쪽(places/{id}/photos)에 쓴다. */
+async function read(path: string, signal?: AbortSignal | null) {
+  try {
+    return await fetch(`${server}/preview/${path}`, { method: "GET", credentials: 'include', signal });
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    return problem(503, "계산 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  }
+}
 type Evaluation = { card: TypeCard; recommendations: RecommendationList; places: Record<string, PlaceDetail> };
 
 export const demoFetch: typeof fetch = async (input, init) => {
@@ -125,23 +134,39 @@ export const demoFetch: typeof fetch = async (input, init) => {
   }
   if (path === "/v1/me/bookmarks") {
     const places: Record<string, Bookmark> = {};
+    // 같은 장소의 중복 등록을 숨긴 뒤(2026-12-21) 예전에 저장한 ID는 대표 장소로 온다. 서버가 요청한 ID
+    // (requested_id)를 함께 알려 주므로 그 짝대로만 저장 목록을 대표 ID로 바꾼다. 찾지 못한 다른 ID는 예전처럼 그대로 둔다.
+    const moved: Record<string, string> = {};
     // Keep each summary request within the 100-ID limit; do not truncate saved places.
     for (let start = 0; start < state.bookmarks.length; start += 100) {
       init?.signal?.throwIfAborted();
-      const response = await compute('places/summary', {
-        place_ids: state.bookmarks.slice(start, start + 100), visit_date: today(),
-      }, init?.signal);
+      const ids = state.bookmarks.slice(start, start + 100);
+      const response = await compute('places/summary', { place_ids: ids, visit_date: today() }, init?.signal);
       if (!response.ok) return response;
-      for (const place of await response.json() as Bookmark[]) places[place.place_id] = place;
+      for (const { requested_id, ...place } of await response.json() as (Bookmark & { requested_id?: string | null })[]) {
+        if (requested_id && requested_id !== place.place_id && ids.includes(requested_id)) moved[requested_id] = place.place_id;
+        places[place.place_id] = place;
+      }
     }
-    return json(state.bookmarks.filter((id) => places[id]).map((id) => places[id]));
+    const saved = [...new Set(state.bookmarks.map((id) => moved[id] ?? id))];
+    // 요약을 받는 동안 다른 화면에서 저장·해제했을 수 있다: 지금 저장된 목록을 다시 읽어 숨긴 ID만 바꾼다
+    if (Object.keys(moved).length && version === generation) {
+      const latest = load();
+      save({ ...latest, bookmarks: [...new Set(latest.bookmarks.map((id) => moved[id] ?? id))] });
+    }
+    return json(saved.filter((id) => places[id]).map((id) => places[id]));
   }
+  // 장소 사진의 다음 쪽(2026-12-16 F-2): 상세 응답에는 앞 12장만 오고, 나머지는 같은 순서로 쪽마다 받는다
+  const photoPage = path.match(/^\/v1\/places\/([^/]+)\/photos$/);
+  if (photoPage && method === "GET") return read(`places/${photoPage[1]}/photos?${url.searchParams}`, init?.signal);
   if (path === "/v1/recommendations" || path.startsWith("/v1/places/")) {
     const response = await evaluate();
     if (!response.ok) return response;
     const result: Evaluation = await response.json();
     if (path === "/v1/recommendations") return json(result.recommendations);
-    const place = result.places[path.split("/")[3]];
+    // 숨긴 중복 장소의 예전 주소는 대표 장소로 열린다: 서버가 대표 ID 하나로 돌려준다
+    const only = Object.values(result.places);
+    const place = result.places[path.split("/")[3]] ?? (only.length === 1 ? only[0] : undefined);
     return place ? json(place) : problem(404, "장소 정보를 찾을 수 없어요");
   }
   if (/^\/v1\/recommendations\/\d+\/feedback$/.test(path)) {

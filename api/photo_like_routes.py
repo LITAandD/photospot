@@ -90,7 +90,7 @@ def session(request: Request, response: Response):
 
 def change_like(place_id, body, identity, background: BackgroundTasks):
     from .catalog_bridge import find
-    find(place_id)
+    place_id = find(place_id)['id']        # likes on a hidden duplicate's id land on its representative
     photo = next((p for p in photos_for([place_id]).get(place_id, []) if photo_id(p) == body.photo_id), None)
     if not photo:
         raise HTTPException(404, '추천에 사용할 수 있는 사진을 찾을 수 없어요')

@@ -1,0 +1,149 @@
+{
+ "n": 3,
+ "form": "mobile",
+ "path": "/place/3e425403-dffd-54ed-8d4c-eecb2223c763?date=2026-12-16",
+ "kind": "detail",
+ "fcp": 6552,
+ "lcp": 10260,
+ "cls": 0.06451519056802062,
+ "content_ready_ms": 7530,
+ "lcp_elements": [
+  {
+   "run": 1,
+   "t": 10328,
+   "size": 101400,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "testid": "pose-place-photo",
+   "text": ""
+  },
+  {
+   "run": 2,
+   "t": 10260,
+   "size": 101400,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "testid": "pose-place-photo",
+   "text": ""
+  },
+  {
+   "run": 3,
+   "t": 10096,
+   "size": 101400,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/960px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "testid": "pose-place-photo",
+   "text": ""
+  }
+ ],
+ "image_requests": 13,
+ "image_failed": 0,
+ "image_transferKB": 763.3,
+ "hero_rank": 1,
+ "hero_start_ms": 7241,
+ "hero_end_ms": 10068,
+ "hero_kb": 232.0,
+ "hero_priority": [
+  "High",
+  "High",
+  "High"
+ ],
+ "hero_priority_changes": [
+  [],
+  [],
+  []
+ ],
+ "thumb_requests": 12,
+ "thumb_ok": 12,
+ "thumb_kb": 531.2,
+ "thumb_first_start_ms": 10351,
+ "thumb_last_end_ms": 13152,
+ "thumb_first_minus_hero_start_ms": 3120,
+ "thumbs_started_before_hero_end": 0,
+ "thumb_priorities": [
+  {
+   "Low": 12
+  },
+  {
+   "Low": 12
+  },
+  {
+   "Low": 12
+  }
+ ],
+ "dom_hero_tag": [
+  "IMG",
+  "IMG",
+  "IMG"
+ ],
+ "dom_hero_load_ms": 10074,
+ "dom_pending_first_ms": 7241,
+ "dom_pending_gone_ms": 10339,
+ "dom_pending_max": 12,
+ "dom_thumb_imgs": 12,
+ "dom_thumb_loaded": 12,
+ "per_run": [
+  {
+   "hero_rank": 1,
+   "hero_start_ms": 7269,
+   "hero_end_ms": 10078,
+   "thumb_first_start_ms": 10389,
+   "thumb_first_minus_hero_start_ms": 3120,
+   "thumb_requests": 12,
+   "thumb_ok": 12,
+   "image_requests": 13,
+   "image_failed": 0,
+   "image_transferKB": 763.3,
+   "lcp_ms": 10328,
+   "dom_pending_first_ms": 7269,
+   "dom_pending_gone_ms": 10377,
+   "fcp": 6556,
+   "cls": 0.0645,
+   "quiet": true,
+   "errors": []
+  },
+  {
+   "hero_rank": 1,
+   "hero_start_ms": 7144,
+   "hero_end_ms": 10035,
+   "thumb_first_start_ms": 10322,
+   "thumb_first_minus_hero_start_ms": 3178,
+   "thumb_requests": 12,
+   "thumb_ok": 12,
+   "image_requests": 13,
+   "image_failed": 0,
+   "image_transferKB": 763.3,
+   "lcp_ms": 10260,
+   "dom_pending_first_ms": 7144,
+   "dom_pending_gone_ms": 10312,
+   "fcp": 6500,
+   "cls": 0.0645,
+   "quiet": true,
+   "errors": []
+  },
+  {
+   "hero_rank": 1,
+   "hero_start_ms": 7241,
+   "hero_end_ms": 10068,
+   "thumb_first_start_ms": 10351,
+   "thumb_first_minus_hero_start_ms": 3110,
+   "thumb_requests": 12,
+   "thumb_ok": 12,
+   "image_requests": 13,
+   "image_failed": 0,
+   "image_transferKB": 763.3,
+   "lcp_ms": 10096,
+   "dom_pending_first_ms": 7241,
+   "dom_pending_gone_ms": 10339,
+   "fcp": 6552,
+   "cls": 0.0649,
+   "quiet": true,
+   "errors": []
+  }
+ ],
+ "widths_ok_total": {
+  "960": 3,
+  "330": 36
+ },
+ "failed_urls": []
+}

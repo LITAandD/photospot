@@ -1,0 +1,407 @@
+{
+ "fcp": 1288,
+ "lcp": {
+  "t": 3164,
+  "size": 61228,
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gyeonghoeru%2C_Gyeongbokgung.jpg/960px-Gyeonghoeru%2C_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "node": {
+   "tag": "IMG",
+   "testid": "place-photo-image",
+   "within": "place-photo-image",
+   "label": null,
+   "role": null,
+   "text": ""
+  }
+ },
+ "cls": 0.13783545382022858,
+ "shifts": [
+  {
+   "t": 1148,
+   "v": 0.00625,
+   "sources": [
+    {
+     "node": {
+      "tag": "BODY",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "You need to enable JavaScript to run thi"
+     },
+     "from": {
+      "x": 8,
+      "y": 8,
+      "w": 1264,
+      "h": 792
+     },
+     "to": {
+      "x": 0,
+      "y": 0,
+      "w": 1280,
+      "h": 800
+     }
+    }
+   ]
+  },
+  {
+   "t": 1658,
+   "v": 5.387306213378905e-06,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "달력에서 선택"
+     },
+     "from": {
+      "x": 865,
+      "y": 268,
+      "w": 80,
+      "h": 21
+     },
+     "to": {
+      "x": 869,
+      "y": 268,
+      "w": 76,
+      "h": 21
+     }
+    }
+   ]
+  },
+  {
+   "t": 1671,
+   "v": 0.0004774658203125,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "내 취향으로 더 좁혀볼까요?맞춤 설정은 선택이에요. 도시·촬영일과 보던 "
+     },
+     "from": {
+      "x": 322,
+      "y": 387,
+      "w": 636,
+      "h": 164
+     },
+     "to": {
+      "x": 322,
+      "y": 390,
+      "w": 636,
+      "h": 164
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": "촬영일 달력 열기",
+      "role": "button",
+      "text": "2026.12.16 (수)달력에서 선택"
+     },
+     "from": {
+      "x": 322,
+      "y": 254,
+      "w": 636,
+      "h": 54
+     },
+     "to": {
+      "x": 322,
+      "y": 257,
+      "w": 636,
+      "h": 54
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": "선택한 도시와 날짜의 장소를 불러오는 중",
+      "role": "progressbar",
+      "text": "서울 · 2026-12-16 장소를 불러오고 있어요."
+     },
+     "from": {
+      "x": 322,
+      "y": 322,
+      "w": 636,
+      "h": 50
+     },
+     "to": {
+      "x": 322,
+      "y": 325,
+      "w": 636,
+      "h": 50
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": "개인정보 안내 · 통계 선택",
+      "role": "button",
+      "text": "개인정보 안내 · 통계 선택"
+     },
+     "from": {
+      "x": 322,
+      "y": 564,
+      "w": 636,
+      "h": 48
+     },
+     "to": {
+      "x": 322,
+      "y": 567,
+      "w": 636,
+      "h": 48
+     }
+    }
+   ]
+  },
+  {
+   "t": 1740,
+   "v": 0.13105078125,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "내 취향으로 더 좁혀볼까요?맞춤 설정은 선택이에요. 도시·촬영일과 보던 "
+     },
+     "from": {
+      "x": 322,
+      "y": 390,
+      "w": 636,
+      "h": 164
+     },
+     "to": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": "개인정보 안내 · 통계 선택",
+      "role": "button",
+      "text": "개인정보 안내 · 통계 선택"
+     },
+     "from": {
+      "x": 322,
+      "y": 567,
+      "w": 636,
+      "h": 48
+     },
+     "to": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     }
+    }
+   ]
+  },
+  {
+   "t": 1754,
+   "v": 2.349591255187988e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "거리 기준 안내"
+     },
+     "from": {
+      "x": 866,
+      "y": 333,
+      "w": 92,
+      "h": 44
+     },
+     "to": {
+      "x": 870,
+      "y": 333,
+      "w": 88,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "강릉"
+     },
+     "from": {
+      "x": 520,
+      "y": 170,
+      "w": 58,
+      "h": 44
+     },
+     "to": {
+      "x": 515,
+      "y": 170,
+      "w": 57,
+      "h": 44
+     }
+    }
+   ]
+  },
+  {
+   "t": 1896,
+   "v": 2.097821235656738e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": "public-feature",
+      "within": "public-feature",
+      "label": null,
+      "role": null,
+      "text": "대표사진 배경 · 곡선이 있는 구조"
+     },
+     "from": {
+      "x": 339,
+      "y": 631,
+      "w": 274,
+      "h": 19
+     },
+     "to": {
+      "x": 339,
+      "y": 631,
+      "w": 274,
+      "h": 19
+     }
+    },
+    {
+     "node": {
+      "tag": "SPAN",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "· 12곳"
+     },
+     "from": {
+      "x": 322,
+      "y": 346,
+      "w": 147,
+      "h": 19
+     },
+     "to": {
+      "x": 322,
+      "y": 346,
+      "w": 145,
+      "h": 19
+     }
+    }
+   ]
+  },
+  {
+   "t": 1972,
+   "v": 7.345318794250488e-06,
+   "sources": [
+    {
+     "node": {
+      "tag": "SPAN",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "· 12곳"
+     },
+     "from": {
+      "x": 322,
+      "y": 346,
+      "w": 138,
+      "h": 19
+     },
+     "to": {
+      "x": 322,
+      "y": 346,
+      "w": 134,
+      "h": 19
+     }
+    }
+   ]
+  }
+ ],
+ "marks": {
+  "place-card": {
+   "first": 1719,
+   "gone": null
+  },
+  "settings-profile": {
+   "first": null,
+   "gone": null
+  },
+  "place-card-placeholder": {
+   "first": null,
+   "gone": null
+  },
+  "settings-profile-placeholder": {
+   "first": null,
+   "gone": null
+  },
+  "start-over": {
+   "first": null,
+   "gone": null
+  },
+  "browse-customize": {
+   "first": null,
+   "gone": null
+  },
+  "progressbar": {
+   "first": 1277,
+   "gone": 1719
+  }
+ },
+ "longTasks": 2,
+ "api": [
+  {
+   "url": "/preview/browse?city=seoul&visit_date=2026-12-16",
+   "start": 1306,
+   "end": 1675
+  },
+  {
+   "url": "/preview/shots?visit_date=2026-12-16&view=entry",
+   "start": 1306,
+   "end": 1359
+  }
+ ],
+ "nav": {
+  "ttfb": 7.599999964237213,
+  "domContentLoaded": 1146.2999999523163,
+  "load": 1148.699999988079
+ },
+ "domNodes": 235,
+ "scrollY": 0,
+ "perfError": null,
+ "label": "browse",
+ "form": "desktop",
+ "path": "/browse?city=seoul&date=2026-12-16",
+ "run": 3,
+ "ready_wall_ms": 1970,
+ "network_quiet_reached": true,
+ "requests": 56,
+ "errors": [],
+ "cls_windowed": 0.13783545382022858
+}

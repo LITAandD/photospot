@@ -1,0 +1,178 @@
+[
+ {
+  "file": "browse-1280-full.png",
+  "result": "diff",
+  "changed_pixels": 47,
+  "total_pixels": 1024000,
+  "changed_pct": 0.005,
+  "size": [
+   1280,
+   800
+  ]
+ },
+ {
+  "file": "browse-1280-vp.png",
+  "result": "diff",
+  "changed_pixels": 47,
+  "total_pixels": 1024000,
+  "changed_pct": 0.005,
+  "size": [
+   1280,
+   800
+  ]
+ },
+ {
+  "file": "browse-390-full.png",
+  "result": "same",
+  "changed_pixels": 0,
+  "total_pixels": 1316640,
+  "changed_pct": 0.0,
+  "size": [
+   780,
+   1688
+  ]
+ },
+ {
+  "file": "browse-390-vp.png",
+  "result": "same",
+  "changed_pixels": 0,
+  "total_pixels": 1316640,
+  "changed_pct": 0.0,
+  "size": [
+   780,
+   1688
+  ]
+ },
+ {
+  "file": "detail-1280-full.png",
+  "result": "diff",
+  "changed_pixels": 14,
+  "total_pixels": 1024000,
+  "changed_pct": 0.001,
+  "size": [
+   1280,
+   800
+  ]
+ },
+ {
+  "file": "detail-1280-vp.png",
+  "result": "diff",
+  "changed_pixels": 14,
+  "total_pixels": 1024000,
+  "changed_pct": 0.001,
+  "size": [
+   1280,
+   800
+  ]
+ },
+ {
+  "file": "detail-390-full.png",
+  "result": "diff",
+  "changed_pixels": 30336,
+  "total_pixels": 1316640,
+  "changed_pct": 2.304,
+  "size": [
+   780,
+   1688
+  ]
+ },
+ {
+  "file": "detail-390-vp.png",
+  "result": "diff",
+  "changed_pixels": 30336,
+  "total_pixels": 1316640,
+  "changed_pct": 2.304,
+  "size": [
+   780,
+   1688
+  ]
+ },
+ {
+  "file": "home-1280-full.png",
+  "result": "diff",
+  "changed_pixels": 65,
+  "total_pixels": 1024000,
+  "changed_pct": 0.006,
+  "size": [
+   1280,
+   800
+  ]
+ },
+ {
+  "file": "home-1280-vp.png",
+  "result": "diff",
+  "changed_pixels": 65,
+  "total_pixels": 1024000,
+  "changed_pct": 0.006,
+  "size": [
+   1280,
+   800
+  ]
+ },
+ {
+  "file": "home-390-full.png",
+  "result": "same",
+  "changed_pixels": 0,
+  "total_pixels": 1316640,
+  "changed_pct": 0.0,
+  "size": [
+   780,
+   1688
+  ]
+ },
+ {
+  "file": "home-390-vp.png",
+  "result": "same",
+  "changed_pixels": 0,
+  "total_pixels": 1316640,
+  "changed_pct": 0.0,
+  "size": [
+   780,
+   1688
+  ]
+ },
+ {
+  "file": "public-1280-full.png",
+  "result": "same",
+  "changed_pixels": 0,
+  "total_pixels": 1024000,
+  "changed_pct": 0.0,
+  "size": [
+   1280,
+   800
+  ]
+ },
+ {
+  "file": "public-1280-vp.png",
+  "result": "same",
+  "changed_pixels": 0,
+  "total_pixels": 1024000,
+  "changed_pct": 0.0,
+  "size": [
+   1280,
+   800
+  ]
+ },
+ {
+  "file": "public-390-full.png",
+  "result": "same",
+  "changed_pixels": 0,
+  "total_pixels": 1316640,
+  "changed_pct": 0.0,
+  "size": [
+   780,
+   1688
+  ]
+ },
+ {
+  "file": "public-390-vp.png",
+  "result": "same",
+  "changed_pixels": 0,
+  "total_pixels": 1316640,
+  "changed_pct": 0.0,
+  "size": [
+   780,
+   1688
+  ]
+ }
+]

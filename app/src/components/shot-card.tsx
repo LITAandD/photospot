@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Image, Linking, Platform, Text, View } from 'react-native';
 import Svg, { Rect, Path, Circle, Line, G, Text as SvgText } from 'react-native-svg';
+import { AddressLink } from './address-link';
 import { Body, Button, Card, Muted, Title } from './ui';
 import { bearingLabel, type Hours, type Shot, type Source } from '@/shot-guide';
 import { colors, fonts } from '@/theme';
@@ -43,7 +44,7 @@ export const ShotCard = React.memo(function ShotCard({ shot, review, onNavigate,
     <View style={{ gap: 5 }}><Muted>{shot.place_name}</Muted><Title headingLevel={2} size={24}>{shot.title}</Title><Body>{shot.reason}</Body></View>
     <View style={{gap:8}}><Button title="카카오맵으로 길찾기" onPress={() => onNavigate(shot,'kakao')}/><Button title="이 컷 공유하기" variant="outline" onPress={() => onShare(shot)}/></View>
     {mobile ? <><Button title="네이버 지도 앱으로 길찾기" variant="outline" onPress={() => onNavigate(shot,'naver')}/><Muted size={13}>앱이 열리지 않으면 위 카카오맵 웹 길찾기를 이용해 주세요.</Muted></> : null}
-    {!review ? <Text accessibilityRole="link" onPress={() => onNavigate(shot,'google')} style={{color:colors.accentInk,minHeight:44,paddingVertical:12}}>Google 지도에서 촬영 위치 보기</Text> : null}
+    {!review ? <AddressLink href={shot.navigation.google} onPress={() => onNavigate(shot,'google')} style={{justifyContent:'flex-start',paddingVertical:12}}><Text style={{color:colors.accentInk}}>Google 지도에서 촬영 위치 보기</Text></AddressLink> : null}
     {review ? <Muted size={13}>합성 테스트: 실제 지도나 장소로 안내하지 않아요.</Muted> : <Muted size={13}>목적지는 촬영 핀이에요. 마지막 구간은 아래 진입 안내와 현장 통제를 확인하세요.</Muted>}
     {shot.visual.kind === 'photo' && shot.visual.image_url ? <Image source={{ uri: shot.visual.image_url }} resizeMode="contain" onLoad={e => {const {width,height}=e.nativeEvent.source; if(width && height)setRatio(width/height);}} style={{ width: '100%', aspectRatio: ratio, maxHeight: 440 }} accessibilityLabel={`${shot.title} 실촬영 예시`} /> : <ShotDiagram shot={shot} />}
     <Muted size={13}>{shot.visual.creator} · {shot.visual.rights}</Muted>

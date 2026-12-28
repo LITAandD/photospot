@@ -1,12 +1,78 @@
-import { Link, useRouter } from "expo-router";
-import React from "react";
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ViewStyle } from "react-native";
+import { Link, useFocusEffect, useRouter } from "expo-router";
+import React, { useCallback, useRef } from "react";
+import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { colors, fonts, radius, typeScale } from "@/theme";
+import { colors, focusRing, fonts, radius, typeScale } from "@/theme";
 
+/** 처음 열린 화면은 브라우저 기본 초점을 그대로 두고, 화면을 옮긴 뒤부터 새 화면 안으로 초점을 보낸다 */
+let screensShown = 0;
+let headingIds = 0;
+
+/*
+ * 키보드 초점 테두리가 잘리는 자리에 쓰는 값. 선·색은 _layout 의 :focus-visible 이 그리므로 마우스·터치에는 보이지 않는다.
+ * StyleSheet 에 넣으면 클래스가 되어 :focus-visible 의 outline-offset 에 지므로 인라인으로 둔다.
+ */
+/** 넘치는 부분을 자르는 카드(SectionCard·설정 묶음·홈 조건 줄) 안의 줄: 테두리를 줄 안쪽에 그린다 */
+export const INSET_RING = { outlineOffset: focusRing.insetOffset };
+/** 화면 맨 위에 붙은 상단바 버튼: 버튼 가장자리 안쪽에 그린다 */
+export const EDGE_RING = { outlineOffset: focusRing.edgeOffset };
+/** 넘치는 부분을 자르는 스크롤 영역(ScrollView·FlatList)에 펼쳐 넣는다. 안쪽에 키보드 초점이 있는 동안만 _layout 의 규칙이
+ *  좌우로 넓히고 같은 만큼 안쪽 여백을 둬, 내용은 움직이지 않고 바깥 테두리만 보인다. 앱에서는 쓰이지 않는 값이다 */
+export const RING_ROOM: object = { dataSet: { ringRoom: "" } };
+/** 가로로 넘기는 줄의 onFocus: 브라우저는 일부만 보이는 버튼으로 Tab 해도 옆으로 넘기지 않으므로, 키보드 초점일 때만 다 보이게 넘긴다 */
+export const revealKeyboardFocus = (e: { target: unknown }) => {
+  if (Platform.OS !== "web") return;
+  const node = e.target as HTMLElement;
+  if (node.matches(":focus-visible")) node.scrollIntoView({ block: "nearest", inline: "nearest" });
+};
+
+/**
+ * 웹: <main> 영역에 화면 이름을 붙인다. 1단계 제목이 그려져 있으면 그 제목을(aria-labelledby),
+ * 아직 없으면(결과·장소 상세처럼 내용이 늦게 그려지는 화면) 탭 제목에서 " · 포토스팟"을 뗀 이름을 쓴다.
+ */
+export function labelScreenMain(node: HTMLElement, documentTitle: string): boolean {
+  const heading = node.querySelector<HTMLElement>("h1");
+  if (heading) {
+    if (!heading.id) heading.id = `screen-title-${++headingIds}`;
+    node.setAttribute("aria-labelledby", heading.id);
+    node.removeAttribute("aria-label");
+    return true;
+  }
+  node.removeAttribute("aria-labelledby");
+  node.setAttribute("aria-label", documentTitle.replace(/ · 포토스팟$/, ""));
+  return false;
+}
+
+/**
+ * 화면 본문. 웹에서는 <main> 영역이 되고, 다른 화면에서 넘어오면 키보드·스크린리더 초점을
+ * 본문의 맨 앞(main 영역 자체)으로 옮긴다. 스크린리더는 영역 이름인 화면 제목을 읽고,
+ * 다음 Tab은 제목 위에 있는 첫 버튼(뒤로가기·상단 아이콘)으로 간다. 영역 자체에는 초점 테두리를 그리지 않는다.
+ * 앱에서는 네비게이터가 화면 전환을 알려 준다.
+ */
 export function Screen({ children, scroll = true, style, wide = false, footer }: { children: React.ReactNode; scroll?: boolean; style?: ViewStyle; wide?: boolean; footer?: React.ReactNode }) {
-  const body = <View style={[s.body, wide && { maxWidth: 1080 }, style]}>{children}</View>;
+  const root = useRef<View>(null);
+  useFocusEffect(useCallback(() => {
+    if (Platform.OS !== "web") return;
+    const moveFocus = screensShown++ > 0;
+    const node = root.current as unknown as HTMLElement | null;
+    if (!node || typeof node.querySelector !== "function") return;
+    const title = () => (typeof document === "undefined" ? "" : document.title);
+    let observer: MutationObserver | undefined;
+    const frame = requestAnimationFrame(() => {
+      // 제목이 아직 없으면 그려질 때까지 지켜보다가 영역 이름을 그 제목으로 바꾼다
+      if (!labelScreenMain(node, title()) && typeof MutationObserver === "function") {
+        observer = new MutationObserver(() => { if (labelScreenMain(node, title())) observer?.disconnect(); });
+        observer.observe(node, { childList: true, subtree: true });
+      }
+      if (!moveFocus) return;
+      node.setAttribute("tabindex", "-1");
+      node.style.outline = "none";
+      node.focus();
+    });
+    return () => { cancelAnimationFrame(frame); observer?.disconnect(); };
+  }, []));
+  const body = <View ref={root} role="main" style={[s.body, wide && { maxWidth: 1080 }, style]}>{children}</View>;
   return (
     <SafeAreaView style={s.safe} edges={["top", "bottom"]}>
       {scroll ? <ScrollView contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled">{body}</ScrollView> : body}
@@ -86,7 +152,7 @@ export function Field({ label, value, onChange, placeholder, suffix, keyboard = 
 export function StepHeader({ step, total, backHref, skipHref, onSkip, disabled }: { step: number; total: number; backHref: string; skipHref?: string; onSkip?: () => void; disabled?: boolean }) {
   const router = useRouter();
   return (
-    <View style={s.header}>
+    <View role="navigation" accessibilityLabel={`단계 이동 · ${step} / ${total}`} style={s.header}>
       <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace(backHref as never))} accessibilityRole="button" accessibilityLabel="이전" style={s.iconButton}>
         <Text style={{ fontSize: 22, color: colors.ink }}>‹</Text>
       </Pressable>
@@ -139,7 +205,7 @@ export function ListRow({ title, detail, onPress, href, accessibilityLabel, dang
   const label = accessibilityLabel ?? (detail ? `${title}, ${detail}` : title);
   // Link asChild 는 자식 style 을 {...style} 로 펼쳐 합치므로 함수형 style 이 사라진다 — href 면 정적 style 을 넘긴다.
   // 배열이면 expo-router 가 'array of styles to a child of <Slot>' 오류를 던지므로(설정 화면에서 실측) 평탄한 객체로 넘긴다
-  const rowStyle = [s.listRow];
+  const rowStyle = [s.listRow, INSET_RING];
   const flatRow = StyleSheet.flatten(rowStyle);
   const row = (
     <Pressable onPress={onPress} testID={testID} accessibilityRole={href ? "link" : "button"} accessibilityLabel={label}
@@ -163,7 +229,7 @@ export function SectionRow({ title, detail, expanded, onPress, testID, headingLe
   const control = (
     <Pressable onPress={onPress} testID={testID} accessibilityRole="button" accessibilityLabel={label}
       aria-expanded={expanded} accessibilityState={{ expanded }}
-      style={({ pressed }) => [s.listRow, pressed && { opacity: 0.8 }]}>
+      style={({ pressed }) => [s.listRow, INSET_RING, pressed && { opacity: 0.8 }]}>
       <Text style={s.sectionRowTitle}>{title}</Text>
       <View style={s.listRowSide}>
         {detail ? <Text style={s.listRowDetail} numberOfLines={1}>{detail}</Text> : null}

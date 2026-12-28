@@ -1,0 +1,2141 @@
+[
+ {
+  "review_no": "b001",
+  "place_id": "5b74f23b-d59f-5130-90e4-8597ce50032d",
+  "name": "송정",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA007422",
+    "title": "송정해수욕장",
+    "kogl": 1,
+    "distance_m": 578
+   },
+   {
+    "dataSid": "METADATA005485",
+    "title": "송정해수욕장",
+    "kogl": 1,
+    "distance_m": 623
+   },
+   {
+    "dataSid": "METADATA004546",
+    "title": "송정해수욕장",
+    "kogl": 1,
+    "distance_m": 623
+   },
+   {
+    "dataSid": "METADATA005400",
+    "title": "송정해수욕장",
+    "kogl": 1,
+    "distance_m": 623
+   },
+   {
+    "dataSid": "METADATA004545",
+    "title": "송정해수욕장",
+    "kogl": 1,
+    "distance_m": 623
+   }
+  ],
+  "decision": "반려: 카탈로그 \"송정\"(공원)과 이름 일부만 같은 송정해수욕장 자료"
+ },
+ {
+  "review_no": "b002",
+  "place_id": "57dd99a4-4bc4-53de-9893-b2ed57cdf054",
+  "name": "Busan Modern History Museum",
+  "category": "museum",
+  "hits": [
+   {
+    "dataSid": "METADATA004882",
+    "title": "부산 근대역사관 (Busan Modern History Museum)",
+    "kogl": 1,
+    "distance_m": 75
+   },
+   {
+    "dataSid": "METADATA004879",
+    "title": "부산 근대역사관 (Busan Modern History Museum)",
+    "kogl": 1,
+    "distance_m": 75
+   }
+  ],
+  "decision": "보류(중복): 같은 박물관이 \"부산근대역사관\"으로 따로 등록돼 사진이 있음"
+ },
+ {
+  "review_no": "b003",
+  "place_id": "7c25661f-4113-531e-b9ca-a9bcbb2b803e",
+  "name": "용두산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA016615",
+    "title": "용두산공원",
+    "kogl": 1,
+    "distance_m": 50
+   },
+   {
+    "dataSid": "METADATA006428",
+    "title": "용두산공원 야경",
+    "kogl": 1,
+    "distance_m": 67
+   }
+  ],
+  "decision": "보류(중복): 같은 공원이 \"용두산공원\"으로 따로 등록돼 사진이 있음"
+ },
+ {
+  "review_no": "b004",
+  "place_id": "b5f547c7-d681-58e2-b7eb-08db725dd3e1",
+  "name": "남항대교 수변공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA004052",
+    "title": "남항대교 수변공원",
+    "kogl": 1,
+    "distance_m": 145
+   }
+  ],
+  "decision": "반려: 어린이가 주 피사체"
+ },
+ {
+  "review_no": "b005",
+  "place_id": "4e065e76-1376-50a3-9e75-2016bffece3c",
+  "name": "백산기념관",
+  "category": "museum",
+  "hits": [
+   {
+    "dataSid": "METADATA006063",
+    "title": "백산기념관",
+    "kogl": 1,
+    "distance_m": 43
+   },
+   {
+    "dataSid": "METADATA004350",
+    "title": "백산기념관",
+    "kogl": 1,
+    "distance_m": 43
+   },
+   {
+    "dataSid": "METADATA006064",
+    "title": "백산기념관",
+    "kogl": 1,
+    "distance_m": 43
+   },
+   {
+    "dataSid": "METADATA006062",
+    "title": "백산기념관",
+    "kogl": 1,
+    "distance_m": 43
+   },
+   {
+    "dataSid": "METADATA006061",
+    "title": "백산기념관",
+    "kogl": 1,
+    "distance_m": 43
+   },
+   {
+    "dataSid": "METADATA006060",
+    "title": "백산기념관",
+    "kogl": 1,
+    "distance_m": 43
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA006062",
+  "match_review": "아카이브 제목 \"백산기념관\"(중구). 자료 좌표와 카탈로그 지점 43m. 자료 주소: 부산 중구 백산길 11 백산기념관.",
+  "space_review": "백산기념관 입구 정면(삼각 지붕 출입동과 마당), 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b006",
+  "place_id": "25faf0b0-add7-51a5-854d-da582da73ac1",
+  "name": "수변공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA002642",
+    "title": "민락수변공원워터파크",
+    "kogl": 1,
+    "distance_m": 1162
+   }
+  ],
+  "decision": "반려: 다른 장소(민락수변공원 워터파크), 인물 다수"
+ },
+ {
+  "review_no": "b007",
+  "place_id": "cd0032d6-9e9a-564c-b615-d5fa0d445a3b",
+  "name": "복병산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA002189",
+    "title": "복병산작은미술관",
+    "kogl": 1,
+    "distance_m": 180
+   },
+   {
+    "dataSid": "METADATA002192",
+    "title": "복병산작은미술관",
+    "kogl": 1,
+    "distance_m": 180
+   },
+   {
+    "dataSid": "METADATA002190",
+    "title": "복병산작은미술관",
+    "kogl": 1,
+    "distance_m": 180
+   },
+   {
+    "dataSid": "METADATA002191",
+    "title": "복병산작은미술관",
+    "kogl": 1,
+    "distance_m": 180
+   }
+  ],
+  "decision": "반려: 다른 장소(복병산작은미술관)"
+ },
+ {
+  "review_no": "b008",
+  "place_id": "ef31fb38-54af-5909-aeca-36cbd1f4bb14",
+  "name": "천마산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA003810",
+    "title": "천마산조각공원",
+    "kogl": 1,
+    "distance_m": 228
+   }
+  ],
+  "decision": "반려: 다른 장소(천마산조각공원)의 불상 조각"
+ },
+ {
+  "review_no": "b009",
+  "place_id": "b48aad51-d882-55ce-a931-820879e7a2e6",
+  "name": "75광장",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA006143",
+    "title": "영도구 75광장",
+    "kogl": 1,
+    "distance_m": 9
+   },
+   {
+    "dataSid": "METADATA006140",
+    "title": "영도구 75광장",
+    "kogl": 1,
+    "distance_m": 9
+   },
+   {
+    "dataSid": "METADATA006144",
+    "title": "영도구 75광장",
+    "kogl": 1,
+    "distance_m": 9
+   },
+   {
+    "dataSid": "METADATA006142",
+    "title": "영도구 75광장",
+    "kogl": 1,
+    "distance_m": 9
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA006143",
+  "match_review": "아카이브 제목 \"영도구 75광장\"(영도구). 자료 좌표와 카탈로그 지점 9m. 자료 주소: 미표기.",
+  "space_review": "75광장의 정자와 소나무, 돌사자 조각, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b010",
+  "place_id": "03b205cd-a9f6-5e38-a015-5c565d87ca33",
+  "name": "민주공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA018211",
+    "title": "중앙공원 내 민주공원",
+    "kogl": 1,
+    "distance_m": 102
+   },
+   {
+    "dataSid": "METADATA007523",
+    "title": "부산민주공원 중경",
+    "kogl": 1,
+    "distance_m": 123
+   },
+   {
+    "dataSid": "METADATA018727",
+    "title": "부산민주공원 360도 VR_1",
+    "kogl": 1,
+    "distance_m": 102
+   },
+   {
+    "dataSid": "METADATA007522",
+    "title": "부산민주공원 전경3",
+    "kogl": 1,
+    "distance_m": 123
+   },
+   {
+    "dataSid": "METADATA007517",
+    "title": "부산민주공원 전경1",
+    "kogl": 1,
+    "distance_m": 123
+   },
+   {
+    "dataSid": "METADATA018728",
+    "title": "부산민주공원 360도 VR_2",
+    "kogl": 1,
+    "distance_m": 102
+   }
+  ],
+  "decision": "반려: 항공·드론과 360도 파노라마뿐"
+ },
+ {
+  "review_no": "b011",
+  "place_id": "0d003fca-1033-5b70-83be-a2b1d54f4574",
+  "name": "조현화랑",
+  "category": "cultural_venue",
+  "hits": [
+   {
+    "dataSid": "METADATA006450",
+    "title": "조현화랑",
+    "kogl": 1,
+    "distance_m": 37
+   },
+   {
+    "dataSid": "METADATA005862",
+    "title": "조현화랑",
+    "kogl": 1,
+    "distance_m": 37
+   },
+   {
+    "dataSid": "METADATA005863",
+    "title": "조현화랑",
+    "kogl": 1,
+    "distance_m": 37
+   },
+   {
+    "dataSid": "METADATA005861",
+    "title": "조현화랑",
+    "kogl": 1,
+    "distance_m": 37
+   },
+   {
+    "dataSid": "METADATA006449",
+    "title": "조현화랑",
+    "kogl": 1,
+    "distance_m": 37
+   },
+   {
+    "dataSid": "METADATA005864",
+    "title": "조현화랑",
+    "kogl": 1,
+    "distance_m": 37
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA006449",
+  "match_review": "아카이브 제목 \"조현화랑\"(해운대구). 자료 좌표와 카탈로그 지점 37m. 자료 주소: 부산 해운대구 달맞이길65번길 171.",
+  "space_review": "갤러리 건물 처마 아래 테라스와 전시실 입구, 지상 시점, 인물 없음. 작품은 멀리 작게 보임."
+ },
+ {
+  "review_no": "b012",
+  "place_id": "7df82906-9d5c-5acd-8f21-ea7d389610d4",
+  "name": "용호별빛공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA000228",
+    "title": "용호별빛공원",
+    "kogl": 1,
+    "distance_m": 4
+   },
+   {
+    "dataSid": "METADATA007175",
+    "title": "용호별빛공원(HD_가로)",
+    "kogl": 1,
+    "distance_m": 82
+   },
+   {
+    "dataSid": "METADATA000224",
+    "title": "용호별빛공원",
+    "kogl": 1,
+    "distance_m": 4
+   },
+   {
+    "dataSid": "METADATA000227",
+    "title": "용호별빛공원",
+    "kogl": 1,
+    "distance_m": 4
+   },
+   {
+    "dataSid": "METADATA000225",
+    "title": "용호별빛공원",
+    "kogl": 1,
+    "distance_m": 4
+   },
+   {
+    "dataSid": "METADATA000229",
+    "title": "용호별빛공원",
+    "kogl": 1,
+    "distance_m": 4
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA000228",
+  "match_review": "아카이브 제목 \"용호별빛공원\"(남구). 자료 좌표와 카탈로그 지점 4m. 자료 주소: 부산 남구 분포로 66-40.",
+  "space_review": "잔디 위 \"YONGHO STAR LIGHT PARK\" 조형 글자와 뒤편 광안대교·마린시티, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b013",
+  "place_id": "fca470da-2da2-5727-9c3b-033cc041837b",
+  "name": "역사의 디오라마",
+  "category": "attraction",
+  "hits": [
+   {
+    "dataSid": "METADATA004967",
+    "title": "역사의 디오라마 (Historical Diorama)",
+    "kogl": 1,
+    "distance_m": 31
+   },
+   {
+    "dataSid": "METADATA004963",
+    "title": "역사의 디오라마 (Historical Diorama)",
+    "kogl": 1,
+    "distance_m": 31
+   },
+   {
+    "dataSid": "METADATA004966",
+    "title": "역사의 디오라마 (Historical Diorama)",
+    "kogl": 1,
+    "distance_m": 31
+   },
+   {
+    "dataSid": "METADATA004969",
+    "title": "역사의 디오라마 (Historical Diorama)",
+    "kogl": 1,
+    "distance_m": 31
+   },
+   {
+    "dataSid": "METADATA004968",
+    "title": "역사의 디오라마 (Historical Diorama)",
+    "kogl": 1,
+    "distance_m": 31
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004967",
+  "match_review": "아카이브 제목 \"역사의 디오라마 (Historical Diorama)\"(중구). 자료 좌표와 카탈로그 지점 31m. 자료 주소: 부산 중구 영주로 93.",
+  "space_review": "전망 지점 난간 쪽에서 본 부산항대교와 시내 야경, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b014",
+  "place_id": "11814bab-179f-54fa-867e-bce8974f92bd",
+  "name": "거북섬",
+  "category": "attraction",
+  "hits": [
+   {
+    "dataSid": "METADATA018290",
+    "title": "송도 거북섬 조형물",
+    "kogl": 1,
+    "distance_m": 146
+   },
+   {
+    "dataSid": "METADATA018568",
+    "title": "송도 거북섬 내부",
+    "kogl": 1,
+    "distance_m": 146
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA018568",
+  "match_review": "아카이브 제목 \"송도 거북섬 내부\"(서구). 자료 좌표와 카탈로그 지점 146m. 자료 주소: 부산광역시 서구 암남동 129-4.",
+  "space_review": "거북섬 안 동굴형 산책로와 안내판, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b015",
+  "place_id": "9a5ec3b1-ada3-5aa8-8578-71812721a9c3",
+  "name": "수영성남문",
+  "category": "heritage",
+  "hits": [
+   {
+    "dataSid": "METADATA018182",
+    "title": "수영사적공원 수영성남문",
+    "kogl": 1,
+    "distance_m": 83
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA018182",
+  "match_review": "아카이브 제목 \"수영사적공원 수영성남문\"(수영구). 자료 좌표와 카탈로그 지점 83m. 자료 주소: 부산광역시 수영구 수영성로 43.",
+  "space_review": "수영성 남문 홍예(돌 아치)와 돌계단, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b016",
+  "place_id": "3661d3c4-bfef-5295-9387-ae0b875e0559",
+  "name": "168계단",
+  "category": "viewpoint",
+  "hits": [
+   {
+    "dataSid": "METADATA004071",
+    "title": "168계단 모노레일",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA006048",
+    "title": "동구 168계단 모노레일",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA004070",
+    "title": "168계단",
+    "kogl": 1,
+    "distance_m": 17
+   },
+   {
+    "dataSid": "METADATA002079",
+    "title": "168계단모노레일",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA002074",
+    "title": "168계단모노레일",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA006049",
+    "title": "동구 168계단 모노레일",
+    "kogl": 1,
+    "distance_m": 15
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004070",
+  "match_review": "아카이브 제목 \"168계단\"(동구). 자료 좌표와 카탈로그 지점 17m. 자료 주소: 부산 동구 영초길191번길 8-1.",
+  "space_review": "168계단 아래에서 올려다본 계단길과 골목, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b017",
+  "place_id": "d5bfdfa6-fe1c-570d-9aa7-79eb9188dc25",
+  "name": "시약산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA007570",
+    "title": "시약산 야경 경관1",
+    "kogl": 1,
+    "distance_m": 540
+   },
+   {
+    "dataSid": "METADATA007163",
+    "title": "시약산전망대(HD_가로)",
+    "kogl": 1,
+    "distance_m": 737
+   },
+   {
+    "dataSid": "METADATA007572",
+    "title": "시약산 경관2",
+    "kogl": 1,
+    "distance_m": 540
+   },
+   {
+    "dataSid": "METADATA007161",
+    "title": "시약산전망대(4K_세로)",
+    "kogl": 1,
+    "distance_m": 737
+   },
+   {
+    "dataSid": "METADATA007571",
+    "title": "시약산 야경 경관2",
+    "kogl": 1,
+    "distance_m": 540
+   },
+   {
+    "dataSid": "METADATA007569",
+    "title": "시약산 경관1",
+    "kogl": 1,
+    "distance_m": 540
+   }
+  ],
+  "decision": "보류(중복): 같은 이름 \"시약산\" 카탈로그 장소 2곳 중 자료 좌표에 더 가까운 쪽(27m)에만 붙임"
+ },
+ {
+  "review_no": "b018",
+  "place_id": "01fff387-7e48-5ee0-8742-0e6d7c7c70e7",
+  "name": "송도용궁구름다리",
+  "category": "attraction",
+  "hits": [
+   {
+    "dataSid": "METADATA003958",
+    "title": "송도용궁구름다리",
+    "kogl": 1,
+    "distance_m": 6
+   },
+   {
+    "dataSid": "METADATA018285",
+    "title": "송도용궁구름다리",
+    "kogl": 1,
+    "distance_m": 22
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA018285",
+  "match_review": "아카이브 제목 \"송도용궁구름다리\"(서구). 자료 좌표와 카탈로그 지점 22m. 자료 주소: 부산 서구 암남동 620-53.",
+  "space_review": "해안 산책로에서 본 송도용궁구름다리 야경, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b019",
+  "place_id": "dd92f763-25d6-5750-b1dc-6920034ff7ab",
+  "name": "국립부산과학관",
+  "category": "museum",
+  "hits": [
+   {
+    "dataSid": "METADATA006286",
+    "title": "국립부산과학관",
+    "kogl": 1,
+    "distance_m": 19
+   },
+   {
+    "dataSid": "METADATA018500",
+    "title": "국립부산과학관 꼬마기차",
+    "kogl": 1,
+    "distance_m": 32
+   },
+   {
+    "dataSid": "METADATA018472",
+    "title": "국립부산과학관-13",
+    "kogl": 1,
+    "distance_m": 32
+   },
+   {
+    "dataSid": "METADATA018492",
+    "title": "국립부산과학관 어린이과학관-1",
+    "kogl": 1,
+    "distance_m": 32
+   },
+   {
+    "dataSid": "METADATA018781",
+    "title": "국립부산과학관(8)",
+    "kogl": 1,
+    "distance_m": 56
+   },
+   {
+    "dataSid": "METADATA004400",
+    "title": "국립부산과학관",
+    "kogl": 1,
+    "distance_m": 19
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA006286",
+  "match_review": "아카이브 제목 \"국립부산과학관\"(기장군). 자료 좌표와 카탈로그 지점 19m. 자료 주소: 부산 기장군 기장읍 동부산관광6로 59.",
+  "space_review": "국립부산과학관 돔과 본관 외관, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b020",
+  "place_id": "f63b4ffd-419d-53a5-8cce-38d955233a44",
+  "name": "대신공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA000546",
+    "title": "대신공원계곡",
+    "kogl": 1,
+    "distance_m": 556
+   },
+   {
+    "dataSid": "METADATA000543",
+    "title": "대신공원계곡",
+    "kogl": 1,
+    "distance_m": 556
+   },
+   {
+    "dataSid": "METADATA000544",
+    "title": "대신공원계곡",
+    "kogl": 1,
+    "distance_m": 556
+   },
+   {
+    "dataSid": "METADATA000545",
+    "title": "대신공원계곡",
+    "kogl": 1,
+    "distance_m": 556
+   },
+   {
+    "dataSid": "METADATA000540",
+    "title": "대신공원계곡",
+    "kogl": 1,
+    "distance_m": 556
+   },
+   {
+    "dataSid": "METADATA000542",
+    "title": "대신공원계곡",
+    "kogl": 1,
+    "distance_m": 556
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA000544",
+  "match_review": "아카이브 제목 \"대신공원계곡\"(서구). 자료 좌표와 카탈로그 지점 556m. 자료 주소: 부산 서구 보수대로320번길 66.",
+  "space_review": "대신공원 계곡 위 저수지 수면과 숲, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b021",
+  "place_id": "9667d1a8-ce19-5f7c-a687-382a0e194caf",
+  "name": "아미르공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA007330",
+    "title": "아미르공원 수국 풍경7",
+    "kogl": 1,
+    "distance_m": 62
+   },
+   {
+    "dataSid": "METADATA007331",
+    "title": "아미르공원 수국 풍경8",
+    "kogl": 1,
+    "distance_m": 62
+   },
+   {
+    "dataSid": "METADATA007329",
+    "title": "아미르공원 수국 풍경6",
+    "kogl": 1,
+    "distance_m": 62
+   },
+   {
+    "dataSid": "METADATA007333",
+    "title": "아미르공원 수국 풍경10",
+    "kogl": 1,
+    "distance_m": 62
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA007331",
+  "match_review": "아카이브 제목 \"아미르공원 수국 풍경8\"(영도구). 자료 좌표와 카탈로그 지점 62m. 자료 주소: 부산광역시 영도구 해양로301번길 62.",
+  "space_review": "수국 화단 앞 산책로와 벤치, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b022",
+  "place_id": "61614f6d-6677-56c0-9e4e-ef8fe84c7e57",
+  "name": "유엔조각공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA001168",
+    "title": "유엔조각공원",
+    "kogl": 1,
+    "distance_m": 268
+   }
+  ],
+  "decision": "반려: 조각 작품이 주 피사체"
+ },
+ {
+  "review_no": "b023",
+  "place_id": "e5d6ceb4-f5a0-5dfd-8537-95bed0067d2a",
+  "name": "구봉산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA010873",
+    "title": "구봉산치유숲길",
+    "kogl": 1,
+    "distance_m": 941
+   },
+   {
+    "dataSid": "METADATA010889",
+    "title": "구봉산치유숲길",
+    "kogl": 1,
+    "distance_m": 941
+   },
+   {
+    "dataSid": "METADATA010884",
+    "title": "구봉산치유숲길",
+    "kogl": 1,
+    "distance_m": 941
+   },
+   {
+    "dataSid": "METADATA010851",
+    "title": "구봉산치유숲길",
+    "kogl": 1,
+    "distance_m": 941
+   },
+   {
+    "dataSid": "METADATA010878",
+    "title": "구봉산치유숲길",
+    "kogl": 1,
+    "distance_m": 941
+   },
+   {
+    "dataSid": "METADATA003780",
+    "title": "구봉산치유숲길",
+    "kogl": 1,
+    "distance_m": 970
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA003780",
+  "match_review": "아카이브 제목 \"구봉산치유숲길\"(동구). 자료 좌표와 카탈로그 지점 970m. 자료 주소: 미표기.",
+  "space_review": "구봉산 치유숲길의 연못과 나무 데크 쉼터, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b024",
+  "place_id": "fa79a333-b304-5198-82cc-8a1813d2fd2b",
+  "name": "국립해양박물관",
+  "category": "museum",
+  "hits": [
+   {
+    "dataSid": "METADATA018274",
+    "title": "국립해양박물관 기념품샵",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA018282",
+    "title": "국립해양박물관 도서관",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA018280",
+    "title": "국립해양박물관 어린이해양도서관-1",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA018277",
+    "title": "국립해양박물관-18",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA004399",
+    "title": "국립해양박물관",
+    "kogl": 1,
+    "distance_m": 29
+   },
+   {
+    "dataSid": "METADATA018283",
+    "title": "국립해양박물관 시계탑",
+    "kogl": 1,
+    "distance_m": 15
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA018283",
+  "match_review": "아카이브 제목 \"국립해양박물관 시계탑\"(영도구). 자료 좌표와 카탈로그 지점 15m. 자료 주소: 부산 영도구 해양로301번길 45 국립해양박물관.",
+  "space_review": "국립해양박물관 본관과 시계탑 등대, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b025",
+  "place_id": "d44248fc-93c7-5eb0-bd25-9b68be35286c",
+  "name": "시약산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA007570",
+    "title": "시약산 야경 경관1",
+    "kogl": 1,
+    "distance_m": 27
+   },
+   {
+    "dataSid": "METADATA007163",
+    "title": "시약산전망대(HD_가로)",
+    "kogl": 1,
+    "distance_m": 242
+   },
+   {
+    "dataSid": "METADATA007572",
+    "title": "시약산 경관2",
+    "kogl": 1,
+    "distance_m": 27
+   },
+   {
+    "dataSid": "METADATA007161",
+    "title": "시약산전망대(4K_세로)",
+    "kogl": 1,
+    "distance_m": 242
+   },
+   {
+    "dataSid": "METADATA007571",
+    "title": "시약산 야경 경관2",
+    "kogl": 1,
+    "distance_m": 27
+   },
+   {
+    "dataSid": "METADATA007569",
+    "title": "시약산 경관1",
+    "kogl": 1,
+    "distance_m": 27
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA007569",
+  "match_review": "아카이브 제목 \"시약산 경관1\"(사하구). 자료 좌표와 카탈로그 지점 27m. 자료 주소: 부산광역시 중구 용두산길 37-55.",
+  "space_review": "시약산 정상 쪽에서 본 시가지와 바다, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b026",
+  "place_id": "da000a75-847f-5813-9c2b-b6917118d022",
+  "name": "평화공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA018602",
+    "title": "평화공원 국화축제-10",
+    "kogl": 1,
+    "distance_m": 41
+   },
+   {
+    "dataSid": "METADATA018603",
+    "title": "평화공원 국화축제-11",
+    "kogl": 1,
+    "distance_m": 41
+   },
+   {
+    "dataSid": "METADATA018605",
+    "title": "평화공원 국화축제-13",
+    "kogl": 1,
+    "distance_m": 41
+   },
+   {
+    "dataSid": "METADATA018600",
+    "title": "평화공원 국화축제-8",
+    "kogl": 1,
+    "distance_m": 41
+   },
+   {
+    "dataSid": "METADATA018606",
+    "title": "평화공원 국화축제-14",
+    "kogl": 1,
+    "distance_m": 41
+   },
+   {
+    "dataSid": "METADATA018604",
+    "title": "평화공원 국화축제-12",
+    "kogl": 1,
+    "distance_m": 41
+   }
+  ],
+  "decision": "반려: 국화축제 기간 임시 장식 사진뿐"
+ },
+ {
+  "review_no": "b027",
+  "place_id": "49f306ed-7dbf-5ac3-a394-7af04883d212",
+  "name": "오초량",
+  "category": "gallery",
+  "hits": [
+   {
+    "dataSid": "METADATA000748",
+    "title": "오초량",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA000752",
+    "title": "오초량",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA000754",
+    "title": "오초량",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA000753",
+    "title": "오초량",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA000751",
+    "title": "오초량",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA000750",
+    "title": "오초량",
+    "kogl": 1,
+    "distance_m": 15
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA000753",
+  "match_review": "아카이브 제목 \"오초량\"(동구). 자료 좌표와 카탈로그 지점 15m. 자료 주소: 부산 동구 고관로13번나길 22 1층.",
+  "space_review": "오초량 정원과 일본식 가옥 외관, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b028",
+  "place_id": "d3d79f88-c623-5147-ab9c-d9484b32f810",
+  "name": "황령산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA018897",
+    "title": "황령산(9)",
+    "kogl": 1,
+    "distance_m": 105
+   },
+   {
+    "dataSid": "METADATA018893",
+    "title": "황령산(4)",
+    "kogl": 1,
+    "distance_m": 105
+   },
+   {
+    "dataSid": "METADATA018894",
+    "title": "황령산(5)",
+    "kogl": 1,
+    "distance_m": 105
+   },
+   {
+    "dataSid": "METADATA018896",
+    "title": "황령산(8)",
+    "kogl": 1,
+    "distance_m": 123
+   },
+   {
+    "dataSid": "METADATA018898",
+    "title": "황령산(10)",
+    "kogl": 1,
+    "distance_m": 123
+   }
+  ],
+  "decision": "반려: 후보가 모두 영상 자료(정지 화면)라 사진 자료만 받는 기존 기준에 맞지 않음"
+ },
+ {
+  "review_no": "b029",
+  "place_id": "2e0a5f93-75b9-51f6-87ec-6bf9ee9c5694",
+  "name": "부산문화회관",
+  "category": "cultural_venue",
+  "hits": [
+   {
+    "dataSid": "METADATA004473",
+    "title": "부산문화회관",
+    "kogl": 1,
+    "distance_m": 37
+   },
+   {
+    "dataSid": "METADATA004474",
+    "title": "부산문화회관",
+    "kogl": 1,
+    "distance_m": 37
+   },
+   {
+    "dataSid": "METADATA006270",
+    "title": "부산문화회관",
+    "kogl": 1,
+    "distance_m": 37
+   },
+   {
+    "dataSid": "METADATA006269",
+    "title": "부산문화회관",
+    "kogl": 1,
+    "distance_m": 37
+   },
+   {
+    "dataSid": "METADATA006268",
+    "title": "부산문화회관",
+    "kogl": 1,
+    "distance_m": 37
+   },
+   {
+    "dataSid": "METADATA006271",
+    "title": "부산문화회관",
+    "kogl": 1,
+    "distance_m": 37
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA006271",
+  "match_review": "아카이브 제목 \"부산문화회관\"(남구). 자료 좌표와 카탈로그 지점 37m. 자료 주소: 부산 남구 유엔평화로76번길 1.",
+  "space_review": "부산문화회관 본관과 앞 광장, 지상 시점, 행인 원거리 1명(식별 불가)."
+ },
+ {
+  "review_no": "b030",
+  "place_id": "9662f0fb-89c0-5829-9763-133952d2966b",
+  "name": "유엔평화기념관",
+  "category": "museum",
+  "hits": [
+   {
+    "dataSid": "METADATA004265",
+    "title": "유엔평화기념관",
+    "kogl": 1,
+    "distance_m": 142
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004265",
+  "match_review": "아카이브 제목 \"유엔평화기념관\"(남구). 자료 좌표와 카탈로그 지점 142m. 자료 주소: 부산 남구 홍곡로320번길 106.",
+  "space_review": "유엔평화기념관 본관과 광장의 조형 글자, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b031",
+  "place_id": "f0776bc4-405e-549f-91f1-13d3e91cc6cb",
+  "name": "일제강제동원역사관",
+  "category": "museum",
+  "hits": [
+   {
+    "dataSid": "METADATA004135",
+    "title": "국립일제강제동원역사관",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA004133",
+    "title": "국립일제강제동원역사관",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA004134",
+    "title": "국립일제강제동원역사관",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA001156",
+    "title": "국립일제강제동원역사관",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA001158",
+    "title": "국립일제강제동원역사관",
+    "kogl": 1,
+    "distance_m": 15
+   },
+   {
+    "dataSid": "METADATA001157",
+    "title": "국립일제강제동원역사관",
+    "kogl": 1,
+    "distance_m": 15
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA001158",
+  "match_review": "아카이브 제목 \"국립일제강제동원역사관\"(남구). 자료 좌표와 카탈로그 지점 15m. 자료 주소: 부산 남구 홍곡로320번길 100.",
+  "space_review": "국립일제강제동원역사관 건물 정면, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b032",
+  "place_id": "8d5c1d28-114b-521d-84af-e4c50e1336ac",
+  "name": "배산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA006157",
+    "title": "연제 배산성지",
+    "kogl": 1,
+    "distance_m": 13
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA006157",
+  "match_review": "아카이브 제목 \"연제 배산성지\"(연제구). 자료 좌표와 카탈로그 지점 13m. 자료 주소: 미표기.",
+  "space_review": "배산 능선의 배산성지 흙길과 소나무, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b033",
+  "place_id": "b915d96d-8eb3-5d3f-a0b3-9b22703dd380",
+  "name": "장산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA007290",
+    "title": "장산 계곡(asmr)",
+    "kogl": 1,
+    "distance_m": 1279
+   },
+   {
+    "dataSid": "METADATA004251",
+    "title": "장산",
+    "kogl": 1,
+    "distance_m": 7
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004251",
+  "match_review": "아카이브 제목 \"장산\"(해운대구). 자료 좌표와 카탈로그 지점 7m. 자료 주소: 미표기.",
+  "space_review": "장산 표석과 등산로, 지상 시점, 등산객 4명 뒷모습(식별 불가)."
+ },
+ {
+  "review_no": "b034",
+  "place_id": "46dae9ab-42d5-5f4c-9142-1c26df08e270",
+  "name": "승학산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA007057",
+    "title": "승학산 억새군락지(4K_세로)",
+    "kogl": 1,
+    "distance_m": 303
+   },
+   {
+    "dataSid": "METADATA007025",
+    "title": "승학산 억새군락지(HD_가로)",
+    "kogl": 1,
+    "distance_m": 303
+   },
+   {
+    "dataSid": "METADATA004291",
+    "title": "승학산억새평원",
+    "kogl": 1,
+    "distance_m": 924
+   }
+  ],
+  "decision": "보류(중복): 같은 이름 \"승학산\"에 이미 사진 있음"
+ },
+ {
+  "review_no": "b035",
+  "place_id": "c933a745-f4d0-5644-bc12-2bcf591880fb",
+  "name": "부산시민회관",
+  "category": "cultural_venue",
+  "hits": [
+   {
+    "dataSid": "METADATA004434",
+    "title": "부산시민회관전시실",
+    "kogl": 1,
+    "distance_m": 24
+   },
+   {
+    "dataSid": "METADATA004435",
+    "title": "부산시민회관전시실",
+    "kogl": 1,
+    "distance_m": 24
+   }
+  ],
+  "decision": "반려: 임시 전시 작품 중심 전시실"
+ },
+ {
+  "review_no": "b036",
+  "place_id": "27cd5c54-bc4a-5554-b91b-234aa1e19106",
+  "name": "증산공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA006005",
+    "title": "증산공원",
+    "kogl": 1,
+    "distance_m": 47
+   },
+   {
+    "dataSid": "METADATA006002",
+    "title": "증산공원",
+    "kogl": 1,
+    "distance_m": 47
+   },
+   {
+    "dataSid": "METADATA006007",
+    "title": "증산공원",
+    "kogl": 1,
+    "distance_m": 47
+   },
+   {
+    "dataSid": "METADATA006003",
+    "title": "증산공원",
+    "kogl": 1,
+    "distance_m": 47
+   },
+   {
+    "dataSid": "METADATA006004",
+    "title": "증산공원",
+    "kogl": 1,
+    "distance_m": 47
+   },
+   {
+    "dataSid": "METADATA006006",
+    "title": "증산공원",
+    "kogl": 1,
+    "distance_m": 47
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA006003",
+  "match_review": "아카이브 제목 \"증산공원\"(동구). 자료 좌표와 카탈로그 지점 47m. 자료 주소: 부산 동구 성북로36번길 46.",
+  "space_review": "증산공원 표석과 잔디 광장·쉼터, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b037",
+  "place_id": "2b1a28c5-536a-5ddc-beaf-0107b487327f",
+  "name": "승학산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA007057",
+    "title": "승학산 억새군락지(4K_세로)",
+    "kogl": 1,
+    "distance_m": 317
+   },
+   {
+    "dataSid": "METADATA007025",
+    "title": "승학산 억새군락지(HD_가로)",
+    "kogl": 1,
+    "distance_m": 317
+   },
+   {
+    "dataSid": "METADATA004291",
+    "title": "승학산억새평원",
+    "kogl": 1,
+    "distance_m": 1081
+   }
+  ],
+  "decision": "보류(중복): 같은 이름 \"승학산\"에 이미 사진 있음"
+ },
+ {
+  "review_no": "b038",
+  "place_id": "cdaf39dd-1dd1-5041-8975-e210afd6b66f",
+  "name": "초록공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA000554",
+    "title": "초록공원계곡",
+    "kogl": 1,
+    "distance_m": 47
+   },
+   {
+    "dataSid": "METADATA000550",
+    "title": "초록공원계곡",
+    "kogl": 1,
+    "distance_m": 47
+   },
+   {
+    "dataSid": "METADATA000553",
+    "title": "초록공원계곡",
+    "kogl": 1,
+    "distance_m": 47
+   },
+   {
+    "dataSid": "METADATA000551",
+    "title": "초록공원계곡",
+    "kogl": 1,
+    "distance_m": 47
+   },
+   {
+    "dataSid": "METADATA000552",
+    "title": "초록공원계곡",
+    "kogl": 1,
+    "distance_m": 47
+   },
+   {
+    "dataSid": "METADATA000548",
+    "title": "초록공원계곡",
+    "kogl": 1,
+    "distance_m": 47
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA000553",
+  "match_review": "아카이브 제목 \"초록공원계곡\"(해운대구). 자료 좌표와 카탈로그 지점 47m. 자료 주소: 미표기.",
+  "space_review": "초록공원 계곡의 돌계단 물길, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b039",
+  "place_id": "0f884f1a-aef6-584d-a39f-8afaa61c29b2",
+  "name": "오륙도 해맞이공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA007428",
+    "title": "오륙도 해맞이공원 수선화3",
+    "kogl": 1,
+    "distance_m": 119
+   },
+   {
+    "dataSid": "METADATA007427",
+    "title": "오륙도 해맞이공원 수선화2",
+    "kogl": 1,
+    "distance_m": 119
+   },
+   {
+    "dataSid": "METADATA007426",
+    "title": "오륙도 해맞이공원 수선화1",
+    "kogl": 1,
+    "distance_m": 119
+   },
+   {
+    "dataSid": "METADATA007429",
+    "title": "오륙도 해맞이공원 수선화4",
+    "kogl": 1,
+    "distance_m": 119
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA007428",
+  "match_review": "아카이브 제목 \"오륙도 해맞이공원 수선화3\"(남구). 자료 좌표와 카탈로그 지점 119m. 자료 주소: 미표기.",
+  "space_review": "수선화 언덕 너머 오륙도, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b040",
+  "place_id": "99c52082-7cf5-5d5a-96b2-f8edd6c679ab",
+  "name": "신선대",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA007578",
+    "title": "신선대 야경3",
+    "kogl": 1,
+    "distance_m": 1230
+   },
+   {
+    "dataSid": "METADATA007059",
+    "title": "신선대(4K_세로)",
+    "kogl": 1,
+    "distance_m": 1309
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA007578",
+  "match_review": "아카이브 제목 \"신선대 야경3\"(남구). 자료 좌표와 카탈로그 지점 1230m. 자료 주소: 부산광역시 남구 신선로 294.",
+  "space_review": "신선대에서 본 부산항대교와 항만 야경, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b041",
+  "place_id": "ca3e2e57-0e14-543d-8efb-23bb417ce114",
+  "name": "충렬사",
+  "category": "theme_park",
+  "hits": [
+   {
+    "dataSid": "METADATA011754",
+    "title": "충렬사",
+    "kogl": 1,
+    "distance_m": 112
+   },
+   {
+    "dataSid": "METADATA011748",
+    "title": "충렬사",
+    "kogl": 1,
+    "distance_m": 114
+   },
+   {
+    "dataSid": "METADATA011753",
+    "title": "충렬사",
+    "kogl": 1,
+    "distance_m": 114
+   },
+   {
+    "dataSid": "METADATA011749",
+    "title": "충렬사",
+    "kogl": 1,
+    "distance_m": 114
+   },
+   {
+    "dataSid": "METADATA011752",
+    "title": "충렬사",
+    "kogl": 1,
+    "distance_m": 114
+   },
+   {
+    "dataSid": "METADATA011750",
+    "title": "충렬사",
+    "kogl": 1,
+    "distance_m": 114
+   }
+  ],
+  "decision": "반려: 드론 조감뿐"
+ },
+ {
+  "review_no": "b042",
+  "place_id": "1fed91e9-b1d4-564c-801f-008845ffabac",
+  "name": "국립부산국악원",
+  "category": "cultural_venue",
+  "hits": [
+   {
+    "dataSid": "METADATA018456",
+    "title": "국립부산국악원-12",
+    "kogl": 1,
+    "distance_m": 30
+   },
+   {
+    "dataSid": "METADATA018459",
+    "title": "국립부산국악원-14",
+    "kogl": 1,
+    "distance_m": 30
+   },
+   {
+    "dataSid": "METADATA018457",
+    "title": "국립부산국악원 야외마당-3",
+    "kogl": 1,
+    "distance_m": 30
+   },
+   {
+    "dataSid": "METADATA018454",
+    "title": "국립부산국악원 야외마당-2",
+    "kogl": 1,
+    "distance_m": 30
+   },
+   {
+    "dataSid": "METADATA018458",
+    "title": "국립부산국악원-13",
+    "kogl": 1,
+    "distance_m": 30
+   },
+   {
+    "dataSid": "METADATA018455",
+    "title": "국립부산국악원-11",
+    "kogl": 1,
+    "distance_m": 30
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA018458",
+  "match_review": "아카이브 제목 \"국립부산국악원-13\"(부산진구). 자료 좌표와 카탈로그 지점 30m. 자료 주소: 부산 부산진구 국악로 2 국립부산국악원.",
+  "space_review": "국립부산국악원 건물 입구, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b043",
+  "place_id": "55a8302b-d81e-54fb-821a-6c609de882c6",
+  "name": "화지산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA004218",
+    "title": "화지산치유숲길",
+    "kogl": 1,
+    "distance_m": 24
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004218",
+  "match_review": "아카이브 제목 \"화지산치유숲길\"(부산진구). 자료 좌표와 카탈로그 지점 24m. 자료 주소: 미표기.",
+  "space_review": "화지산 치유숲길 편백 숲, 지상 시점, 산책객 원거리 소수(식별 불가)."
+ },
+ {
+  "review_no": "b044",
+  "place_id": "b7bb26bc-7898-50a7-9cfe-2331c5558c5d",
+  "name": "복천박물관",
+  "category": "museum",
+  "hits": [
+   {
+    "dataSid": "METADATA004483",
+    "title": "복천박물관",
+    "kogl": 1,
+    "distance_m": 16
+   },
+   {
+    "dataSid": "METADATA004481",
+    "title": "복천박물관",
+    "kogl": 1,
+    "distance_m": 16
+   },
+   {
+    "dataSid": "METADATA004482",
+    "title": "복천박물관",
+    "kogl": 1,
+    "distance_m": 16
+   }
+  ],
+  "decision": "반려: 드론 조감뿐"
+ },
+ {
+  "review_no": "b045",
+  "place_id": "ee33b8ff-55f0-5f9d-a917-5b777d3da2de",
+  "name": "다대포 해변공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA004477",
+    "title": "다대포",
+    "kogl": 1,
+    "distance_m": 58
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004477",
+  "match_review": "아카이브 제목 \"다대포\"(사하구). 자료 좌표와 카탈로그 지점 58m. 자료 주소: 미표기.",
+  "space_review": "다대포 해변공원 수로와 산책로의 저녁 풍경, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b046",
+  "place_id": "5179e815-e515-5970-aa61-eab5ca15d354",
+  "name": "다대포해수욕장",
+  "category": "waterfront",
+  "hits": [
+   {
+    "dataSid": "METADATA011037",
+    "title": "다대포 해수욕장",
+    "kogl": 1,
+    "distance_m": 415
+   }
+  ],
+  "decision": "보류(중복): 같은 이름 \"다대포해수욕장\"에 이미 사진 있음(3차)"
+ },
+ {
+  "review_no": "b047",
+  "place_id": "38c87d26-70d9-58b9-ae02-d78d52b57cdb",
+  "name": "부산어린이대공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA010718",
+    "title": "부산어린이대공원",
+    "kogl": 1,
+    "distance_m": 63
+   },
+   {
+    "dataSid": "METADATA010717",
+    "title": "부산어린이대공원",
+    "kogl": 1,
+    "distance_m": 63
+   },
+   {
+    "dataSid": "METADATA010719",
+    "title": "부산어린이대공원",
+    "kogl": 1,
+    "distance_m": 63
+   },
+   {
+    "dataSid": "METADATA010698",
+    "title": "부산어린이대공원",
+    "kogl": 1,
+    "distance_m": 63
+   },
+   {
+    "dataSid": "METADATA010716",
+    "title": "부산어린이대공원",
+    "kogl": 1,
+    "distance_m": 63
+   },
+   {
+    "dataSid": "METADATA010714",
+    "title": "부산어린이대공원",
+    "kogl": 1,
+    "distance_m": 63
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA010698",
+  "match_review": "아카이브 제목 \"부산어린이대공원\"(부산진구). 자료 좌표와 카탈로그 지점 63m. 자료 주소: 부산 부산진구 새싹로 295.",
+  "space_review": "부산어린이대공원 숲속 산책 도로, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b048",
+  "place_id": "dc3ef2c7-713a-50e9-9ade-efec25375273",
+  "name": "몰운대",
+  "category": "viewpoint",
+  "hits": [
+   {
+    "dataSid": "METADATA004188",
+    "title": "몰운대",
+    "kogl": 1,
+    "distance_m": 49
+   },
+   {
+    "dataSid": "METADATA004185",
+    "title": "몰운대",
+    "kogl": 1,
+    "distance_m": 49
+   },
+   {
+    "dataSid": "METADATA004183",
+    "title": "몰운대",
+    "kogl": 1,
+    "distance_m": 49
+   },
+   {
+    "dataSid": "METADATA004121",
+    "title": "몰운대",
+    "kogl": 1,
+    "distance_m": 49
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004183",
+  "match_review": "아카이브 제목 \"몰운대\"(사하구). 자료 좌표와 카탈로그 지점 49m. 자료 주소: 미표기.",
+  "space_review": "몰운대 산책로에서 본 해안 자갈 해변과 숲, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b049",
+  "place_id": "e56b5b94-181c-504f-b4d0-a0790187ea9b",
+  "name": "우장춘기념관",
+  "category": "museum",
+  "hits": [
+   {
+    "dataSid": "METADATA004268",
+    "title": "우장춘기념관",
+    "kogl": 1,
+    "distance_m": 8
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004268",
+  "match_review": "아카이브 제목 \"우장춘기념관\"(동래구). 자료 좌표와 카탈로그 지점 8m. 자료 주소: 부산 동래구 우장춘로62번길 7.",
+  "space_review": "우장춘기념관 노출 콘크리트 건물과 흉상·안내판, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b050",
+  "place_id": "b5d8a60c-3301-5300-83dd-c49e6f7ddfa9",
+  "name": "성지곡수원지",
+  "category": "waterfront",
+  "hits": [
+   {
+    "dataSid": "METADATA003679",
+    "title": "성지곡수원지",
+    "kogl": 1,
+    "distance_m": 163
+   },
+   {
+    "dataSid": "METADATA003682",
+    "title": "성지곡수원지",
+    "kogl": 1,
+    "distance_m": 163
+   },
+   {
+    "dataSid": "METADATA007024",
+    "title": "성지곡수원지(HD_가로)",
+    "kogl": 1,
+    "distance_m": 239
+   },
+   {
+    "dataSid": "METADATA007055",
+    "title": "성지곡수원지(4K_세로)",
+    "kogl": 1,
+    "distance_m": 239
+   },
+   {
+    "dataSid": "METADATA004300",
+    "title": "성지곡수원지",
+    "kogl": 1,
+    "distance_m": 163
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004300",
+  "match_review": "아카이브 제목 \"성지곡수원지\"(부산진구). 자료 좌표와 카탈로그 지점 163m. 자료 주소: 미표기.",
+  "space_review": "성지곡수원지 수면과 뒤편 백양산, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b051",
+  "place_id": "07fed559-4e82-5566-acbf-a49fd952a2b9",
+  "name": "금강공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA010263",
+    "title": "금강공원",
+    "kogl": 1,
+    "distance_m": 667
+   },
+   {
+    "dataSid": "METADATA010265",
+    "title": "금강공원",
+    "kogl": 1,
+    "distance_m": 667
+   },
+   {
+    "dataSid": "METADATA010264",
+    "title": "금강공원",
+    "kogl": 1,
+    "distance_m": 667
+   }
+  ],
+  "decision": "반려: 후보가 모두 영상 자료(정지 화면)라 사진 자료만 받는 기존 기준에 맞지 않음"
+ },
+ {
+  "review_no": "b052",
+  "place_id": "e1d0e7ae-195f-5902-a266-4f68b3d2cced",
+  "name": "부산해양자연사박물관",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA004320",
+    "title": "부산해양자연사박물관",
+    "kogl": 1,
+    "distance_m": 3
+   }
+  ],
+  "decision": "보류(중복): 같은 이름 \"부산해양자연사박물관\"에 이미 사진 있음"
+ },
+ {
+  "review_no": "b053",
+  "place_id": "65d0b80c-add7-5b41-a13a-6563e74c49f2",
+  "name": "윤산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA005245",
+    "title": "윤산로",
+    "kogl": 1,
+    "distance_m": 642
+   },
+   {
+    "dataSid": "METADATA005243",
+    "title": "윤산로",
+    "kogl": 1,
+    "distance_m": 642
+   },
+   {
+    "dataSid": "METADATA005246",
+    "title": "윤산로",
+    "kogl": 1,
+    "distance_m": 642
+   },
+   {
+    "dataSid": "METADATA005248",
+    "title": "윤산로",
+    "kogl": 1,
+    "distance_m": 642
+   }
+  ],
+  "decision": "반려: 다른 장소(윤산로 도로)"
+ },
+ {
+  "review_no": "b054",
+  "place_id": "79578b81-e77c-53f8-b862-4692672892db",
+  "name": "애진봉",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA006367",
+    "title": "애진봉 철쭉",
+    "kogl": 1,
+    "distance_m": 45
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA006367",
+  "match_review": "아카이브 제목 \"애진봉 철쭉\"(부산진구). 자료 좌표와 카탈로그 지점 45m. 자료 주소: 미표기.",
+  "space_review": "애진봉 철쭉 군락과 너머 시가지, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b055",
+  "place_id": "474c8b56-60ac-54f1-8957-ebb17faf5b4f",
+  "name": "백양산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA004349",
+    "title": "백양산",
+    "kogl": 1,
+    "distance_m": 14
+   },
+   {
+    "dataSid": "METADATA003738",
+    "title": "백양산",
+    "kogl": 1,
+    "distance_m": 14
+   },
+   {
+    "dataSid": "METADATA003740",
+    "title": "백양산",
+    "kogl": 1,
+    "distance_m": 14
+   },
+   {
+    "dataSid": "METADATA003739",
+    "title": "백양산",
+    "kogl": 1,
+    "distance_m": 14
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004349",
+  "match_review": "아카이브 제목 \"백양산\"(부산광역시). 자료 좌표와 카탈로그 지점 14m. 자료 주소: 미표기.",
+  "space_review": "백양산 능선 등산로와 시가지 조망, 지상 시점, 등산객 원거리 1명(식별 불가)."
+ },
+ {
+  "review_no": "b056",
+  "place_id": "3f408e29-10f3-5675-8da9-30b18d37a53f",
+  "name": "일광산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA004258",
+    "title": "일광산테마길",
+    "kogl": 1,
+    "distance_m": 1290
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004258",
+  "match_review": "아카이브 제목 \"일광산테마길\"(기장군). 자료 좌표와 카탈로그 지점 1290m. 자료 주소: 미표기.",
+  "space_review": "일광산 테마길 숲 산책로, 지상 시점, 산책객 1명 측면 원거리(식별 불가)."
+ },
+ {
+  "review_no": "b057",
+  "place_id": "b27b5374-ddbd-5ee8-91ad-a47e64e05af1",
+  "name": "덕천천",
+  "category": "waterfront",
+  "hits": [
+   {
+    "dataSid": "METADATA007395",
+    "title": "덕천천 벚꽃 야경(2)",
+    "kogl": 1,
+    "distance_m": 172
+   },
+   {
+    "dataSid": "METADATA007396",
+    "title": "덕천천 벚꽃 야경(3)",
+    "kogl": 1,
+    "distance_m": 172
+   },
+   {
+    "dataSid": "METADATA007397",
+    "title": "덕천천 벚꽃 야경(4)",
+    "kogl": 1,
+    "distance_m": 172
+   },
+   {
+    "dataSid": "METADATA007394",
+    "title": "덕천천 벚꽃 야경(1)",
+    "kogl": 1,
+    "distance_m": 172
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA007394",
+  "match_review": "아카이브 제목 \"덕천천 벚꽃 야경(1)\"(북구). 자료 좌표와 카탈로그 지점 172m. 자료 주소: 부산광역시 북구 덕천로 244.",
+  "space_review": "덕천천 물길과 벚꽃 야경, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b058",
+  "place_id": "c67abfe4-c00d-57bf-b9bd-ed57aa148cf4",
+  "name": "땅뫼산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA004413",
+    "title": "땅뫼산맨발황토길",
+    "kogl": 1,
+    "distance_m": 214
+   },
+   {
+    "dataSid": "METADATA003765",
+    "title": "땅뫼산황토길",
+    "kogl": 1,
+    "distance_m": 214
+   },
+   {
+    "dataSid": "METADATA007084",
+    "title": "땅뫼산 맨발 황톳길(HD_가로)",
+    "kogl": 1,
+    "distance_m": 158
+   },
+   {
+    "dataSid": "METADATA003768",
+    "title": "땅뫼산황토길",
+    "kogl": 1,
+    "distance_m": 214
+   },
+   {
+    "dataSid": "METADATA007082",
+    "title": "땅뫼산 맨발 황톳길(4K_세로)",
+    "kogl": 1,
+    "distance_m": 158
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004413",
+  "match_review": "아카이브 제목 \"땅뫼산맨발황토길\"(금정구). 자료 좌표와 카탈로그 지점 214m. 자료 주소: 미표기.",
+  "space_review": "땅뫼산 맨발 황톳길 바닥 표지와 숲길, 지상 시점, 산책객 1명 뒷모습 일부(식별 불가)."
+ },
+ {
+  "review_no": "b059",
+  "place_id": "fca471ec-2d05-5482-b3f3-881abe08a206",
+  "name": "구포어린이교통공원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA004401",
+    "title": "구포어린이교통공원",
+    "kogl": 1,
+    "distance_m": 50
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004401",
+  "match_review": "아카이브 제목 \"구포어린이교통공원\"(북구). 자료 좌표와 카탈로그 지점 50m. 자료 주소: 부산 북구 낙동북로 687.",
+  "space_review": "구포어린이교통공원 건물 외관, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b060",
+  "place_id": "b2417ad6-7fa9-5d19-9ede-1c15b497c400",
+  "name": "아홉산",
+  "category": "scenic",
+  "hits": [
+   {
+    "dataSid": "METADATA002953",
+    "title": "아홉산숲",
+    "kogl": 1,
+    "distance_m": 1161
+   },
+   {
+    "dataSid": "METADATA004926",
+    "title": "아홉산숲 (Ahopsan Mountain bamboo Forest)",
+    "kogl": 1,
+    "distance_m": 1118
+   },
+   {
+    "dataSid": "METADATA004925",
+    "title": "아홉산숲 (Ahopsan Mountain bamboo Forest)",
+    "kogl": 1,
+    "distance_m": 1118
+   },
+   {
+    "dataSid": "METADATA007288",
+    "title": "아홉산숲(asmr)",
+    "kogl": 1,
+    "distance_m": 1352
+   },
+   {
+    "dataSid": "METADATA004283",
+    "title": "아홉산숲",
+    "kogl": 1,
+    "distance_m": 1118
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA002953",
+  "match_review": "아카이브 제목 \"아홉산숲\"(기장군). 자료 좌표와 카탈로그 지점 1161m. 자료 주소: 부산 기장군 철마면 미동길 37-1.",
+  "space_review": "아홉산숲 대나무 숲, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b061",
+  "place_id": "67b20af5-7fb6-5328-9697-925bdec5fbf6",
+  "name": "화명수목원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA007044",
+    "title": "화명수목원(HD_가로)",
+    "kogl": 1,
+    "distance_m": 238
+   },
+   {
+    "dataSid": "METADATA004219",
+    "title": "화명수목원",
+    "kogl": 1,
+    "distance_m": 112
+   },
+   {
+    "dataSid": "METADATA007105",
+    "title": "화명수목원(4K_세로)",
+    "kogl": 1,
+    "distance_m": 238
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004219",
+  "match_review": "아카이브 제목 \"화명수목원\"(북구). 자료 좌표와 카탈로그 지점 112m. 자료 주소: 부산 북구 산성로 299.",
+  "space_review": "화명수목원 계곡 물길과 돌다리, 앞쪽 꽃 화분, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b062",
+  "place_id": "c1b26f2b-27d3-5a9e-b265-ea0a0f690596",
+  "name": "장미원",
+  "category": "park",
+  "hits": [
+   {
+    "dataSid": "METADATA001360",
+    "title": "화명장미원",
+    "kogl": 1,
+    "distance_m": 4
+   },
+   {
+    "dataSid": "METADATA001364",
+    "title": "화명장미원",
+    "kogl": 1,
+    "distance_m": 4
+   },
+   {
+    "dataSid": "METADATA001365",
+    "title": "화명장미원",
+    "kogl": 1,
+    "distance_m": 4
+   },
+   {
+    "dataSid": "METADATA001366",
+    "title": "화명장미원",
+    "kogl": 1,
+    "distance_m": 4
+   },
+   {
+    "dataSid": "METADATA001362",
+    "title": "화명장미원",
+    "kogl": 1,
+    "distance_m": 4
+   },
+   {
+    "dataSid": "METADATA001363",
+    "title": "화명장미원",
+    "kogl": 1,
+    "distance_m": 4
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA001360",
+  "match_review": "아카이브 제목 \"화명장미원\"(북구). 자료 좌표와 카탈로그 지점 4m. 자료 주소: 미표기.",
+  "space_review": "화명장미원 장미 화단과 정자·벤치, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b063",
+  "place_id": "756cc66e-a4d3-52ab-95fe-e2c271a0a953",
+  "name": "부산어촌민속관",
+  "category": "museum",
+  "hits": [
+   {
+    "dataSid": "METADATA004327",
+    "title": "부산어촌민속관",
+    "kogl": 1,
+    "distance_m": 48
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA004327",
+  "match_review": "아카이브 제목 \"부산어촌민속관\"(북구). 자료 좌표와 카탈로그 지점 48m. 자료 주소: 부산 북구 학사로 128.",
+  "space_review": "부산어촌민속관 건물 외관과 앞마당, 지상 시점, 인물 없음."
+ },
+ {
+  "review_no": "b064",
+  "place_id": "9226631c-2c69-5b2c-89ca-bcb19ace4250",
+  "name": "임랑해수욕장",
+  "category": "waterfront",
+  "hits": [
+   {
+    "dataSid": "METADATA006273",
+    "title": "기장 임랑해수욕장",
+    "kogl": 1,
+    "distance_m": 132
+   },
+   {
+    "dataSid": "METADATA011160",
+    "title": "임랑해수욕장",
+    "kogl": 1,
+    "distance_m": 408
+   },
+   {
+    "dataSid": "METADATA011163",
+    "title": "임랑해수욕장",
+    "kogl": 1,
+    "distance_m": 408
+   },
+   {
+    "dataSid": "METADATA011164",
+    "title": "임랑해수욕장",
+    "kogl": 1,
+    "distance_m": 408
+   },
+   {
+    "dataSid": "METADATA011165",
+    "title": "임랑해수욕장",
+    "kogl": 1,
+    "distance_m": 408
+   },
+   {
+    "dataSid": "METADATA011153",
+    "title": "임랑해수욕장",
+    "kogl": 1,
+    "distance_m": 408
+   }
+  ],
+  "decision": "채택",
+  "dataSid": "METADATA006273",
+  "match_review": "아카이브 제목 \"기장 임랑해수욕장\"(기장군). 자료 좌표와 카탈로그 지점 132m. 자료 주소: 부산 기장군 장안읍 임랑해안길 51.",
+  "space_review": "임랑해수욕장 백사장과 해안선, 지상 시점, 인물 없음."
+ }
+]

@@ -1,5 +1,15 @@
 {
   "schema_version": 1,
   "_comment": "pip-audit 예외. scripts/check_python_audit.py가 검증하며 ci.yml security 작업이 --ignore-vuln 인자로 넘긴다. 항목: id(PYSEC/CVE/GHSA), package, version(constraints.txt 핀과 동일), reviewed_at, review_after(최대 45일 뒤), rationale, mitigation. 수정 버전이 있으면 예외 대신 핀을 올린다. 2026-11-09: pillow 13.0.0, opentelemetry-api 1.45.1, certifi 2026.10.18로 올려 예외 없음.",
-  "exceptions": []
+  "exceptions": [
+    {
+      "id": "CVE-2026-137940",
+      "package": "pillow",
+      "version": "13.0.0",
+      "reviewed_at": "2026-12-22",
+      "review_after": "2027-01-19",
+      "rationale": "ImageMath의 정수 나눗셈·나머지에서 INT32_MIN을 -1로 나누면 프로세스가 멈춤(GHSA-rr9w-vmjp-9cg9). 저장소 코드와 설치된 라이브러리 어디에서도 PIL.ImageMath를 부르지 않고, Vercel 진입점을 불러와도 ImageMath가 로드되지 않음. 2026-12-22 기준 13.0.0이 최신이며 PyPI 권고에 수정 버전 없음",
+      "mitigation": "ImageMath를 새로 쓰지 않음. 방문객 사진은 JPEG·PNG·WebP만 해석(TIFF 거부). pillow 수정 버전이 나오면 constraints.txt 핀을 올리고 이 항목을 삭제"
+    }
+  ]
 }

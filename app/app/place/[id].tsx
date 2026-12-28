@@ -4,7 +4,7 @@ import { ApiError } from '@photospot/client';
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Linking, StyleSheet, View } from "react-native";
 
-import { api, DEMO } from "@/api";
+import { api, DEMO, today } from "@/api";
 import { track } from "@/analytics";
 import { PhotoCredit } from "@/components/place-photo";
 import { PlacePoseGuide } from "@/components/place-pose-guide";
@@ -13,13 +13,15 @@ import { VisitorExamples } from '@/components/visitor-examples';
 import { InstagramPosts } from "@/components/instagram-posts";
 import { PlaceElements } from "@/components/place-elements";
 import { DiscoveryDetails } from "@/components/place-discovery";
+import { PlaceCrowding } from '@/components/place-crowding';
 import { PlaceHours } from "@/components/place-hours";
 import { BackIcon, ShareIcon } from "@/components/icons";
 import { SECTION_BODY, SectionCard } from "@/components/section-card";
-import { Body, Button, Card, ErrorBox, IconButton, Label, Muted, Screen, ScoreBar, SectionRow, Title, Toast } from "@/components/ui";
+import { Body, Button, Card, EDGE_RING, ErrorBox, IconButton, Label, Muted, Screen, ScoreBar, SectionRow, Title, Toast } from "@/components/ui";
 import { errorMessage, useAsync, useDocumentTitle, useNoIndex, useToast } from "@/hooks";
 import { SHARE_NOTICE, shareText, shareUrl } from "@/share";
 import { colors } from "@/theme";
+import { shownScore } from "@/score-status";
 import { RecommendationBadge } from "@/components/recommendation-badge";
 import { ScoreDetails, ScoringGuide } from "@/components/score-explanation";
 
@@ -34,6 +36,9 @@ export default function Place() {
   const p = place.data;
   const best = [p?.best_scene, ...(p?.other_scenes ?? [])].find((s) => s?.scene_id === scene) ?? p?.best_scene ?? null;
   const cover = p?.photos[0];
+  // 대표 사진이 로드·실패했는지(2026-12-16 B안). URL로 기억해 두어 대표 사진이 바뀌면 자동으로 false 가 되고, 그동안 갤러리 썸네일 요청을 미룬다
+  const [settledCoverUrl, setSettledCoverUrl] = useState<string | null>(null);
+  const heroSettled = !!cover && settledCoverUrl === cover.url;
   const mapUrl = naverMapUrl(p?.name, p?.links.naver_map_url);
   // 없는 장소: 포즈 가이드 자리표시 없이 안내 카드만 보여주고, 웹에서는 색인되지 않게 표시한다 (S-7·F077)
   const notFound = place.error instanceof ApiError && [400, 404, 422].includes(place.error.status);
@@ -56,14 +61,16 @@ export default function Place() {
   // API에 장소별 저장 여부가 없어 목록으로 확인한다. 상세 표시와 병렬로 불러오고, 저장·해제 후에는 목록을 다시 받지 않는다
   const saved = useAsync(() => api.getBookmarks(), [id]);
   const [savedLocal, setSavedLocal] = useState<boolean | null>(null);
-  const isSaved = savedLocal ?? !!saved.data?.some((b) => b.place_id === id);
+  // 숨긴 중복 장소의 예전 주소로 들어와도 대표 장소의 ID로 저장 여부를 확인하고 저장·해제하며, 혼잡도도 대표 ID로 찾는다
+  const placeId = p?.place_id ?? id;
+  const isSaved = savedLocal ?? !!saved.data?.some((b) => b.place_id === placeId);
   const [saving, setSaving] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [reasonsOpen, setReasonsOpen] = useState(false);
   const toggleSaved = async () => {
     if (saving) return;
     setSaving(true); setActionError(null);
-    try { if (isSaved) await api.removeBookmark(id); else await api.saveBookmark(id); setSavedLocal(!isSaved); if (!isSaved && DEMO) showNotice("이 브라우저에 저장했어요. 다른 기기와 자동 동기화되지 않아요."); void track("save", { saved: !isSaved, place_id: id, request_id: request ?? null }); }
+    try { if (isSaved) await api.removeBookmark(placeId); else await api.saveBookmark(placeId); setSavedLocal(!isSaved); if (!isSaved && DEMO) showNotice("이 브라우저에 저장했어요. 다른 기기와 자동 동기화되지 않아요."); void track("save", { saved: !isSaved, place_id: placeId, request_id: request ?? null }); }
     catch (e) { setActionError(errorMessage(e)); void track("client_error", { operation: "save", name: "request_failed" }); }
     finally { setSaving(false); }
   };
@@ -73,7 +80,7 @@ export default function Place() {
     {cover ? <PhotoCredit photo={cover} /> : null}
     <View style={s.nameRow}>
       <View style={{ flex: 1 }}><Title headingLevel={1}>{p.name}</Title></View>
-      <RecommendationBadge score={best?.scoring ? best.scoring.score : p.scoring ? p.scoring.score : best?.reasons.length ? best.score : p.fit_score} saju={saju === "1"} elements={best?.recommended_elements ?? p.recommended_elements} />
+      <RecommendationBadge score={best?.scoring ? shownScore(best.scoring) : p.scoring ? shownScore(p.scoring) : best?.reasons.length ? best.score : p.fit_score} saju={saju === "1"} elements={best?.recommended_elements ?? p.recommended_elements} />
     </View>
     <Muted size={13}>{p.address ?? p.category}{best ? ` · 추천 장면: ${SLOT[best.time_slot] ?? best.time_slot}, ${best.spot_name}` : ""}</Muted>
     {best ? <Muted size={12}>{best.evidence === "human" ? "검수 확정 태그" : `사진 ${best.photo_count ?? 0}장 분석 · 신뢰도 ${Math.round((best.confidence ?? 0) * 100)}%`}</Muted> : null}
@@ -96,12 +103,12 @@ export default function Place() {
   return (
     <Screen style={s.screen} footer={bar}>
       <View style={s.topBar}>
-        <IconButton label="추천 목록으로" onPress={back} style={{ marginLeft: -10 }}><BackIcon /></IconButton>
+        <IconButton label="추천 목록으로" onPress={back} style={{ marginLeft: -10, ...EDGE_RING }}><BackIcon /></IconButton>
         <Muted size={13}>추천 목록</Muted>
-        {p ? <IconButton label="이 장소 공유하기" onPress={() => { void share(); }} style={{ marginRight: -10 }}><ShareIcon /></IconButton> : <View style={{ width: 34 }} />}
+        {p ? <IconButton label="이 장소 공유하기" onPress={() => { void share(); }} style={{ marginRight: -10, ...EDGE_RING }}><ShareIcon /></IconButton> : <View style={{ width: 34 }} />}
       </View>
       {notFound ? null : !cover && p?.instagram_posts?.length ? identity
-        : <PlacePoseGuide key={cover?.url ?? id} photo={cover} name={p?.name} between={identity} />}
+        : <PlacePoseGuide key={cover?.url ?? id} photo={cover} name={p?.name} between={identity} onPhotoSettled={() => setSettledCoverUrl(cover?.url ?? null)} />}
       <View style={s.sections}>
         {place.loading && !p ? <ActivityIndicator color={colors.accentInk} /> : null}
         {notFound ? <Card testID="place-not-found" style={{ gap: 12 }}>
@@ -111,9 +118,10 @@ export default function Place() {
         </Card> : place.error ? <ErrorBox message={errorMessage(place.error)} onRetry={place.reload} /> : null}
         {p ? (
           <>
-            <PlaceGallery key={`gallery:${id}`} placeId={id} photos={p.photos} onLiked={place.reload} />
+            <PlaceGallery key={`gallery:${id}`} placeId={id} photos={p.photos} total={p.discovery?.photo_count} onLiked={place.reload} deferThumbnails={!!cover && !heroSettled} />
             {!p.photos.length ? <InstagramPosts key={`sources:${id}`} posts={p.instagram_posts ?? []} /> : null}
             <PlaceHours place={p} />
+            <PlaceCrowding key={placeId} placeId={placeId} visitDate={date ?? today()} />
             {DEMO ? <VisitorExamples placeId={id} placeName={p.name} /> : null}
             <ScoreDetails key={`score:${id}`} scoring={best?.scoring ?? p.scoring} />
             {saju === "1" && p.saju_match ? <Card style={{ gap: 8 }}>

@@ -8,7 +8,7 @@ from api import catalog_recommendations as recommendations
 from api.catalog_recommendations import closed_on_visit, public_name
 from api.catalog_scoring import catalog_card
 from api.preview import PreviewIn, evaluate
-from pipeline import catalog_photos as photos, place_catalog as catalog, place_quality as quality
+from pipeline import catalog_photos as photos, hours_copy, place_catalog as catalog, place_quality as quality
 
 VISIT = date(2026, 11, 10)
 BASE = (37.5796, 126.977)
@@ -76,6 +76,51 @@ def test_photo_or_curation_overrides_low_value_but_not_franchise():
     assert quality.recommendation_exclusion({'name': '이디야 갤러리', 'tags': '{}', 'category': 'gallery'}) is None
 
 
+@pytest.mark.parametrize('name,tags,chain', [
+    # 2026-12-27 (1): 이미 목록에 있던 브랜드의 다른 표기. 이름은 카탈로그에 실제로 있는 표기다.
+    ('메가MCG커피', {}, True), ('메가엠지씨커피 서울숲역점', {}, True), ('메머드익스프레스 양평역점', {}, True), ('메머드커피', {}, True),
+    ('엔젤리너스', {}, True), ('탐엔탐스', {}, True), ('탐 엔 탐스', {}, True), ('파스쿠치 광안리점', {}, True),
+    ('베스킨라빈스 쌍문점', {}, True), ('써브웨이 약수역점', {}, True), ('Cafe Bene', {}, True), ('CAFE BENE', {}, True),
+    ('Coffee Smith', {}, True), ('Yoger Presso', {}, True), ('Mega MCG Coffee', {}, True), ('Tom N Tom', {}, True),
+    # 2026-12-27 (2): 목록에 없던 체인. 같은 상호가 서로 다른 위치 3곳 이상.
+    ('바나프레소', {}, True), ('바나프레소경희대점', {}, True), ('우지커피 합정역점 500호점', {}, True), ('디저트39 외대점', {}, True),
+    ('Dessert 39', {}, True), ('카페,만월경', {}, True), ('카페 만월경', {}, True), ('와플대학 망우캠퍼스', {}, True),
+    ('Waffle University', {}, True),
+    ('카페게이트 신촌캠퍼스', {}, True), ('카페아이엠티여의도케이비금융타워점', {}, True), ('커핀그루나루 노량진역점', {}, True),
+    ('COFFINE GRUNARU', {}, True), ('팔공티 제주삼양점', {}, True), ('커피사피엔스 공덕파크팰리스점', {}, True), ('카페051', {}, True),
+    ('CAFE051', {}, True), ('Cafe 051', {}, True), ('파리크라상', {}, True), ('Paris Croissant', {}, True), ('아리스타커피', {}, True),
+    ('백억커피 건대로데오점', {}, True), ('프롬하츠커피 종로점', {}, True), ('포트캔커피 신촌점', {}, True), ('요거트월드 구산역점', {}, True),
+    ('팀홀튼', {}, True), ('Cafe', {'brand': '바나프레소'}, True), ('Coffee', {'name:en': 'Tim Hortons'}, True),
+    # 넣지 않은 곳. 지점마다 공간이 다른 매장(오설록·블루보틀), 사진·운영시간 자료가 붙은 상호(백미당·더카페·카멜커피·
+    # 런던베이글뮤지엄), 개인 카페와 겹칠 수 있는 이름(브루다·051·Cafe Gate), 지역 체인(에이바우트), 표기가 불확실한 곳.
+    ('오설록', {}, False), ('오설록티하우스 광복점', {}, False), ('Blue Bottle Coffee', {}, False), ('블루보틀', {}, False),
+    ('백미당', {}, False), ('더카페', {}, False), ('카멜커피', {}, False), ('런던베이글뮤지엄', {}, False), ('브루다', {}, False),
+    ('브루다커피', {}, False), ('051', {}, False), ('Cafe Gate', {}, False), ('에이바우트커피 도련점', {}, False), ('커피앳웍스', {}, False),
+    ('탐앤탐슨 커피', {}, False), ('이디아커피', {}, False), ('백다방', {}, False), ('주커피 개포점', {}, False), ('읍천리382 회기역점', {}, False),
+    # 새 표기가 다른 상호를 잡지 않는다.
+    ('제주커피', {}, False), ('우주커피', {}, False), ('와플샵', {}, False), ('요거트 카페', {}, False), ('카페 달', {}, False),
+    ('Cafe de Paris', {}, False), ('Bana Coffee', {}, False), ('Waffle khan', {}, False), ('Coffee & Dessert', {}, False),
+])
+def test_chain_list_additions_cover_catalog_spellings_and_leave_ambiguous_names(name, tags, chain):
+    assert quality.is_franchise(name, tags) is chain
+    place = {'name': name, 'tags': tags, 'category': 'cafe', 'source_url': 'https://www.openstreetmap.org/node/1'}
+    assert quality.recommendation_exclusion(place) == ('franchise_chain' if chain else None)
+
+
+def test_added_chain_is_hidden_from_the_list_but_opens_by_id(db):
+    catalog.import_response('seoul', {'elements': [
+        node(1, '바나프레소', amenity='cafe'), node(2, '엔젤리너스', .0005, 0, amenity='cafe'),
+        node(3, '오설록', .001, 0, amenity='cafe'), node(4, '골목 카페', .0015, 0, amenity='cafe')]}, db)
+    rows = {p['name']: p for p in catalog.search(*BASE, 5000, path=db)}
+    names = [i.place_name for i in evaluate(PreviewIn(visit_date=VISIT, place_group='cafe'))['recommendations'].items]
+    assert names == ['오설록', '골목 카페']  # 순서는 그대로(거리순), 체인 두 곳만 빠진다
+    for hidden in ('바나프레소', '엔젤리너스'):
+        chain = rows[hidden]
+        assert chain['active'] == 1  # 카탈로그 행은 그대로
+        detail = evaluate(PreviewIn(visit_date=VISIT, place_ids=[chain['id']]))
+        assert chain['id'] in detail['places'] and chain['id'] in {i.place_id for i in detail['recommendations'].items}
+
+
 @pytest.mark.parametrize('name,expected', [
     ('한국가구박물관 ( Korea Furniture Museum)', '한국가구박물관'),
     ('삼릉공원 / 서울 선릉과 정릉', '삼릉공원'),
@@ -103,7 +148,12 @@ def test_closed_flag_only_for_confirmed_closing_days():
     assert closed_on_visit(hours('화 휴점 (공식 날짜별)', provider='official', schedule_kind='dated'))
     assert not closed_on_visit(hours('화 09:00–18:00 (정규)'))
     assert not closed_on_visit(hours('월 휴무 (지도 등록)', stale=True))
-    assert not closed_on_visit(hours('등록 운영시간 · 상세 안내 확인', schedule_kind='source_text'))
+    assert not closed_on_visit(hours(hours_copy.SEE_SCHEDULE_FOR_CONDITIONS, schedule_kind='source_text'))
+    # 시간을 보여 주지 못하는 상태의 안내 문구는 어느 것도 휴무로 읽히지 않는다 (문구를 바꿔도 휴무 표시·정렬 입력이 달라지지 않게)
+    for summary in [hours_copy.check_before_visit('2026-11-01'), hours_copy.SEE_OFFICIAL_FOR_VISIT_DATE,
+                    hours_copy.SEE_SCHEDULE_FOR_CONDITIONS, hours_copy.SEE_SCHEDULE_FOR_VISIT_DATE]:
+        assert not closed_on_visit(hours(summary)), summary
+        assert '운영시간' not in summary and '영업시간' not in summary     # 화면이 앞에 '운영시간'을 붙인다
     assert not closed_on_visit(None)
 
 

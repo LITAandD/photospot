@@ -15,8 +15,12 @@ import datetime
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from saju.pillars import day_pillar  # noqa: E402
 
+def kst_today():
+    """앱의 today()(app/src/api.ts)와 같은 KST 날짜. CI 러너(UTC)가 KST 자정을 넘긴 뒤 돌면 date.today()와 하루 어긋난다."""
+    return datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+
 def fire_day():
-    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
+    today = kst_today()
     for offset in range(1, 15):
         day = today + datetime.timedelta(days=offset)
         if day_pillar(day).stem in (2, 3):
@@ -105,7 +109,8 @@ with sync_playwright() as playwright:
         expect(page.get_by_text('전체 수집:', exact=False)).to_have_count(0)
         expect(page.get_by_text('수집일', exact=False)).to_have_count(0)
         click('추천 기준 보기')                                            # 판단 기준·정렬 안내는 링크 뒤에 접혀 있다
-        text('현재 적용: 기본 프로필 · 사주·일진 미반영 · 5km · ' + datetime.date.today().isoformat()).wait_for()
+        # 앱이 표시하는 날짜는 KST(today()). UTC 러너에서 KST 다음날 새벽에 돌면 date.today()는 전날이라 실패했다 (run 49659887322, PR1 변경과 무관한 기존 문제)
+        text('현재 적용: 기본 프로필 · 사주·일진 미반영 · 5km · ' + kst_today().isoformat()).wait_for()
         guide = visible(page.get_by_role('button', name='정합도 판단 기준 상세', exact=True))
         expect(guide).to_have_attribute('aria-expanded', 'false')
         guide.click()
@@ -138,7 +143,7 @@ with sync_playwright() as playwright:
             expect(page.get_by_test_id('place-card').locator('visible=true').get_by_test_id('place-name')).to_have_text([item['place_name'] for item in items])
         choose_group('카페 및 식당', 'cafe')
         cafe = page.get_by_test_id('place-card').locator('visible=true').first
-        expect(cafe.get_by_test_id('recommendation-badge')).to_have_text('정합도 0점')
+        expect(cafe.get_by_test_id('recommendation-badge')).to_have_text('평가 전')   # 공간 분류(건축·자연)만 비교해 0점인 곳 (2026-12-27)
         cafe.click()
         # 2026-12-11 A안 상세: 장소 이름이 첫 화면 안(≤500px), 네이버 지도·저장은 화면 아래 고정 바, 사진 위 겹침 없음
         expect(visible(page.get_by_role('heading', level=1))).to_be_visible()
@@ -163,8 +168,9 @@ with sync_playwright() as playwright:
             row = page.get_by_test_id(label).locator('visible=true')
             if row.count(): expect(row.first).to_have_attribute('aria-expanded', 'false')
         expect(visible(page.get_by_test_id('score-toggle'))).to_have_attribute('aria-expanded', 'true')
-        expect(visible(page.get_by_test_id('score-total'))).to_have_text('0')
-        expect(visible(page.get_by_test_id('score-pie'))).to_have_attribute('aria-label', re.compile('전체 정합도 0점'))
+        expect(visible(page.get_by_test_id('recommendation-badge'))).to_have_text('평가 전')
+        expect(visible(page.get_by_test_id('score-total'))).to_have_text('평가 전')
+        expect(visible(page.get_by_test_id('score-pie'))).to_have_attribute('aria-label', re.compile('정합도 평가 전'))
         metric = visible(page.get_by_test_id('score-metric-mbti_tf.space_nature'))
         expect(metric).to_contain_text('0 / 10점')
         expect(metric.get_by_role('button')).to_have_attribute('aria-expanded', 'false')

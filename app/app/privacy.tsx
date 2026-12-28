@@ -1,10 +1,12 @@
 import { AnalyticsChoice } from "@/components/analytics-choice";
 import React, { useState } from "react";
 import { useRouter } from "expo-router";
-import { Linking, Pressable } from "react-native";
+import { Linking } from "react-native";
+import { AddressLink } from "@/components/address-link";
 import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from "@/components/ui";
 import { DEMO } from "@/api";
 import { POLICY_LABELS, POLICY_URLS, SUPPORT_EMAIL } from "@/policy-links";
+import { useDocumentTitle } from "@/hooks";
 
 /** 설정된 정책 문서 링크와 문의 연락처. 웹 빌드는 같은 도메인의 /policies/*.html, 스토어 빌드는 .env의 절대 주소 */
 function PolicyLinks({ open }: { open: (url: string) => void }) {
@@ -12,7 +14,7 @@ function PolicyLinks({ open }: { open: (url: string) => void }) {
   return <>
     {configured.map((key) => <Button key={key} title={key === "deletion" ? POLICY_LABELS[key] : `${POLICY_LABELS[key]} 전문`} variant="outline" onPress={() => open(POLICY_URLS[key])} />)}
     {!configured.length ? <Muted size={12}>정책 문서 주소가 아직 설정되지 않았어요. 정식 배포 전 EXPO_PUBLIC_PRIVACY_URL·TERMS_URL·LOCATION_TERMS_URL·ACCOUNT_DELETION_URL을 설정해야 해요.</Muted> : null}
-    {SUPPORT_EMAIL ? <Pressable accessibilityRole="link" onPress={() => open(`mailto:${SUPPORT_EMAIL}`)} style={{ minHeight: 44, justifyContent: "center" }}><Muted size={13}>문의: {SUPPORT_EMAIL}</Muted></Pressable> : null}
+    {SUPPORT_EMAIL ? <AddressLink href={`mailto:${SUPPORT_EMAIL}`} onPress={() => open(`mailto:${SUPPORT_EMAIL}`)}><Muted size={13}>문의: {SUPPORT_EMAIL}</Muted></AddressLink> : null}
   </>;
 }
 
@@ -20,6 +22,7 @@ export default function Privacy() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const open = (url: string) => Linking.openURL(url).catch(() => setError("문서를 열지 못했어요. 네트워크 연결을 확인해 주세요"));
+  useDocumentTitle(DEMO ? "웹 서비스 정보 처리 안내 · 포토스팟" : "개인정보 및 서비스 안내 · 포토스팟");
   if (DEMO) return <Screen style={{ paddingTop: 24 }}>
     <Title headingLevel={1}>웹 서비스 정보 처리 안내</Title>
     <Card><Body>오늘의 한 컷 · 선택 통계</Body><Muted>방문일·동행·사진 목적·시간은 안내 조회에만 서버로 보내고 저장하지 않아요. 오늘의 한 컷 화면 조회 결과·공유·길찾기·대체 컷 열기·촬영 완료 응답(컷 식별자)은 통계 공유와 이 기능의 통계 추가 허용을 모두 선택한 경우에만 집계해요. 기존 동의만으로 수집하지 않아요.</Muted></Card>

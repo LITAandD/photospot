@@ -54,7 +54,7 @@ with sync_playwright() as pw:
             page.goto(f'{args.url}/place/{pid}?date={date.today().isoformat()}&traffic=test', wait_until='domcontentloaded')
             picture = page.get_by_test_id('pose-place-photo').last
             expect(picture).to_be_visible(timeout=30000)
-            decoded_width = page.wait_for_function('''(url) => [...document.querySelectorAll('[data-testid=pose-place-photo] img, img[data-testid=pose-place-photo]')].find(i=>i.getAttribute('src')===url && i.complete && i.naturalWidth>0)?.naturalWidth''', arg=url, timeout=20000).json_value()
+            decoded_width = page.wait_for_function(r'''(url) => { const base = u => u.replace(/\/\d+px-/, '/'); return [...document.querySelectorAll('[data-testid=pose-place-photo] img, img[data-testid=pose-place-photo]')].find(i=>base(i.getAttribute('src'))===base(url) && i.complete && i.naturalWidth>0)?.naturalWidth; }''', arg=url, timeout=20000).json_value()
             caption = page.get_by_test_id('photo-credit').filter(has_text=credit).first
             expect(caption).to_contain_text('1', timeout=10000)
             for label in ('사진 출처', '사진 이용 조건', '원본 사진'):

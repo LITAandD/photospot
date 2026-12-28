@@ -1,0 +1,1139 @@
+{
+ "fcp": 1248,
+ "lcp": {
+  "t": 3836,
+  "size": 61166,
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/960px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "tag": "IMG",
+  "text": ""
+ },
+ "cls": 0.05649819370508194,
+ "shifts": [
+  {
+   "t": 1099.5,
+   "v": 0.00625,
+   "nodes": [
+    "BODY#:\n    \n    \n      You need to e"
+   ]
+  },
+  {
+   "t": 1953.6000000238419,
+   "v": 0.048859375,
+   "nodes": [
+    "DIV#:처음으로",
+    "DIV#:서울 종로·북촌 주변 추천이에요. 지금은 서울·부산·강",
+    "BUTTON#:축제·행사 공간"
+   ]
+  }
+ ],
+ "longTasks": [
+  {
+   "t": 926.3000000119209,
+   "d": 172
+  },
+  {
+   "t": 1179.5,
+   "d": 55
+  },
+  {
+   "t": 1856.800000011921,
+   "d": 71
+  }
+ ],
+ "tbt": 21,
+ "resources": [
+  {
+   "url": "http://localhost:8081/node_modules/expo-router/entry.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable",
+   "type": "script",
+   "start": 71.30000001192093,
+   "dur": 847.1999999880791,
+   "transfer": 904968,
+   "encoded": 904668,
+   "decoded": 5147638
+  },
+  {
+   "url": "http://localhost:8081/src/demo/fetch.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable&modulesOnly=true&runModule=false",
+   "type": "fetch",
+   "start": 1127.1000000238419,
+   "dur": 56.69999998807907,
+   "transfer": 6344,
+   "encoded": 6044,
+   "decoded": 18103
+  },
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap",
+   "type": "link",
+   "start": 1129.5,
+   "dur": 246.60000002384186,
+   "transfer": 53105,
+   "encoded": 52805,
+   "decoded": 238290
+  },
+  {
+   "url": "http://localhost:8001/preview/evaluate",
+   "type": "fetch",
+   "start": 1271.6000000238419,
+   "dur": 576.8000000119209,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacT7HmqQ.woff2",
+   "type": "css",
+   "start": 1406.300000011921,
+   "dur": 186.39999997615814,
+   "transfer": 16604,
+   "encoded": 16304,
+   "decoded": 16304
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "css",
+   "start": 1406.5,
+   "dur": 168.60000002384186,
+   "transfer": 14128,
+   "encoded": 13828,
+   "decoded": 13828
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "css",
+   "start": 1406.5,
+   "dur": 264.80000001192093,
+   "transfer": 13060,
+   "encoded": 12760,
+   "decoded": 12760
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "css",
+   "start": 1406.5,
+   "dur": 442.4000000357628,
+   "transfer": 14444,
+   "encoded": 14144,
+   "decoded": 14144
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "css",
+   "start": 1406.6000000238419,
+   "dur": 442.19999998807907,
+   "transfer": 15612,
+   "encoded": 15312,
+   "decoded": 15312
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.108.woff2",
+   "type": "css",
+   "start": 1406.699999988079,
+   "dur": 442.4000000357628,
+   "transfer": 16076,
+   "encoded": 15776,
+   "decoded": 15776
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbT7HmqQ.woff2",
+   "type": "css",
+   "start": 1407.300000011921,
+   "dur": 222.39999997615814,
+   "transfer": 16892,
+   "encoded": 16592,
+   "decoded": 16592
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.117.woff2",
+   "type": "css",
+   "start": 1408,
+   "dur": 251.4000000357628,
+   "transfer": 14488,
+   "encoded": 14188,
+   "decoded": 14188
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.118.woff2",
+   "type": "css",
+   "start": 1408,
+   "dur": 394.5,
+   "transfer": 12988,
+   "encoded": 12688,
+   "decoded": 12688
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "css",
+   "start": 1408,
+   "dur": 426.10000002384186,
+   "transfer": 15756,
+   "encoded": 15456,
+   "decoded": 15456
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.113.woff2",
+   "type": "css",
+   "start": 1408.1000000238419,
+   "dur": 379.30000001192093,
+   "transfer": 16440,
+   "encoded": 16140,
+   "decoded": 16140
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.119.woff2",
+   "type": "css",
+   "start": 1408.699999988079,
+   "dur": 424.30000001192093,
+   "transfer": 13056,
+   "encoded": 12756,
+   "decoded": 12756
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNOwtW_Wg.woff2",
+   "type": "css",
+   "start": 1408.699999988079,
+   "dur": 439.9000000357628,
+   "transfer": 15412,
+   "encoded": 15112,
+   "decoded": 15112
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.118.woff2",
+   "type": "css",
+   "start": 1408.9000000357628,
+   "dur": 234.5,
+   "transfer": 12236,
+   "encoded": 11936,
+   "decoded": 11936
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.119.woff2",
+   "type": "css",
+   "start": 1409.300000011921,
+   "dur": 423.80000001192093,
+   "transfer": 14044,
+   "encoded": 13744,
+   "decoded": 13744
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.112.woff2",
+   "type": "css",
+   "start": 1409.4000000357628,
+   "dur": 317.19999998807907,
+   "transfer": 16140,
+   "encoded": 15840,
+   "decoded": 15840
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.112.woff2",
+   "type": "css",
+   "start": 1409.6000000238419,
+   "dur": 408.5,
+   "transfer": 14376,
+   "encoded": 14076,
+   "decoded": 14076
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.117.woff2",
+   "type": "css",
+   "start": 1409.699999988079,
+   "dur": 318.2000000476837,
+   "transfer": 13228,
+   "encoded": 12928,
+   "decoded": 12928
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOyiacf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.116.woff2",
+   "type": "css",
+   "start": 1410.699999988079,
+   "dur": 422.2000000476837,
+   "transfer": 15976,
+   "encoded": 15676,
+   "decoded": 15676
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.116.woff2",
+   "type": "css",
+   "start": 1411.5,
+   "dur": 198.9000000357628,
+   "transfer": 14648,
+   "encoded": 14348,
+   "decoded": 14348
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.110.woff2",
+   "type": "css",
+   "start": 1411.6000000238419,
+   "dur": 390.80000001192093,
+   "transfer": 15156,
+   "encoded": 14856,
+   "decoded": 14856
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.115.woff2",
+   "type": "css",
+   "start": 1411.6000000238419,
+   "dur": 406.39999997615814,
+   "transfer": 14568,
+   "encoded": 14268,
+   "decoded": 14268
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.114.woff2",
+   "type": "css",
+   "start": 1932.4000000357628,
+   "dur": 84,
+   "transfer": 14684,
+   "encoded": 14384,
+   "decoded": 14384
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.115.woff2",
+   "type": "css",
+   "start": 1936.4000000357628,
+   "dur": 110,
+   "transfer": 16116,
+   "encoded": 15816,
+   "decoded": 15816
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.114.woff2",
+   "type": "css",
+   "start": 1938.6000000238419,
+   "dur": 108,
+   "transfer": 16352,
+   "encoded": 16052,
+   "decoded": 16052
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.111.woff2",
+   "type": "css",
+   "start": 1942.199999988079,
+   "dur": 106.70000004768372,
+   "transfer": 16644,
+   "encoded": 16344,
+   "decoded": 16344
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFK2-VJISZe3O_rc3ZVYh4aTwNO8tfdTbzIx6SmGN7aVT6YLxnNoW0zig.113.woff2",
+   "type": "css",
+   "start": 1944.300000011921,
+   "dur": 102.30000001192093,
+   "transfer": 15044,
+   "encoded": 14744,
+   "decoded": 14744
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/ibmplexsanskr/v11/vEFN2-VJISZe3O_rc3ZVYh4aTwNOygqbf7OEvsHaFtDGbzuTFhzdq3hW5qs5jg.110.woff2",
+   "type": "css",
+   "start": 1945.699999988079,
+   "dur": 115.80000001192093,
+   "transfer": 16568,
+   "encoded": 16268,
+   "decoded": 16268
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/800px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 1957.199999988079,
+   "dur": 218.10000002384186,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg/800px-Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 1957.300000011921,
+   "dur": 216.19999998807907,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Museum_of_Japanese_Colonial_History_in_Korea.jpg/800px-Museum_of_Japanese_Colonial_History_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 1957.4000000357628,
+   "dur": 234.19999998807907,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/800px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 1957.5,
+   "dur": 225.30000001192093,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/800px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 1957.6000000238419,
+   "dur": 279.5,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bukchon_Art_Museum.jpg/800px-Bukchon_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 1957.699999988079,
+   "dur": 274.2000000476837,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG/800px-Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 1957.800000011921,
+   "dur": 295,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Temple_of_Heaven_Seoul2.jpg/800px-Temple_of_Heaven_Seoul2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 1957.9000000357628,
+   "dur": 296.5,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Joongmyungjeon.jpg/800px-Joongmyungjeon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 1957.9000000357628,
+   "dur": 303.5999999642372,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/The_Korea_House_in_Seoul_01.JPG/800px-The_Korea_House_in_Seoul_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 1958,
+   "dur": 311.4000000357628,
+   "transfer": 0,
+   "encoded": 0,
+   "decoded": 0
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg/960px-Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 2185.600000023842,
+   "dur": 990.3999999761581,
+   "transfer": 227573,
+   "encoded": 227273,
+   "decoded": 227273
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/960px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 2190.699999988079,
+   "dur": 1182.2000000476837,
+   "transfer": 141230,
+   "encoded": 140930,
+   "decoded": 140930
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/960px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 2190.699999988079,
+   "dur": 1623,
+   "transfer": 228237,
+   "encoded": 227937,
+   "decoded": 227937
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Museum_of_Japanese_Colonial_History_in_Korea.jpg/960px-Museum_of_Japanese_Colonial_History_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 2193.100000023842,
+   "dur": 1773.800000011921,
+   "transfer": 265959,
+   "encoded": 265659,
+   "decoded": 265659
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bukchon_Art_Museum.jpg/960px-Bukchon_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 2235.800000011921,
+   "dur": 1739.8999999761581,
+   "transfer": 262495,
+   "encoded": 262195,
+   "decoded": 262195
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/960px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 2238.699999988079,
+   "dur": 1269.4000000357628,
+   "transfer": 143467,
+   "encoded": 143167,
+   "decoded": 143167
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG/960px-Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 2254.100000023842,
+   "dur": 1716.199999988079,
+   "transfer": 254806,
+   "encoded": 254506,
+   "decoded": 254506
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Temple_of_Heaven_Seoul2.jpg/960px-Temple_of_Heaven_Seoul2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 2255.300000011921,
+   "dur": 1757.3999999761581,
+   "transfer": 302535,
+   "encoded": 302235,
+   "decoded": 302235
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Joongmyungjeon.jpg/960px-Joongmyungjeon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 2265,
+   "dur": 1518.1000000238419,
+   "transfer": 197099,
+   "encoded": 196799,
+   "decoded": 196799
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/The_Korea_House_in_Seoul_01.JPG/960px-The_Korea_House_in_Seoul_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "type": "img",
+   "start": 2270.600000023842,
+   "dur": 1343.5,
+   "transfer": 159183,
+   "encoded": 158883,
+   "decoded": 158883
+  }
+ ],
+ "imgElements": [
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/960px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 960,
+   "nh": 653,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/960px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 960,
+   "nh": 653,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg/960px-Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 960,
+   "nh": 640,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Museum_of_Japanese_Colonial_History_in_Korea.jpg/960px-Museum_of_Japanese_Colonial_History_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 960,
+   "nh": 720,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/960px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 960,
+   "nh": 574,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/960px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 960,
+   "nh": 540,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bukchon_Art_Museum.jpg/960px-Bukchon_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 960,
+   "nh": 720,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG/960px-Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 960,
+   "nh": 711,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Joongmyungjeon.jpg/960px-Joongmyungjeon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 960,
+   "nh": 640,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Temple_of_Heaven_Seoul2.jpg/960px-Temple_of_Heaven_Seoul2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 960,
+   "nh": 1264,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/The_Korea_House_in_Seoul_01.JPG/960px-The_Korea_House_in_Seoul_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 960,
+   "nh": 720,
+   "complete": true
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Dongmyo_Shrine_Memorial_Hall_-_Seoul%2C_South_Korea_13-03140.JPG/800px-Dongmyo_Shrine_Memorial_Hall_-_Seoul%2C_South_Korea_13-03140.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Seoul_Museum_of_Art_%282014%29.jpg/800px-Seoul_Museum_of_Art_%282014%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Iro-dang%2C_Unhyeongung_-_Seoul%2C_Korea.JPG/800px-Iro-dang%2C_Unhyeongung_-_Seoul%2C_Korea.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Korea-Gyeonghuigung-01.jpg/800px-Korea-Gyeonghuigung-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Seoul_Gyeongbokgung_Blue_House_Bukhansan.jpg/800px-Seoul_Gyeongbokgung_Blue_House_Bukhansan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Muakjae_and_Ansan_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/d/de/City_Hall_Plaza%2C_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%EC%84%9C%EC%9A%B8_%EC%A2%85%EB%A1%9C%EA%B5%AC_%EC%99%80%EB%A3%A1%EA%B3%B5%EC%9B%90_-_panoramio.jpg/800px-%EC%84%9C%EC%9A%B8_%EC%A2%85%EB%A1%9C%EA%B5%AC_%EC%99%80%EB%A3%A1%EA%B3%B5%EC%9B%90_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Marronnier_Park_01.jpg/800px-Marronnier_Park_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/00567_%EC%B0%BD%EB%8D%95%EA%B6%81.jpg/800px-00567_%EC%B0%BD%EB%8D%95%EA%B6%81.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Savina_museum_20200328_01.jpg/800px-Savina_museum_20200328_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg/800px-National_Museum_of_Modern_and_Contemporary_Art%2C_South_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Korea-Seoul-Inwangsan-01.jpg/800px-Korea-Seoul-Inwangsan-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Sohn_Kee-chung_Park_01.jpg/800px-Sohn_Kee-chung_Park_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Seoul_supyo_gyo_001.jpg/800px-Seoul_supyo_gyo_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Entrance_to_Tapgol_Park.jpg/800px-Entrance_to_Tapgol_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Leejina_Library.jpg/800px-Leejina_Library.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Namsan_Park_Entrance.jpg/800px-Namsan_Park_Entrance.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Teddy_Bear_Museum_entrance.JPG/500px-Teddy_Bear_Museum_entrance.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "srcset": null,
+   "sizes": null,
+   "w": 306,
+   "h": 200,
+   "nw": 0,
+   "nh": 0,
+   "complete": false
+  }
+ ],
+ "nav": {
+  "ttfb": 7.5,
+  "domContentLoaded": 1098.699999988079,
+  "load": 1100.800000011921,
+  "transfer": 1585,
+  "decoded": 1285
+ },
+ "domNodes": 575,
+ "perfError": null,
+ "failed_url_http_check": {
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/800px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+   "status": 400,
+   "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+   "content_type": "text/html; charset=utf-8"
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg/800px-Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+   "status": 400,
+   "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+   "content_type": "text/html; charset=utf-8"
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Museum_of_Japanese_Colonial_History_in_Korea.jpg/800px-Museum_of_Japanese_Colonial_History_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+   "status": 400,
+   "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+   "content_type": "text/html; charset=utf-8"
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/800px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+   "status": 400,
+   "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+   "content_type": "text/html; charset=utf-8"
+  },
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/800px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail": {
+   "status": 400,
+   "status_text": "Use thumbnail sizes listed on https://w.wiki/GHai",
+   "content_type": "text/html; charset=utf-8"
+  }
+ },
+ "label": "home",
+ "form": "desktop",
+ "path": "/home",
+ "run": 1,
+ "content_ready_ms": 1982,
+ "errors": [],
+ "images": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/800px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": null,
+   "bytes": 0,
+   "mime": null,
+   "failed": "net::ERR_BLOCKED_BY_ORB",
+   "width": 800
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg/800px-Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": null,
+   "bytes": 0,
+   "mime": null,
+   "failed": "net::ERR_BLOCKED_BY_ORB",
+   "width": 800
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Museum_of_Japanese_Colonial_History_in_Korea.jpg/800px-Museum_of_Japanese_Colonial_History_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": null,
+   "bytes": 0,
+   "mime": null,
+   "failed": "net::ERR_BLOCKED_BY_ORB",
+   "width": 800
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/800px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": null,
+   "bytes": 0,
+   "mime": null,
+   "failed": "net::ERR_BLOCKED_BY_ORB",
+   "width": 800
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/800px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": null,
+   "bytes": 0,
+   "mime": null,
+   "failed": "net::ERR_BLOCKED_BY_ORB",
+   "width": 800
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bukchon_Art_Museum.jpg/800px-Bukchon_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": null,
+   "bytes": 0,
+   "mime": null,
+   "failed": "net::ERR_BLOCKED_BY_ORB",
+   "width": 800
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG/800px-Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": null,
+   "bytes": 0,
+   "mime": null,
+   "failed": "net::ERR_BLOCKED_BY_ORB",
+   "width": 800
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Joongmyungjeon.jpg/800px-Joongmyungjeon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": null,
+   "bytes": 0,
+   "mime": null,
+   "failed": "net::ERR_BLOCKED_BY_ORB",
+   "width": 800
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Temple_of_Heaven_Seoul2.jpg/800px-Temple_of_Heaven_Seoul2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": null,
+   "bytes": 0,
+   "mime": null,
+   "failed": "net::ERR_BLOCKED_BY_ORB",
+   "width": 800
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/The_Korea_House_in_Seoul_01.JPG/800px-The_Korea_House_in_Seoul_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": null,
+   "bytes": 0,
+   "mime": null,
+   "failed": "net::ERR_BLOCKED_BY_ORB",
+   "width": 800
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg/960px-Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 229372,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/960px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 230009,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/960px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 142968,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Museum_of_Japanese_Colonial_History_in_Korea.jpg/960px-Museum_of_Japanese_Colonial_History_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 267769,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bukchon_Art_Museum.jpg/960px-Bukchon_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 264279,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/960px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 145190,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG/960px-Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 256604,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Temple_of_Heaven_Seoul2.jpg/960px-Temple_of_Heaven_Seoul2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 304346,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Joongmyungjeon.jpg/960px-Joongmyungjeon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 198843,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/The_Korea_House_in_Seoul_01.JPG/960px-The_Korea_House_in_Seoul_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200,
+   "bytes": 160913,
+   "mime": "image/jpeg",
+   "failed": null,
+   "width": 960
+  }
+ ],
+ "images_playwright": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg/960px-Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/960px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/960px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Museum_of_Japanese_Colonial_History_in_Korea.jpg/960px-Museum_of_Japanese_Colonial_History_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bukchon_Art_Museum.jpg/960px-Bukchon_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/960px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG/960px-Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Temple_of_Heaven_Seoul2.jpg/960px-Temple_of_Heaven_Seoul2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Joongmyungjeon.jpg/960px-Joongmyungjeon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/The_Korea_House_in_Seoul_01.JPG/960px-The_Korea_House_in_Seoul_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "status": 200
+  }
+ ],
+ "img_summary": {
+  "image_requests": 20,
+  "image_ok": 10,
+  "image_4xx": 0,
+  "image_5xx": 0,
+  "image_neterr": 10,
+  "image_failed": 10,
+  "neterr_reasons": {
+   "net::ERR_BLOCKED_BY_ORB": 10
+  },
+  "widths_failed": {
+   "800": 10
+  },
+  "image_transferKB": 2148.7,
+  "image_transferKB_all": 2148.7,
+  "image_rt_transferKB": 2131.4,
+  "image_rt_count": 20,
+  "widths_ok": {
+   "960": 10
+  },
+  "widths_4xx": {},
+  "failed_urls": [
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/800px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg/800px-Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Museum_of_Japanese_Colonial_History_in_Korea.jpg/800px-Museum_of_Japanese_Colonial_History_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/800px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/800px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bukchon_Art_Museum.jpg/800px-Bukchon_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG/800px-Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Joongmyungjeon.jpg/800px-Joongmyungjeon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Temple_of_Heaven_Seoul2.jpg/800px-Temple_of_Heaven_Seoul2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/The_Korea_House_in_Seoul_01.JPG/800px-The_Korea_House_in_Seoul_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+  ],
+  "ok_urls": [
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg/960px-Jogye-sa_Buddhist_temple%2C_Seoul_%2818%29_%2840419364494%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 224.0
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/960px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 224.6
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/National_Palace_Museum_of_Korea_20240409_004.jpg/960px-National_Palace_Museum_of_Korea_20240409_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 139.6
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Museum_of_Japanese_Colonial_History_in_Korea.jpg/960px-Museum_of_Japanese_Colonial_History_in_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 261.5
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bukchon_Art_Museum.jpg/960px-Bukchon_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 258.1
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/ArtSonje_Center_November_2015.jpg/960px-ArtSonje_Center_November_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 141.8
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG/960px-Korea-Seoul-Tapgol_Pavilion_Park_0094-06.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 250.6
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Temple_of_Heaven_Seoul2.jpg/960px-Temple_of_Heaven_Seoul2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 297.2
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Joongmyungjeon.jpg/960px-Joongmyungjeon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 194.2
+   },
+   {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/The_Korea_House_in_Seoul_01.JPG/960px-The_Korea_House_in_Seoul_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "kb": 157.1
+   }
+  ]
+ },
+ "network_quiet_reached": true
+}

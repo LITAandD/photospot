@@ -81,13 +81,12 @@
       "10:00–21:00"
     ],
     "notes": [
-      "월–금 라스트오더 19:50",
-      "토·일 라스트오더 20:50"
+      "라스트오더 월–금 19:50, 토·일 20:50은 11/10–11/16 다이닝코드 매장 등록시간 기준 (공식 안내에는 없음)"
     ],
-    "source_url": "https://www.diningcode.com/profile.php?rid=wVsAzOS4BLKV",
-    "checked_at": "2026-11-12",
-    "source_label": "다이닝코드 매장 등록시간 (매장 재확인 권장)",
-    "provider": "directory"
+    "source_url": "https://baekmidang.co.kr/home/branch",
+    "checked_at": "2026-12-27",
+    "source_label": "백미당 공식 홈페이지",
+    "provider": "official"
   },
   {
     "place_id": "3e425403-dffd-54ed-8d4c-eecb2223c763",
@@ -146,7 +145,7 @@
       "야간 관람·특별 개방 일정은 별도 확인"
     ],
     "source_url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
-    "checked_at": "2026-11-12",
+    "checked_at": "2026-12-27",
     "provider": "official",
     "source_label": "궁능유적본부 공식 관람 안내"
   },
@@ -171,7 +170,7 @@
       "월요일 휴궁. 휴궁일이 공휴일이면 다음 날 휴궁"
     ],
     "source_url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
-    "checked_at": "2026-11-12",
+    "checked_at": "2026-12-27",
     "provider": "official",
     "source_label": "궁능유적본부 공식 관람 안내"
   },
@@ -196,7 +195,7 @@
       "월요일 휴궁. 휴궁일이 공휴일이면 다음 날 휴궁"
     ],
     "source_url": "https://royal.khs.go.kr/ROYAL/contents/R702000000.do",
-    "checked_at": "2026-11-12",
+    "checked_at": "2026-12-27",
     "provider": "official",
     "source_label": "궁능유적본부 공식 관람 안내"
   },
@@ -230,12 +229,14 @@
       "1월 1일·설날·추석 당일 휴관. 공휴일·연도별 특별 일정은 공식 안내 확인"
     ],
     "source_url": "https://www.gogung.go.kr/gogung/main/main.do",
-    "checked_at": "2026-11-12",
+    "checked_at": "2026-12-27",
     "provider": "official",
     "source_label": "국립고궁박물관 공식 안내",
     "date_overrides": {
       "2026-11-25": "09:30–21:00",
-      "2026-12-30": "09:30–21:00"
+      "2026-12-30": "09:30–21:00",
+      "2027-01-01": "휴관 (1월 1일)",
+      "2027-01-27": "09:30–21:00"
     }
   },
   {
@@ -261,7 +262,7 @@
       "서울 공식 관광정보(2026-09-28 수정)와 11/10–11/16 다이닝코드 매장 등록시간을 대조"
     ],
     "source_url": "https://korean.visitseoul.net/area/Hallim-Tea-House-kr/KOP025377",
-    "checked_at": "2026-11-12",
+    "checked_at": "2026-12-27",
     "source_label": "서울 공식 관광정보 (매장 재확인 권장)",
     "provider": "official"
   }

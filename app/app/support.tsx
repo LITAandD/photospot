@@ -4,13 +4,14 @@ import { useRouter } from 'expo-router';
 import { api, DEMO } from '@/api';
 import { buyPackage, restorePurchases, storeAvailable, storePackages, type StorePackage } from '@/billing';
 import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from '@/components/ui';
-import { errorMessage, settled, useAsync } from '@/hooks';
+import { errorMessage, settled, useAsync, useDocumentTitle } from '@/hooks';
 import { POLICY_URLS, SUPPORT_EMAIL } from '@/policy-links';
 
 const periodLabel=(value:string|null)=>({P1W:'1주',P1M:'1개월',P3M:'3개월',P6M:'6개월',P1Y:'1년'}[value??''] ?? value ?? '스토어 표시 기간');
 
 export default function Support() {
   const router=useRouter();
+  useDocumentTitle('포토스팟을 함께 키워요 · 포토스팟');
   const data=useAsync(()=>settled({billing:api.billing(), packages:storeAvailable ? storePackages() : Promise.resolve({tips:[],plus:[]} as Awaited<ReturnType<typeof storePackages>>)}),[]);
   const [busy,setBusy]=useState(false),[message,setMessage]=useState<string|null>(null),[error,setError]=useState<string|null>(null);
   const run=async(fn:()=>Promise<unknown>,success:string)=>{if(busy)return;setBusy(true);setError(null);setMessage(null);try{await fn();setMessage(success);data.reload();}catch(e){if(!(e as {userCancelled?:boolean}).userCancelled)setError(errorMessage(e));}finally{setBusy(false);}};

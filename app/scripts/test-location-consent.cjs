@@ -33,6 +33,8 @@ function load(relative, stubs, globals = {}) {
   vm.runInNewContext(transpile(file), context, { filename: file });
   return mod.exports;
 }
+/** 웹의 누름 이벤트. 기본 이동을 막았는지 prevented 로 본다 */
+const click = (keys = {}) => ({ prevented: false, preventDefault() { this.prevented = true; }, ...keys });
 const flush = () => act(async () => { await Promise.resolve(); await Promise.resolve(); });
 
 (async () => {
@@ -65,7 +67,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
   const analytics = { track: async (event, props = {}) => { events.push([event, props]); return true; } };
   const picker = load('src/components/starting-place-picker.tsx', {
     'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) }, Linking: { openURL: async (url) => { opened.push(url); } } },
-    './ui': tags(UI), '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
+    './ui': tags(UI), '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 }, focusRing: { room: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
     '@/components/card-exposure': { CardExposure: 'CardExposure' },
     'react-native-svg': { __esModule: true, default: 'Svg', Svg: 'Svg', Path: 'Path', Rect: 'Rect', Circle: 'Circle' },  // place-photo.tsx 의 빈 자리 카메라 아이콘
   }, { env: { EXPO_PUBLIC_LOCATION_TERMS_URL: '/policies/location-terms.html' } });
@@ -84,7 +86,9 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
   assert.deepEqual(calls, []);
   assert.equal(button(tree, '동의하고 내 주변에서 찾기').length, 1, '동의 시트가 열린다');
   assert.ok(tree.root.findAll((n) => n.type === 'Muted').some((n) => String(n.props.children).includes('저장하지 않으며')));
-  await act(() => tree.root.find((n) => n.type === 'Pressable' && n.props.accessibilityRole === 'link').props.onPress());
+  const termsLink = tree.root.find((n) => n.type === 'Pressable' && n.props.accessibilityRole === 'link');
+  assert.equal(termsLink.props.href, '/policies/location-terms.html', '약관 링크에 실제 주소가 있어야 키보드 Enter로 열린다');
+  await act(() => termsLink.props.onPress(click()));
   assert.deepEqual(opened, ['/policies/location-terms.html']);
   await act(() => button(tree, '다음에 할게요')[0].props.onPress());
   assert.deepEqual(calls, []);
@@ -117,7 +121,7 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
     '@/components/brand-mark': { BrandMark: 'BrandMark' }, '@/components/icons': { HeartIcon: 'HeartIcon', PersonIcon: 'PersonIcon' },
     // 조건 줄 스텁: 접힌 칸의 내용(시작 장소 선택 등)까지 모두 그려서 아래 검사가 StartingPlacePicker 를 찾을 수 있게 한다
     '@/components/condition-sheet': { ConditionSheet: ({ items }) => React.createElement('View', { testID: 'condition-sheet' }, items.map((item) => React.createElement('View', { key: item.key, testID: `condition-${item.key}`, 'data-value': item.value }, item.content))) },
-    '@/hooks': { errorMessage: (e) => e.message, useAsync, useRefocus() {}, useDocumentTitle() {} }, '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 } },
+    '@/hooks': { errorMessage: (e) => e.message, useAsync, useRefocus() {}, useDocumentTitle() {} }, '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 }, focusRing: { room: 12 } },
     '@/place-groups': { PLACE_GROUPS: [{ value: 'all', label: '전체' }], placeGroupLabel: () => '전체' },
     '@/current-location': { getCurrentLocation: async () => { gps.push(position); return position; } }, '@/local-flags': stubFlags,
     '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
@@ -162,15 +166,16 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
 
   // --- Login: 약관·개인정보·14세 세 필수 동의가 모두 있어야 로그인 버튼이 열린다 ------------------------
   const logins = [];
+  const pushed = [];
   const login = load('app/login.tsx', {
-    '@photospot/client': {}, 'expo-router': { useLocalSearchParams: () => ({}), useRouter: () => ({ push() {}, replace() {} }) },
+    '@photospot/client': {}, 'expo-router': { useLocalSearchParams: () => ({}), useRouter: () => ({ push(to) { pushed.push(to); }, replace() {} }) },
     'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) }, Linking: { openURL: async (url) => { opened.push(url); } } },
     '@/api': { DEMO: false, DEV_LOGIN: true, api: { authProviders: async () => ({ providers: ['google'] }) } },
     '@/components/brand-mark': { BrandMark: 'BrandMark' }, '@/components/photo-showcase': { PhotoShowcase: 'PhotoShowcase' }, '@/components/ui': tags(UI), '@/state/onboarding': { useOnboarding: () => ({ dispatch() {} }) },
-    '@/hooks': { errorMessage: (e) => e.message, useAsync: () => ({ data: { providers: ['google'] }, error: null, reload() {} }) },
+    '@/hooks': { errorMessage: (e) => e.message, useAsync: () => ({ data: { providers: ['google'] }, error: null, reload() {} }), useDocumentTitle() {} },
     '@/auth/providers': { devLogin: async (id) => { logins.push(id); return { profile_exists: true }; }, isAppleAvailable: async () => false, isExpoGo: false,
       LoginCancelled: class extends Error {}, PROVIDERS: [{ id: 'google', label: 'Google', bg: '#fff', fg: '#000', run: async () => { logins.push('google'); return { profile_exists: true }; } }] },
-    '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
+    '@/theme': { colors: {}, fonts: {}, radius: { control: 12, card: 16, button: 12 }, focusRing: { room: 12 } }, '@/analytics': { ...analytics, measuredRecommendations: fn => fn() },
     '@/components/card-exposure': { CardExposure: 'CardExposure' }, '@/state/auth-session': { takeIntendedRoute: () => null },
   }, { env: { EXPO_PUBLIC_TERMS_URL: 'https://photospot.app/policies/terms.html' } });
   let loginTree;
@@ -192,8 +197,21 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
   await act(() => byLabel('[필수] 만 14세 이상입니다').props.onPress());
   assert.ok(loginButtons().every((n) => !n.props.disabled));
   assert.equal(byLabel('모두 동의').props.accessibilityState.checked, true);
-  await act(() => loginTree.root.find((n) => n.type === 'Pressable' && n.props.accessibilityLabel === '[필수] 서비스 이용약관 동의 전문 보기').props.onPress());
-  assert.equal(opened.at(-1), 'https://photospot.app/policies/terms.html');
+  // 약관·안내 링크(2026-12-28): 주소가 있어 키보드 Enter로 열리고, 열어도 동의 체크는 그대로다. 약관 주소가 있으면 새 탭, 없으면 앱 안의 안내 화면
+  const loginLink = (label) => loginTree.root.find((n) => n.type === 'Pressable' && n.props.accessibilityLabel === label).props;
+  const checks = () => boxes().map((n) => n.props.accessibilityState.checked);
+  await act(() => byLabel('[필수] 만 14세 이상입니다').props.onPress());
+  const openedBefore = opened.length, partly = checks();
+  assert.deepEqual(partly, [false, true, true, false]);
+  const terms = loginLink('[필수] 서비스 이용약관 동의 전문 보기'), privacy = loginLink('[필수] 개인정보 수집·이용 동의 전문 보기'), guide = loginLink('개인정보 및 서비스 안내 읽기');
+  assert.deepEqual([terms, privacy, guide].map((p) => [p.accessibilityRole, p.href, p.hrefAttrs?.target]), [['link', 'https://photospot.app/policies/terms.html', '_blank'], ['link', '/privacy', undefined], ['link', '/privacy', undefined]]);
+  for (const link of [terms, privacy, guide]) { const event = click(); await act(() => link.onPress(event)); assert.equal(event.prevented, true, '브라우저의 기본 이동을 막아 한 번만 열리고 새로고침이 없다'); }
+  assert.deepEqual(opened.slice(openedBefore), ['https://photospot.app/policies/terms.html'], '약관은 새 탭으로 한 번');
+  assert.deepEqual(pushed, ['/privacy', '/privacy'], '안내 화면은 앱 안에서 한 번씩');
+  const newTab = click({ ctrlKey: true }); await act(() => guide.onPress(newTab));
+  assert.deepEqual([newTab.prevented, pushed.length], [false, 2], 'Ctrl과 함께 누르면 브라우저가 새 탭으로 연다');
+  assert.deepEqual(checks(), partly, '링크를 눌러도 동의 체크는 바뀌지 않는다');
+  await act(() => byLabel('[필수] 만 14세 이상입니다').props.onPress());
   await act(() => byLabel('모두 동의').props.onPress());
   assert.ok(boxes().every((n) => n.props.accessibilityState.checked === false), '모두 동의를 다시 누르면 전체 해제');
   await act(() => byLabel('모두 동의').props.onPress());

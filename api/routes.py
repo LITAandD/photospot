@@ -12,6 +12,7 @@ from psycopg.types.json import Jsonb
 
 from pipeline.tourapi import LocalStorage
 from pipeline.place_categories import group_for
+from pipeline import place_duplicates
 
 from . import labels as L
 from . import schemas as S
@@ -322,19 +323,21 @@ def bookmarks(request: Request, user: CurrentUser = Depends(current_user), conn=
             for pid, r in catalog_bridge.bookmark_rows(catalog_ids).items(): rows.setdefault(pid, r)
         except sqlite3.Error:
             pass  # A deployment without the public catalog still lists its own places.
+    # A hidden duplicate's saved id shows its representative; saving both lists it once.
     out, seen = [], set()
     for r in saved:
-        pid = r["place_id"]
-        if pid in rows and pid not in seen:
-            seen.add(pid)
-            out.append(rows[pid])
+        row = rows.get(r["place_id"])
+        if row is not None and row["place_id"] not in seen:
+            seen.add(row["place_id"])
+            out.append(row)
     return out
 
 
 @router.put("/me/bookmarks/{place_id}", status_code=204, tags=["me"])
 def save_bookmark(place_id: uuid.UUID, request: Request, user: CurrentUser = Depends(current_user), conn=DB):
     if catalog_bridge.enabled(request):
-        catalog_bridge.find(place_id)
+        # A hidden duplicate's id is saved as its representative.
+        place_id = catalog_bridge.find(place_id)['id']
         conn.execute('INSERT INTO catalog_bookmarks (user_id,place_id) VALUES (%s,%s) ON CONFLICT DO NOTHING', (user.id,place_id))
         return
     with conn.cursor() as cur:
@@ -346,8 +349,11 @@ def save_bookmark(place_id: uuid.UUID, request: Request, user: CurrentUser = Dep
 
 @router.delete("/me/bookmarks/{place_id}", status_code=204, tags=["me"])
 def remove_bookmark(place_id: uuid.UUID, request: Request, user: CurrentUser = Depends(current_user), conn=DB):
-    # Both stores: a place saved under the other backend can still be removed.
-    conn.execute('DELETE FROM catalog_bookmarks WHERE user_id=%s AND place_id=%s', (user.id, place_id))
+    # Both stores: a place saved under the other backend can still be removed. A catalog
+    # place also drops ids saved before its duplicate records were hidden (and vice versa).
+    same = place_duplicates.canonical(place_id)
+    conn.execute('DELETE FROM catalog_bookmarks WHERE user_id=%s AND place_id = ANY(%s::uuid[])',
+                 (user.id, [same, *place_duplicates.aliases_of(same)]))
     conn.execute("DELETE FROM bookmarks WHERE user_id=%s AND place_id=%s", (user.id, place_id))
 
 

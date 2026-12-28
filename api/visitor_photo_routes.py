@@ -100,7 +100,8 @@ async def submit(request: Request):
         raw = base64.b64decode(body.image, validate=True)
         if len(raw) > store.MAX_FILE:
             raise HTTPException(413, '사진은 2MB까지 제출할 수 있어요')
-        await run_in_threadpool(find, str(body.place_id))
+        place = await run_in_threadpool(find, str(body.place_id))
+        body = body.model_copy(update={'place_id': UUID(place['id'])})   # a hidden duplicate's id → representative
         image, width, height = await run_in_threadpool(store.prepare_image, raw, body.faces)
         del raw, parts
     except store.InvalidImage as exc:
@@ -118,9 +119,9 @@ async def submit(request: Request):
 
 @router.get('/places/{place_id}')
 def examples(place_id: UUID):
-    find(str(place_id))
+    pid = find(str(place_id))['id']
     try:
-        return {'enabled': store.policy()['enabled'], 'items': store.public_items(str(place_id))}
+        return {'enabled': store.policy()['enabled'], 'items': store.public_items(pid)}
     except STORE_ERRORS as exc:
         failure(exc)
 

@@ -1,0 +1,634 @@
+{
+ "pending_shot": {
+  "pending": 12,
+  "hero": true,
+  "heroLoaded": false,
+  "thumbs": 0,
+  "thumbsLoaded": 0,
+  "t": 7157
+ },
+ "hero_loaded_shot": {
+  "pending": 0,
+  "thumbs": 12,
+  "thumbsLoaded": 0,
+  "t": 10708
+ },
+ "states": [
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 224
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 330
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 419
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 511
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 602
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 693
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 784
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 876
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 968
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 1058
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 1150
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 1241
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 1332
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 1424
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 1516
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 1607
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 1698
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 1789
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 1881
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 1971
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 2063
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 2154
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 2245
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 2337
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 2429
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 2520
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 2613
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 2704
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 2796
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 2888
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 2979
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 3074
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 3164
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 3254
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 3345
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 3437
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 3528
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 3621
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 3712
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 3804
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 3895
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 3987
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 4079
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 4169
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 4261
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 4351
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 4442
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 4533
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 4626
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 4717
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 5670
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 5954
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 6044
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 6470
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 6693
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 6786
+  },
+  {
+   "pending": 0,
+   "hero": false,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 6870
+  },
+  {
+   "pending": 12,
+   "hero": true,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 7157
+  },
+  {
+   "pending": 12,
+   "hero": true,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 9166
+  },
+  {
+   "pending": 12,
+   "hero": true,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 9259
+  },
+  {
+   "pending": 12,
+   "hero": true,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 9348
+  },
+  {
+   "pending": 12,
+   "hero": true,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 9441
+  },
+  {
+   "pending": 12,
+   "hero": true,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 9533
+  },
+  {
+   "pending": 12,
+   "hero": true,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 9624
+  },
+  {
+   "pending": 12,
+   "hero": true,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 9715
+  },
+  {
+   "pending": 12,
+   "hero": true,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 9807
+  },
+  {
+   "pending": 12,
+   "hero": true,
+   "heroLoaded": false,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 9898
+  },
+  {
+   "pending": 12,
+   "hero": true,
+   "heroLoaded": true,
+   "thumbs": 0,
+   "thumbsLoaded": 0,
+   "t": 9994
+  }
+ ],
+ "dom_timeline": {
+  "heroSeen": 7154.800000011921,
+  "heroTag": "IMG",
+  "heroLoad": 9997.300000011921,
+  "heroError": null,
+  "pendingFirst": 7154.800000011921,
+  "pendingGone": 10320.5,
+  "pendingMax": 12,
+  "thumbImgFirst": 10320.5,
+  "thumbImgLoads": [
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/330px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10320.5,
+    "load": null
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg/330px-2012-05-11_Musical_instruments_at_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10320.5,
+    "load": null
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2012-05-11_details_in_Gyeongbokgung_01.jpg/330px-2012-05-11_details_in_Gyeongbokgung_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10320.5,
+    "load": null
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg/330px-20231005_Replica_of_Gyeongbokgung_in_the_Window_of_the_World.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10320.5,
+    "load": null
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_corner_in_Gyeongbokgung_by_Tptwwo.jpg/330px-A_corner_in_Gyeongbokgung_by_Tptwwo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10320.5,
+    "load": null
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Another_Gyeongbokgung_Building_%281509812218%29.jpg/330px-Another_Gyeongbokgung_Building_%281509812218%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10320.5,
+    "load": null
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Architecture_S%C3%A9oul.jpg/330px-Architecture_S%C3%A9oul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10320.5,
+    "load": null
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Columns_%286867204979%29.jpg/330px-Columns_%286867204979%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "seen": 10320.5,
+    "load": null
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG/330px-Cornerstone_Rhyme_%40Imperial_Palace%2C_Seoul.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "seen": 10320.5,
+    "load": null
+   },
+   {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg/330px-Don_Logan_at_the_Gyeongbok_Palace_the_main_royal_palace_of_the_Joseon_dynasty.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "seen": 10320.5,
+    "load": null
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg/330px-Drum_at_Gyeongbokgung_Palace_%28Detail%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10320.5,
+    "load": null
+   },
+   {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Drum_at_Gyeongbokgung_Palace.jpg/330px-Drum_at_Gyeongbokgung_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "seen": 10320.5,
+    "load": null
+   }
+  ]
+ }
+}

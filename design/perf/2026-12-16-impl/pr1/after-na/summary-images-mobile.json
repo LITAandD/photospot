@@ -1,0 +1,107 @@
+{
+ "browse": {
+  "n": 3,
+  "form": "mobile",
+  "path": "/browse?city=seoul&date=2026-12-16",
+  "image_requests": 5,
+  "image_failed": 0,
+  "image_4xx": 0,
+  "image_neterr": 0,
+  "image_ok": 5,
+  "neterr_reasons": {},
+  "widths_failed_total": {},
+  "failed_url_http_check": {},
+  "image_transferKB": 326.5,
+  "image_rt_transferKB": 318.3,
+  "fcp": 5656,
+  "lcp": 9836,
+  "cls": 0.25466655714528125,
+  "content_ready_ms": 6287,
+  "widths_ok_total": {
+   "500": 15
+  },
+  "lcp_element": {
+   "t": 9848,
+   "size": 75610,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/500px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "text": ""
+  },
+  "failed_url_examples": [],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ]
+ },
+ "home": {
+  "n": 3,
+  "form": "mobile",
+  "path": "/home",
+  "image_requests": 4,
+  "image_failed": 0,
+  "image_4xx": 0,
+  "image_neterr": 0,
+  "image_ok": 4,
+  "neterr_reasons": {},
+  "widths_failed_total": {},
+  "failed_url_http_check": {},
+  "image_transferKB": 263.1,
+  "image_rt_transferKB": 256.5,
+  "fcp": 5616,
+  "lcp": 9484,
+  "cls": 0.11746989878443996,
+  "content_ready_ms": 6354,
+  "widths_ok_total": {
+   "500": 12
+  },
+  "lcp_element": {
+   "t": 9124,
+   "size": 75540,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/500px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "text": ""
+  },
+  "failed_url_examples": [],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ]
+ },
+ "saved": {
+  "n": 3,
+  "form": "mobile",
+  "path": "/saved",
+  "image_requests": 2,
+  "image_failed": 0,
+  "image_4xx": 0,
+  "image_neterr": 0,
+  "image_ok": 2,
+  "neterr_reasons": {},
+  "widths_failed_total": {},
+  "failed_url_http_check": {},
+  "image_transferKB": 135.3,
+  "image_rt_transferKB": 132.0,
+  "fcp": 5532,
+  "lcp": 8076,
+  "cls": 0.011055559956778536,
+  "content_ready_ms": 6238,
+  "widths_ok_total": {
+   "500": 6
+  },
+  "lcp_element": {
+   "t": 8084,
+   "size": 19972,
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Folk_Museum_of_Korea.jpg/500px-Folk_Museum_of_Korea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "tag": "IMG",
+   "text": ""
+  },
+  "failed_url_examples": [],
+  "network_quiet_reached": [
+   true,
+   true,
+   true
+  ]
+ }
+}

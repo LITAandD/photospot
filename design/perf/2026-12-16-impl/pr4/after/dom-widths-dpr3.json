@@ -1,0 +1,174 @@
+[
+ {
+  "width": 390,
+  "dpr": 3,
+  "innerWidth": 390,
+  "p_ark_requested": [
+   "p-ark-interior-780.webp"
+  ],
+  "photos_requested": [
+   {
+    "file": "p-ark-interior-780.webp",
+    "status": 200,
+    "bytes": 63230
+   },
+   {
+    "file": "momos-window.webp",
+    "status": 200,
+    "bytes": 85010
+   }
+  ],
+  "nodes": [
+   {
+    "kind": "background",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/p-ark-interior-780.webp",
+    "file": "p-ark-interior-780.webp",
+    "cssW": 189,
+    "cssH": 260,
+    "top": 548,
+    "left": 22,
+    "naturalW": 780,
+    "naturalH": 520,
+    "alt": null,
+    "visible": true,
+    "neededW_px": 567,
+    "neededH_px": 780,
+    "covers": false
+   },
+   {
+    "kind": "img",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/p-ark-interior-780.webp",
+    "file": "p-ark-interior-780.webp",
+    "cssW": 189,
+    "cssH": 260,
+    "top": 548,
+    "left": 22,
+    "naturalW": 780,
+    "naturalH": 520,
+    "alt": "피아크의 바다를 향한 창과 계단식 실내 공간",
+    "visible": true,
+    "neededW_px": 567,
+    "neededH_px": 780,
+    "covers": false
+   },
+   {
+    "kind": "background",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/momos-window.webp",
+    "file": "momos-window.webp",
+    "cssW": 145,
+    "cssH": 171,
+    "top": 613,
+    "left": 223,
+    "naturalW": 499,
+    "naturalH": 750,
+    "alt": null,
+    "visible": true,
+    "neededW_px": 435,
+    "neededH_px": 513,
+    "covers": true
+   },
+   {
+    "kind": "img",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/momos-window.webp",
+    "file": "momos-window.webp",
+    "cssW": 145,
+    "cssH": 171,
+    "top": 613,
+    "left": 223,
+    "naturalW": 499,
+    "naturalH": 750,
+    "alt": "모모스 영도 카페의 창가 좌석과 항구 풍경",
+    "visible": true,
+    "neededW_px": 435,
+    "neededH_px": 513,
+    "covers": true
+   }
+  ]
+ },
+ {
+  "width": 599,
+  "dpr": 3,
+  "innerWidth": 599,
+  "p_ark_requested": [
+   "p-ark-interior-780.webp"
+  ],
+  "photos_requested": [
+   {
+    "file": "p-ark-interior-780.webp",
+    "status": 200,
+    "bytes": 63230
+   },
+   {
+    "file": "momos-window.webp",
+    "status": 200,
+    "bytes": 85010
+   }
+  ],
+  "nodes": [
+   {
+    "kind": "background",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/p-ark-interior-780.webp",
+    "file": "p-ark-interior-780.webp",
+    "cssW": 307,
+    "cssH": 260,
+    "top": 548,
+    "left": 22,
+    "naturalW": 780,
+    "naturalH": 520,
+    "alt": null,
+    "visible": true,
+    "neededW_px": 921,
+    "neededH_px": 780,
+    "covers": false
+   },
+   {
+    "kind": "img",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/p-ark-interior-780.webp",
+    "file": "p-ark-interior-780.webp",
+    "cssW": 307,
+    "cssH": 260,
+    "top": 548,
+    "left": 22,
+    "naturalW": 780,
+    "naturalH": 520,
+    "alt": "피아크의 바다를 향한 창과 계단식 실내 공간",
+    "visible": true,
+    "neededW_px": 921,
+    "neededH_px": 780,
+    "covers": false
+   },
+   {
+    "kind": "background",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/momos-window.webp",
+    "file": "momos-window.webp",
+    "cssW": 236,
+    "cssH": 171,
+    "top": 613,
+    "left": 341,
+    "naturalW": 499,
+    "naturalH": 750,
+    "alt": null,
+    "visible": true,
+    "neededW_px": 708,
+    "neededH_px": 513,
+    "covers": false
+   },
+   {
+    "kind": "img",
+    "url": "http://localhost:8081/assets/?unstable_path=.%2Fassets%2Fphotography/momos-window.webp",
+    "file": "momos-window.webp",
+    "cssW": 236,
+    "cssH": 171,
+    "top": 613,
+    "left": 341,
+    "naturalW": 499,
+    "naturalH": 750,
+    "alt": "모모스 영도 카페의 창가 좌석과 항구 풍경",
+    "visible": true,
+    "neededW_px": 708,
+    "neededH_px": 513,
+    "covers": false
+   }
+  ]
+ }
+]

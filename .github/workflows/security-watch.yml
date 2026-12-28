@@ -1,0 +1,61 @@
+name: security-watch
+# CI security 작업과 같은 검사를 매일 main에서 돌려, 새 보안 권고가 PR을 막기 전에 GitHub 이슈 하나로 알린다.
+# 검사 명령과 이슈 글은 scripts/security_watch.py에 있고, 명령이 ci.yml과 달라지면 tests/test_security_watch.py가 실패한다.
+# 외부 패키지를 설치·실행하는 audit 작업에는 읽기 권한만, 이슈를 쓰는 publish 작업에는 저장소 코드만 둔다.
+on:
+  schedule:
+    - cron: "17 20 * * *"          # 매일 05:17 KST (data-refresh 07:00·data-freshness 07:41 KST보다 먼저; 실제 시작은 몇 시간 늦을 수 있음)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-watch
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 70          # 검사 4개 × 최대 3번 × 5분보다 길게
+    outputs:
+      report: ${{ steps.check.outputs.report }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements-quality.txt
+        # 설치가 안 된 날에도 아래 단계가 '확인하지 못함'으로 알린다
+        continue-on-error: true
+      - name: Run the same audits as the CI security job
+        id: check
+        shell: bash
+        run: python -m scripts.security_watch check --github-output | tee -a "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: audit
+    # audit 작업이 실패해도 '확인하지 못함'을 알려야 하므로 실행한다
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ needs.audit.outputs.report }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -m scripts.security_watch publish

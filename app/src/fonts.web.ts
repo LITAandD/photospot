@@ -50,8 +50,13 @@ export function loadWebFonts(doc: Document = document): Promise<boolean> {
     // 빌드가 index.html에 같은 id의 링크(crossorigin)를 미리 넣어 두면 그 링크를 그대로 쓴다.
     const existing = doc.getElementById(LINK_ID) as HTMLLinkElement | null;
     if (existing) {
+      // 2026-12-17 E안: 빌드는 렌더를 막지 않도록 rel="preload" as="style"로 넣는다. 여기서 stylesheet로 바꿔 미리 받은 CSS를 캐시에서 적용한다
+      // (crossorigin이 같으므로 다시 요청하지 않는다). 인라인 onload는 CSP script-src 'self' 때문에 쓸 수 없어 번들이 전환을 맡는다.
+      if (existing.rel !== 'stylesheet') { existing.removeAttribute('as'); existing.rel = 'stylesheet'; }
+      // 시트가 이미 붙어 있으면 바로 복제한다(cssRules를 못 읽는 CORS 없는 시트는 installAliases가 false).
       if (existing.sheet) return resolve(installAliases(existing, doc));
-      existing.addEventListener('load', () => resolve(installAliases(existing, doc)));
+      // preload의 load가 전환 전에 먼저 오면 sheet가 아직 없다 → 끝내지 말고 stylesheet의 load를 계속 기다린다.
+      existing.addEventListener('load', () => { if (existing.sheet) resolve(installAliases(existing, doc)); });
       existing.addEventListener('error', () => resolve(false));
       return;
     }

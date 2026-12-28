@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { ChevronIcon } from './icons';
+import { INSET_RING } from '@/components/ui';
 import { colors, fonts, radius } from '@/theme';
 
 export type ConditionItem = {
@@ -28,7 +29,7 @@ export function ConditionSheet({ items, open, onToggle }: { items: ConditionItem
         const expanded = item.key === open;
         return <Pressable key={item.key} testID={item.testID ?? `condition-${item.key}`} accessibilityRole="button"
           aria-expanded={expanded} accessibilityState={{ expanded }} onPress={() => onToggle(expanded ? null : item.key)}
-          style={({ pressed }) => [s.cell, index > 0 && (stacked ? s.cellBelow : s.cellRight), (pressed || expanded) && s.cellActive]}>
+          style={({ pressed }) => [s.cell, INSET_RING, index > 0 && (stacked ? s.cellBelow : s.cellRight), (pressed || expanded) && s.cellActive]}>
           <Text style={s.key}>{item.label}</Text>
           <View style={s.valueRow}>
             <Text numberOfLines={1} style={s.value}>{item.value}</Text>

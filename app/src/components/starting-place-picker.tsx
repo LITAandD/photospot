@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
+import { AddressLink } from "./address-link";
 import { Body, Button, Chip, Muted } from "./ui";
 import { POLICY_URLS } from "@/policy-links";
 import { track } from "@/analytics";
@@ -33,7 +34,8 @@ export function StartingPlacePicker({ state, consented, onConsent, onLocate, onS
     {asking ? <View style={s.sheet} accessibilityViewIsModal accessibilityLabel="위치정보 이용 동의">
       <Body>위치정보 이용 동의</Body>
       <Muted size={13}>내 주변 장소를 찾기 위해 현재 위치(좌표)를 한 번 확인해 추천 서버로 보내요. 좌표는 추천 계산에만 쓰고 저장하지 않으며, 위치를 계속 추적하지 않아요. 동의하면 기기의 위치 권한을 요청해요.</Muted>
-      <Pressable accessibilityRole="link" onPress={openTerms} style={{ minHeight: 44, justifyContent: "center" }}><Body size={14}>위치정보 이용약관 보기 ›</Body></Pressable>
+      {/* 약관 주소가 없는 빌드에서는 openTerms가 안내를 띄운다. 주소는 그 안내가 가리키는 화면 */}
+      <AddressLink href={POLICY_URLS.location || "/privacy"} onPress={openTerms}><Body size={14}>위치정보 이용약관 보기 ›</Body></AddressLink>
       {termsError ? <Muted size={12}>약관 문서를 열지 못했어요. 개인정보 및 서비스 안내 화면에서 다시 확인해 주세요.</Muted> : null}
       <Button title="동의하고 내 주변에서 찾기" onPress={agree} />
       <Button title="다음에 할게요" variant="outline" onPress={() => setAsking(false)} />

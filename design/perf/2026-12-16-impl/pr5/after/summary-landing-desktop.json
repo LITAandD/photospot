@@ -1,0 +1,81 @@
+{
+ "n": 1,
+ "screen": "landing",
+ "form": "desktop",
+ "path": "/",
+ "fcp_ms": 736,
+ "lcp_ms": 1472,
+ "cls": 0.0079,
+ "shifts_after_fcp": 0,
+ "transferKB_all": 1172.5,
+ "requests_all": 37,
+ "font_css_requests": 1,
+ "font_css_KB": 52.1,
+ "font_css_end_ms": 393,
+ "font_chunks": 31,
+ "font_chunks_ok": 31,
+ "font_chunks_KB": 432.2,
+ "font_first_chunk_start_ms": 667,
+ "font_last_chunk_end_ms": 1239,
+ "alias_style_at_ms": 610,
+ "link_rel_switched_at_ms": 610,
+ "first_face_loaded_ms": 1259,
+ "hangul_face_loaded_ms": 1259,
+ "image_requests": 2,
+ "image_failed": 0,
+ "image_KB": 330.5,
+ "hero_KB": null,
+ "hero_start_ms": null,
+ "hero_end_ms": null,
+ "render_blocking_font_css": [
+  false
+ ],
+ "render_blocking": [],
+ "link": {
+  "rel": "stylesheet",
+  "as": null,
+  "media": null,
+  "crossorigin": "anonymous",
+  "hasSheet": true,
+  "href": "https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"
+ },
+ "link_rel_initial": "preload",
+ "alias_rules": 377,
+ "faces_by_family": {
+  "Gowun Batang": 0,
+  "IBM Plex Sans KR": 0,
+  "GowunBatang_700Bold": 0,
+  "IBMPlexSansKR_400Regular": 12,
+  "IBMPlexSansKR_500Medium": 11,
+  "IBMPlexSansKR_600SemiBold": 8
+ },
+ "h1_font": "IBMPlexSansKR_600SemiBold, system-ui, sans-serif",
+ "lcp_tags": [
+  "DIV"
+ ],
+ "hero": {},
+ "hero_status": [
+  null
+ ],
+ "hero_priority": [
+  null
+ ],
+ "failed_urls": [],
+ "per_run": [
+  {
+   "fcp_ms": 736,
+   "lcp_ms": 1472,
+   "cls": 0.0079,
+   "transferKB_all": 1172.5,
+   "font_css_KB": 52.1,
+   "font_chunks_ok": 31,
+   "font_chunks_KB": 432.2,
+   "alias_style_at_ms": 610,
+   "hangul_face_loaded_ms": 1259,
+   "hero_KB": null,
+   "image_failed": 0,
+   "quiet": true,
+   "errors": []
+  }
+ ]
+}

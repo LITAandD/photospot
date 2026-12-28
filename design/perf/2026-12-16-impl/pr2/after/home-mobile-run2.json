@@ -1,0 +1,396 @@
+{
+ "fcp": 5292,
+ "lcp": {
+  "t": 12024,
+  "size": 75540,
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Cheonggyecheon_evening_2.jpg/960px-Cheonggyecheon_evening_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "node": {
+   "tag": "IMG",
+   "testid": "place-photo-image",
+   "within": "place-photo-image",
+   "label": null,
+   "role": null,
+   "text": ""
+  }
+ },
+ "cls": 0.010240678002753238,
+ "shifts": [
+  {
+   "t": 4993,
+   "v": 0.009478672985781991,
+   "sources": [
+    {
+     "node": {
+      "tag": "BODY",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "You need to enable JavaScript to run thi"
+     },
+     "from": {
+      "x": 8,
+      "y": 8,
+      "w": 374,
+      "h": 836
+     },
+     "to": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+     }
+    }
+   ]
+  },
+  {
+   "t": 7410,
+   "v": 6.591125752237923e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "축제·행사 공간"
+     },
+     "from": {
+      "x": 305,
+      "y": 216,
+      "w": 63,
+      "h": 44
+     },
+     "to": {
+      "x": 299,
+      "y": 216,
+      "w": 69,
+      "h": 44
+     }
+    }
+   ]
+  },
+  {
+   "t": 7597,
+   "v": 0.00026404863176063845,
+   "sources": [
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "카페 및 식당"
+     },
+     "from": {
+      "x": 88,
+      "y": 216,
+      "w": 108,
+      "h": 44
+     },
+     "to": {
+      "x": 85,
+      "y": 216,
+      "w": 108,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "여행 명소"
+     },
+     "from": {
+      "x": 204,
+      "y": 216,
+      "w": 86,
+      "h": 44
+     },
+     "to": {
+      "x": 201,
+      "y": 216,
+      "w": 86,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "축제·행사 공간"
+     },
+     "from": {
+      "x": 299,
+      "y": 216,
+      "w": 69,
+      "h": 44
+     },
+     "to": {
+      "x": 296,
+      "y": 216,
+      "w": 72,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "H2",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "heading",
+      "text": "전체 추천 · 30곳"
+     },
+     "from": {
+      "x": 22,
+      "y": 294,
+      "w": 110,
+      "h": 25
+     },
+     "to": {
+      "x": 22,
+      "y": 294,
+      "w": 106,
+      "h": 25
+     }
+    },
+    {
+     "node": {
+      "tag": "DIV",
+      "testid": null,
+      "within": "place-card",
+      "label": null,
+      "role": null,
+      "text": "정합도 77.5점"
+     },
+     "from": {
+      "x": 250,
+      "y": 575,
+      "w": 101,
+      "h": 26
+     },
+     "to": {
+      "x": 254,
+      "y": 575,
+      "w": 97,
+      "h": 26
+     }
+    }
+   ]
+  },
+  {
+   "t": 7649,
+   "v": 0.0002402739286386891,
+   "sources": [
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "추천 기준 보기"
+     },
+     "from": {
+      "x": 274,
+      "y": 284,
+      "w": 94,
+      "h": 44
+     },
+     "to": {
+      "x": 280,
+      "y": 284,
+      "w": 88,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "여행 명소"
+     },
+     "from": {
+      "x": 201,
+      "y": 216,
+      "w": 86,
+      "h": 44
+     },
+     "to": {
+      "x": 198,
+      "y": 216,
+      "w": 85,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "축제·행사 공간"
+     },
+     "from": {
+      "x": 296,
+      "y": 216,
+      "w": 72,
+      "h": 44
+     },
+     "to": {
+      "x": 291,
+      "y": 216,
+      "w": 77,
+      "h": 44
+     }
+    }
+   ]
+  },
+  {
+   "t": 7695,
+   "v": 0.00016515182405997975,
+   "sources": [
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "여행 명소"
+     },
+     "from": {
+      "x": 198,
+      "y": 216,
+      "w": 85,
+      "h": 44
+     },
+     "to": {
+      "x": 194,
+      "y": 216,
+      "w": 83,
+      "h": 44
+     }
+    },
+    {
+     "node": {
+      "tag": "BUTTON",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": "button",
+      "text": "축제·행사 공간"
+     },
+     "from": {
+      "x": 291,
+      "y": 216,
+      "w": 77,
+      "h": 44
+     },
+     "to": {
+      "x": 285,
+      "y": 216,
+      "w": 83,
+      "h": 44
+     }
+    }
+   ]
+  },
+  {
+   "t": 7809,
+   "v": 2.661937498956125e-05,
+   "sources": [
+    {
+     "node": {
+      "tag": "SPAN",
+      "testid": null,
+      "within": null,
+      "label": null,
+      "role": null,
+      "text": "· 30곳"
+     },
+     "from": {
+      "x": 22,
+      "y": 297,
+      "w": 106,
+      "h": 19
+     },
+     "to": {
+      "x": 22,
+      "y": 297,
+      "w": 102,
+      "h": 19
+     }
+    }
+   ]
+  }
+ ],
+ "marks": {
+  "place-card": {
+   "first": 6030,
+   "gone": null
+  },
+  "settings-profile": {
+   "first": null,
+   "gone": null
+  },
+  "place-card-placeholder": {
+   "first": 5285,
+   "gone": 6030
+  },
+  "settings-profile-placeholder": {
+   "first": null,
+   "gone": null
+  },
+  "start-over": {
+   "first": null,
+   "gone": null
+  },
+  "browse-customize": {
+   "first": null,
+   "gone": null
+  },
+  "progressbar": {
+   "first": 5285,
+   "gone": 6030
+  }
+ },
+ "longTasks": 6,
+ "api": [
+  {
+   "url": "/preview/evaluate",
+   "start": 5377,
+   "end": 5895
+  }
+ ],
+ "nav": {
+  "ttfb": 9,
+  "domContentLoaded": 4990.199999988079,
+  "load": 4993.799999952316
+ },
+ "domNodes": 575,
+ "scrollY": 0,
+ "perfError": null,
+ "label": "home",
+ "form": "mobile",
+ "path": "/home",
+ "run": 2,
+ "ready_wall_ms": 6207,
+ "network_quiet_reached": true,
+ "requests": 42,
+ "errors": [],
+ "cls_windowed": 0.009478672985781991
+}

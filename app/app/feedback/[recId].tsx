@@ -6,7 +6,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { api } from "@/api";
 import { Body, Button, Chip, ErrorBox, Label, Muted, Screen, Title } from "@/components/ui";
-import { errorMessage } from "@/hooks";
+import { errorMessage, useDocumentTitle } from "@/hooks";
 import { colors, fonts } from "@/theme";
 
 const CHIPS: [string, string, string][] = [
@@ -19,6 +19,7 @@ const CHIPS: [string, string, string][] = [
 export default function Feedback() {
   const { recId, name, spot } = useLocalSearchParams<{ recId: string; name?: string; spot?: string }>();
   const router = useRouter();
+  useDocumentTitle(`${name ?? "추천 장소"}, 사진은 잘 나왔나요? · 포토스팟`);
   const [rating, setRating] = useState<number | null>(null);
   const [picked, setPicked] = useState<Record<string, string>>({});
   const [photo, setPhoto] = useState<{ uri: string; name: string; type: string } | null>(null);

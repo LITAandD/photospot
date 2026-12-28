@@ -1,0 +1,167 @@
+{
+ "date": "2026-12-16",
+ "origin": "http://localhost:8081",
+ "runs": 3,
+ "throttle": "slow 4G, CPU x4, 390px DPR2",
+ "screens": {
+  "home": {
+   "lcp_median_ms": 9524,
+   "lcp_runs": [
+    9588,
+    9524,
+    9464
+   ],
+   "fcp_runs": [
+    5692,
+    5592,
+    5608
+   ],
+   "api": {
+    "POST preview/evaluate": {
+     "raw": 115560,
+     "transfer": 11073,
+     "ms_median": 248,
+     "ms_runs": [
+      253,
+      248,
+      240
+     ],
+     "cache_control": "no-store"
+    },
+    "OPTIONS preview/evaluate": {
+     "raw": null,
+     "transfer": 0,
+     "ms_median": 1,
+     "ms_runs": [
+      1,
+      1,
+      1
+     ],
+     "cache_control": "no-store"
+    }
+   }
+  },
+  "browse": {
+   "lcp_median_ms": 9908,
+   "lcp_runs": [
+    9940,
+    9820,
+    9908
+   ],
+   "fcp_runs": [
+    5632,
+    5592,
+    5580
+   ],
+   "api": {
+    "GET preview/browse": {
+     "raw": 12609,
+     "transfer": 2639,
+     "ms_median": 191,
+     "ms_runs": [
+      200,
+      191,
+      187
+     ],
+     "cache_control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600"
+    },
+    "GET preview/shots": {
+     "raw": 58,
+     "transfer": 377,
+     "ms_median": 162,
+     "ms_runs": [
+      167,
+      161,
+      162
+     ],
+     "cache_control": "no-store"
+    }
+   }
+  },
+  "detail": {
+   "lcp_median_ms": 9224,
+   "lcp_runs": [
+    9232,
+    9212,
+    9224
+   ],
+   "fcp_runs": [
+    5584,
+    5576,
+    5620
+   ],
+   "api": {
+    "OPTIONS preview/evaluate": {
+     "raw": null,
+     "transfer": 0,
+     "ms_median": 1,
+     "ms_runs": [
+      1,
+      1,
+      1
+     ],
+     "cache_control": "no-store"
+    },
+    "POST preview/evaluate": {
+     "raw": 28277,
+     "transfer": 5774,
+     "ms_median": 213,
+     "ms_runs": [
+      206,
+      217,
+      213
+     ],
+     "cache_control": "no-store"
+    },
+    "GET preview/visitor-photos/policy": {
+     "raw": 159,
+     "transfer": 530,
+     "ms_median": 329,
+     "ms_runs": [
+      327,
+      329,
+      348
+     ],
+     "cache_control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600"
+    }
+   }
+  },
+  "public": {
+   "lcp_median_ms": 9252,
+   "lcp_runs": [
+    9252,
+    9228,
+    9292
+   ],
+   "fcp_runs": [
+    5548,
+    5532,
+    5580
+   ],
+   "api": {
+    "GET preview/browse/3e425403-dffd-54ed-8d4c-eecb2223c763": {
+     "raw": 2372,
+     "transfer": 1641,
+     "ms_median": 189,
+     "ms_runs": [
+      191,
+      185,
+      189
+     ],
+     "cache_control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600"
+    },
+    "GET preview/visitor-photos/policy": {
+     "raw": 159,
+     "transfer": 530,
+     "ms_median": 159,
+     "ms_runs": [
+      159,
+      157,
+      166
+     ],
+     "cache_control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600"
+    }
+   }
+  }
+ }
+}

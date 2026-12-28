@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-16",
+ "rows": [
+  {
+   "label": "홈 evaluate",
+   "method": "POST",
+   "path": "/preview/evaluate",
+   "status": 200,
+   "raw": 115560,
+   "transfer": 10710,
+   "ms_median": 177,
+   "ms_runs": [
+    178,
+    177,
+    153
+   ],
+   "cache_control": "no-store",
+   "vary": "Accept-Encoding, Origin",
+   "set_cookie": false
+  },
+  {
+   "label": "상세 evaluate(경복궁, 갤러리)",
+   "method": "POST",
+   "path": "/preview/evaluate",
+   "status": 200,
+   "raw": 28277,
+   "transfer": 5412,
+   "ms_median": 27,
+   "ms_runs": [
+    46,
+    27,
+    26
+   ],
+   "cache_control": "no-store",
+   "vary": "Accept-Encoding, Origin",
+   "set_cookie": false
+  },
+  {
+   "label": "둘러보기 목록",
+   "method": "GET",
+   "path": "/preview/browse",
+   "status": 200,
+   "raw": 12609,
+   "transfer": 2226,
+   "ms_median": 140,
+   "ms_runs": [
+    139,
+    140,
+    173
+   ],
+   "cache_control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
+   "vary": "Accept-Encoding, Origin",
+   "set_cookie": false
+  },
+  {
+   "label": "공개 상세",
+   "method": "GET",
+   "path": "/preview/browse/3e425403-dffd-54ed-8d4c-eecb2223c763",
+   "status": 200,
+   "raw": 2372,
+   "transfer": 1228,
+   "ms_median": 25,
+   "ms_runs": [
+    25,
+    24,
+    43
+   ],
+   "cache_control": "public, max-age=0, s-maxage=300, stale-while-revalidate=600",
+   "vary": "Accept-Encoding, Origin",
+   "set_cookie": false
+  },
+  {
+   "label": "방문객 사진 목록(visitor-photos/places/{id})",
+   "method": "GET",
+   "path": "/preview/visitor-photos/places/3e425403-dffd-54ed-8d4c-eecb2223c763",
+   "status": 200,
+   "raw": 28,
+   "transfer": 28,
+   "ms_median": 2,
+   "ms_runs": [
+    2,
+    2,
+    2
+   ],
+   "cache_control": "no-store",
+   "vary": "Origin",
+   "set_cookie": false
+  },
+  {
+   "label": "한 컷 입구",
+   "method": "GET",
+   "path": "/preview/shots",
+   "status": 200,
+   "raw": 58,
+   "transfer": 58,
+   "ms_median": 24,
+   "ms_runs": [
+    25,
+    7,
+    24
+   ],
+   "cache_control": "no-store",
+   "vary": "Origin",
+   "set_cookie": false
+  }
+ ]
+}

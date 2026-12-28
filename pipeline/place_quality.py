@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import re
-from . import dining_curation
+from . import dining_curation, place_duplicates
 from .dining_curation import category_override, excluded_starbucks
 
 RULE_VERSION = "2026-10-08.1"
@@ -101,6 +101,9 @@ def exclusion_reason(name, tags, source_url=""):
     if excluded_starbucks(name, tags, source_url): return "starbucks_not_architecture_selection"
     reviewed = REVIEWED_UNAVAILABLE.get(source_url)
     if reviewed and reviewed[0] == name: return reviewed[1]
+    # Reviewed duplicate records (data/place_duplicates.json) stay hidden on every re-import.
+    duplicate = place_duplicates.hidden_reason(name, source_url)
+    if duplicate: return duplicate
     if tags.get("access") in {"private", "no"} or "미개방" in name:
         return "not_publicly_accessible"
     if any(tags.get(k) in {"yes", "true"} for k in ("disused", "abandoned", "demolished")):
@@ -154,7 +157,19 @@ CHAIN_NAME = re.compile(
     r"스타\s*벅스|star\s*bucks|텐퍼센트|10%\s*coffee|하삼동|감성커피|더\s*리터|the\s*liter|쥬씨|juicy|요아정|커피베이|coffee\s*bay|"
     r"커피에반하다|만랩|이삭토스트|크리스피|krispy|블루샥|blue\s*shark|카페\s*봄봄|bombom|나뚜루|natuur|스무디킹|smoothie\s*king|쟈뎅|jardin|"
     r"맥도날드|mcdonald|롯데리아|lotteria|버거킹|burger\s*king|서브웨이|subway|파스텔커피|카페베즐리|아티제|artisee|카페\s*띠아모|"
-    r"빈스빈스|coffeenie|커피니|가배도|카페\s*마마스|투썸플레이스", re.I)
+    r"빈스빈스|coffeenie|커피니|가배도|카페\s*마마스|투썸플레이스|"
+    # 2026-12-27 추가(결정 36). 동작은 그대로, 목록만 늘림. 기준: 카탈로그에 같은 상호가 서로 다른 위치 3곳 이상인
+    # 체인이고, 사진·큐레이션·운영시간 자료가 붙은 지점이 없으며, 다른 상호와 겹치지 않는 이름.
+    # (1) 위 목록에 이미 있는 브랜드의 다른 표기 30곳.
+    r"메가\s*(?:mcg|엠지씨)\s*커피|mega\s*mcg\s*coffee|메머드|엔젤리너스|탐\s*엔\s*탐스|tom\s*n\s*tom\b|파스쿠치|베스킨|써브웨이|"
+    r"cafe\s*bene|coffee\s+smith|yoger\s*presso|"
+    # (2) 목록에 없던 체인 110곳: 바나프레소 27 · 우지커피 11 · 디저트39 11 · 만월경 6 · 와플대학 6 · 카페게이트 5 ·
+    # 카페아이엠티 5 · 커핀그루나루 5 · 팔공티 4 · 커피사피엔스 4 · 카페051 4 · 파리크라상 4 ·
+    # 아리스타커피 3 · 백억커피 3 · 프롬하츠 3 · 포트캔 3 · 요거트월드 3 · 팀홀튼 3.
+    # 넣지 않은 곳(오설록·블루보틀·백미당·더카페·브루다 등)은 tests/test_ranking_quality.py 의 사례와 PR 설명에 적었다.
+    r"바나프레소|banapresso|우지\s*커피|디저트\s*39|dessert\s*39|만월경|와플대학|waffle\s*university|카페\s*게이트|카페\s*아이엠티|"
+    r"커핀\s*그루나루|coffine|팔공티|커피\s*사피엔스|(?:카페|cafe)\s*051|파리\s*크라상|paris\s*croissant|"
+    r"아리스타\s*커피|백억\s*커피|프롬\s*하츠|포트캔|요거트\s*월드|팀\s*홀튼|tim\s*hortons", re.I)
 
 
 def is_franchise(name, tags):
@@ -216,5 +231,6 @@ def reconcile(conn, *, apply=True):
                         "previous_category": row["category"], "category": correction or row["category"],
                         "action": "exclude" if reason else "reclassify", "reason": reason or "venue_category",
                         "tags": tags,
-                        "review_source": (REVIEWED_UNAVAILABLE.get(row["source_url"]) or REVIEWED_SPACES.get(row["source_url"], (None, None, None)))[2]})
+                        "review_source": place_duplicates.review_source(row["source_url"]) or
+                            (REVIEWED_UNAVAILABLE.get(row["source_url"]) or REVIEWED_SPACES.get(row["source_url"], (None, None, None)))[2]})
     return changes

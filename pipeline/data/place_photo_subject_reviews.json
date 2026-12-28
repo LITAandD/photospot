@@ -696,6 +696,149 @@
           "notes": "박람회 입구와 접근 동선을 보여 주는 사진"
         }
       ]
+    },
+    {
+      "place_id": "bfcbd539-f1c5-5dff-97ad-a2fd0d8d8bec",
+      "place_name": "국립현대미술관 덕수궁관",
+      "policy": "reviewed_spaces_only",
+      "checked_at": "2026-12-21",
+      "method": "visual-space-subject-review-v1",
+      "source_category": "https://commons.wikimedia.org/wiki/Category:National_Museum_of_Modern_and_Contemporary_Art_-_Seoul",
+      "photos": [
+        {
+          "file_title": "File:Epiphyte Chamber by Philip Beesley.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Epiphyte_Chamber_by_Philip_Beesley.jpg/960px-Epiphyte_Chamber_by_Philip_Beesley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Epiphyte_Chamber_by_Philip_Beesley.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:KOCIS Korea President Park MMCA 01 (10862970136).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/KOCIS_Korea_President_Park_MMCA_01_%2810862970136%29.jpg/960px-KOCIS_Korea_President_Park_MMCA_01_%2810862970136%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_President_Park_MMCA_01_(10862970136).jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:KOCIS Korea President Park MMCA 02 (10863073124).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/KOCIS_Korea_President_Park_MMCA_02_%2810863073124%29.jpg/960px-KOCIS_Korea_President_Park_MMCA_02_%2810863073124%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_President_Park_MMCA_02_(10863073124).jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:KOCIS Korea President Park MMCA 03 (10863072674).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/KOCIS_Korea_President_Park_MMCA_03_%2810863072674%29.jpg/960px-KOCIS_Korea_President_Park_MMCA_03_%2810863072674%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_President_Park_MMCA_03_(10863072674).jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:KOCIS Korea President Park MMCA 04 (10862922525).jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/KOCIS_Korea_President_Park_MMCA_04_%2810862922525%29.jpg/960px-KOCIS_Korea_President_Park_MMCA_04_%2810862922525%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KOCIS_Korea_President_Park_MMCA_04_(10862922525).jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:MMCA Seoul 2016.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/MMCA_Seoul_2016.jpg/960px-MMCA_Seoul_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:MMCA_Seoul_2016.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:MMCA Seoul.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/MMCA_Seoul.jpg/960px-MMCA_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:MMCA_Seoul.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:MMCA, Seoul, Julius Popp.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/MMCA%2C_Seoul%2C_Julius_Popp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:MMCA,_Seoul,_Julius_Popp.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:Malleable Bodies stage1.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Malleable_Bodies_stage1.jpg/960px-Malleable_Bodies_stage1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Malleable_Bodies_stage1.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:Malleable Bodies transition2.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Malleable_Bodies_transition2.jpg/960px-Malleable_Bodies_transition2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Malleable_Bodies_transition2.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:Monochromatic informative shadow.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Monochromatic_informative_shadow.jpg/960px-Monochromatic_informative_shadow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Monochromatic_informative_shadow.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:National Museum of Modern and Contemporary Art Seoul 1.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/National_Museum_of_Modern_and_Contemporary_Art_Seoul_1.jpg/960px-National_Museum_of_Modern_and_Contemporary_Art_Seoul_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Modern_and_Contemporary_Art_Seoul_1.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:National Museum of Modern and Contemporary Art in Seoul 2.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/National_Museum_of_Modern_and_Contemporary_Art_in_Seoul_2.jpg/960px-National_Museum_of_Modern_and_Contemporary_Art_in_Seoul_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Modern_and_Contemporary_Art_in_Seoul_2.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:National Museum of Modern and Contemporary Art, Seoul 3.jpg",
+          "photo_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/National_Museum_of_Modern_and_Contemporary_Art%2C_Seoul_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "source_url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Modern_and_Contemporary_Art,_Seoul_3.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:National Museum of Modern and Contemporary Art, Seoul.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/National_Museum_of_Modern_and_Contemporary_Art%2C_Seoul.jpg/960px-National_Museum_of_Modern_and_Contemporary_Art%2C_Seoul.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:National_Museum_of_Modern_and_Contemporary_Art,_Seoul.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:Opertus Lunula Umbra (Hidden Shadow of the Moon) by U-Ram Choe.jpg",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Opertus_Lunula_Umbra_%28Hidden_Shadow_of_the_Moon%29_by_U-Ram_Choe.jpg/960px-Opertus_Lunula_Umbra_%28Hidden_Shadow_of_the_Moon%29_by_U-Ram_Choe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Opertus_Lunula_Umbra_(Hidden_Shadow_of_the_Moon)_by_U-Ram_Choe.jpg",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:Seoul centre 040.JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Seoul_centre_040.JPG/960px-Seoul_centre_040.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_centre_040.JPG",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "File:Seoul centre 042.JPG",
+          "photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Seoul_centre_042.JPG/960px-Seoul_centre_042.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_centre_042.JPG",
+          "subject": "unverified",
+          "notes": "국립현대미술관 서울관(종로구) 사진. 지도 원출처의 위키데이터 태그 Q27207690(국립현대미술관 서울)이 덕수궁관에 잘못 붙어 연결됨. 덕수궁관 공간이 아님"
+        },
+        {
+          "file_title": "ARP0066f1",
+          "photo_url": "https://archive.visitseoul.net/upload/encoding/image/2022/11/940e74615c92457ca731b835c8a33a62.jpg",
+          "source_url": "https://archive.visitseoul.net/ko/contents/ARP0066f1",
+          "subject": "space",
+          "notes": "덕수궁 미술관(way/181574568) 중복 정리로 옮겨 온 7차 서울 사진(2026-12-21). 7차 검수: 덕수궁 미술관(석조전 서관) 외관과 계단, 지상 시점, 인물 없음. 덕수궁관 건물 사진"
+        }
+      ]
     }
   ],
   "photos": [

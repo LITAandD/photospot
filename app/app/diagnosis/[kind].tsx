@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-nati
 
 import { api } from "@/api";
 import { Body, Button, Card, ErrorBox, Label, Muted, Screen, Title } from "@/components/ui";
-import { errorMessage, useAsync } from "@/hooks";
+import { errorMessage, useAsync, useDocumentTitle } from "@/hooks";
 import { useOnboarding } from "@/state/onboarding";
 import { colors, fonts } from "@/theme";
 
@@ -28,6 +28,7 @@ export default function Diagnosis() {
   const [busy, setBusy] = useState(false);
   const sending = useRef(false);                                       // 같은 프레임의 두 번 탭도 막는다
   const title = kind === "personal-color" ? "퍼스널컬러 자가진단" : kind === "body-type" ? "체형(골격) 자가진단" : "자가진단";
+  useDocumentTitle(`${title} · 포토스팟`);
 
   const diagnose = async (all: number[]) => {
     if (!kind || sending.current) return;

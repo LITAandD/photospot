@@ -75,6 +75,70 @@ function load(file) {
   await assert.rejects(()=>demoFetch('https://local.invalid/v1/me/bookmarks',{signal:abort.signal}),{name:'AbortError'});
   assert.equal(batches.length,1);                          // Cancellation stops subsequent batches.
   console.log('Preview bookmark regressions passed: 100/101/205 saves, order, failure, retry, deletion and cancellation.');
+
+  // 2026-12-21 중복 장소 숨김: 숨긴 ID는 대표 ID로 돌아온다. 둘 다 저장했어도 한 번만 보이고,
+  // 저장 목록은 대표 ID로 바뀌어 상세 화면의 저장됨 표시·해제가 그 ID 하나로 맞는다.
+  const ALIAS={'hidden-dup':'rep-place'};
+  previewFetch=async(url,init)=>{
+    const ids=JSON.parse(init.body).place_ids;
+    // 서버는 찾은 ID마다 하나씩, 요청한 ID(requested_id)와 함께 돌려준다. 'gone'은 비활성이라 빠진다.
+    if(url==='/preview/places/summary')return new Response(JSON.stringify(ids.filter(id=>id!=='gone').map(id=>({place_id:ALIAS[id]??id,requested_id:id,name:ALIAS[id]??id,address:null,cover_photo:null}))));
+    assert.equal(url,'/preview/evaluate');
+    const id=ALIAS[ids[0]]??ids[0];
+    return new Response(JSON.stringify({card:{},recommendations:{items:[]},places:{[id]:{place_id:id,name:id}}}));
+  };
+  await call('/me','DELETE');
+  for(const id of ['hidden-dup','other','rep-place'])await call('/me/bookmarks/'+id,'PUT');
+  assert.deepEqual((await (await call('/me/bookmarks')).json()).map(p=>p.place_id),['rep-place','other']);
+  assert.deepEqual(JSON.parse(values.get('photospot.personal-preview.v1')).bookmarks,['rep-place','other']);
+  await call('/me/bookmarks/rep-place','DELETE');
+  assert.deepEqual((await (await call('/me/bookmarks')).json()).map(p=>p.place_id),['other']);
+  // QA 반려(35e930b): 찾지 못한 다른 ID('gone')가 섞여 있어도 숨긴 ID는 대표로 바뀌어 보이고,
+  // 'gone'은 예전처럼 저장 목록에 남되 화면에는 빠진다. 대표는 한 번만 나온다.
+  await call('/me','DELETE');
+  for(const id of ['gone','hidden-dup','rep-place'])await call('/me/bookmarks/'+id,'PUT');
+  const mixed=await (await call('/me/bookmarks')).json();
+  assert.deepEqual(mixed.map(p=>p.place_id),['rep-place']);
+  assert.ok(mixed.every(p=>!('requested_id' in p)));
+  assert.deepEqual(JSON.parse(values.get('photospot.personal-preview.v1')).bookmarks,['gone','rep-place']);
+  await call('/me','DELETE');
+  for(const id of ['gone','hidden-dup','other'])await call('/me/bookmarks/'+id,'PUT');
+  assert.deepEqual((await (await call('/me/bookmarks')).json()).map(p=>p.place_id),['rep-place','other']);
+  assert.deepEqual(JSON.parse(values.get('photospot.personal-preview.v1')).bookmarks,['gone','rep-place','other']);
+  // 리뷰(#84): 요약을 받는 동안 저장·해제한 것이 대표 ID로 바꾸는 쓰기에 덮이지 않는다.
+  {
+    const summary=previewFetch;
+    let during=null;
+    previewFetch=async(url,init)=>{if(during&&url==='/preview/places/summary'){const run=during;during=null;await run();}return summary(url,init);};
+    await call('/me','DELETE');
+    for(const id of ['hidden-dup','other'])await call('/me/bookmarks/'+id,'PUT');
+    during=()=>call('/me/bookmarks/new-during','PUT');
+    await call('/me/bookmarks');
+    assert.deepEqual(JSON.parse(values.get('photospot.personal-preview.v1')).bookmarks,['rep-place','other','new-during']);
+    await call('/me','DELETE');
+    for(const id of ['hidden-dup','other'])await call('/me/bookmarks/'+id,'PUT');
+    during=()=>call('/me/bookmarks/other','DELETE');
+    await call('/me/bookmarks');
+    assert.deepEqual(JSON.parse(values.get('photospot.personal-preview.v1')).bookmarks,['rep-place']);
+    previewFetch=summary;
+  }
+  // requested_id가 없는 예전 서버 응답이면 아무 ID도 바꾸지 않는다(이전 동작).
+  const current=previewFetch;
+  previewFetch=async(url,init)=>{const r=await current(url,init);if(url!=='/preview/places/summary')return r;return new Response(JSON.stringify((await r.json()).map(({requested_id,...p})=>p)));};
+  await call('/me','DELETE');
+  for(const id of ['gone','other'])await call('/me/bookmarks/'+id,'PUT');
+  assert.deepEqual((await (await call('/me/bookmarks')).json()).map(p=>p.place_id),['other']);
+  assert.deepEqual(JSON.parse(values.get('photospot.personal-preview.v1')).bookmarks,['gone','other']);
+  previewFetch=current;
+  const old=await call('/places/hidden-dup');
+  assert.equal(old.status,200);
+  assert.equal((await old.json()).place_id,'rep-place');      // 예전 주소는 대표 장소 상세로 열린다
+  const detailSource=fs.readFileSync(path.join(root,'app/place/[id].tsx'),'utf8');
+  assert.match(detailSource,/const placeId = p\?\.place_id \?\? id;/);
+  assert.match(detailSource,/b\.place_id === placeId/);
+  assert.match(detailSource,/removeBookmark\(placeId\).*saveBookmark\(placeId\)/);
+  await call('/me','DELETE');
+  console.log('Hidden duplicate places: saved list shows the representative once, storage migrates, old links open it.');
   const calls=[];
   previewFetch=async(url,init)=>{
     calls.push([url,init]);

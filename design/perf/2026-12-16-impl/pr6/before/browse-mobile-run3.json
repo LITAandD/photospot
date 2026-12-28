@@ -1,0 +1,36 @@
+{
+ "screen": "browse",
+ "run": 3,
+ "lcp_ms": 9628,
+ "lcp": {
+  "t": 9628,
+  "size": 75610,
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2012-05-11_Gyeongbokgung.jpg/500px-2012-05-11_Gyeongbokgung.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "tag": "IMG",
+  "testid": "place-photo-image"
+ },
+ "fcp_ms": 5716,
+ "wall_ms": 68007,
+ "api": [
+  {
+   "url": "preview/browse?city=seoul&visit_date=2026-12-16",
+   "method": "GET",
+   "status": 200,
+   "cache_control": "no-store",
+   "ttfb_ms": 239,
+   "transfer": 2588,
+   "ms": 179,
+   "raw": 12609
+  },
+  {
+   "url": "preview/shots?visit_date=2026-12-16&view=entry",
+   "method": "GET",
+   "status": 200,
+   "cache_control": "no-store",
+   "ttfb_ms": 168,
+   "transfer": 377,
+   "ms": 163,
+   "raw": 58
+  }
+ ]
+}

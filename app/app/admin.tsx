@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import type { AppFeedback, Triage, Campaign } from '@photospot/client';
 import { api, DEMO } from '@/api';
 import { Body, Button, Card, Chip, ErrorBox, Field, Muted, Screen, Title } from '@/components/ui';
-import { errorMessage, settled, useAsync } from '@/hooks';
+import { errorMessage, settled, useAsync, useDocumentTitle } from '@/hooks';
 import { colors } from '@/theme';
 
 const editStyle={minHeight:90,padding:12,borderWidth:1,borderColor:colors.line,borderRadius:12,color:colors.ink,backgroundColor:colors.card};
@@ -25,6 +25,7 @@ function Decision({item,save,busy}:{item:Triage;save:(status:Exclude<Triage['sta
 }
 export default function Admin() {
   const router=useRouter(),session=useAsync(()=>api.session(),[]);
+  useDocumentTitle('운영 관리 · 포토스팟');
   const [tab,setTab]=useState<'feedback'|'ads'>('feedback'),[busy,setBusy]=useState(false),[error,setError]=useState<string|null>(null),[notice,setNotice]=useState<string|null>(null);
   const admin=!!session.data?.is_admin;
   const data=useAsync(()=>admin?settled({feedback:api.adminFeedback(),triages:api.adminTriages(),campaigns:api.adminCampaigns()}):Promise.resolve(null),[admin]);

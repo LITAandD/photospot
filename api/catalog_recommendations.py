@@ -7,10 +7,12 @@ from . import services as svc, labels as L, schemas as S
 from pipeline import place_catalog as catalog
 from pipeline.place_categories import CATEGORIES, group_for
 from pipeline.place_quality import recommendation_exclusion
+from pipeline.place_duplicates import canonical, canonical_ids
 from .score_display import weight_guide
 from .catalog_scoring import WEIGHTS, explanation
 from pipeline.catalog_visuals import evidence_for
 from .catalog_media import cover_thumbnail, photos_for
+from .media_constants import GALLERY_PAGE
 from . import photo_likes
 from .scoring_cache import NearbyIndex, catalog_scope, elements_for, memo, place_elements
 from pipeline.catalog_instagram import posts_for
@@ -60,6 +62,23 @@ def closed_on_visit(hours):
     """촬영일이 확인된 휴무일인지. 원문 보존(source_text)·만료(stale) 일정은 단정하지 않는다."""
     return bool(hours and not hours['stale'] and hours.get('schedule_kind', 'regular') != 'source_text'
                 and CLOSED.search(hours['summary']))
+
+
+def list_scoring(scoring):
+    """목록 카드용 점수 설명(2026-12-16 성능 F-3). 카드는 점수·항목별 배점·상태·라벨만 읽으므로 상세 화면에서만 펼쳐 보이는
+    설명문(note)·방문객 통계(visitor_context)·평가 사진 주소·항목별 출처 발췌(sources)를 뺀다. 점수와 배점 값은 그대로다."""
+    return {**scoring, 'note': '', 'visitor_context': None, 'evidence_url': None, 'evidence_method': None,
+            'evidence_photo_url': None, 'evidence_photo_id': None,
+            'metrics': [{**m, 'note': '', 'sources': []} for m in scoring['metrics']]}
+
+
+def ranked_photos(pid, photos, voter=None):
+    """한 장소의 전체 사진을 상세 응답과 같은 순서(좋아요 순위 → 큐레이션 순)로. 상세의 photos 는 이 목록의 앞 GALLERY_PAGE 장이다."""
+    votes, enabled = photo_likes.snapshot([pid], voter)
+    ranked = photo_likes.rank({pid: photos}, votes, enabled).get(pid, [])
+    for photo in ranked:
+        photo['thumb_url'] = cover_thumbnail(photo)
+    return ranked
 
 
 def affinities(place, profile, daily):
@@ -117,12 +136,20 @@ def unique_places(entries, photos=None):
 
 
 @catalog_scope()
-def recommend(body, card, nearby=True, *, detail_ids=None, gallery_ids=None, voter=None, public_browse=False):
-    """nearby=False scores only body.place_ids (place detail); each place's result is independent of the others."""
+def recommend(body, card, nearby=True, *, detail_ids=None, gallery_ids=None, voter=None, public_browse=False, offset=0):
+    """nearby=False scores only body.place_ids (place detail); each place's result is independent of the others.
+
+    offset(공개 둘러보기 '더 보기')은 같은 순서의 다음 쪽을 싣는다. 사진이 준비된 곳까지만 잇고, 그 수를 photo_total 로 돌려준다.
+    """
     info = catalog.metadata()
     if not info["count"]:
         from fastapi import HTTPException
         raise HTTPException(503, "추천할 장소를 준비하고 있어요. 잠시 후 다시 확인해 주세요.")
+    # Old links and saved ids of a hidden duplicate open its representative (pipeline/place_duplicates).
+    if any(canonical(pid) != pid for pid in body.place_ids):
+        body = body.model_copy(update={'place_ids': canonical_ids(body.place_ids)})
+    detail_ids = None if detail_ids is None else {canonical(pid) for pid in detail_ids}
+    gallery_ids = None if gallery_ids is None else {canonical(pid) for pid in gallery_ids}
     profile = body.profile.model_dump()
     guide = [w for w in weight_guide(WEIGHTS) if not w['optional']]
     daily = svc.daily_context(body.visit_date, body.element, body.use_saju, body.percents)
@@ -190,7 +217,19 @@ def recommend(body, card, nearby=True, *, detail_ids=None, gallery_ids=None, vot
 
     ranked.sort(key=ranking_key)
     limit = getattr(body, 'limit', 30)
-    recommended = list(islice(unique_places((entry for entry in ranked if eligible(entry[0])), photos), limit))
+    listed = unique_places((entry for entry in ranked if eligible(entry[0])), photos)
+    photo_total = 0
+    if public_browse:
+        # 공개 목록은 사진 있는 곳이 모두 앞에 온다(ranking_key). 그 구간을 끝까지 세고, 첫 쪽이 모자라면 사진 없는 곳으로 채운다.
+        shown = []
+        for entry in listed:
+            photographed = bool(counts.get(entry[0]['id']))
+            if not photographed and len(shown) >= limit: break
+            photo_total += photographed
+            shown.append(entry)
+        recommended = shown[offset:min(offset + limit, photo_total)] if offset else shown[:limit]
+    else:
+        recommended = list(islice(listed, limit))
     recommended_ids = {p['id'] for p, _, _ in recommended}
     selected = set(recommended_ids)
     selected.update(body.place_ids)
@@ -201,7 +240,8 @@ def recommend(body, card, nearby=True, *, detail_ids=None, gallery_ids=None, vot
         pid, kind = place["id"], CATEGORIES[place["category"]]
         include_detail = detail_ids is None or pid in detail_ids
         include_gallery = include_detail and (gallery_ids is None or pid in gallery_ids)
-        output_photos = photos.get(pid, []) if include_gallery else photos.get(pid, [])[:1]
+        # 갤러리는 앞 GALLERY_PAGE 장만 싣는다(F-2). 전체 수는 discovery.photo_count, 나머지는 /preview/places/{id}/photos.
+        output_photos = photos.get(pid, [])[:GALLERY_PAGE] if include_gallery else photos.get(pid, [])[:1]
         for photo in output_photos:
             photo['thumb_url'] = cover_thumbnail(photo)
         hours = hours_by_id[pid]
@@ -242,15 +282,19 @@ def recommend(body, card, nearby=True, *, detail_ids=None, gallery_ids=None, vot
         if pid not in recommended_ids: continue
         # ID is the persistent catalog row identifier, not an invented scored scene.
         # Unknown hours are a neutral pointer to the map, never a '미확인' verdict.
+        # 목록 카드(상세로 요청하지 않은 장소)는 카드가 읽지 않는 상세 전용 필드를 비운다(F-3): 출처(source)·오행 근거(element_profile)·
+        # 점수 설명의 문장·출처. 점수·배점·정렬 입력은 그대로이며, 상세 응답(include_detail)은 전부 싣는다.
         items.append({"recommendation_id": place["row_id"], "place_id": pid, "place_name": name,
             "place_group": group,
             "spot_id": "", "scene_id": "", "spot_name": kind, "time_slot": body.time_slot or "midday",
             "time_slot_label": "행사 일정 확인 필요" if group == "festival" else hours['summary'] if hours else "운영시간 · 지도에서 확인", "score": fit if fit is not None else 0, "practical_score": None,
-            "distance_m": place["distance_m"], "reasons": reasons, "links": links, "match_basis": basis, "source": source,
+            "distance_m": place["distance_m"], "reasons": reasons, "links": links, "match_basis": basis,
+            "source": source if include_detail else None,
             "cover_photo": next(iter(photos.get(pid, [])), None),
             "instagram_post_count": len(instagram.get(pid, [])),
-            "fit_score": fit, "recommended_elements": elements, "saju_match": matches[pid], "scoring": scoring,
-            "element_profile": elements_for(place), "discovery": discovery, "hours": hours})
+            "fit_score": fit, "recommended_elements": elements, "saju_match": matches[pid],
+            "scoring": scoring if include_detail else list_scoring(scoring),
+            "element_profile": elements_for(place) if include_detail else None, "discovery": discovery, "hours": hours})
     rec = {"visit_date": body.visit_date, "radius_m": body.radius_m, "items": items, "daily": daily, "catalog": info,
            "missing_inputs": [label for key, label in MISSING_INPUTS if not profile.get(key)],
            "place_group": body.place_group, "score_weights": guide}
@@ -259,4 +303,4 @@ def recommend(body, card, nearby=True, *, detail_ids=None, gallery_ids=None, vot
         for item in items:
             item['public_facts'] = facts_for(item['place_id'], evidence.get(item['place_id']), item['cover_photo'])
     return {"card": card, "recommendations": S.RecommendationList.model_validate(rec),
-            "places": {k: S.PlaceDetail.model_validate(v) for k, v in places.items()}}
+            "places": {k: S.PlaceDetail.model_validate(v) for k, v in places.items()}, "photo_total": photo_total}
