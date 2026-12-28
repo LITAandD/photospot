@@ -20127,5 +20127,845 @@
     "form_analysis": false
    }
   }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "1215292",
+  "provider_place": {
+   "contentid": "1215292",
+   "title": "사라오름",
+   "addr1": "제주특별자치도 서귀포시 남원읍 신례리 산 2-1",
+   "mapx": "126.5708000000",
+   "mapy": "33.3716000000"
+  },
+  "place": {
+   "id": "e70c64dc-d577-5077-824a-bf4abe0073c1",
+   "name": "사라오름",
+   "source_url": "https://www.openstreetmap.org/way/244527271",
+   "address": null,
+   "lat": 33.3708137,
+   "lng": 126.570419
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "1215292_first",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/62/3523462_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/62/3523462_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/62/3523462_image3_1.jpg",
+   "title": "사라오름",
+   "credit": "한국관광공사 · 사라오름 (개별 촬영자 미표기) · © 제주관광공사 포토제주",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "01bb2e658812c196e2c98c10d3aad0b8921ebaac1f7fd84b0b5a0d6fb49c159f",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(사라오름 ↔ 사라오름), 공통정보(detailCommon2) 좌표 기준 거리 94m.",
+   "match_distance_m": 94,
+   "place_source": "https://www.openstreetmap.org/way/244527271",
+   "rights_evidence": "detailCommon2 contentid=1215292 행의 cpyrhtDivCd=Type3 (firstimage, 2026-12-28 재조회로 같은 URL·코드 확인)",
+   "credit_basis": "원본에 \"© 제주관광공사 포토제주\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "경관: 눈 덮인 분화구 호수와 데크, 햇살(작은 눈사람만 있음), 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2773317",
+  "provider_place": {
+   "contentid": "2773317",
+   "title": "일자산 허브천문공원",
+   "addr1": "서울특별시 강동구 둔촌동 산86",
+   "mapx": "127.1542079315",
+   "mapy": "37.5372953427"
+  },
+  "place": {
+   "id": "bd019457-49b5-52f3-9ce7-8d9a7ed9d19d",
+   "name": "일자산허브천문공원",
+   "source_url": "https://www.openstreetmap.org/way/672784474",
+   "address": null,
+   "lat": 37.5386582,
+   "lng": 127.1556571
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "2773317_first",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/77/4123077_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/77/4123077_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/77/4123077_image3_1.jpg",
+   "title": "일자산 허브천문공원",
+   "credit": "한국관광공사 · 일자산 허브천문공원 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "1841371da610e92dad90134c9bea5b616fe594cadb500a448b52f3ecf295f968",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(일자산 허브천문공원 ↔ 일자산허브천문공원), 공통정보(detailCommon2) 좌표 기준 거리 198m.",
+   "match_distance_m": 198,
+   "place_source": "https://www.openstreetmap.org/way/672784474",
+   "rights_evidence": "detailCommon2 contentid=2773317 행의 cpyrhtDivCd=Type1 (firstimage, 2026-12-28 재조회로 같은 URL·코드 확인)",
+   "credit_basis": "원본에 \"한국관광공사(흐림)\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "경관: 허브 꽃밭과 잔디 언덕, 공원 조형물, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2762885",
+  "provider_place": {
+   "contentid": "2762885",
+   "title": "청운공원",
+   "addr1": "서울특별시 종로구 창의문로 119 (청운동)",
+   "mapx": "126.96706863952",
+   "mapy": "37.592096942441"
+  },
+  "place": {
+   "id": "bda7fa94-1e96-56fd-8c33-e9fc63b12b3e",
+   "name": "청운공원",
+   "source_url": "https://www.openstreetmap.org/way/464171591",
+   "address": null,
+   "lat": 37.5902645,
+   "lng": 126.9660027
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "2762885_first",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/36/3506736_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/36/3506736_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/36/3506736_image3_1.jpg",
+   "title": "청운공원",
+   "credit": "한국관광공사 · 청운공원 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "bfdd10a94766bf43d30132ce1546a9480fef428b860b485e8985274d5d4f9e5d",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(청운공원 ↔ 청운공원), 공통정보(detailCommon2) 좌표 기준 거리 224m.",
+   "match_distance_m": 224,
+   "place_source": "https://www.openstreetmap.org/way/464171591",
+   "rights_evidence": "detailCommon2 contentid=2762885 행의 cpyrhtDivCd=Type1 (firstimage, 2026-12-28 재조회로 같은 URL·코드 확인)",
+   "credit_basis": "원본에 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "경관: 청운공원 소나무 숲 속 단청 정자와 산책로·생울타리, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2675098",
+  "provider_place": {
+   "contentid": "2675098",
+   "title": "푸른수목원",
+   "addr1": "서울특별시 구로구 연동로 240 (항동)",
+   "mapx": "126.8236694754",
+   "mapy": "37.4819684352"
+  },
+  "place": {
+   "id": "d61f2a01-b49f-574c-af4d-642d0692142f",
+   "name": "푸른수목원",
+   "source_url": "https://www.openstreetmap.org/way/465669376",
+   "address": "서울특별시 구로구",
+   "lat": 37.4840714,
+   "lng": 126.8254649
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "2675098_first",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/46/3545146_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/46/3545146_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/46/3545146_image3_1.jpg",
+   "title": "푸른수목원",
+   "credit": "한국관광공사 · 푸른수목원 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "0e5f924ca3ec6dc5ed00c02a0b1025ddbb5aacab1e4d66f8252070f3621f9f41",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(푸른수목원 ↔ 푸른수목원), 공통정보(detailCommon2) 좌표 기준 거리 282m.",
+   "match_distance_m": 282,
+   "place_source": "https://www.openstreetmap.org/way/465669376",
+   "rights_evidence": "detailCommon2 contentid=2675098 행의 cpyrhtDivCd=Type1 (firstimage, 2026-12-28 재조회로 같은 URL·코드 확인)",
+   "credit_basis": "원본에 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "경관: 푸른수목원 노란 은행나무 가로수 사이 산책로, 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "129854",
+  "provider_place": {
+   "contentid": "129854",
+   "title": "가나아트센터",
+   "addr1": "서울특별시 종로구 평창30길 28 (평창동)",
+   "mapx": "126.9751291324",
+   "mapy": "37.6122904729"
+  },
+  "place": {
+   "id": "e6078bd3-7ae3-5d27-b774-0791bb7929d6",
+   "name": "가나아트센터",
+   "source_url": "https://www.openstreetmap.org/way/470108003",
+   "address": null,
+   "lat": 37.6117774,
+   "lng": 126.9750875
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "129854_first",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/11/3506711_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/11/3506711_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/11/3506711_image3_1.jpg",
+   "title": "가나아트센터",
+   "credit": "한국관광공사 · 가나아트센터 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "8ba48ceb50263cb1fedaa13c230aacd133fc76f9ff8f608d15735b3ccc7a54aa",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(가나아트센터 ↔ 가나아트센터), 공통정보(detailCommon2) 좌표 기준 거리 57m.",
+   "match_distance_m": 57,
+   "place_source": "https://www.openstreetmap.org/way/470108003",
+   "rights_evidence": "detailCommon2 contentid=129854 행의 cpyrhtDivCd=Type1 (firstimage, 2026-12-28 재조회로 같은 URL·코드 확인)",
+   "credit_basis": "원본에 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "외관: 가나아트센터 흰 석조 건물과 진입 계단, 왼쪽 벽에 불화가 인쇄된 전시 현수막(작게) / 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "3078407",
+  "provider_place": {
+   "contentid": "3078407",
+   "title": "금호아트홀 연세",
+   "addr1": "서울특별시 서대문구 연세로 50 (신촌동)",
+   "mapx": "126.936601",
+   "mapy": "37.563137"
+  },
+  "place": {
+   "id": "e7b81330-81cb-53a4-bd00-4f1918e7a1d0",
+   "name": "금호아트홀 연세",
+   "source_url": "https://www.openstreetmap.org/node/13805210113",
+   "address": "서대문구   연세로 50",
+   "lat": 37.5628515,
+   "lng": 126.9380725
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3082436_5",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/36/3082436_image2_1.JPG",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/36/3082436_image2_1.JPG",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/36/3082436_image2_1.JPG",
+   "title": "금호아트홀 연세_1",
+   "credit": "한국관광공사 · 금호아트홀 연세 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "b1235379f0bc5f278252590ef2d5c6c5c5f75b6b62fe51b9a96efd9c1aa9f595",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(금호아트홀 연세 ↔ 금호아트홀 연세), 공통정보(detailCommon2) 좌표 기준 거리 134m.",
+   "match_distance_m": 134,
+   "place_source": "https://www.openstreetmap.org/node/13805210113",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=3082436_5, 2026-12-28 조회)",
+   "credit_basis": "원본에 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "외관: 금호아트홀 연세 외벽의 이름 글자(KUMHO ART HALL)와 앞 잔디·보행로 / 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "748186",
+  "provider_place": {
+   "contentid": "748186",
+   "title": "국립극단 명동예술극장",
+   "addr1": "서울특별시 중구 명동길 35 (명동1가)",
+   "mapx": "126.9842020141",
+   "mapy": "37.5640414483"
+  },
+  "place": {
+   "id": "e2f108a8-6342-54a0-9fb7-323f4cf079e8",
+   "name": "명동예술극장",
+   "source_url": "https://www.openstreetmap.org/way/355626334",
+   "address": null,
+   "lat": 37.5640039,
+   "lng": 126.9841445
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "748186_first",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/15/4072415_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/15/4072415_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/15/4072415_image3_1.jpg",
+   "title": "국립극단 명동예술극장",
+   "credit": "한국관광공사 · 국립극단 명동예술극장 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "e60cb28e1487a235b85e9b4517e3dd3d343e5bca37554d79134ea76e7d3faee8",
+   "width": 940,
+   "height": 759
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(국립극단 명동예술극장 ↔ 명동예술극장), 공통정보(detailCommon2) 좌표 기준 거리 7m.",
+   "match_distance_m": 7,
+   "place_source": "https://www.openstreetmap.org/way/355626334",
+   "rights_evidence": "detailCommon2 contentid=748186 행의 cpyrhtDivCd=Type3 (firstimage, 2026-12-28 재조회로 같은 URL·코드 확인)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "실내: 명동예술극장 객석·발코니와 조명(무대에서 본 모습) / 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "333121",
+  "provider_place": {
+   "contentid": "333121",
+   "title": "백암아트홀",
+   "addr1": "서울특별시 강남구 테헤란로113길 7",
+   "mapx": "127.0660145180",
+   "mapy": "37.5103248037"
+  },
+  "place": {
+   "id": "d629c362-4f6c-53ae-ad56-fc233dfdcb62",
+   "name": "백암아트홀",
+   "source_url": "https://www.openstreetmap.org/way/170336974",
+   "address": "서울특별시 강남구",
+   "lat": 37.5106745,
+   "lng": 127.0658973
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "333121_first",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/32/3503232_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/32/3503232_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/32/3503232_image3_1.jpg",
+   "title": "백암아트홀",
+   "credit": "한국관광공사 · 백암아트홀 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "5b12045080ece434bb347cd348b800c3d48b04fad8b627a05cd09e48d077efc9",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(백암아트홀 ↔ 백암아트홀), 공통정보(detailCommon2) 좌표 기준 거리 40m.",
+   "match_distance_m": 40,
+   "place_source": "https://www.openstreetmap.org/way/170336974",
+   "rights_evidence": "detailCommon2 contentid=333121 행의 cpyrhtDivCd=Type3 (firstimage, 2026-12-28 재조회로 같은 URL·코드 확인)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "외관: 백암아트홀 노란 외벽 건물 / 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "130351",
+  "provider_place": {
+   "contentid": "130351",
+   "title": "삼일로창고극장",
+   "addr1": "서울특별시 중구 삼일대로9길 12 (저동1가)",
+   "mapx": "126.9879845662",
+   "mapy": "37.5634781404"
+  },
+  "place": {
+   "id": "7efe7795-2282-5024-add7-aca7d37f8472",
+   "name": "삼일로창고극장",
+   "source_url": "https://www.openstreetmap.org/node/13805210289",
+   "address": "중구   삼일대로9길 12",
+   "lat": 37.5634338,
+   "lng": 126.9879472
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "130351_first",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/96/4078096_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/96/4078096_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/96/4078096_image3_1.jpg",
+   "title": "삼일로창고극장",
+   "credit": "한국관광공사 · 삼일로창고극장 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "1007ea9b2e33b46ee0e62223e371b920138e36164c30b95ca2217f1261816b9d",
+   "width": 940,
+   "height": 623
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(삼일로창고극장 ↔ 삼일로창고극장), 공통정보(detailCommon2) 좌표 기준 거리 6m.",
+   "match_distance_m": 6,
+   "place_source": "https://www.openstreetmap.org/node/13805210289",
+   "rights_evidence": "detailCommon2 contentid=130351 행의 cpyrhtDivCd=Type3 (firstimage, 2026-12-28 재조회로 같은 URL·코드 확인)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "외관: 삼일로창고극장 붉은 벽돌 입구와 간판 / 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "130243",
+  "provider_place": {
+   "contentid": "130243",
+   "title": "영산아트홀",
+   "addr1": "서울특별시 영등포구 여의공원로 101 (여의도동)",
+   "mapx": "126.9248927386",
+   "mapy": "37.5292719571"
+  },
+  "place": {
+   "id": "e4db710d-23e3-5519-8746-05d2104d893c",
+   "name": "영산아트홀",
+   "source_url": "https://www.openstreetmap.org/way/682324832",
+   "address": "서울특별시 영등포구  여의공원로 101",
+   "lat": 37.5292914,
+   "lng": 126.9248761
+  },
+  "photo": {
+   "operation": "detailCommon2",
+   "provider_id": "130243_first",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/93/2378593_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/93/2378593_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/93/2378593_image3_1.jpg",
+   "title": "영산아트홀",
+   "credit": "한국관광공사 · 영산아트홀 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "dd4054fbd5a2f9d27be9d2fc7c3abd58437927ac3ea0abaf73eb8642f5cfbaa2",
+   "width": 700,
+   "height": 341
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(영산아트홀 ↔ 영산아트홀), 공통정보(detailCommon2) 좌표 기준 거리 3m.",
+   "match_distance_m": 3,
+   "place_source": "https://www.openstreetmap.org/way/682324832",
+   "rights_evidence": "detailCommon2 contentid=130243 행의 cpyrhtDivCd=Type3 (firstimage, 2026-12-28 재조회로 같은 URL·코드 확인)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "실내: 영산아트홀 무대(파이프오르간·그랜드피아노)와 객석 / 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2946085",
+  "provider_place": {
+   "contentid": "2946085",
+   "title": "롤링브루잉",
+   "addr1": "제주특별자치도 제주시 동문로 21-1 (일도일동)",
+   "mapx": "126.5291124418",
+   "mapy": "33.5131031405"
+  },
+  "place": {
+   "id": "fd80e0c1-013d-5d36-9654-940d48caa0f6",
+   "name": "롤링브루잉",
+   "source_url": "https://www.openstreetmap.org/node/13955350815",
+   "address": "21-1",
+   "lat": 33.5130824,
+   "lng": 126.5291194
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "2947398_3",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/98/2947398_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/98/2947398_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/98/2947398_image2_1.jpg",
+   "title": "롤링브루잉",
+   "credit": "한국관광공사 · 롤링브루잉 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "06c8eb112b542641c57d869708d4f075bf5930b0a48b77ae5500900d732b39ae",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(롤링브루잉 ↔ 롤링브루잉), 공통정보(detailCommon2) 좌표 기준 거리 2m.",
+   "match_distance_m": 2,
+   "place_source": "https://www.openstreetmap.org/node/13955350815",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=2947398_3, 2026-12-28 조회)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "실내: 롤링브루잉의 화분·나무 가구와 로스팅 기계 / 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "129794",
+  "provider_place": {
+   "contentid": "129794",
+   "title": "안중근의사기념관",
+   "addr1": "서울특별시 중구 소월로 91 (남대문로5가)",
+   "mapx": "126.9804024274",
+   "mapy": "37.5534661729"
+  },
+  "place": {
+   "id": "271d9491-a24f-5999-a1c3-f8f6209c6e3b",
+   "name": "안중근의사기념관",
+   "source_url": "https://www.openstreetmap.org/node/368635808",
+   "address": null,
+   "lat": 37.5534697,
+   "lng": 126.9803956
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3504770_14",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/70/3504770_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/70/3504770_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/70/3504770_image2_1.jpg",
+   "title": "서울_안중근의사기념관 (7)",
+   "credit": "한국관광공사 · 안중근의사기념관 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "5ca52955ca8d13ef80ab5b02e2f4be0e377327617c960367a6f839f00bc4f540",
+   "width": 940,
+   "height": 626
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(안중근의사기념관 ↔ 안중근의사기념관), 공통정보(detailCommon2) 좌표 기준 거리 1m.",
+   "match_distance_m": 1,
+   "place_source": "https://www.openstreetmap.org/node/368635808",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=3504770_14, 2026-12-27 조회)",
+   "credit_basis": "원본에 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "외관: 안중근의사기념관 건물 정면과 이름 표지, 앞마당 조각 / 인물·초상 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2739477",
+  "provider_place": {
+   "contentid": "2739477",
+   "title": "윤동주문학관",
+   "addr1": "서울특별시 종로구 창의문로 119",
+   "mapx": "126.9671496008",
+   "mapy": "37.5921269311"
+  },
+  "place": {
+   "id": "b5d52154-cb4f-5ff9-b1b8-d94c56059ef2",
+   "name": "윤동주문학관",
+   "source_url": "https://www.openstreetmap.org/way/607913395",
+   "address": "서울특별시 종로구  창의문로 119",
+   "lat": 37.5921166,
+   "lng": 126.9671016
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "3302904_3",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/04/3302904_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/04/3302904_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/04/3302904_image2_1.jpg",
+   "title": "윤동주문학관 (5)",
+   "credit": "한국관광공사 · 윤동주문학관 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "f78c97932994238d59b11d1067b42e5d26308920f7fde87aa4b8349b5b2dfb7e",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(윤동주문학관 ↔ 윤동주문학관), 공통정보(detailCommon2) 좌표 기준 거리 4m.",
+   "match_distance_m": 4,
+   "place_source": "https://www.openstreetmap.org/way/607913395",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=3302904_3, 2026-12-27 조회)",
+   "credit_basis": "원본에 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "외관: 윤동주문학관 건물과 세로 이름 글자 / 인물·초상 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "2900390",
+  "provider_place": {
+   "contentid": "2900390",
+   "title": "무대륙",
+   "addr1": "서울특별시 마포구 토정로5길 12 (합정동)",
+   "mapx": "126.9183697598",
+   "mapy": "37.5459670676"
+  },
+  "place": {
+   "id": "fd5343a0-4068-5059-8625-5a566740feca",
+   "name": "무대륙",
+   "source_url": "https://www.openstreetmap.org/node/12012437105",
+   "address": "서울특별시 마포구",
+   "lat": 37.5459789,
+   "lng": 126.9184098
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "4082635_1",
+   "license_code": "Type3",
+   "license_url": "https://www.kogl.or.kr/info/licenseType3.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/35/4082635_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/35/4082635_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/35/4082635_image2_1.jpg",
+   "title": "서울_무대륙 (2)",
+   "credit": "한국관광공사 · 무대륙 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "7142e01e778a45efaf671741fb75911cb802c25985c83454297fa6198bdb4b4b",
+   "width": 940,
+   "height": 705
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(무대륙 ↔ 무대륙), 공통정보(detailCommon2) 좌표 기준 거리 4m.",
+   "match_distance_m": 4,
+   "place_source": "https://www.openstreetmap.org/node/12012437105",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type3 (serialnum=4082635_1, 2026-12-27 조회)",
+   "credit_basis": "원본에 기관 표기 없음. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기, 전체 프레임 유지. 3유형: 자르기·보정·분석 없이 원본 비율 표시",
+   "subject_review": "실내: 무대륙 1층 카페 좌석과 카운터 / 인물 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": false,
+    "crop": false,
+    "color_analysis": false,
+    "form_analysis": false
+   }
+  }
+ },
+ {
+  "provider": "kor",
+  "provider_id": "1940880",
+  "provider_place": {
+   "contentid": "1940880",
+   "title": "요산김정한문학관",
+   "addr1": "부산광역시 금정구 팔송로 60-6 (남산동)",
+   "mapx": "129.0857156186",
+   "mapy": "35.2723654099"
+  },
+  "place": {
+   "id": "eaa7d8bc-93b9-50a4-b103-527ac424c372",
+   "name": "요산 김정한 문학관",
+   "source_url": "https://www.openstreetmap.org/node/12000738393",
+   "address": null,
+   "lat": 35.2723867,
+   "lng": 129.0857358
+  },
+  "photo": {
+   "operation": "detailImage2",
+   "provider_id": "4129969_3",
+   "license_code": "Type1",
+   "license_url": "https://www.kogl.or.kr/info/licenseType1.do",
+   "url": "https://tong.visitkorea.or.kr/cms/resource/69/4129969_image2_1.jpg",
+   "provider_original": "https://tong.visitkorea.or.kr/cms/resource/69/4129969_image2_1.jpg",
+   "provider_thumbnail": "https://tong.visitkorea.or.kr/cms/resource/69/4129969_image2_1.jpg",
+   "title": "부산_금정구_요산김정한문학관 (4)",
+   "credit": "한국관광공사 · 요산김정한문학관 (개별 촬영자 미표기)",
+   "photographer": null,
+   "capture_date": null,
+   "sha256": "c2807c656d7c8a1c8c505b4a19fcfaf7b6a352813e1a17ad763dd8d2bd9dd6b0",
+   "width": 940,
+   "height": 627
+  },
+  "review": {
+   "status": "approved",
+   "reviewer": "PhotoSpot / Claude 사진연결 9차 (독립 사진 검수 2026-12-28)",
+   "checked_at": "2026-12-28",
+   "match_evidence": "명칭 일치(요산김정한문학관 ↔ 요산 김정한 문학관), 공통정보(detailCommon2) 좌표 기준 거리 3m.",
+   "match_distance_m": 3,
+   "place_source": "https://www.openstreetmap.org/node/12000738393",
+   "rights_evidence": "detailImage2 동일 contentid 행의 cpyrhtDivCd=Type1 (serialnum=4129969_3, 2026-12-27 조회)",
+   "credit_basis": "원본에 \"한국관광공사\" 표기. 개별 촬영자·촬영일 미제공. 기관·작품명·이용조건·원본 링크 표기. 1유형: 리사이즈·크롭·색상/형태 분석 허용",
+   "subject_review": "실내: 요산김정한문학관 도서실의 책장과 긴 책상, 오른쪽 끝에 잘린 행사 현수막 / 인물·초상 없음",
+   "subject": "ground_level_space",
+   "third_party_cleared": true,
+   "permissions": {
+    "display": true,
+    "store": true,
+    "resize": true,
+    "crop": true,
+    "color_analysis": true,
+    "form_analysis": true
+   }
+  }
  }
 ]
