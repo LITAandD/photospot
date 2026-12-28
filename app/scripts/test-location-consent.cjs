@@ -166,8 +166,9 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
 
   // --- Login: 약관·개인정보·14세 세 필수 동의가 모두 있어야 로그인 버튼이 열린다 ------------------------
   const logins = [];
+  const pushed = [];
   const login = load('app/login.tsx', {
-    '@photospot/client': {}, 'expo-router': { useLocalSearchParams: () => ({}), useRouter: () => ({ push() {}, replace() {} }) },
+    '@photospot/client': {}, 'expo-router': { useLocalSearchParams: () => ({}), useRouter: () => ({ push(to) { pushed.push(to); }, replace() {} }) },
     'react-native': { ...tags(RN), Platform: { OS: 'web' }, useWindowDimensions: () => ({ width: 390 }), StyleSheet: { create: (s) => s, flatten: (s) => Object.assign({}, ...(Array.isArray(s) ? s.flat(Infinity) : [s]).filter(Boolean)) }, Linking: { openURL: async (url) => { opened.push(url); } } },
     '@/api': { DEMO: false, DEV_LOGIN: true, api: { authProviders: async () => ({ providers: ['google'] }) } },
     '@/components/brand-mark': { BrandMark: 'BrandMark' }, '@/components/photo-showcase': { PhotoShowcase: 'PhotoShowcase' }, '@/components/ui': tags(UI), '@/state/onboarding': { useOnboarding: () => ({ dispatch() {} }) },
@@ -196,8 +197,21 @@ const flush = () => act(async () => { await Promise.resolve(); await Promise.res
   await act(() => byLabel('[필수] 만 14세 이상입니다').props.onPress());
   assert.ok(loginButtons().every((n) => !n.props.disabled));
   assert.equal(byLabel('모두 동의').props.accessibilityState.checked, true);
-  await act(() => loginTree.root.find((n) => n.type === 'Pressable' && n.props.accessibilityLabel === '[필수] 서비스 이용약관 동의 전문 보기').props.onPress());
-  assert.equal(opened.at(-1), 'https://photospot.app/policies/terms.html');
+  // 약관·안내 링크(2026-12-28): 주소가 있어 키보드 Enter로 열리고, 열어도 동의 체크는 그대로다. 약관 주소가 있으면 새 탭, 없으면 앱 안의 안내 화면
+  const loginLink = (label) => loginTree.root.find((n) => n.type === 'Pressable' && n.props.accessibilityLabel === label).props;
+  const checks = () => boxes().map((n) => n.props.accessibilityState.checked);
+  await act(() => byLabel('[필수] 만 14세 이상입니다').props.onPress());
+  const openedBefore = opened.length, partly = checks();
+  assert.deepEqual(partly, [false, true, true, false]);
+  const terms = loginLink('[필수] 서비스 이용약관 동의 전문 보기'), privacy = loginLink('[필수] 개인정보 수집·이용 동의 전문 보기'), guide = loginLink('개인정보 및 서비스 안내 읽기');
+  assert.deepEqual([terms, privacy, guide].map((p) => [p.accessibilityRole, p.href, p.hrefAttrs?.target]), [['link', 'https://photospot.app/policies/terms.html', '_blank'], ['link', '/privacy', undefined], ['link', '/privacy', undefined]]);
+  for (const link of [terms, privacy, guide]) { const event = click(); await act(() => link.onPress(event)); assert.equal(event.prevented, true, '브라우저의 기본 이동을 막아 한 번만 열리고 새로고침이 없다'); }
+  assert.deepEqual(opened.slice(openedBefore), ['https://photospot.app/policies/terms.html'], '약관은 새 탭으로 한 번');
+  assert.deepEqual(pushed, ['/privacy', '/privacy'], '안내 화면은 앱 안에서 한 번씩');
+  const newTab = click({ ctrlKey: true }); await act(() => guide.onPress(newTab));
+  assert.deepEqual([newTab.prevented, pushed.length], [false, 2], 'Ctrl과 함께 누르면 브라우저가 새 탭으로 연다');
+  assert.deepEqual(checks(), partly, '링크를 눌러도 동의 체크는 바뀌지 않는다');
+  await act(() => byLabel('[필수] 만 14세 이상입니다').props.onPress());
   await act(() => byLabel('모두 동의').props.onPress());
   assert.ok(boxes().every((n) => n.props.accessibilityState.checked === false), '모두 동의를 다시 누르면 전체 해제');
   await act(() => byLabel('모두 동의').props.onPress());
