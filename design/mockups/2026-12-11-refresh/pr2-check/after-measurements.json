@@ -1,0 +1,615 @@
+{
+ "browse-390": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "13": 8,
+   "14": 5,
+   "15": 1,
+   "17": 4,
+   "24": 1
+  },
+  "fontKinds": 6,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "999px": 4,
+   "12px": 1,
+   "16px": 2
+  },
+  "buttons": 21,
+  "smallButtons": [],
+  "textColorCount": 5,
+  "bgColorCount": 7,
+  "overlaysOnPhotos": [],
+  "cardCount": 12,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 391,
+  "cardWidth": 346,
+  "photoHeights": [
+   220
+  ],
+  "hScroll": false,
+  "scrollWidth": 390,
+  "title": "서울 종로·북촌 둘러보기 · 포토스팟",
+  "tab": [
+   "처음으로",
+   "서울",
+   "부산",
+   "제주",
+   "강릉",
+   "촬영일 달력 열기",
+   "거리 기준 안내",
+   "경복궁, 운영시간 · 금 09:00–17:00 (정규), 살펴볼 촬영 배",
+   "경회지, 서울 종로·북촌 기준 · 0.1km (직선)",
+   "국립민속박물관, 대표사진 배경 · 입체적인 구조, 서울 종로·북촌 기준 ",
+   "국립현대미술관 서울관, 운영시간 · 등록 운영시간 · 재확인 필요, 대표",
+   "금호미술관, 운영시간 · 등록 운영시간 · 재확인 필요, 대표사진 배경 ",
+   "국립고궁박물관, 운영시간 · 금 09:30–17:30 (정규), 공간 ·",
+   "대림미술관, 대표사진 배경 · 직선적인 구조, 서울 종로·북촌 기준 · ",
+   "아트선재센터, 운영시간 · 등록 운영시간 · 재확인 필요, 대표사진 배경",
+   "세계 장신구 박물관, 대표사진 배경 · 직선적인 구조, 서울 종로·북촌 ",
+   "백인제가옥, 서울 종로·북촌 기준 · 0.5km (직선)",
+   "서울교육박물관, 대표사진 배경 · 직선적인 구조, 서울 종로·북촌 기준 ",
+   "대한민국역사박물관, 운영시간 · 등록 운영시간 · 재확인 필요, 대표사진",
+   "이 조건으로 맞춤 추천 설정"
+  ]
+ },
+ "home-390": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "12": 2,
+   "13": 6,
+   "14": 4,
+   "15": 2,
+   "17": 4,
+   "24": 1
+  },
+  "fontKinds": 7,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 담는 장소",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "FIND YOUR PHOTOSPOT",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 피아크",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "다음 사진의 배경",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 모모스 영도",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (20",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "피아크 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "모모스 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "이용 조건 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   }
+  ],
+  "radii": {
+   "16px": 3,
+   "999px": 4
+  },
+  "buttons": 42,
+  "smallButtons": [],
+  "textColorCount": 5,
+  "bgColorCount": 7,
+  "overlaysOnPhotos": [],
+  "cardCount": 30,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 342,
+  "cardWidth": 346,
+  "photoHeights": [
+   220
+  ],
+  "hScroll": false,
+  "scrollWidth": 390,
+  "title": "오늘의 추천 · 포토스팟",
+  "tab": [
+   "저장한 장소",
+   "내 정보 · 설정",
+   "시작 장소 / 서울 종로·북촌",
+   "촬영일 · 반경 / 12.11 · 5km",
+   "전체",
+   "카페 및 식당",
+   "여행 명소",
+   "축제·행사 공간",
+   "추천 기준 보기",
+   "청계천공원 / 정합도 77.5점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / ",
+   "청계천 / 정합도 77.5점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가",
+   "우정총국 / 정합도 72.5점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평",
+   "사주·일진까지 반영해 다시 추천받기",
+   "식민지역사박물관 / 정합도 72.5점 / 체형 · 형태 · 입력한 취향과 잘 맞",
+   "국립고궁박물관 / 정합도 65점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / ",
+   "아트선재센터 / 정합도 65점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평",
+   "북촌미술관 / 정합도 65점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가",
+   "탑골공원 팔각정 / 정합도 65점 / 체형 · 형태 · 입력한 취향과 잘 맞아요",
+   "덕수궁 중명전 / 정합도 65점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / ",
+   "환구단 / 정합도 65점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 4",
+   "한국의집 / 정합도 65점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가 ",
+   "서울 동관왕묘 / 정합도 60점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / ",
+   "서울시립미술관 / 정합도 50.2점 / 체형 · 형태 · 입력한 취향과 잘 맞아",
+   "운현궁 / 정합도 47.5점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가",
+   "경희궁 / 정합도 47.5점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가",
+   "북악산 / 정합도 47.5점 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 ",
+   "안산 / 정합도 47.5점 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞",
+   "서울광장 / 정합도 47.5점 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘",
+   "와룡공원 / 정합도 47.5점 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘",
+   "마로니에공원 / 정합도 47.5점 / 퍼스널컬러 · 사진 색조 · 입력한 취향과",
+   "창덕궁 / 정합도 43.2점 / 체형 · 형태 · 입력한 취향과 잘 맞아요 / 평가",
+   "사비나 미술관 / 정합도 42.5점 / 퍼스널컬러 · 사진 색조 · 입력한 취향",
+   "국립현대미술관 서울관 / 정합도 42.2점 / 퍼스널컬러 · 사진 색조 · 입력",
+   "인왕산 / 정합도 40점 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아",
+   "손기정체육공원 / 정합도 40점 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 ",
+   "장충단공원 / 정합도 40점 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 ",
+   "탑골공원 / 정합도 40점 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞",
+   "서대문독립공원 / 정합도 40점 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 ",
+   "남산 / 정합도 40점 / 퍼스널컬러 · 사진 색조 · 입력한 취향과 잘 맞아요",
+   "남산서울타워 / 정합도 37.5점 / 체형 · 형태 · 입력한 취향과 잘 맞아요",
+   "© OpenStreetMap contributors · 이용 조건",
+   "처음으로"
+  ],
+  "whenExpandedByKeyboard": "true",
+  "placeExpandedByKeyboard": "true",
+  "whenClosedWhenPlaceOpens": "false"
+ },
+ "home-390-when-open": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "12": 2,
+   "13": 3,
+   "14": 16,
+   "15": 7,
+   "17": 2,
+   "24": 1
+  },
+  "fontKinds": 7,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 담는 장소",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "FIND YOUR PHOTOSPOT",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 피아크",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "다음 사진의 배경",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 모모스 영도",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (20",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "피아크 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "모모스 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "이용 조건 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   }
+  ],
+  "radii": {
+   "16px": 1,
+   "12px": 2,
+   "999px": 15
+  },
+  "buttons": 55,
+  "smallButtons": [
+   {
+    "label": "낮",
+    "w": 43,
+    "h": 44,
+    "top": 488
+   },
+   {
+    "label": "밤",
+    "w": 43,
+    "h": 44,
+    "top": 540
+   }
+  ],
+  "textColorCount": 4,
+  "bgColorCount": 7,
+  "overlaysOnPhotos": [],
+  "cardCount": 30,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 934,
+  "cardWidth": 346,
+  "photoHeights": [
+   220
+  ],
+  "hScroll": false,
+  "scrollWidth": 390
+ },
+ "home-390-place-open": {
+  "viewport": {
+   "w": 390,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "12": 10,
+   "14": 15,
+   "15": 4,
+   "17": 2,
+   "24": 1
+  },
+  "fontKinds": 6,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   },
+   {
+    "text": "나를 담는 장소",
+    "size": 11,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "FIND YOUR PHOTOSPOT",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 피아크",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "다음 사진의 배경",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "부산 · 모모스 영도",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "사진: 부산관광공사 글로벌마케팅팀 · 하이픈그룹 (20",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "피아크 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "모모스 출처 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   },
+   {
+    "text": "이용 조건 ↗",
+    "size": 10,
+    "top": 0,
+    "visible": false
+   }
+  ],
+  "radii": {
+   "16px": 1,
+   "12px": 8,
+   "999px": 8
+  },
+  "buttons": 50,
+  "smallButtons": [],
+  "textColorCount": 4,
+  "bgColorCount": 8,
+  "overlaysOnPhotos": [],
+  "cardCount": 30,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 933,
+  "cardWidth": 346,
+  "photoHeights": [
+   220
+  ],
+  "hScroll": false,
+  "scrollWidth": 390
+ },
+ "home-320": {
+  "viewport": {
+   "w": 320,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "12": 2,
+   "13": 6,
+   "14": 4,
+   "15": 2,
+   "17": 4,
+   "24": 1
+  },
+  "fontKinds": 7,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "16px": 3,
+   "999px": 4
+  },
+  "buttons": 42,
+  "smallButtons": [],
+  "textColorCount": 5,
+  "bgColorCount": 7,
+  "overlaysOnPhotos": [],
+  "cardCount": 30,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 396,
+  "cardWidth": 276,
+  "photoHeights": [
+   220
+  ],
+  "hScroll": false,
+  "scrollWidth": 320,
+  "conditionCells": [
+   {
+    "x": 23,
+    "y": 146,
+    "width": 274,
+    "height": 53
+   },
+   {
+    "x": 23,
+    "y": 199,
+    "width": 274,
+    "height": 54
+   }
+  ],
+  "conditionStacked": true
+ },
+ "browse-320": {
+  "viewport": {
+   "w": 320,
+   "h": 844
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "13": 8,
+   "14": 5,
+   "15": 1,
+   "17": 4,
+   "24": 1
+  },
+  "fontKinds": 6,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "999px": 4,
+   "12px": 1,
+   "16px": 2
+  },
+  "buttons": 21,
+  "smallButtons": [],
+  "textColorCount": 5,
+  "bgColorCount": 7,
+  "overlaysOnPhotos": [],
+  "cardCount": 12,
+  "maxCardsPerRow": 1,
+  "firstCardTop": 412,
+  "cardWidth": 276,
+  "photoHeights": [
+   220
+  ],
+  "hScroll": false,
+  "scrollWidth": 320
+ },
+ "home-1280": {
+  "viewport": {
+   "w": 1280,
+   "h": 900
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "12": 2,
+   "13": 12,
+   "14": 4,
+   "15": 2,
+   "17": 6,
+   "24": 1
+  },
+  "fontKinds": 7,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "16px": 4,
+   "999px": 4
+  },
+  "buttons": 42,
+  "smallButtons": [],
+  "textColorCount": 5,
+  "bgColorCount": 7,
+  "overlaysOnPhotos": [],
+  "cardCount": 30,
+  "maxCardsPerRow": 2,
+  "firstCardTop": 342,
+  "cardWidth": 308,
+  "photoHeights": [
+   200
+  ],
+  "hScroll": false,
+  "scrollWidth": 1280,
+  "conditionCells": [
+   {
+    "x": 323,
+    "y": 146,
+    "width": 316,
+    "height": 53
+   },
+   {
+    "x": 640,
+    "y": 146,
+    "width": 318,
+    "height": 53
+   }
+  ],
+  "conditionStacked": false
+ },
+ "browse-1280": {
+  "viewport": {
+   "w": 1280,
+   "h": 900
+  },
+  "fontSizesInView": {
+   "10": 1,
+   "13": 9,
+   "14": 5,
+   "15": 1,
+   "17": 5,
+   "24": 1
+  },
+  "fontKinds": 6,
+  "tinyText": [
+   {
+    "text": "LIT A&D · 포토스팟 베타",
+    "size": 10,
+    "top": 5,
+    "visible": true
+   }
+  ],
+  "radii": {
+   "999px": 4,
+   "12px": 1,
+   "16px": 4
+  },
+  "buttons": 21,
+  "smallButtons": [],
+  "textColorCount": 5,
+  "bgColorCount": 7,
+  "overlaysOnPhotos": [],
+  "cardCount": 12,
+  "maxCardsPerRow": 2,
+  "firstCardTop": 391,
+  "cardWidth": 308,
+  "photoHeights": [
+   200
+  ],
+  "hScroll": false,
+  "scrollWidth": 1280
+ }
+}
