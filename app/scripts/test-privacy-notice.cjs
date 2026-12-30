@@ -49,7 +49,7 @@ const notice = tree => tree.root.findAll(node => node.type === 'Card' && node.pr
     assert.equal(children[0].type, 'Title');
     assert.equal(children[1].findByType('Card').props.testID, 'privacy-revision', `${name}: 제목 바로 아래, 다른 안내보다 먼저`);
     const words = text(notice(last)[0]);
-    for (const part of ['개인정보 처리방침 개정 안내', '지점 운영자 제출 사진', '2027년 1월 11일', '전문 보기']) assert.ok(words.includes(part), `${name}: ${part}`);
+    for (const part of ['개인정보 처리방침 개정 안내', '지점 운영자 제출 사진의 수집 항목·목적·보유 기간·위탁·국외 이전·파기·권리 행사 방법이 추가돼요.', '2027년 1월 11일', '전문 보기']) assert.ok(words.includes(part), `${name}: ${part}`);
     const first = screen(DEMO, api, '2027-01-11T00:00:00+09:00');
     assert.equal(notice(first).length, 0, `${name}: 1월 11일 0시부터 숨는다`);
     assert.equal(first.root.findAllByType('Card').length, last.root.findAllByType('Card').length - 1, `${name}: 다른 안내는 그대로`);

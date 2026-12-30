@@ -25,7 +25,7 @@ function RevisionNotice({ open }: { open: (url: string) => void }) {
   const url = POLICY_URLS.privacy || "/policies/privacy.html";
   return <Card testID="privacy-revision">
     <Body>개인정보 처리방침 개정 안내</Body>
-    <Muted>지점 운영자 제출 사진의 수집 항목·목적·보유 기간·파기·권리 행사 방법이 추가돼요.</Muted>
+    <Muted>지점 운영자 제출 사진의 수집 항목·목적·보유 기간·위탁·국외 이전·파기·권리 행사 방법이 추가돼요.</Muted>
     <Muted>시행일: 2027년 1월 11일</Muted>
     <AddressLink href={url} onPress={() => open(url)}><Body size={14}>개인정보 처리방침 전문 보기 ↗</Body></AddressLink>
   </Card>;
