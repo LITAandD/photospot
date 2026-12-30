@@ -217,6 +217,39 @@ with sync_playwright() as pw:
             if variant in {'closed', 'unknown', 'stale'}:
                 expect(info.get_by_text('입장 마감 16:00', exact=True)).to_have_count(0)
             page.screenshot(path=str(shots / f'{variant}-{width}.png'))
+        if not args.live:
+            current = copy.deepcopy(fixture)
+            source = dict(source_label='테스트 관광기관', source_url='https://example.test/visit', checked_at='2026-11-20')
+            current.update(name='테스트 전시관', hours=None, facts=[], address='테스트로 1', intro={
+                **source, 'excerpt': '실제 관광 정보가 아닌 화면 검사용 소개입니다. ' * 16 + '마지막 문장입니다.',
+            }, visit_reference={
+                **source, 'address_supplied': True, 'opening': '[평일] 09:00~18:00 입장 마감 17:30 [토요일] 별도 공지',
+                'closure': '공휴일에는 별도 공지', 'admission': '무료 (특별전 제외)',
+            })
+            open_detail()
+            footer()
+            expect(page.get_by_role('link', name='주소 테스트 관광기관 · 2026-11-20 확인')).to_be_visible()
+            expect(info.get_by_text('일반 시간표', exact=False)).to_be_visible()
+            expect(info.get_by_test_id('visit-hours')).to_contain_text('[토요일] 별도 공지')
+            expect(info.get_by_test_id('visit-closed-days')).to_contain_text('공휴일에는 별도 공지')
+            expect(info.get_by_test_id('visit-fee')).to_contain_text('무료 (특별전 제외)')
+            intro = page.get_by_test_id('place-intro')
+            more = intro.get_by_role('button', name='더 보기', exact=True)
+            expect(more).to_have_attribute('aria-expanded', 'false')
+            paragraph = intro.get_by_test_id('intro-excerpt')
+            collapsed = paragraph.bounding_box()['height']
+            assert collapsed <= 4 * 23 + 1
+            more.focus()
+            page.keyboard.press('Enter')
+            less = intro.get_by_role('button', name='접기', exact=True)
+            expect(less).to_have_attribute('aria-expanded', 'true')
+            assert paragraph.bounding_box()['height'] > collapsed
+            less.click()
+            expect(more).to_have_attribute('aria-expanded', 'false')
+            expect(intro.get_by_role('link')).to_be_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            info.scroll_into_view_if_needed()
+            page.screenshot(path=str(shots / f'reference-{width}.png'))
         assert not events, 'No analytics before consent, including test traffic'
         assert not errors, errors
         assert not unexpected, f'UI fixture made an unmocked API call: {unexpected}'

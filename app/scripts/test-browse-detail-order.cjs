@@ -152,6 +152,22 @@ act(() => booking.unmount());
   const closed = visit({ hours: { ...fixture.hours, closed: true, summary: '화 정기휴궁 (정규)' } });
   assert.equal(line(closed, 'visit-hours'), '이용시간선택일 휴관·휴무');
 
+  const reference = { opening: '[평일] 09:00~17:00 입장 마감 16:30 [주말] 행사별 확인', closure: '월요일 (공휴일 제외)',
+    admission: '어린이 무료 (특별전 제외)', source_label: '테스트 기관', source_url: 'https://example.test', checked_at: '2026-11-14' };
+  const general = visit({ hours: null, facts: [], visit_reference: reference });
+  assert.equal(line(general, 'visit-hours'), '이용시간[평일] 09:00~17:00\n입장 마감 16:30\n[주말] 행사별 확인');
+  assert.equal(line(general, 'visit-closed-days'), '쉬는 날월요일 (공휴일 제외)');
+  assert.equal(line(general, 'visit-fee'), '요금어린이 무료 (특별전 제외)');
+  assert.deepEqual(links(general).map(text), ['테스트 기관 · 2026-11-14 확인 ↗']);
+  assert.equal(line(visit({ hours: null, facts: [], visit_reference: { ...reference, opening: null } }), 'visit-hours'), '이용시간확인 필요');
+  const protectedDay = visit({ hours: { ...fixture.hours, closed: true }, visit_reference: reference });
+  assert.equal(line(protectedDay, 'visit-hours'), '이용시간선택일 휴관·휴무');
+  assert.equal(line(protectedDay, 'visit-fee'), line(full, 'visit-fee'));
+  assert.equal(links(protectedDay).length, 2);
+  const stale = visit({ hours: { ...fixture.hours, provider: 'openstreetmap', stale: true }, facts: [], visit_reference: reference });
+  assert.equal(line(stale, 'visit-hours'), line(general, 'visit-hours'));
+  assert.equal(line(visit({ ...fixture, hours: { ...fixture.hours, stale: true }, visit_reference: reference }), 'visit-hours'), '이용시간확인 필요');
+
   const intro = excerpt => draw(React.createElement(PlaceIntro, { intro: { excerpt, source_label: '부산관광공사', source_url: 'https://s', checked_at: '2026-11-13' }, openSource: url => opened.push(url) }));
   assert.equal(text(intro('백사장이 있다.').root.findByProps({ testID: 'place-intro' })), '장소 소개백사장이 있다.부산관광공사 · 2026-11-13 확인 ↗');
   assert.match(text(intro('잘 갖춰져 있어').root.findByProps({ testID: 'place-intro' })), /있어…부산/, '문장 중간에서 끊긴 발췌는 말줄임표');

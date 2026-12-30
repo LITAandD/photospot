@@ -431,6 +431,17 @@ class PublicPlaceIntro(BaseModel):
     checked_at: date
 
 
+class PublicVisitReference(BaseModel):
+    """General visit guidance, never a selected-day timetable."""
+    source_label: str
+    source_url: str
+    checked_at: date
+    opening: str | None = None
+    closure: str | None = None
+    admission: str | None = None
+    address_supplied: bool = False
+
+
 class PublicPlaceDetail(BaseModel):
     place_id: str
     name: str
@@ -442,6 +453,7 @@ class PublicPlaceDetail(BaseModel):
     hours: PlaceHours | None
     facts: list[PublicPlaceFact]
     intro: PublicPlaceIntro | None = None
+    visit_reference: PublicVisitReference | None = None
 
 
 class Tip(BaseModel):
