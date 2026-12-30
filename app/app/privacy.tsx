@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import { Linking } from "react-native";
 import { AddressLink } from "@/components/address-link";
 import { Body, Button, Card, ErrorBox, Muted, Screen, Title } from "@/components/ui";
-import { DEMO } from "@/api";
+import { DEMO, today } from "@/api";
 import { POLICY_LABELS, POLICY_URLS, SUPPORT_EMAIL } from "@/policy-links";
 import { useDocumentTitle } from "@/hooks";
 
@@ -18,6 +18,19 @@ function PolicyLinks({ open }: { open: (url: string) => void }) {
   </>;
 }
 
+/** 처리방침 1.1 개정 공지. 시행일(한국 날짜)이 되면 저절로 사라진다. 처리방침 13항: 시행 7일 전부터 서비스 화면과 처리방침 페이지에 공지 */
+const REVISION_DATE = "2027-01-11";
+function RevisionNotice({ open }: { open: (url: string) => void }) {
+  if (today() >= REVISION_DATE) return null;
+  const url = POLICY_URLS.privacy || "/policies/privacy.html";
+  return <Card testID="privacy-revision">
+    <Body>개인정보 처리방침 개정 안내</Body>
+    <Muted>지점 운영자 제출 사진의 수집 항목·목적·보유 기간·위탁·국외 이전·파기·권리 행사 방법이 추가돼요.</Muted>
+    <Muted>시행일: 2027년 1월 11일</Muted>
+    <AddressLink href={url} onPress={() => open(url)}><Body size={14}>개인정보 처리방침 전문 보기 ↗</Body></AddressLink>
+  </Card>;
+}
+
 export default function Privacy() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
@@ -25,6 +38,7 @@ export default function Privacy() {
   useDocumentTitle(DEMO ? "웹 서비스 정보 처리 안내 · 포토스팟" : "개인정보 및 서비스 안내 · 포토스팟");
   if (DEMO) return <Screen style={{ paddingTop: 24 }}>
     <Title headingLevel={1}>웹 서비스 정보 처리 안내</Title>
+    <RevisionNotice open={open} />
     <Card><Body>오늘의 한 컷 · 선택 통계</Body><Muted>방문일·동행·사진 목적·시간은 안내 조회에만 서버로 보내고 저장하지 않아요. 오늘의 한 컷 화면 조회 결과·공유·길찾기·대체 컷 열기·촬영 완료 응답(컷 식별자)은 통계 공유와 이 기능의 통계 추가 허용을 모두 선택한 경우에만 집계해요. 기존 동의만으로 수집하지 않아요.</Muted></Card>
     <Card><Body>사진 좋아요</Body><Muted>좋아요는 다른 사용자와 함께 집계해 대표사진을 고르는 데 사용해요. 브라우저에 임의 식별 쿠키를 두고, 서버에는 식별값의 해시와 선택한 장소·사진·시각을 보관해요. 이 집계 데이터베이스는 Neon(싱가포르 리전)에 있어요. 프로필이나 생년월일은 함께 저장하지 않아요. 사진의 하트를 다시 누르면 취소할 수 있어요. 브라우저 쿠키를 지우면 이전 좋아요를 취소할 수 없으므로 먼저 취소해 주세요.</Muted></Card>
     <Card><Body>이 브라우저에 보관해요</Body><Muted>프로필·계산된 오행 비율·저장 목록·후기·앱 의견은 이 브라우저에만 보관해요. 다른 기기와 동기화되지 않으며, 설정의 ‘이 브라우저의 데이터 삭제’로 지울 수 있어요. 공용 기기에서는 체험 후 삭제해 주세요.</Muted></Card>
@@ -40,6 +54,7 @@ export default function Privacy() {
   </Screen>;
   return <Screen style={{ paddingTop: 24 }}>
     <Title headingLevel={1}>개인정보 및 서비스 안내</Title>
+    <RevisionNotice open={open} />
     <Card><Body>선택한 프로필</Body><Muted>성별·출생연도·키·체형·퍼스널컬러·MBTI를 계정에 저장해요. 색과 빛, 공간의 형태·크기, 분위기를 맞추는 규칙 기반 추천이며 사진 결과를 보장하지 않아요. 출생연도는 현재 점수 계산에 사용하지 않아요.</Muted></Card>
     <Card><Body>사주 오행 · 선택</Body><Muted>동의하면 생년월일시로 오행을 계산해요. 서버는 원본과 사주 기둥을 저장하지 않고 오행 비율만 보관해요. MBTI·사주는 취향 탐색을 위한 참고 요소예요. 설정에서 오행을 삭제할 수 있어요.</Muted></Card>
     <Card><Body>위치 · 선택</Body><Muted>현위치는 자동으로 확인하지 않아요. 추천 화면에서 '내 주변에서 찾기'를 누르고 위치정보 이용약관에 동의한 뒤에만 기기 위치 권한을 요청해요. 좌표는 주변 장소 조회에만 사용하며 저장하지 않고, 위치를 계속 추적하지 않아요. 동의하지 않아도 도시와 주요 장소를 직접 골라 이용할 수 있어요.</Muted></Card>

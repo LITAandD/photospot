@@ -28,6 +28,7 @@
 
 ## 접수가 열릴 때 할 일 (요청자 확정 후)
 
-1. (완료 2026-12-11) 4항목을 `deploy/PHOTO_OWNER_SUBMISSION_FORM.md`의 표에 채우고, 같은 내용으로 `app/public/policies/owner-photos.html`을 만들었다. 개인정보 처리방침에 넣을 문단 초안은 `privacy-addendum-draft.md`에 있고, 반영 여부는 요청자가 결정한다.
+1. (완료 2026-12-11) 4항목을 `deploy/PHOTO_OWNER_SUBMISSION_FORM.md`의 표에 채우고, 같은 내용으로 `app/public/policies/owner-photos.html`을 만들었다. 개인정보 처리방침 문단은 `privacy-addendum-draft.md`의 문구대로 넣었다(2026-12-30 요청자 결정, 2027-01-11 시행).
+   - **Neon 보관으로 등록 방식을 고치기 전에는 등록하지 않음(12-30 요청자 결정).** 아래 2·3번은 그 전까지 실행하지 않는다.
 2. 접수된 사진을 400KB 이하로 변환해 해시 이름으로 저장하고, 항목을 `owner_photos.json`에 적는다.
 3. `python -m pipeline.owner_photos --database artifacts/<사본>.sqlite3` → 사본을 VACUUM해 `catalog/places.sqlite3`로 교체 → `python -m scripts.export_catalog --manifest-only` → `python -m pytest tests -q`.
