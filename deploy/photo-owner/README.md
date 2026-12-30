@@ -1,6 +1,8 @@
-# 운영자 제출 사진 — 데이터 경로와 기록 형식 (2026-12-11 요청자 확정, 접수 가능)
+# 운영자 제출 사진 — 데이터 경로와 기록 형식
 
-안내문 4항목(운영 주체 LIT A&D, 문의·접수·삭제 요청 이메일 info@litaandd.com, 보관 기간 30일·공개 중 보존, 삭제·교체 처리 10일)은 2026-12-11 요청자가 확정했다. 접수 안내 페이지 `app/public/policies/owner-photos.html`과 제출 양식 `deploy/PHOTO_OWNER_SUBMISSION_FORM.md`가 그 값으로 채워져 있어 접수를 열 수 있다. 접수 채널은 이메일 하나(제목 "포토스팟 지점 사진 제출 · 지점명")로 시작한다.
+신규 접수는 2027년 1월 11일(한국시간)부터 이메일 info@litaandd.com으로 받는다. 그전에는 신규 사진과 증빙을 검수·등록하지 않고 접수 시작일과 재제출 방법을 안내한다. 기존 사진 관련 문의·삭제 요청은 날짜에 관계없이 처리한다. 일반 이용자의 촬영 예시 제출에는 이 일정을 적용하지 않는다.
+
+**등록은 별도 확인이 필요하다.** 실제 지점 사진과 접수 기록은 Neon 보관·철회·삭제 검증이 끝날 때까지 등록하지 않는다. 아래 파일 경로와 반입 명령은 테스트 자료에만 사용한다.
 
 ## 경로
 
@@ -26,9 +28,7 @@
 - `permissions` 7항목은 모두 true/false. 표시 3항목(`app_display`·`web_display`·`storage`)은 true여야 하고, 파생 4항목(`resize`·`crop`·`color_analysis`·`form_analysis`)은 **전부 true 또는 전부 false**만 받는다. 전부 false면 화면에 "운영자 제공 · 변경 금지"로 표시하고 자르기·포즈 스케치 겹침을 하지 않는다.
 - 인물 클로즈업·단체 사진·공연 사진은 `spatial_review`에서 걸러 넣지 않는다(기존 검수 기준).
 
-## 접수가 열릴 때 할 일 (요청자 확정 후)
+## 운영 전 확인
 
-1. (완료 2026-12-11) 4항목을 `deploy/PHOTO_OWNER_SUBMISSION_FORM.md`의 표에 채우고, 같은 내용으로 `app/public/policies/owner-photos.html`을 만들었다. 개인정보 처리방침 문단은 `privacy-addendum-draft.md`의 문구대로 넣었다(2026-12-30 요청자 결정, 2027-01-11 시행).
-   - **Neon 보관으로 등록 방식을 고치기 전에는 등록하지 않음(12-30 요청자 결정).** 아래 2·3번은 그 전까지 실행하지 않는다.
-2. 접수된 사진을 400KB 이하로 변환해 해시 이름으로 저장하고, 항목을 `owner_photos.json`에 적는다.
-3. `python -m pipeline.owner_photos --database artifacts/<사본>.sqlite3` → 사본을 VACUUM해 `catalog/places.sqlite3`로 교체 → `python -m scripts.export_catalog --manifest-only` → `python -m pytest tests -q`.
+1. `deploy/PHOTO_OWNER_SUBMISSION_FORM.md`와 `app/public/policies/owner-photos.html`의 운영자·접수일·보관 기간·삭제 절차를 대조한다. 처리방침 1.1의 지점 사진 관련 조항은 2027년 1월 11일부터 적용한다.
+2. 운영 자료는 Git 또는 배포용 SQLite에 넣지 않는다. 검수 대기 기간, 채택 후 허용 범위와 보존 기한, 삭제·교체 요청 시 공개 중단과 삭제 절차를 제출 양식과 대조한다.

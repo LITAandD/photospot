@@ -66,3 +66,32 @@ def test_notice_history_and_links():
     assert (ROOT / 'app/public/policies/owner-photos.html').is_file()
     # 시행일이 지나도 고칠 일이 없도록 '예정'·'다음 개정' 같은 표현을 쓰지 않는다
     assert not re.search('예정|다음 개정', words(POLICY))
+
+
+def test_owner_intake_starts_with_revision_and_existing_requests_stay_open():
+    build = (ROOT / 'scripts/build-web-preview.cjs').read_text(encoding='utf-8')
+    assert "'visitor-photos', 'owner-photos'" in build
+    raw = (ROOT / 'app/public/policies/owner-photos.html').read_text(encoding='utf-8')
+    notice = raw.split('<section class="notice"', 1)[1].split('</section>', 1)[0]
+    assert raw.index('<section class="notice"') < raw.index('mailto:')
+    assert '지점 사진 신규 접수는 2027년 1월 11일부터' in words(notice)
+    assert '<time datetime="2027-01-11">' in notice and '한국시간' in notice
+    assert '기존 사진 문의와 삭제 요청은 언제든지' in notice
+    assert 'mailto:info@litaandd.com' in notice
+    for path in ('PHOTO_OWNER_SUBMISSION_FORM.md', 'photo-owner/README.md'):
+        doc = (ROOT / 'deploy' / path).read_text(encoding='utf-8')
+        assert '2027년 1월 11일' in doc and '접수 가능' not in doc
+    visitor = (ROOT / 'app/public/policies/visitor-photos.html').read_text(encoding='utf-8')
+    assert '2027년 1월 11일' not in visitor and '2027-01-11' not in visitor
+
+
+def test_web_policies_have_no_editor_notes_or_unassigned_hosting_rows():
+    for file in (ROOT / 'app/public/policies').glob('*.html'):
+        raw = file.read_text(encoding='utf-8')
+        assert '[TODO' not in raw, file.name
+    assert '회원 서비스 호스팅' not in section(5)
+    for page in ('terms', 'location-terms', 'privacy'):
+        doc = (ROOT / f'app/public/policies/{page}.html').read_text(encoding='utf-8')
+        assert 'LIT A&amp;D' in doc and 'mailto:info@litaandd.com' in doc
+        assert 'tel:+82269531620' in doc
+    assert 'Google Asia Pacific Pte. Ltd.' in section(5)

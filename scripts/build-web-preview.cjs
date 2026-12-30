@@ -89,7 +89,7 @@ fs.writeFileSync(path.join(root, 'deploy/vercel/web-entry.html'), entry);
 // /policies/*.html은 JS 없이 읽히므로 스토어 심사·개발자 콘솔·크롤러가 그대로 확인할 수 있다.
 const publicDir = path.join(root, 'app/public');
 if (fs.existsSync(publicDir)) fs.cpSync(publicDir, path.join(root, 'app/dist'), { recursive: true });
-for (const file of ['privacy', 'terms', 'location-terms', 'account-deletion', 'visitor-photos']) {
+for (const file of ['privacy', 'terms', 'location-terms', 'account-deletion', 'visitor-photos', 'owner-photos']) {
   if (!fs.existsSync(path.join(root, 'app/dist/policies', `${file}.html`))) throw new Error(`정책 페이지가 빠졌어요: policies/${file}.html`);
 }
 
