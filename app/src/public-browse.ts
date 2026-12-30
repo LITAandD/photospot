@@ -9,6 +9,10 @@ export type PublicBrowseList = { items: PublicBrowseCard[]; browse_origin: NonNu
 export type PublicPlace = { place_id: string; name: string; place_group: RecommendationItem['place_group']; address: string | null;
   cover_photo: RecommendationItem['cover_photo']; distance_m: number; browse_origin: NonNullable<RecommendationList['browse_origin']>;
   hours: RecommendationItem['hours']; facts: NonNullable<RecommendationItem['public_facts']>;
+  visit_reference?: {
+    source_label: string; source_url: string; checked_at: string; address_supplied: boolean;
+    opening: string | null; closure: string | null; admission: string | null;
+  } | null;
   intro?: { excerpt: string; source_label: string; source_url: string; checked_at: string } | null };
 /** 목록 한 쪽의 장소 수. 서버의 api/media_constants.BROWSE_PAGE 와 같다 */
 export const BROWSE_PAGE = 12;

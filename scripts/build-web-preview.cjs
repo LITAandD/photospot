@@ -34,7 +34,8 @@ function npm(directory, args) {
 npm('client', ['ci', '--no-audit', '--no-fund']);
 npm('client', ['run', 'build']);
 npm('app', ['ci', '--no-audit', '--no-fund']);
-npm('app', ['exec', '--', 'expo', 'export', '--platform', 'web', '--output-dir', 'dist']);
+// Do not reuse a transform from a member-app export with EXPO_PUBLIC_DEMO disabled.
+npm('app', ['exec', '--', 'expo', 'export', '--clear', '--platform', 'web', '--output-dir', 'dist']);
 require('node:fs').copyFileSync(path.join(root, 'deploy/vercel/404.html'), path.join(root, 'app/dist/404.html'));
 const fs = require('node:fs');
 

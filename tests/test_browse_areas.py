@@ -221,3 +221,26 @@ def test_detail_carries_the_intro(museums, monkeypatch):
         intro = {'excerpt': '소개', 'source_label': '기관', 'source_url': 'https://www.kh.or.kr/x', 'checked_at': '2026-11-13'}
         monkeypatch.setattr(info, 'intro_for', lambda place_id: intro if place_id == pid else None)
         assert client.get(url).json()['intro'] == intro
+
+
+def test_reviewed_reference_is_detail_only(museums, tmp_path, monkeypatch):
+    import json
+    from api.public_place_info import today
+    pid = museums['rows'][0]
+    listing = f'/preview/browse?city=seoul&visit_date={DAY}'
+    url = f'/preview/browse/{pid}?city=seoul&visit_date={DAY}'
+    monkeypatch.delenv('PHOTOSPOT_APPROVED_VISIT_FILE', raising=False)
+    with TestClient(app) as client:
+        before = client.get(listing).json()
+        detail = client.get(url).json()
+        path = tmp_path / 'reference.json'
+        row = {'place_id': pid, 'name': detail['name'], 'checked_at': today().isoformat(), 'reviewed': True,
+               'content_id': '1234', 'admission': '시험용 요금'}
+        path.write_text(json.dumps({'approved': True, 'places': [row]}), encoding='utf-8')
+        monkeypatch.setenv('PHOTOSPOT_APPROVED_VISIT_FILE', str(path))
+        after = client.get(url).json()
+        assert after.pop('visit_reference')['admission'] == '시험용 요금'
+        assert detail.pop('visit_reference') is None and after == detail
+        assert client.get(listing).json() == before
+        path.write_text('{', encoding='utf-8')
+        assert client.get(url).json()['visit_reference'] is None

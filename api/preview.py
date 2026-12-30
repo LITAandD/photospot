@@ -162,6 +162,7 @@ def browse(city: Literal['seoul', 'busan', 'gangneung', 'jeju'], visit_date: dat
 @app.get('/preview/browse/{place_id}', response_model=S.PublicPlaceDetail)
 def browse_detail(place_id: UUID, city: Literal['seoul', 'busan', 'gangneung', 'jeju'], visit_date: date, area: str | None = None):
     from .catalog_bridge import find_many
+    from .public_visit_reference import supplement
     from .catalog_recommendations import recommend
     from .public_place_info import BROWSE_RADIUS_M, detail_origin, intro_for, origin_for
     from pipeline.place_duplicates import canonical
@@ -175,9 +176,10 @@ def browse_detail(place_id: UUID, city: Literal['seoul', 'busan', 'gangneung', '
     if not items or pid not in result['places']:
         raise HTTPException(404, '선택한 도시의 둘러보기 범위에서 이 장소를 찾지 못했어요.')
     item, place = items[0], result['places'][pid]
-    return S.PublicPlaceDetail(place_id=pid, name=place.name, place_group=place.place_group, address=place.address,
-                              cover_photo=item.cover_photo, distance_m=item.distance_m, browse_origin=origin,
-                              hours=place.hours, facts=item.public_facts, intro=intro_for(pid))
+    detail = S.PublicPlaceDetail(place_id=pid, name=place.name, place_group=place.place_group, address=place.address,
+                                 cover_photo=item.cover_photo, distance_m=item.distance_m, browse_origin=origin,
+                                 hours=place.hours, facts=item.public_facts, intro=intro_for(pid))
+    return supplement(detail)
 
 
 @app.post('/preview/places/summary', response_model=list[S.PlaceSummary])
