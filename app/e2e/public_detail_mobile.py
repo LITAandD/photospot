@@ -68,6 +68,7 @@ with sync_playwright() as pw:
         events, errors = [], []
         page.on('request', lambda r: events.append(r.url) if '/preview/events' in r.url else None)
         page.on('pageerror', lambda e: errors.append(str(e)))
+        page.on('console', lambda msg: errors.append(msg.text) if 'two children with the same key' in msg.text else None)
         current = None if args.live else fixture
 
         def detail_response(route):
@@ -97,6 +98,7 @@ with sync_playwright() as pw:
             return bounds
 
         open_detail()
+        assert not errors, errors
         info = page.get_by_test_id('public-visit-info')
         expect(info.get_by_text('선택한 날짜 · 2026-11-23', exact=True)).to_be_visible()
         expect(info.get_by_text('09:00–17:00', exact=True)).to_be_visible()

@@ -72,7 +72,7 @@ export default function PublicPlacePage() {
         </View> : null}
       </SectionCard>
       <PublicVisitInfo key={`${place.place_id}:${context.date}`} place={place} date={context.date} openSource={openSource} />
-      {place.intro ? <PlaceIntro key={place.place_id} intro={place.intro} openSource={openSource} /> : null}
+      {place.intro ? <PlaceIntro key={`intro:${place.place_id}`} intro={place.intro} openSource={openSource} /> : null}
       {background.length ? <Card style={{ gap: 10, borderRadius: 18 }}>
         <Body headingLevel={2} size={18}>어디에서 찍을까요?</Body>
         {background.map((fact, index) => <View key={index} style={{ gap: 3 }}><Muted size={12}>{fact.label}</Muted><Body size={14}>{fact.value}</Body>
